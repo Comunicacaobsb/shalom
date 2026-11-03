@@ -17,6 +17,7 @@ import tempfile
 import time
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
@@ -28,6 +29,10 @@ REST_URL = "https://comshalom.org/wp-json/wp/v2/posts?slug={slug}&_fields=id,dat
 EXPECTED_COUNT = 3
 ALLOWED_HOST = re.compile(r"(^|\.)comshalom\.org$", re.IGNORECASE)
 USER_AGENT = "ShalomBrasiliaNewsUpdater/1.0 (+https://brasilia.comshalom.org/asasul/)"
+# Área de cards da página Brasília (page-id 413137). Até set/2026 era o
+# article#post-413137; no modelo "just-content" atual só resta o layout
+# SiteOrigin #pl-413137, que já ficava dentro do article no modelo antigo.
+SOURCE_AREA_IDS = ("post-413137", "pl-413137")
 
 
 class Node:
@@ -108,7 +113,13 @@ def valid_url(value: str) -> bool:
 
 def fetch(url: str, kind: str) -> bytes:
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/json"})
-    with urlopen(request, timeout=30) as response:
+    try:
+        response = urlopen(request, timeout=30)
+    except HTTPError as exc:
+        # X-Cache "Error from cloudfront" indica bloqueio na borda do portal, não no WordPress.
+        cache = exc.headers.get("X-Cache", "") if exc.headers else ""
+        raise ValueError(f"HTTP {exc.code} {exc.reason} em {url}" + (f" (X-Cache: {cache})" if cache else "")) from None
+    with response:
         final = response.geturl()
         parsed = urlparse(final)
         if parsed.scheme != "https" or parsed.username or parsed.password or (parsed.hostname or "").lower() != "comshalom.org":
@@ -124,11 +135,11 @@ def fetch(url: str, kind: str) -> bytes:
 def selected_cards(source: str) -> list[dict[str, str]]:
     parser = TreeParser()
     parser.feed(source)
-    article = first_descendant(parser.root, lambda n: n.tag == "article" and n.attrs.get("id") == "post-413137")
-    if article is None:
-        raise ValueError("article#post-413137 não encontrado")
+    area = first_descendant(parser.root, lambda n: n.attrs.get("id") in SOURCE_AREA_IDS)
+    if area is None:
+        raise ValueError("área de cards da página Brasília não encontrada (#post-413137 ou #pl-413137)")
 
-    widgets = list(descendants(article, lambda n: "widget-body-post" in class_names(n) and "ajax" in class_names(n)))
+    widgets = list(descendants(area, lambda n: "widget-body-post" in class_names(n) and "ajax" in class_names(n)))
     entries: list[Node] = []
     for widget in widgets:
         entries.extend(descendants(widget, lambda n: "widget-entry" in class_names(n)))
