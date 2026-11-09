@@ -2,8 +2,12 @@ name: Atualizar notícias da Asa Sul
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "7 * * * *"
+  # Agendamento pausado em 08/11/2026: desde 27/09/2026 o comshalom.org devolve
+  # 403 a pedidos vindos dos servidores do GitHub. Reativar quando o portal
+  # liberar o robô (User-Agent ShalomBrasiliaNewsUpdater). Até lá, atualizar
+  # rodando scripts/update-asasul-news.py localmente e publicando o JSON.
+  # schedule:
+  #   - cron: "7 * * * *"
 
 permissions:
   contents: write
