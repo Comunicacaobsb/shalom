@@ -120,7 +120,8 @@ function showToast(msg) {
       var arr = (data && data[k]) || [];
       if (!arr.length) { el.innerHTML = '<li class="text-muted">A confirmar</li>'; return; }
       el.innerHTML = arr.map(function (line) {
-        var safe = String(line).replace(/[&<>]/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;" })[c]; });
+        // aspas também escapadas: a URL vira href="..." logo abaixo
+        var safe = escHtml(line);
         safe = safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">agendar aqui</a>');
         return '<li>' + safe + '</li>';
       }).join("");

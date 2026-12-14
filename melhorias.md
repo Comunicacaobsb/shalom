@@ -5,12 +5,16 @@ Cada item inclui: o problema, por que importa, onde esta, e como resolver.
 
 **Legenda de esforco:** P = pequeno (< 1h) | M = medio (1-4h) | G = grande (4h+)
 
+> **Revisao de dez/2026.** Este diagnostico e de abr/2026. Desde entao os dados sairam do Google Sheets para o Supabase e a Providencia virou redirecionamento para o Portal (05/11/2026). Itens marcados **[obsoleto]** nao valem mais; **[mudou]** valem com outro escopo, descrito na nota do item.
+
 ---
 
 ## 1. Seguranca (Critico)
 
 ### 1.1 Risco de XSS via innerHTML com dados externos
-- [ ] **Esforco: M**
+- [x] **Esforco: M** — resolvido em dez/2026
+
+> **Dez/2026:** as paginas ja escapavam os dados com `esc()` locais. Os tres buracos que restavam foram fechados: (1) a descricao HTML dos eventos (`<site>/js/evento.js`) agora passa por `SHALOM.sanitizeHTML()` em `js/store.js`, e o painel carrega a descricao pelo conversor do Quill em vez de `innerHTML`; (2) os links das linhas de horario (`<site>/js/main.js`) escapam aspas; (3) o numero de WhatsApp da Adoracao (`adoracao/app.js`) so aceita digitos. A lista "Onde" abaixo e historica.
 
 Dados do Google Sheets sao inseridos no DOM via `innerHTML` sem sanitizacao consistente. Se a planilha for comprometida ou editada com valores maliciosos, scripts podem ser injetados na pagina.
 
@@ -27,7 +31,9 @@ Dados do Google Sheets sao inseridos no DOM via `innerHTML` sem sanitizacao cons
 ---
 
 ### 1.2 Numeros de telefone hardcoded no codigo-fonte
-- [ ] **Esforco: M**
+- [ ] **Esforco: M** — **[mudou]**
+
+> **Dez/2026:** nao e risco de seguranca: sao contatos publicos de proposito (links de WhatsApp). A Adoracao ja le os numeros do banco. Centralizar continua util para manutencao; os numeros hoje estao em `asasul/index.html`, `asasul/salas.html`, `taguatinga/index.html`, `santamaria/index.html`, `acamps/index.html` e `js/footer.js`.
 
 Numeros de WhatsApp de membros da comunidade estao expostos publicamente no codigo JavaScript e HTML.
 
@@ -43,7 +49,7 @@ Numeros de WhatsApp de membros da comunidade estao expostos publicamente no codi
 ---
 
 ### 1.3 URLs do Google Sheets espalhadas em multiplos arquivos
-- [ ] **Esforco: P**
+- [x] **Esforco: P** — **[obsoleto]** nenhuma pagina busca planilha; os dados vem do Supabase.
 
 As URLs de CSV estao hardcoded em pelo menos 5 arquivos diferentes. Se a planilha mudar, cada arquivo precisa ser atualizado manualmente.
 
@@ -61,7 +67,7 @@ As URLs de CSV estao hardcoded em pelo menos 5 arquivos diferentes. Se a planilh
 ## 2. Duplicacao de Codigo (Alta Prioridade)
 
 ### 2.1 parseCSV() duplicada em 3 arquivos
-- [ ] **Esforco: M**
+- [x] **Esforco: M** — **[obsoleto]** so `25anos/js/main.js` ainda tem um parser, para o CSV embutido no proprio arquivo.
 
 Tres implementacoes diferentes de parsing CSV, cada uma com capacidades distintas. Bugs corrigidos em uma nao sao propagados para as outras.
 
@@ -76,7 +82,7 @@ Tres implementacoes diferentes de parsing CSV, cada uma com capacidades distinta
 ---
 
 ### 2.2 escapeHTML() duplicada
-- [ ] **Esforco: P**
+- [ ] **Esforco: P** — **[mudou]** hoje sao ~15 copias de `esc()`/`escHtml()` (asasul, taguatinga, santamaria, sh82, livraria, admin, cev-data).
 
 **Onde:**
 - `providencia/js/config.js` linhas 92-96 como `escapeHTML()`
@@ -100,7 +106,7 @@ Ambas usam `document.execCommand('copy')` que esta obsoleto.
 ---
 
 ### 2.4 carregarNoticiasComShalom() duplicada identica
-- [ ] **Esforco: P**
+- [ ] **Esforco: P** — **[mudou]** agora le `asasul/data/noticias.json`; o codigo continua repetido em asasul, taguatinga e santamaria.
 
 **Onde:**
 - `taguatinga/js/main.js` linhas 57-82
@@ -111,7 +117,7 @@ Ambas usam `document.execCommand('copy')` que esta obsoleto.
 ---
 
 ### 2.5 buildWhatsAppUrl() duplicada
-- [ ] **Esforco: P**
+- [x] **Esforco: P** — **[obsoleto]** a Providencia saiu do repo.
 
 **Onde:**
 - `providencia/js/config.js` linhas 73-75 como `buildWhatsAppUrl()`
@@ -122,7 +128,7 @@ Ambas usam `document.execCommand('copy')` que esta obsoleto.
 ---
 
 ### 2.6 SVG do WhatsApp duplicado
-- [ ] **Esforco: P**
+- [x] **Esforco: P** — **[obsoleto]** a Providencia saiu do repo.
 
 **Onde:**
 - `adoracao/app.js` linha 26 — constante `WHATSAPP_SVG` (24 linhas de path SVG)
@@ -223,7 +229,7 @@ Funcoes e constantes ficam no objeto `window` sem protecao.
 ---
 
 ### 4.3 Codigo morto comentado
-- [ ] **Esforco: P**
+- [ ] **Esforco: P** — **[mudou]** `js/centralScript.js` inteiro nao e carregado por nenhuma pagina; `js/_rmtest.txt` e arquivo de teste.
 
 **Onde:** `js/centralScript.js` linhas 21-48 — implementacao alternativa inteira comentada.
 
@@ -276,7 +282,7 @@ Leitores de tela usam `<main>` para pular navegacao e ir direto ao conteudo.
 ---
 
 ### 5.2 Inputs de busca sem labels
-- [ ] **Esforco: P**
+- [x] **Esforco: P** — **[obsoleto]** a Providencia saiu do repo.
 
 **Onde:** `providencia/habilidades/index.html` linha 86 — `<input id="skills-search">` sem `<label>` associado.
 
@@ -297,7 +303,7 @@ Leitores de tela usam `<main>` para pular navegacao e ir direto ao conteudo.
 ---
 
 ### 5.4 Chave do localStorage para tema inconsistente
-- [ ] **Esforco: P**
+- [x] **Esforco: P** — **[obsoleto]** so resta `'shalom-theme'` em `js/header.js`.
 
 Um usuario que troca o tema em uma pagina nao ve a mesma preferencia na secao providencia.
 
@@ -348,7 +354,7 @@ Um usuario que troca o tema em uma pagina nao ve a mesma preferencia na secao pr
 ---
 
 ### 6.4 Sem cache para dados do Google Sheets
-- [ ] **Esforco: M**
+- [x] **Esforco: M** — **[obsoleto]** os dados vem do Supabase.
 
 Cada carregamento de pagina faz fetch da planilha. Navegando entre paginas, os mesmos dados sao re-buscados.
 
@@ -431,7 +437,7 @@ carregarNoticiasComShalom(listId) — extraida de taguatinga e asasul
 ## Ordem de Execucao Sugerida
 
 ### Fase 1 — Quick wins (1-2 dias)
-- [ ] Corrigir XSS em adoracao/app.js e 25anos/js/main.js
+- [x] Corrigir XSS (dez/2026: descricao de eventos, horarios e Adoracao)
 - [ ] Remover codigo morto de centralScript.js
 - [ ] Adicionar `<main>` e labels nas paginas HTML
 - [ ] Comprimir as 7 imagens maiores para WebP

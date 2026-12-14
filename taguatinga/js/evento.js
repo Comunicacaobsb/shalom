@@ -54,7 +54,8 @@
     // descrição: HTML (editor rico do painel) ou texto simples (sem HTML)
     var descHTML;
     if (ev.descricaoHtml) {
-      descHTML = ev.descricao || "";
+      // HTML do editor passa pela limpeza compartilhada (js/store.js); sem ela, vira texto
+      descHTML = window.SHALOM && SHALOM.sanitizeHTML ? SHALOM.sanitizeHTML(ev.descricao) : "<p>" + esc(ev.descricao) + "</p>";
     } else {
       descHTML = String(ev.descricao || ev.resumo || "").split(/\n{2,}/).map(function (p) {
         var t = esc(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');

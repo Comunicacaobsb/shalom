@@ -770,7 +770,8 @@
     setPublishedChoice($("#ev-published").value);
     setPreview(ev ? ev.image_url : "");
     $("#ev-upload-status").textContent = EV_HINT;
-    if (quill) quill.root.innerHTML = ev ? (ev.description||"") : "";
+    // Pelo conversor do Quill (documento inerte), não por innerHTML: uma descrição gravada com script não roda no painel.
+    if (quill) quill.setContents(quill.clipboard.convert({ html: ev ? (ev.description||"") : "" }), "silent");
     focusModal(modal);
   }
   function toLocalInput(value){ var d=new Date(value); if(!isFinite(d.getTime())) return ""; var a=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d), o={}; a.forEach(function(x){o[x.type]=x.value;}); return o.year+"-"+o.month+"-"+o.day+"T"+o.hour+":"+o.minute; }

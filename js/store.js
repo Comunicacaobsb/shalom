@@ -56,6 +56,39 @@ window.SHALOM = (function () {
     } catch (e) { /* URL inválida: ignora */ }
     return "";
   }
+
+  /* Limpa o HTML da descrição do evento (vem do editor do painel) antes de ir
+     para innerHTML. Só passam as tags que o editor produz; atributos fora da
+     lista caem (onerror, style...) e links só com http(s), mailto e tel.
+     O DOMParser monta um documento inerte: nada roda enquanto se limpa. */
+  var TAGS_OK = { P:1, BR:1, STRONG:1, B:1, EM:1, I:1, U:1, S:1, A:1, OL:1, UL:1, LI:1, H2:1, H3:1, H4:1, BLOCKQUOTE:1, SPAN:1, SUB:1, SUP:1, CODE:1, PRE:1 };
+  var TAGS_FORA = { SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, TEMPLATE:1, NOSCRIPT:1, SVG:1, MATH:1 };
+  function sanitizeHTML(html) {
+    if (!html) return "";
+    var doc = new DOMParser().parseFromString("<body>" + String(html), "text/html");
+    (function limpar(no) {
+      Array.prototype.slice.call(no.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) return;                                   // texto
+        if (n.nodeType !== 1) { no.removeChild(n); return; }            // comentários etc.
+        if (TAGS_FORA[n.tagName]) { no.removeChild(n); return; }        // some com o conteúdo
+        limpar(n);
+        if (!TAGS_OK[n.tagName]) {                                      // tag desconhecida: fica só o conteúdo
+          while (n.firstChild) no.insertBefore(n.firstChild, n);
+          no.removeChild(n);
+          return;
+        }
+        var href = n.tagName === "A" ? safeUrl(n.getAttribute("href")) : "";
+        Array.prototype.slice.call(n.attributes).forEach(function (a) {
+          var nome = a.name.toLowerCase();
+          var ok = (nome === "class" && /^(ql-[\w-]+\s*)+$/.test(a.value)) ||
+                   (nome === "data-list" && n.tagName === "LI");
+          if (!ok) n.removeAttribute(a.name);
+        });
+        if (href) { n.setAttribute("href", href); n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener"); }
+      });
+    })(doc.body);
+    return doc.body.innerHTML;
+  }
   function eventLink(row) {
     if (!row) return null;
     var url = safeUrl(row.link_url) || safeUrl(row.signup_url);
@@ -154,6 +187,7 @@ window.SHALOM = (function () {
     loadHome: loadHome,
     eventLink: eventLink,
     eventPublic: eventPublic,
+    sanitizeHTML: sanitizeHTML,
     appInscricoes: APP_INSCRICOES
   };
 })();
