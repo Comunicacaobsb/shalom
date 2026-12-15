@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
   # Agendamento pausado em 08/11/2026: desde 27/09/2026 o comshalom.org devolve
   # 403 a pedidos vindos dos servidores do GitHub. Reativar quando o portal
-  # liberar o robô (User-Agent ShalomBrasiliaNewsUpdater). Até lá, atualizar
-  # rodando scripts/update-asasul-news.py localmente e publicando o JSON.
+  # liberar o robô (User-Agent ShalomBrasiliaNewsUpdater). Desde 15/12/2026 a
+  # atualização roda agendada no Mac do João (scripts/mac/, ver
+  # docs/decisoes/2026-12-15-noticias-asasul-agendadas-no-mac.md).
   # schedule:
   #   - cron: "7 * * * *"
 
