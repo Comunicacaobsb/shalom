@@ -6,7 +6,8 @@
 // Este só vale quando o banco não responde. Com DDD, sem o 55.
 const RESERVA = '61982497559';
 const contato = { assumir: RESERVA, ajuda: RESERVA };
-const wa = (numero, msg) => `https://wa.me/55${numero}?text=${encodeURIComponent(msg)}`;
+// Só dígitos: o número vem do banco e entra num href montado como texto.
+const wa = (numero, msg) => `https://wa.me/55${String(numero).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
 
 // Mensagem pré-preenchida (use {dia} e {horario} como variáveis)
 const WHATSAPP_MSG = 'Olá! Gostaria de me comprometer com a Adoração Perpétua no horário de {horario} {dia}. Como faço para me inscrever?';
