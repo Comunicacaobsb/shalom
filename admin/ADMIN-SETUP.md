@@ -226,7 +226,5 @@ acesso guardados no banco (migração `supabase/migrations/20260718100000_cardap
    entrar uma vez para aparecer na lista.
 
 ## Observação
-Os antigos `asasul/js/config.js`, `asasul/js/store.js`, `asasul/js/share.js` e
-`asasul/admin/` viraram ponteiros (não deu para removê-los automaticamente).
-Podem ser apagados manualmente com segurança — nada mais os usa. O mesmo vale para
-`js/_rmtest.txt`, se existir.
+O painel antigo em `asasul/admin/` foi removido em 14/12/2026. Ficou só o `asasul/admin/index.html`,
+que redireciona para `/admin/` quem ainda usa o link antigo.
