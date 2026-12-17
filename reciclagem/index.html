@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/styles.css">
 
   <title>Reciclagem 2026 | Shalom Brasília</title>
-  <meta name="description" content="Dez dias de retiro para os irmãos da Comunidade Católica Shalom na Missão Brasília. Turmas em janeiro e março de 2027, na Casa de Retiro Família de Nazaré.">
+  <meta name="description" content="Reciclagem da Missão Brasília: dez dias com o Escrito Pobreza e a Virgem Maria. Janeiro e março de 2027, na Casa de Retiro Família de Nazaré.">
   <link rel="canonical" href="https://brasilia.comshalom.org/reciclagem/">
   <meta property="og:site_name" content="Shalom Brasília">
   <meta property="og:title" content="Reciclagem 2026 · Missão Brasília">
@@ -38,15 +38,13 @@
     </button>
     <nav aria-label="Seções da página">
       <a href="#inicio">Início</a>
-      <a href="#sobre">O que é a Reciclagem</a>
-      <a href="#turmas">Turmas</a>
-      <a href="#casa">A casa de retiro</a>
-      <a href="#preparar">Como se preparar</a>
-      <a href="#investimento">Investimento</a>
+      <a href="#datas">Datas abertas</a>
+      <a href="#inscricao">Como se inscrever</a>
+      <a href="#local">Local</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="bt bt--primario menu__cta" href="#turmas">Quero me inscrever</a>
+    <a class="bt bt--primario menu__cta" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener">Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span></a>
     <a class="menu__voltar" href="../25anos/">Voltar ao site da Missão</a>
   </dialog>
 
@@ -60,14 +58,17 @@
             <span class="oculto">O novo que Deus realmente quer realizar em nós é um novo baseado na Pobreza</span>
             <span class="cartaz__arte" aria-hidden="true"></span>
           </h1>
-          <p class="cartaz__fonte oculto">Escritos da Comunidade Católica Shalom, Pobreza, 06</p>
-          <p class="cartaz__lead">Dez dias longe da correria, na casa de retiro da Missão, para voltar ao essencial: <em>a oração, a vida fraterna e o carisma que nos une.</em></p>
+          <ul class="topicos">
+            <li><span>Manhãs</span>Escrito Pobreza</li>
+            <li><span>Tardes</span>Virgem Maria</li>
+            <li><span>Duração</span>10 dias de retiro</li>
+          </ul>
           <div class="cartaz__acoes">
-            <a href="#turmas" class="bt bt--primario">
-              Ver turmas e inscrição
-              <svg data-sh-nudge="forward" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener" class="bt bt--primario">
+              Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span>
+              <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
             </a>
-            <a href="#sobre" class="bt">Conhecer a Reciclagem</a>
+            <a href="#datas" class="bt">Ver as datas</a>
           </div>
           <p class="cartaz__proxima" id="proxima" hidden></p>
         </div>
@@ -79,105 +80,104 @@
       <img class="flores flores--dir" src="images/flores-direita.webp" alt="" width="450" height="238" aria-hidden="true">
     </header>
 
-    <!-- O que é -->
-    <section id="sobre" class="secao" aria-labelledby="h-sobre">
+    <!-- Datas abertas -->
+    <section id="datas" class="secao" aria-labelledby="h-datas">
+      <div class="coluna">
+        <h2 class="titulo titulo--centro" id="h-datas">Reciclagens com inscrição aberta</h2>
+        <!-- As datas vêm de js/main.js (RECICLAGENS): datas, situação e prazo ficam lá, num lugar só. -->
+        <ol class="turmas sh-stagger" id="turmas-lista"></ol>
+        <noscript><p class="aviso aviso--centro">8 a 17 de janeiro de 2027 (lista de espera) e 14 a 23 de março de 2027. <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform">Formulário de inscrição</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- Como se inscrever: Pix primeiro, depois o formulário -->
+    <section id="inscricao" class="secao secao--faixa" aria-labelledby="h-inscricao">
       <div class="coluna coluna--estreita">
         <span class="ramo" aria-hidden="true"></span>
-        <h2 class="titulo titulo--centro" id="h-sobre">O que é a Reciclagem</h2>
-        <p class="secao__sub">Um retiro de dez dias, todos os anos, para quem é da Comunidade Católica Shalom.</p>
-        <div class="prosa">
-          <p>A Reciclagem é o tempo em que deixamos a missão por alguns dias para cuidar daquilo que a sustenta. É retiro, formação e convivência ao mesmo tempo: rezamos juntos, estudamos os Escritos, celebramos a Eucaristia todos os dias e partilhamos a mesa, o silêncio e o serviço da casa.</p>
-          <p>Neste ano formativo, a Missão Brasília abre a casa em <b>duas turmas</b>: em janeiro e em março de 2027. Irmãos de <b>outras missões</b> são muito bem-vindos para fazer a Reciclagem aqui.</p>
+        <h2 class="titulo titulo--centro" id="h-inscricao">Como se inscrever</h2>
+        <ol class="etapas">
+          <li class="etapa">
+            <h3 class="etapa__titulo">Faça o Pix do sinal de <b>R$ 150</b></h3>
+            <div class="pix">
+              <span class="pix__rotulo">Chave Pix (e-mail)</span>
+              <code class="pix__chave" id="pix-chave">casaderetirosantoantonio@comshalom.org</code>
+              <button type="button" class="bt bt--primario pix__copiar" id="pix-copiar" data-copiar="pix-chave">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+                <span>Copiar chave</span>
+              </button>
+              <span class="oculto" id="pix-aviso" role="status" aria-live="polite"></span>
+            </div>
+            <details class="banco">
+              <summary>Prefere transferência?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+              <dl>
+                <div><dt>Banco</dt><dd>Banco do Brasil</dd></div>
+                <div><dt>Favorecido</dt><dd>Associação Shalom</dd></div>
+                <div><dt>Agência</dt><dd>1230-0</dd></div>
+                <div><dt>Conta corrente</dt><dd>128.000-7</dd></div>
+                <div><dt>CNPJ</dt><dd>07.044.456/0029-01</dd></div>
+              </dl>
+            </details>
+            <p class="etapa__nota">Guarde o comprovante: ele vai anexado no formulário. Para janeiro (lista de espera), não pague agora.</p>
+          </li>
+          <li class="etapa">
+            <h3 class="etapa__titulo">Tenha em mãos</h3>
+            <ul class="em-maos">
+              <li>O comprovante do sinal</li>
+              <li>Nível formativo e nome do formador comunitário</li>
+              <li>Ministério ou apostolado</li>
+              <li>Saúde, alergias e restrição alimentar</li>
+              <li>Um contato de urgência (nome, telefone e parentesco)</li>
+            </ul>
+          </li>
+          <li class="etapa">
+            <h3 class="etapa__titulo">Preencha o formulário</h3>
+            <p class="etapa__nota">Precisa entrar com uma conta Google. Leva uns 10 minutos.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener" class="bt bt--primario">
+              Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span>
+              <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </li>
+        </ol>
+
+        <div class="valores">
+          <div class="valor"><span>Comunidade de Aliança e de Vida</span><b>R$ 1.350</b></div>
+          <div class="valor"><span>Acompanhante</span><b>R$ 1.200</b></div>
         </div>
-      </div>
-      <div class="coluna">
-        <ul class="dias">
-          <li>
-            <span class="dias__quando">Manhãs</span>
-            <b>O Escrito Pobreza</b>
-            <span>Aprofundamos o escrito que dá o tema do ano: o novo que Deus quer realizar em nós nasce da pobreza.</span>
-          </li>
-          <li>
-            <span class="dias__quando">Tardes</span>
-            <b>A Virgem Maria</b>
-            <span>Mergulhamos na pessoa de Maria, a pobre de Deus, mãe e modelo de quem se entrega por inteiro.</span>
-          </li>
-          <li>
-            <span class="dias__quando">Todos os dias</span>
-            <b>Oração e fraternidade</b>
-            <span>Santa Missa, adoração, tempos de silêncio e a alegria de viver dez dias como irmãos.</span>
-          </li>
+        <ul class="regras">
+          <li>Saldo até <b>18/12/2026</b> (janeiro) ou <b>22/02/2027</b> (março), com o comprovante enviado para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>.</li>
+          <li>Cartão de crédito em até 10 vezes, com juros.</li>
+          <li>O sinal não é devolvido em caso de desistência.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Citação do tema -->
-    <section class="secao secao--faixa citacao" aria-label="Tema do ano">
-      <div class="coluna coluna--estreita">
-        <blockquote>
-          <p>“O novo que Deus realmente quer realizar em nós é um novo baseado na pobreza.”</p>
-          <footer>Escritos da Comunidade Católica Shalom · Pobreza, 06</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- Turmas -->
-    <section id="turmas" class="secao" aria-labelledby="h-turmas">
-      <div class="coluna">
-        <span class="ramo" aria-hidden="true"></span>
-        <h2 class="titulo titulo--centro" id="h-turmas">Turmas do ano formativo 2026</h2>
-        <p class="secao__sub">Escolha a turma e faça a sua inscrição. As vagas são limitadas pela casa.</p>
-
-        <!-- As turmas vêm de js/main.js (TURMAS): datas, situação e link ficam lá, num lugar só. -->
-        <ol class="turmas sh-stagger" id="turmas-lista"></ol>
-        <noscript>
-          <p class="aviso">Turmas: 8 a 17 de janeiro de 2027 e 14 a 23 de março de 2027.
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform">Formulário de inscrição</a>.</p>
-        </noscript>
-        <div class="em-maos">
-          <h3>Antes de abrir o formulário, tenha em mãos</h3>
-          <ul>
-            <li>O <b>comprovante do sinal de R$ 150</b> (Pix ou transferência)</li>
-            <li>Seu <b>nível formativo</b> e o nome do seu <b>formador comunitário</b></li>
-            <li>Seu <b>ministério ou apostolado</b></li>
-            <li>Informações de <b>saúde, alergias e restrição alimentar</b></li>
-            <li>Um <b>contato de urgência</b>: nome, telefone e parentesco</li>
-          </ul>
-          <p>O formulário pede login com uma conta Google e tem três partes: o termo de consentimento, seus dados e o pagamento. Leva uns 10 minutos.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- A casa -->
-    <section id="casa" class="secao secao--faixa" aria-labelledby="h-casa">
+    <!-- Local -->
+    <section id="local" class="secao" aria-labelledby="h-local">
       <div class="coluna casa">
         <div class="casa__txt">
-          <h2 class="titulo" id="h-casa">A casa de retiro</h2>
+          <h2 class="titulo" id="h-local">Onde será</h2>
           <p class="casa__nome">Casa de Retiro Família de Nazaré</p>
-          <p>Nos Jardins Guaraná, no Núcleo Rural Lago Oeste, a casa fica cercada pela natureza e longe do barulho da cidade. É o lugar certo para desacelerar, rezar e conviver.</p>
           <ul class="fatos">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-              <span><b>Endereço</b>Jardins Guaraná, Rua 17, Chácara 528 G, Núcleo Rural Lago Oeste, Brasília (DF)</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>
-              <span><b>Do aeroporto</b>Cerca de 1 hora de viagem. O deslocamento fica por conta de cada participante.</span>
+              <span><b>Jardins Guaraná</b>Rua 17, Chácara 528 G, Núcleo Rural Lago Oeste, Brasília (DF)</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-              <span><b>Chegada</b>Das 16h30 às 19h30, a tempo do jantar. Depois das 20h30, só com autorização.</span>
+              <span><b>Chegada das 16h30 às 19h30</b>A tempo do jantar. Depois das 20h30, só com autorização.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>
+              <span><b>1 hora do aeroporto</b>O deslocamento é por conta de cada um.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+              <span><b>Leve roupa de cama e banho</b>Lençol, cobertor, travesseiro e toalha. Os quartos têm ventilador, sem ar-condicionado. Leve seus remédios e, se tiver restrição alimentar, sua comida.</span>
             </li>
           </ul>
           <div class="casa__acoes">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20Retiro%20Fam%C3%ADlia%20de%20Nazar%C3%A9%20Lago%20Oeste%20Bras%C3%ADlia" target="_blank" rel="noopener" class="bt bt--primario">
-              Como chegar<span class="oculto"> (abre o Google Maps em nova aba)</span>
-              <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
-            </a>
-            <a href="https://www.instagram.com/jardins.guarana/" target="_blank" rel="noopener" class="bt">
-              Ver fotos da casa<span class="oculto"> (Instagram, abre em nova aba)</span>
-              <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
-            </a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20Retiro%20Fam%C3%ADlia%20de%20Nazar%C3%A9%20Lago%20Oeste%20Bras%C3%ADlia" target="_blank" rel="noopener" class="bt bt--primario">Como chegar<span class="oculto"> (abre o Google Maps em nova aba)</span><svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
+            <a href="https://www.instagram.com/jardins.guarana/" target="_blank" rel="noopener" class="bt">Ver fotos da casa<span class="oculto"> (Instagram, abre em nova aba)</span><svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
           </div>
         </div>
         <div class="casa__mapa">
@@ -187,97 +187,37 @@
       </div>
     </section>
 
-    <!-- Como se preparar -->
-    <section id="preparar" class="secao" aria-labelledby="h-preparar">
-      <div class="coluna">
-        <span class="ramo" aria-hidden="true"></span>
-        <h2 class="titulo titulo--centro" id="h-preparar">Como se preparar</h2>
-        <p class="secao__sub">O que vale saber antes de arrumar a mala.</p>
-        <ul class="dias dias--4">
-          <li>
-            <span class="dias__quando">Na mala</span>
-            <b>Roupa de cama e banho</b>
-            <span>A casa não fornece lençol, cobertor, travesseiro nem toalha. Leve os seus.</span>
-          </li>
-          <li>
-            <span class="dias__quando">Nos quartos</span>
-            <b>Ventilador, sem ar</b>
-            <span>Os quartos não têm ar-condicionado, mas têm ventiladores. Roupas leves ajudam.</span>
-          </li>
-          <li>
-            <span class="dias__quando">Saúde</span>
-            <b>Seus remédios</b>
-            <span>Leve os medicamentos que você usa. Conte no formulário se precisa de algum cuidado.</span>
-          </li>
-          <li>
-            <span class="dias__quando">Alimentação</span>
-            <b>Restrição alimentar</b>
-            <span>Quem tem alergia ou restrição alimentar leva a própria alimentação.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Investimento -->
-    <section id="investimento" class="secao secao--faixa" aria-labelledby="h-investimento">
-      <div class="coluna coluna--estreita">
-        <span class="ramo" aria-hidden="true"></span>
-        <h2 class="titulo titulo--centro" id="h-investimento">Investimento</h2>
-        <p class="secao__sub">Hospedagem e alimentação dos dez dias, na casa de retiro.</p>
-        <div class="preco">
-          <div class="preco__valores">
-            <p class="preco__valor"><span class="preco__quem">Comunidade de Aliança e de Vida</span><span class="preco__moeda">R$</span>1.350</p>
-            <p class="preco__valor preco__valor--menor"><span class="preco__quem">Acompanhante</span><span class="preco__moeda">R$</span>1.200</p>
-          </div>
-          <ol class="passos">
-            <li><b>Sinal de R$ 150 na inscrição.</b> O comprovante vai anexado no formulário; sem ele, a inscrição não vale. Em caso de desistência, o sinal não é devolvido.</li>
-            <li><b>Saldo até a data da sua turma.</b> Janeiro: até 18 de dezembro de 2026. Março: até 22 de fevereiro de 2027. Envie o comprovante para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>.</li>
-            <li><b>Pix, transferência ou cartão de crédito.</b> No cartão, dá para parcelar em até 10 vezes, com juros conforme as parcelas e a bandeira.</li>
-          </ol>
-          <p class="preco__nota">Lista de espera de janeiro: não pague o sinal agora. Se abrir vaga, a equipe entra em contato. Os dados para pagamento estão no formulário.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- Dúvidas -->
-    <section id="duvidas" class="secao" aria-labelledby="h-duvidas">
+    <section id="duvidas" class="secao secao--faixa" aria-labelledby="h-duvidas">
       <div class="coluna coluna--estreita">
-        <h2 class="titulo titulo--centro" id="h-duvidas">Dúvidas frequentes</h2>
+        <h2 class="titulo titulo--centro" id="h-duvidas">Dúvidas</h2>
         <div class="faq">
           <details>
-            <summary>Quem pode fazer a Reciclagem?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
-            <p>A Reciclagem é para os membros da Comunidade Católica Shalom, da Comunidade de Vida e da Comunidade de Aliança. Irmãos de outras missões podem fazer a Reciclagem em Brasília: basta se inscrever numa das turmas.</p>
+            <summary>Sou de outra missão. Posso fazer aqui?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Pode. A Reciclagem é para membros da Comunidade de Aliança e de Vida, de qualquer missão.</p>
           </details>
           <details>
-            <summary>Posso levar meu filho pequeno?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
-            <p>Bebês de até 1 ano podem ir só com a mãe, sem acompanhante. Crianças de 1 a 2 anos precisam de um acompanhante, que paga R$ 1.200. Conte isso no campo de dúvidas do formulário, junto com gestação ou outra necessidade, para a equipe preparar a casa.</p>
+            <summary>Janeiro está em lista de espera. Como funciona?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Escolha janeiro no formulário, sem pagar o sinal. Se abrir vaga, a equipe entra em contato.</p>
           </details>
           <details>
-            <summary>Tenho alguma restrição de saúde ou alimentar.<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
-            <p>Leve os seus medicamentos. Quem tem alergia ou restrição alimentar leva a própria alimentação. O formulário pergunta sobre saúde, alergias e até sobre o sono (se você ronca ou usa CPAP), para a equipe montar os quartos.</p>
+            <summary>Posso levar meu bebê?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Até 1 ano, só com a mãe. De 1 a 2 anos, precisa de um acompanhante (R$ 1.200). Avise no formulário, junto com gestação ou outra necessidade.</p>
           </details>
           <details>
-            <summary>A turma de janeiro está cheia. E agora?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
-            <p>Você pode entrar na lista de espera pelo mesmo formulário, sem pagar o sinal agora. Se surgir vaga, a equipe entra em contato. A turma de março está com inscrições abertas.</p>
-          </details>
-          <details>
-            <summary>Como pago o saldo?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
-            <p>Para a turma de janeiro, até 18 de dezembro de 2026. Para a de março, até 22 de fevereiro de 2027. Envie o comprovante para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>. Se você já pagou e precisa desistir, fale com a coordenação.</p>
-          </details>
-          <details>
-            <summary>Como chego à casa vindo do aeroporto?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
-            <p>A casa fica a cerca de 1 hora do Aeroporto Internacional de Brasília, e o deslocamento é por conta de cada participante. Chegue entre 16h30 e 19h30, a tempo do jantar. Se você vem de outra missão, fale com a equipe pelo WhatsApp para se organizar.</p>
+            <summary>Já paguei e preciso desistir.<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>O sinal não é devolvido. Se você pagou mais que o sinal, fale com a coordenação da Reciclagem.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Contato e chamada final -->
-    <section id="contato" class="secao secao--faixa fecho" aria-labelledby="h-contato">
+    <!-- Contato -->
+    <section id="contato" class="secao fecho" aria-labelledby="h-contato">
       <div class="coluna coluna--estreita">
         <span class="ramo" aria-hidden="true"></span>
-        <h2 class="titulo titulo--centro" id="h-contato">Vem fazer a Reciclagem com a gente</h2>
-        <p class="secao__sub">Ficou alguma dúvida? A equipe da Reciclagem responde em até 3 dias.</p>
+        <h2 class="titulo titulo--centro" id="h-contato">Ficou com dúvida?</h2>
+        <p class="secao__sub">A equipe da Reciclagem responde em até 3 dias.</p>
         <ul class="atalhos atalhos--2">
           <li>
             <a href="https://wa.me/5561981337928" target="_blank" rel="noopener" class="atalho">
@@ -296,7 +236,7 @@
             </a>
           </li>
         </ul>
-        <p class="fecho__acao"><a href="#turmas" class="bt bt--primario">Quero me inscrever</a></p>
+        <p class="fecho__acao"><a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener" class="bt bt--primario">Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span><svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a></p>
       </div>
       <img class="flores flores--dir" src="images/flores-direita.webp" alt="" width="450" height="238" aria-hidden="true">
     </section>
