@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sh-theme="reciclagem">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F0EDE8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
+
+  <!-- Recursos globais do site Shalom: favicons, analytics e tema (data-theme). A página traz o próprio CSS e as próprias fontes. -->
+  <script>window.skipBaseCSS = true; window.skipFonts = true;</script>
+  <script src="../js/header.js"></script>
+
+  <link rel="preload" href="fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <title>Reciclagem 2026 | Shalom Brasília</title>
+  <meta name="description" content="Reciclagem da Missão Brasília: dez dias com o Escrito Pobreza e a Virgem Maria. Janeiro e março de 2027, na Casa de Retiro Família de Nazaré.">
+  <link rel="canonical" href="https://brasilia.comshalom.org/reciclagem/">
+  <meta property="og:site_name" content="Shalom Brasília">
+  <meta property="og:title" content="Reciclagem 2026 · Missão Brasília">
+  <meta property="og:description" content="“O novo que Deus realmente quer realizar em nós é um novo baseado na pobreza.” Turmas de 8 a 17 de janeiro e de 14 a 23 de março de 2027.">
+  <meta property="og:image" content="https://brasilia.comshalom.org/images/reciclagem.jpg">
+  <meta property="og:url" content="https://brasilia.comshalom.org/reciclagem/">
+  <meta property="og:type" content="website">
+</head>
+
+<body>
+  <button class="menu-bt" type="button" id="abrir-menu" aria-haspopup="dialog" aria-controls="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    Menu
+  </button>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <button type="button" class="menu__fechar" id="fechar-menu" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <nav aria-label="Seções da página">
+      <a href="#inicio">Início</a>
+      <a href="#datas">Datas abertas</a>
+      <a href="#inscricao">Como se inscrever</a>
+      <a href="#local">Local</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="bt bt--primario menu__cta" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener">Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span></a>
+    <a class="menu__voltar" href="../25anos/">Voltar ao site da Missão</a>
+  </dialog>
+
+  <main>
+    <!-- Abertura: o cartaz da Reciclagem, desmontado em peças -->
+    <header id="inicio" class="cartaz">
+      <div class="coluna cartaz__grade">
+        <div class="cartaz__txt">
+          <p class="sobretitulo">Reciclagem 2026 · Missão Brasília</p>
+          <h1 class="cartaz__titulo">
+            <span class="oculto">O novo que Deus realmente quer realizar em nós é um novo baseado na Pobreza</span>
+            <span class="cartaz__arte" aria-hidden="true"></span>
+          </h1>
+          <ul class="topicos">
+            <li><span>Manhãs</span>Escrito Pobreza</li>
+            <li><span>Tardes</span>Virgem Maria</li>
+          </ul>
+          <div class="cartaz__acoes">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener" class="bt bt--primario">
+              Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span>
+              <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+            <a href="#datas" class="bt">Ver as datas</a>
+          </div>
+          <p class="cartaz__proxima" id="proxima" hidden></p>
+        </div>
+        <figure class="cartaz__arte-fig">
+          <img src="images/francisco.webp" alt="Ícone de São Francisco de Assis abraçando Jesus" width="900" height="590">
+        </figure>
+      </div>
+      <img class="flores flores--esq" src="images/flores-esquerda.webp" alt="" width="470" height="168" aria-hidden="true">
+      <img class="flores flores--dir" src="images/flores-direita.webp" alt="" width="450" height="238" aria-hidden="true">
+    </header>
+
+    <!-- Datas abertas -->
+    <section id="datas" class="secao" aria-labelledby="h-datas">
+      <div class="coluna">
+        <h2 class="titulo titulo--centro" id="h-datas">Reciclagens com inscrição aberta</h2>
+        <!-- As datas vêm de js/main.js (RECICLAGENS): datas, situação e prazo ficam lá, num lugar só. -->
+        <ol class="turmas sh-stagger" id="turmas-lista"></ol>
+        <noscript><p class="aviso aviso--centro">8 a 17 de janeiro de 2027 (lista de espera) e 14 a 23 de março de 2027. <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform">Formulário de inscrição</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- Livro das tardes -->
+    <section class="secao secao--livro" aria-labelledby="h-livro">
+      <div class="coluna coluna--estreita livro">
+        <figure class="livro__capa">
+          <img src="images/livro-a-virgem-maria.webp" alt="Capa do livro A Virgem Maria, Série Philippos, volume III, de Ana Paula Gomes" width="380" height="560" loading="lazy">
+        </figure>
+        <div class="livro__txt">
+          <p class="sobretitulo">Não esqueça</p>
+          <h2 class="titulo" id="h-livro">Leve o seu livro</h2>
+          <p class="livro__nome"><em>A Virgem Maria</em></p>
+          <p>Série Philippos, volume III, edição revisada, de Ana Paula Gomes. É o livro das tardes da Reciclagem.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como se inscrever: Pix primeiro, depois o formulário -->
+    <section id="inscricao" class="secao secao--faixa" aria-labelledby="h-inscricao">
+      <div class="coluna coluna--estreita">
+        <span class="ramo" aria-hidden="true"></span>
+        <h2 class="titulo titulo--centro" id="h-inscricao">Como se inscrever</h2>
+        <ol class="etapas">
+          <li class="etapa">
+            <h3 class="etapa__titulo">Faça o Pix do sinal de <b>R$ 150</b></h3>
+            <div class="pix">
+              <span class="pix__rotulo">Chave Pix (e-mail)</span>
+              <code class="pix__chave" id="pix-chave">casaderetirosantoantonio@comshalom.org</code>
+              <button type="button" class="bt bt--primario pix__copiar" id="pix-copiar" data-copiar="pix-chave">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+                <span>Copiar chave</span>
+              </button>
+              <span class="oculto" id="pix-aviso" role="status" aria-live="polite"></span>
+            </div>
+            <details class="banco">
+              <summary>Prefere transferência?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+              <dl>
+                <div><dt>Banco</dt><dd>Banco do Brasil</dd></div>
+                <div><dt>Favorecido</dt><dd>Associação Shalom</dd></div>
+                <div><dt>Agência</dt><dd>1230-0</dd></div>
+                <div><dt>Conta corrente</dt><dd>128.000-7</dd></div>
+                <div><dt>CNPJ</dt><dd>07.044.456/0029-01</dd></div>
+              </dl>
+            </details>
+            <p class="etapa__nota">Guarde o comprovante: ele vai anexado no formulário. Para janeiro (lista de espera), não pague agora.</p>
+          </li>
+          <li class="etapa">
+            <h3 class="etapa__titulo">Tenha em mãos</h3>
+            <ul class="em-maos">
+              <li>O comprovante do sinal</li>
+              <li>Nível formativo e nome do formador comunitário</li>
+              <li>Ministério ou apostolado</li>
+              <li>Saúde, alergias e restrição alimentar</li>
+              <li>Um contato de urgência (nome, telefone e parentesco)</li>
+            </ul>
+          </li>
+          <li class="etapa">
+            <h3 class="etapa__titulo">Preencha o formulário</h3>
+            <p class="etapa__nota">Precisa entrar com uma conta Google. Leva uns 10 minutos.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener" class="bt bt--primario">
+              Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span>
+              <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </li>
+        </ol>
+
+        <div class="valores">
+          <div class="valor"><span>Comunidade de Aliança e de Vida</span><b>R$ 1.350</b></div>
+          <div class="valor"><span>Acompanhante</span><b>R$ 1.200</b></div>
+        </div>
+        <ul class="regras">
+          <li>Saldo até <b>18/12/2026</b> (janeiro) ou <b>22/02/2027</b> (março), com o comprovante enviado para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>.</li>
+          <li>Cartão de crédito em até 10 vezes, com juros.</li>
+          <li>O sinal não é devolvido em caso de desistência.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Local -->
+    <section id="local" class="secao" aria-labelledby="h-local">
+      <div class="coluna casa">
+        <div class="casa__txt">
+          <h2 class="titulo" id="h-local">Onde será</h2>
+          <p class="casa__nome">Casa de Retiro Família de Nazaré</p>
+          <ul class="fatos">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+              <span><b>Jardins Guaraná</b>Rua 17, Chácara 528 G, Núcleo Rural Lago Oeste, Brasília (DF)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+              <span><b>Chegada das 16h30 às 19h30</b>A tempo do jantar. Depois das 20h30, só com autorização.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>
+              <span><b>1 hora do aeroporto</b>O deslocamento é por conta de cada um.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+              <span><b>Leve roupa de cama e banho</b>E o livro <i>A Virgem Maria</i> (Série Philippos, vol. III). Lençol, cobertor, travesseiro e toalha. Os quartos têm ventilador, sem ar-condicionado. Leve seus remédios e, se tiver restrição alimentar, sua comida.</span>
+            </li>
+          </ul>
+          <div class="casa__acoes">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20Retiro%20Fam%C3%ADlia%20de%20Nazar%C3%A9%20Lago%20Oeste%20Bras%C3%ADlia" target="_blank" rel="noopener" class="bt bt--primario">Como chegar<span class="oculto"> (abre o Google Maps em nova aba)</span><svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
+            <a href="https://www.instagram.com/jardins.guarana/" target="_blank" rel="noopener" class="bt">Ver fotos da casa<span class="oculto"> (Instagram, abre em nova aba)</span><svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a>
+          </div>
+        </div>
+        <div class="casa__mapa">
+          <iframe title="Mapa: Casa de Retiro Família de Nazaré, Núcleo Rural Lago Oeste, Brasília (DF)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Casa%20de%20Retiro%20Fam%C3%ADlia%20de%20Nazar%C3%A9%2C%20N%C3%BAcleo%20Rural%20Lago%20Oeste%2C%20Bras%C3%ADlia%20DF&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dúvidas -->
+    <section id="duvidas" class="secao secao--faixa" aria-labelledby="h-duvidas">
+      <div class="coluna coluna--estreita">
+        <h2 class="titulo titulo--centro" id="h-duvidas">Dúvidas</h2>
+        <div class="faq">
+          <details>
+            <summary>Sou de outra missão. Posso fazer aqui?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Pode. A Reciclagem é para membros da Comunidade de Aliança e de Vida, de qualquer missão.</p>
+          </details>
+          <details>
+            <summary>Janeiro está em lista de espera. Como funciona?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Escolha janeiro no formulário, sem pagar o sinal. Se abrir vaga, a equipe entra em contato.</p>
+          </details>
+          <details>
+            <summary>Posso levar meu bebê?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Até 1 ano, só com a mãe. De 1 a 2 anos, precisa de um acompanhante (R$ 1.200). Avise no formulário, junto com gestação ou outra necessidade.</p>
+          </details>
+          <details>
+            <summary>Já paguei e preciso desistir.<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>O sinal não é devolvido. Se você pagou mais que o sinal, fale com a coordenação da Reciclagem.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="secao fecho" aria-labelledby="h-contato">
+      <div class="coluna coluna--estreita">
+        <span class="ramo" aria-hidden="true"></span>
+        <h2 class="titulo titulo--centro" id="h-contato">Ficou com dúvida?</h2>
+        <p class="secao__sub">A equipe da Reciclagem responde em até 3 dias.</p>
+        <ul class="atalhos atalhos--2">
+          <li>
+            <a href="https://wa.me/5561981337928" target="_blank" rel="noopener" class="atalho">
+              <svg class="atalho__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z" /></svg>
+              <span class="atalho__nome">WhatsApp</span>
+              <span class="atalho__desc">(61) 98133-7928, com Denise Reis<span class="oculto"> (abre em nova aba)</span></span>
+              <svg class="atalho__seta" data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:reciclagembrasilia@comshalom.org" class="atalho">
+              <svg class="atalho__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              <span class="atalho__nome">E-mail</span>
+              <span class="atalho__desc">reciclagembrasilia@comshalom.org</span>
+              <svg class="atalho__seta" data-sh-nudge="forward" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="fecho__acao"><a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener" class="bt bt--primario">Quero me inscrever<span class="oculto"> (abre o formulário em nova aba)</span><svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg></a></p>
+      </div>
+      <img class="flores flores--dir" src="images/flores-direita.webp" alt="" width="450" height="238" aria-hidden="true">
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <!-- Rodapé compartilhado -->
+  <script src="../js/footer.js"></script>
+</body>
+
+</html>
