@@ -419,6 +419,27 @@ svg { flex: none; }
 .aviso { margin: 1.5rem auto 0; max-width: 40rem; font-size: .9375rem; color: var(--sh-text-muted); }
 .aviso--centro { text-align: center; text-wrap: balance; }
 
+/* ---------- Livro das tardes ---------- */
+.secao--livro { padding-top: 0; }
+.livro {
+  display: grid; gap: 1.5rem 2.5rem; align-items: center;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border: 1px solid var(--sh-border-subtle);
+  border-radius: var(--sh-radius-surface);
+  corner-shape: var(--sh-corner-surface);
+  background: var(--sh-white);
+  color: var(--sh-rec-tinta);
+  box-shadow: var(--sh-shadow-md);
+}
+.livro__capa { justify-self: center; width: min(100%, 11rem); }
+.livro__capa img { display: block; width: 100%; }
+.livro .sobretitulo { margin-bottom: .5rem; color: var(--sh-rec-ouro); }
+.livro .titulo { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); color: var(--sh-rec-ouro); }
+.livro__nome { margin: .5rem 0 .5rem; font-size: 1.5rem; }
+.livro__nome em { color: var(--sh-rec-tinta); font-weight: 500; }
+.livro__txt > p:last-child { margin: 0; color: var(--sh-rec-tinta-suave); }
+@media (min-width: 40rem) { .livro { grid-template-columns: 11rem minmax(0, 1fr); } }
+
 /* ---------- Como se inscrever ---------- */
 .etapas { display: grid; gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; counter-reset: etapa; }
 .etapa {
