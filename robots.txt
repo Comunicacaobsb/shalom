@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /_archive/
+Disallow: /supabase/
+Disallow: /scripts/
+
+Sitemap: https://brasilia.comshalom.org/sitemap.xml
