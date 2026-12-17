@@ -352,7 +352,8 @@ svg { flex: none; }
 .cartaz__proxima b { color: var(--sh-text-accent); }
 .cartaz__proxima::before { content: ''; display: inline-block; margin-right: .625rem; vertical-align: .05em; width: .625rem; height: .625rem; border-radius: 50%; corner-shape: var(--sh-corner-circle); background: var(--sh-rec-ouro); box-shadow: 0 0 0 4px var(--sh-rec-ouro-claro); }
 .cartaz__arte-fig { justify-self: center; width: min(100%, 34rem); margin-inline: -1rem; }
-.cartaz__arte-fig img { display: block; width: 100%; mix-blend-mode: multiply; }
+/* a imagem já vem com transparência (o branco virou alfa), então assenta no fundo sem mix-blend-mode */
+.cartaz__arte-fig img { display: block; width: 100%; }
 
 .flores { position: absolute; bottom: 0; z-index: 1; height: auto; pointer-events: none; user-select: none; }
 .flores--esq { left: 0; width: clamp(12rem, 8rem + 16vw, 24rem); }
