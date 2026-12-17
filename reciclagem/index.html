@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-sh-theme="reciclagem">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F0EDE8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
+
+  <!-- Recursos globais do site Shalom: favicons, analytics e tema (data-theme). A página traz o próprio CSS e as próprias fontes. -->
+  <script>window.skipBaseCSS = true; window.skipFonts = true;</script>
+  <script src="../js/header.js"></script>
+
+  <link rel="preload" href="fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <title>Reciclagem 2026 | Shalom Brasília</title>
+  <meta name="description" content="Dez dias de retiro para os irmãos da Comunidade Católica Shalom na Missão Brasília. Turmas em janeiro e março de 2027, na Casa de Retiro Santo Antônio.">
+  <link rel="canonical" href="https://brasilia.comshalom.org/reciclagem/">
+  <meta property="og:site_name" content="Shalom Brasília">
+  <meta property="og:title" content="Reciclagem 2026 · Missão Brasília">
+  <meta property="og:description" content="“O novo que Deus realmente quer realizar em nós é um novo baseado na pobreza.” Turmas de 8 a 17 de janeiro e de 14 a 23 de março de 2027.">
+  <meta property="og:image" content="https://brasilia.comshalom.org/images/reciclagem.jpg">
+  <meta property="og:url" content="https://brasilia.comshalom.org/reciclagem/">
+  <meta property="og:type" content="website">
+</head>
+
+<body>
+  <button class="menu-bt" type="button" id="abrir-menu" aria-haspopup="dialog" aria-controls="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    Menu
+  </button>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <button type="button" class="menu__fechar" id="fechar-menu" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <nav aria-label="Seções da página">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">O que é a Reciclagem</a>
+      <a href="#turmas">Turmas</a>
+      <a href="#casa">A casa de retiro</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="bt bt--primario menu__cta" href="#turmas">Quero me inscrever</a>
+    <a class="menu__voltar" href="../25anos/">Voltar ao site da Missão</a>
+  </dialog>
+
+  <main>
+    <!-- Abertura: o cartaz da Reciclagem, desmontado em peças -->
+    <header id="inicio" class="cartaz">
+      <div class="coluna cartaz__grade">
+        <div class="cartaz__txt">
+          <p class="sobretitulo">Reciclagem 2026 · Missão Brasília</p>
+          <h1 class="cartaz__titulo">
+            <span class="oculto">O novo que Deus realmente quer realizar em nós é um novo baseado na Pobreza</span>
+            <span class="cartaz__arte" aria-hidden="true"></span>
+          </h1>
+          <p class="cartaz__fonte oculto">Escritos da Comunidade Católica Shalom, Pobreza, 06</p>
+          <p class="cartaz__lead">Dez dias longe da correria, na casa de retiro da Missão, para voltar ao essencial: <em>a oração, a vida fraterna e o carisma que nos une.</em></p>
+          <div class="cartaz__acoes">
+            <a href="#turmas" class="bt bt--primario">
+              Ver turmas e inscrição
+              <svg data-sh-nudge="forward" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+            </a>
+            <a href="#sobre" class="bt">Conhecer a Reciclagem</a>
+          </div>
+          <p class="cartaz__proxima" id="proxima" hidden></p>
+        </div>
+        <figure class="cartaz__arte-fig">
+          <img src="images/francisco.webp" alt="Ícone de São Francisco de Assis abraçando Jesus" width="900" height="590">
+        </figure>
+      </div>
+      <img class="flores flores--esq" src="images/flores-esquerda.webp" alt="" width="470" height="168" aria-hidden="true">
+      <img class="flores flores--dir" src="images/flores-direita.webp" alt="" width="450" height="238" aria-hidden="true">
+    </header>
+
+    <!-- O que é -->
+    <section id="sobre" class="secao" aria-labelledby="h-sobre">
+      <div class="coluna coluna--estreita">
+        <span class="ramo" aria-hidden="true"></span>
+        <h2 class="titulo titulo--centro" id="h-sobre">O que é a Reciclagem</h2>
+        <p class="secao__sub">Um retiro de dez dias, todos os anos, para quem é da Comunidade Católica Shalom.</p>
+        <div class="prosa">
+          <p>A Reciclagem é o tempo em que deixamos a missão por alguns dias para cuidar daquilo que a sustenta. É retiro, formação e convivência ao mesmo tempo: rezamos juntos, estudamos os Escritos, celebramos a Eucaristia todos os dias e partilhamos a mesa, o silêncio e o serviço da casa.</p>
+          <p>Neste ano formativo, a Missão Brasília abre a casa em <b>duas turmas</b>: em janeiro e em março de 2027. Irmãos de <b>outras missões</b> são muito bem-vindos para fazer a Reciclagem aqui.</p>
+        </div>
+      </div>
+      <div class="coluna">
+        <ul class="dias">
+          <li>
+            <span class="dias__quando">Manhãs</span>
+            <b>O Escrito Pobreza</b>
+            <span>Aprofundamos o escrito que dá o tema do ano: o novo que Deus quer realizar em nós nasce da pobreza.</span>
+          </li>
+          <li>
+            <span class="dias__quando">Tardes</span>
+            <b>A Virgem Maria</b>
+            <span>Mergulhamos na pessoa de Maria, a pobre de Deus, mãe e modelo de quem se entrega por inteiro.</span>
+          </li>
+          <li>
+            <span class="dias__quando">Todos os dias</span>
+            <b>Oração e fraternidade</b>
+            <span>Santa Missa, adoração, tempos de silêncio e a alegria de viver dez dias como irmãos.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Citação do tema -->
+    <section class="secao secao--faixa citacao" aria-label="Tema do ano">
+      <div class="coluna coluna--estreita">
+        <blockquote>
+          <p>“O novo que Deus realmente quer realizar em nós é um novo baseado na pobreza.”</p>
+          <footer>Escritos da Comunidade Católica Shalom · Pobreza, 06</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Turmas -->
+    <section id="turmas" class="secao" aria-labelledby="h-turmas">
+      <div class="coluna">
+        <span class="ramo" aria-hidden="true"></span>
+        <h2 class="titulo titulo--centro" id="h-turmas">Turmas do ano formativo 2026</h2>
+        <p class="secao__sub">Escolha a turma e faça a sua inscrição. As vagas são limitadas pela casa.</p>
+
+        <!-- As turmas vêm de js/main.js (TURMAS): datas, situação e link ficam lá, num lugar só. -->
+        <ol class="turmas sh-stagger" id="turmas-lista"></ol>
+        <noscript>
+          <p class="aviso">Turmas: 8 a 17 de janeiro de 2027 e 14 a 23 de março de 2027.
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform">Formulário de inscrição</a>.</p>
+        </noscript>
+        <p class="aviso aviso--centro">A inscrição é feita com o e-mail Google e pede o comprovante do sinal. Tenha-o à mão antes de começar.</p>
+      </div>
+    </section>
+
+    <!-- A casa -->
+    <section id="casa" class="secao secao--faixa" aria-labelledby="h-casa">
+      <div class="coluna casa">
+        <div class="casa__txt">
+          <h2 class="titulo" id="h-casa">A casa de retiro</h2>
+          <p class="casa__nome">Casa de Retiro Santo Antônio</p>
+          <p>No Núcleo Rural Monjolo, em Planaltina (DF), a casa fica longe do barulho da cidade, cercada pelo cerrado. É o lugar certo para desacelerar, rezar e conviver.</p>
+          <ul class="fatos">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+              <span><b>Endereço</b>Núcleo Rural Monjolo, Planaltina, DF</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>
+              <span><b>Distância</b>Cerca de 1h30 do Aeroporto Internacional de Brasília</span>
+            </li>
+          </ul>
+          <a href="https://maps.app.goo.gl/HbQRqjg7W4pb8P6H9" target="_blank" rel="noopener" class="bt bt--primario">
+            Como chegar<span class="oculto"> (abre o Google Maps em nova aba)</span>
+            <svg data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          </a>
+        </div>
+        <div class="casa__mapa">
+          <iframe title="Mapa: Casa de Retiro Santo Antônio, Núcleo Rural Monjolo, Planaltina (DF)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Casa%20de%20Retiro%20Santo%20Ant%C3%B4nio%2C%20N%C3%BAcleo%20Rural%20Monjolo%2C%20Planaltina%20DF&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investimento -->
+    <section id="investimento" class="secao" aria-labelledby="h-investimento">
+      <div class="coluna coluna--estreita">
+        <span class="ramo" aria-hidden="true"></span>
+        <h2 class="titulo titulo--centro" id="h-investimento">Investimento</h2>
+        <p class="secao__sub">Hospedagem e alimentação dos dez dias, na casa de retiro.</p>
+        <div class="preco">
+          <p class="preco__valor"><span class="preco__moeda">R$</span>1.350</p>
+          <ol class="passos">
+            <li><b>Sinal de R$ 150 na inscrição.</b> O comprovante vai junto com o formulário. Em caso de desistência, o sinal não é devolvido.</li>
+            <li><b>Saldo até 20 dias antes do início da turma.</b> Envie o comprovante por e-mail.</li>
+            <li><b>Pix, transferência ou cartão de crédito.</b> O parcelamento em até 10 vezes, com juros, é para os irmãos da Missão Brasília.</li>
+          </ol>
+          <p class="preco__nota">Os dados bancários estão no formulário de inscrição.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dúvidas -->
+    <section id="duvidas" class="secao secao--faixa" aria-labelledby="h-duvidas">
+      <div class="coluna coluna--estreita">
+        <h2 class="titulo titulo--centro" id="h-duvidas">Dúvidas frequentes</h2>
+        <div class="faq">
+          <details>
+            <summary>Quem pode fazer a Reciclagem?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>A Reciclagem é para os membros da Comunidade Católica Shalom, da Comunidade de Vida e da Comunidade de Aliança. Irmãos de outras missões podem fazer a Reciclagem em Brasília: basta se inscrever numa das turmas.</p>
+          </details>
+          <details>
+            <summary>Posso levar meu filho pequeno?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Bebês de até 1 ano ficam com a mãe. Crianças de 1 a 2 anos precisam de um acompanhante. Conte isso no campo de dúvidas e necessidades do formulário, junto com gestação ou outra necessidade, para a equipe preparar a casa.</p>
+          </details>
+          <details>
+            <summary>Tenho alguma restrição de saúde ou alimentar.<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>O formulário pergunta sobre saúde, alergias, alimentação e até sobre o sono, para montar os quartos. Essas respostas ficam só com a organização da Reciclagem.</p>
+          </details>
+          <details>
+            <summary>Como pago o saldo?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>Até 20 dias antes do início da sua turma, pelo mesmo meio escolhido na inscrição. Envie o comprovante para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>.</p>
+          </details>
+          <details>
+            <summary>Como chego à casa vindo do aeroporto?<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <p>A casa fica a cerca de 1h30 do Aeroporto Internacional de Brasília. Se você vem de outra missão, fale com a organização pelo WhatsApp para combinar a chegada.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato e chamada final -->
+    <section id="contato" class="secao fecho" aria-labelledby="h-contato">
+      <div class="coluna coluna--estreita">
+        <span class="ramo" aria-hidden="true"></span>
+        <h2 class="titulo titulo--centro" id="h-contato">Vem fazer a Reciclagem com a gente</h2>
+        <p class="secao__sub">Ficou alguma dúvida? A equipe da Reciclagem responde.</p>
+        <ul class="atalhos atalhos--2">
+          <li>
+            <a href="https://wa.me/5561981454879" target="_blank" rel="noopener" class="atalho">
+              <svg class="atalho__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z" /></svg>
+              <span class="atalho__nome">WhatsApp</span>
+              <span class="atalho__desc">(61) 98145-4879<span class="oculto"> (abre em nova aba)</span></span>
+              <svg class="atalho__seta" data-sh-nudge="up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:reciclagembrasilia@comshalom.org" class="atalho">
+              <svg class="atalho__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              <span class="atalho__nome">E-mail</span>
+              <span class="atalho__desc">reciclagembrasilia@comshalom.org</span>
+              <svg class="atalho__seta" data-sh-nudge="forward" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+        </ul>
+        <p class="fecho__acao"><a href="#turmas" class="bt bt--primario">Quero me inscrever</a></p>
+      </div>
+      <img class="flores flores--dir" src="images/flores-direita.webp" alt="" width="450" height="238" aria-hidden="true">
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <!-- Rodapé compartilhado -->
+  <script src="../js/footer.js"></script>
+</body>
+
+</html>
