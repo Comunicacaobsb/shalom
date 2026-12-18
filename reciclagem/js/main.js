@@ -1,5 +1,5 @@
 /* Reciclagem 2026 · Shalom Brasília
-   Menu em <dialog> e as turmas do ano formativo. */
+   Menu em <dialog> e as próximas reciclagens do ano formativo. */
 
 /* ---------- Menu ---------- */
 (function () {
