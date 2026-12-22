@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <script>
     /* Página de evento ainda não gerada (/<centro>/e/<slug>/): em vez do 404,
@@ -31,7 +31,6 @@
         })
         .catch(function () { location.replace(reserva); });
     })();
-    if (!window.__SHALOM_EVENTO_404__) document.write('<script src="/js/header.js"><\/script>');
   </script>
 
   <meta property="og:site_name" content="Shalom Brasilia">
@@ -39,45 +38,57 @@
   <meta property="og:description" content="Pagina nao encontrada">
   <meta property="og:type" content="website" />
 
-  <title>404 — Shalom Brasilia</title>
-
-  <style>
-    .error-page {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      text-align: center;
-      gap: 0.5rem;
-    }
-    .error-page h1 {
-      font-size: clamp(3rem, 8vw, 5rem);
-      font-weight: 800;
-      color: var(--brand);
-      margin: 0;
-    }
-    .error-page p {
-      color: var(--text-muted);
-      margin: 0;
-    }
-    .error-page a {
-      margin-top: 1rem;
-    }
-  </style>
+  <title>404 · Shalom Brasilia</title>
+  <link rel="icon" type="image/svg+xml" href="/ds/v3/assets/brand/favicons/favicon-publico.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+  <!-- Quando vai montar um evento, o 404 não carrega os próprios scripts: os do evento.html fazem tudo. -->
+  <script>if (!window.__SHALOM_EVENTO_404__) document.write('<script src="/js/header.js"><\/script>');</script>
 </head>
 
 <body>
-
-  <div class="error-page">
-    <h1>404</h1>
-    <p>Pagina nao encontrada</p>
-    <a class="btn-brand" href="https://comshalom.org/brasilia/">
-      Ir para Home
-    </a>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="sh-header">
+  <div class="sh-header__inner">
+    <a class="sh-header__brand" href="/" aria-label="Shalom Brasília, início"><i data-sh-brand="pomba"></i><span class="sh-title-sm">Brasília</span></a>
+    <div class="sh-header__actions">
+      <button type="button" class="sh-btn sh-btn--ghost sh-btn--icon" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+    </div>
   </div>
+</header>
 
-  <script>if (!window.__SHALOM_EVENTO_404__) document.write('<script src="/js/footer.js"><\/script>');</script>
+<main class="sh-page sh-page--public sh-page--narrow" id="conteudo">
+  <div class="sh-empty">
+    <div class="sh-scene sh-scene--whole sh-empty__illustration" aria-hidden="true" style="inline-size: min(100%, 18rem); aspect-ratio: 4 / 3">
+      <img class="sh-scene__day" src="/ds/v3/assets/cenas/vazio.webp" alt="">
+      <img class="sh-scene__night" src="/ds/v3/assets/cenas/vazio-noite.webp" alt="">
+    </div>
+    <h1 class="sh-empty__title sh-display-md">404</h1>
+    <p class="sh-empty__text">Página não encontrada</p>
+    <div class="sh-empty__action">
+      <a class="sh-btn sh-btn--primary" href="https://comshalom.org/brasilia/"><span class="sh-btn__label">Ir para Home</span></a>
+    </div>
+  </div>
+</main>
+
+<footer class="sh-footer sh-footer--editorial" data-sh-surface="inverse">
+  <div class="sh-footer__inner">
+    <a class="sh-footer__logo" href="/" aria-label="Comunidade Católica Shalom, página inicial"><i data-sh-brand="completo"></i></a>
+    <p class="sh-footer__statement">Fecundos pelo Coração do Kyrios</p>
+    <p class="sh-footer__line">
+      <a class="sh-footer__link" href="https://www.instagram.com/shalombrasilia/" target="_blank" rel="noopener noreferrer">@shalombrasilia</a>
+      <span>Dúvidas, sugestões ou mais informações? Fale conosco:</span>
+      <a class="sh-footer__link" href="https://wa.me/5561982644432" target="_blank" rel="noopener noreferrer">(61) 98264-4432</a>
+    </p>
+  </div>
+  <div class="sh-footer__legal"><p>Missão Brasília © 2026</p></div>
+</footer>
+
+<script>
+  if (!window.__SHALOM_EVENTO_404__) ["shalom-ds", "shalom-ds-icons", "shalom-ds-expressive"].forEach(function (n) {
+    document.write('<script src="/ds/v3/js/' + n + '.js" defer><\/script>');
+  });
+</script>
 </body>
 
 </html>

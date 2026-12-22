@@ -1,20 +1,5 @@
 /* 25 Anos Shalom Brasília
-   Menu em <dialog> (o navegador cuida de foco, Esc e devolução do foco) e a agenda do
-   jubileu, lida da planilha publicada no Google. */
-
-/* ---------- Menu ---------- */
-(function () {
-  var menu = document.getElementById('menu');
-  document.getElementById('abrir-menu').addEventListener('click', function () { menu.showModal(); });
-  document.getElementById('fechar-menu').addEventListener('click', function () { menu.close(); });
-  // clicar no véu (fora do painel) ou num link fecha; o link segue para a seção.
-  // O painel ocupa a altura toda, então "fora" se mede pela caixa, não pelo alvo.
-  menu.addEventListener('click', function (e) {
-    var r = menu.getBoundingClientRect();
-    var fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    if (fora || e.target.closest('a')) menu.close();
-  });
-})();
+   A agenda do jubileu, na Linha do tempo do Shalom DS. */
 
 /* ---------- Agenda do jubileu ---------- */
 (function () {
@@ -76,17 +61,8 @@
     return n;
   }
 
-  function seta() {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'evento__seta');
-    svg.setAttribute('data-sh-nudge', 'up');
-    var p = document.createElementNS(ns, 'path');
-    p.setAttribute('d', 'M7 17 17 7M7 7h10v10');
-    svg.appendChild(p);
-    return svg;
+  function selo(tom, texto) {
+    return el('span', 'sh-badge sh-badge--sm sh-badge--' + tom, texto);
   }
 
   function mostrar(eventos) {
@@ -98,27 +74,37 @@
       var proximo = !passou && !proximoMarcado;
       if (proximo) proximoMarcado = true;
 
-      var li = el('li', 'evento' + (passou ? ' evento--passou' : '') + (proximo ? ' evento--proximo' : ''));
+      var li = el('li', 'sh-timeline__item');
+      if (passou) li.setAttribute('data-state', 'done');
+      if (proximo) li.setAttribute('aria-current', 'step');
+      var marca = el('span', 'sh-timeline__marker');
+      marca.setAttribute('aria-hidden', 'true');
+
+      var data = el('time', 'sh-timeline__date', ev.Dias + ' ' + ev.Mes);
+      var mes = MESES.indexOf(ev.Mes.toUpperCase()) + 1;
+      if (mes) data.setAttribute('datetime', ANO + '-' + ('0' + mes).slice(-2) + '-' + ('0' + parseInt(ev.Dias, 10)).slice(-2));
+
+      var titulo = el('h3', 'sh-timeline__title');
       var link = /^https?:\/\//.test(ev.Link) ? ev.Link : '';
-      var corpo = link ? el('a', 'evento__corpo') : el('div', 'evento__corpo');
-      if (link) { corpo.href = link; corpo.target = '_blank'; corpo.rel = 'noopener'; }
+      if (link) {
+        var a = el('a', 'evento-link', ev.Evento + ' ');
+        a.href = link; a.target = '_blank'; a.rel = 'noopener';
+        var icone = el('i');
+        icone.setAttribute('data-sh-icon', 'externo');
+        icone.setAttribute('data-sh-icon-size', '18');
+        a.append(icone, el('span', 'sh-visually-hidden', ' (abre em nova aba)'));
+        titulo.append(a);
+      } else titulo.textContent = ev.Evento;
 
-      var data = el('span', 'evento__data');
-      data.append(el('span', 'evento__dia', ev.Dias), el('span', 'evento__mes', ev.Mes));
+      li.append(marca, data, titulo);
+      if (ev.Descricao) li.append(el('p', 'sh-timeline__text', ev.Descricao));
 
-      var info = el('span', 'evento__info');
-      var selos = el('span', 'evento__selos');
-      if (ev.Tag) selos.append(el('span', 'selo selo--marca', ev.Tag));
-      if (proximo) selos.append(el('span', 'selo selo--proximo', 'Próximo'));
-      if (passou) selos.append(el('span', 'selo', 'Realizado'));
-      if (selos.childNodes.length) info.append(selos);
-      info.append(el('span', 'evento__nome', ev.Evento));
-      if (ev.Descricao) info.append(el('span', 'evento__desc', ev.Descricao));
-      if (link) info.append(el('span', 'oculto', ' (abre em nova aba)'));
+      var selos = el('span', 'sh-cluster sh-timeline__state');
+      if (ev.Tag) selos.append(selo('brand', ev.Tag));
+      if (proximo) selos.append(selo('accent', 'Próximo'));
+      if (passou) selos.append(selo('neutral', 'Realizado'));
+      if (selos.childNodes.length) li.append(selos);
 
-      corpo.append(data, info);
-      if (link) corpo.append(seta());
-      li.append(corpo);
       lista.append(li);
     });
 

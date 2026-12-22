@@ -2,5 +2,5 @@
 #pub { --sh-stack-gap: var(--sh-space-4); }
 .pratos { display: grid; gap: var(--sh-space-3); grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
 .codigo { display: grid; justify-items: center; margin: 0; }
-.cartoes { margin: 0; padding: 0; list-style: none; }
+.cartoes { padding: 0; list-style: none; }
 .infos { align-items: start; }

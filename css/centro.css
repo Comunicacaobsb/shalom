@@ -1,5 +1,5 @@
 /* Centros de evangelização · só arrumação. Cor, letra e raio são do Shalom DS. */
-ul.horarios, ul.noticias { list-style: none; margin: 0; padding: 0; }
+ul.horarios, ul.noticias { list-style: none; padding: 0; }
 .horarios { --sh-stack-gap: var(--sh-space-2); overflow-wrap: anywhere; }
 .noticias > li > * { block-size: 100%; }
 

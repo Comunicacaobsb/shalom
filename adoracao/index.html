@@ -1,20 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sh-theme="kyrios">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F3EDE3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14110E" media="(prefers-color-scheme: dark)">
-
-  <!-- Recursos globais do site Shalom: favicons, analytics e tema (data-theme). A página traz o próprio CSS e as próprias fontes. -->
-  <script>window.skipBaseCSS = true; window.skipFonts = true;</script>
-  <script src="../js/header.js"></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@48,500,60,1&family=Montserrat:ital,wght@0,400..700;1,500&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ef">
 
   <meta name="description" content="Escolha uma hora da semana para a adoração perpétua na Capela Kyrios, da Comunidade Católica Shalom em Brasília.">
   <meta property="og:site_name" content="Shalom Brasília">
@@ -23,50 +13,68 @@
   <meta property="og:type" content="website">
 
   <title>Adoração perpétua · Capela Kyrios · Shalom Brasília</title>
+
+  <link rel="icon" type="image/svg+xml" href="/ds/v3/assets/brand/favicons/favicon-publico.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+  <link rel="stylesheet" href="/ds/v3/tokens/themes/kyrios.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="/js/header.js"></script>
 </head>
 
 <body>
-  <main class="coluna">
+  <a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="sh-header">
+    <div class="sh-header__inner">
+      <a class="sh-header__brand" href="/25anos/" aria-label="Voltar ao início"><i data-sh-brand="pomba"></i></a>
+      <div class="sh-header__actions">
+        <button type="button" class="sh-btn sh-btn--ghost sh-btn--icon" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="sh-page sh-page--public sh-page--narrow">
     <header class="convite">
       <svg class="convite__logo" viewBox="0 0 1023.86 680.64" role="img" aria-label="Capela Kyrios"><use href="kyrios.svg#kyrios"/></svg>
-      <div class="convite__txt">
-        <h1 class="titulo">Adoração perpétua</h1>
-        <p class="convite__frase">Escolha uma hora da semana para ficar com Jesus, diante do Santíssimo, na Capela Kyrios.</p>
+      <div class="sh-stack">
+        <h1 class="sh-display-sm">Adoração perpétua</h1>
+        <p class="sh-body-lg">Escolha uma hora da semana para ficar com Jesus, diante do Santíssimo, na Capela Kyrios.</p>
         <figure class="versiculo">
-          <blockquote>“Então não pudestes vigiar uma hora comigo?”</blockquote>
-          <figcaption>Mt 26,40</figcaption>
+          <blockquote class="sh-quote">“Então não pudestes vigiar uma hora comigo?”</blockquote>
+          <figcaption class="sh-caption">Mt 26,40</figcaption>
         </figure>
       </div>
     </header>
-    <svg class="onda" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="onda__eco" d="M0 19C70 19 120 12 190 13S300 21 380 20 470 9 560 10 660 19 740 18 850 7 940 10 1080 19 1200 15"/><path class="onda__relevo" d="M0 17C80 17 130 4 210 5S330 20 420 18 520 2 610 4 720 19 800 16 920 1 1010 6 1130 19 1200 12"/></svg>
 
-    <section class="secao" aria-labelledby="h-horarios">
-      <h2 class="titulo secao__tit" id="h-horarios" tabindex="-1">Horários vagos desta semana</h2>
+    <section class="sh-page__section" aria-labelledby="h-horarios">
+      <h2 class="sh-heading-2" id="h-horarios" tabindex="-1">Horários vagos desta semana</h2>
 
       <div id="carregando" role="status">
-        <p class="secao__intro">Carregando os horários…</p>
-        <div class="esq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="sh-body">Carregando os horários…</p>
+        <div class="horas" aria-hidden="true"><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span></div>
       </div>
 
-      <div class="erro" id="erro" role="alert" hidden>
-        <h3 class="titulo erro__tit">Não foi possível carregar os horários</h3>
-        <p class="secao__intro">Pode ser a internet. Confira a conexão e tente de novo. Se preferir, fale direto com a Administração da Adoração pelo WhatsApp.</p>
-        <div class="erro__acoes">
-          <button type="button" class="bt bt--primario" id="tentar">Tentar de novo</button>
-          <a class="bt" id="wa-geral" target="_blank" rel="noopener">Falar com a Administração</a>
+      <div id="erro" role="alert" hidden>
+        <div class="sh-error-state">
+          <h3 class="sh-error-state__title">Não foi possível carregar os horários</h3>
+          <p class="sh-error-state__text">Pode ser a internet. Confira a conexão e tente de novo. Se preferir, fale direto com a Administração da Adoração pelo WhatsApp.</p>
+          <div class="sh-error-state__action">
+            <button type="button" class="sh-btn sh-btn--primary" id="tentar"><span class="sh-btn__label">Tentar de novo</span></button>
+            <a class="sh-btn sh-btn--secondary" id="wa-geral" href="https://wa.me/5561982497559" target="_blank" rel="noopener"><span class="sh-btn__label">Falar com a Administração</span></a>
+          </div>
         </div>
       </div>
 
-      <div id="conteudo" hidden>
-        <p class="secao__intro" id="intro" aria-live="polite"></p>
-        <p class="secao__dica">Toque numa hora e o WhatsApp abre com a mensagem pronta.</p>
-        <div class="modo" role="radiogroup" aria-label="Mostrar">
-          <label class="op"><input type="radio" name="modo" value="vagos" checked><span>Horários vagos</span></label>
-          <label class="op"><input type="radio" name="modo" value="todos"><span>Todos os horários</span></label>
+      <div class="sh-stack" id="lista" hidden>
+        <p class="sh-body" id="intro" aria-live="polite"></p>
+        <p class="sh-caption">Toque numa hora e o WhatsApp abre com a mensagem pronta.</p>
+        <div class="sh-segmented" role="radiogroup" aria-label="Mostrar">
+          <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="modo" value="vagos" checked><span class="sh-segmented__label">Horários vagos</span></label>
+          <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="modo" value="todos"><span class="sh-segmented__label">Todos os horários</span></label>
         </div>
-        <ul class="semana" id="vagos"></ul>
-        <div class="todos" id="todos" hidden>
-          <p class="passo" id="qual-dia">Qual dia?</p>
+        <ul class="sh-stack" id="vagos"></ul>
+        <div class="sh-stack" id="todos" hidden>
+          <p class="sh-label" id="qual-dia">Qual dia?</p>
           <div class="dias" id="dias" role="radiogroup" aria-labelledby="qual-dia"></div>
           <div id="paineis"></div>
         </div>
@@ -74,17 +82,23 @@
     </section>
   </main>
 
-  <footer class="rodape">
-    <div class="coluna rodape__in">
-      <p>Capela Kyrios · Comunidade Católica Shalom · Brasília</p>
-      <a class="link" id="wa-ajuda" target="_blank" rel="noopener">Dúvidas? Fale com o responsável pela adoração</a>
-      <a class="link" href="https://brasilia.comshalom.workers.dev">Portal Shalom Brasília</a>
+  <footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">
+    <div class="sh-footer__bar">
+      <a class="sh-footer__logo" href="/25anos/" aria-label="Comunidade Católica Shalom, página inicial"><i data-sh-brand="completo"></i></a>
+      <p class="sh-footer__copy">Capela Kyrios · Comunidade Católica Shalom · Brasília</p>
+      <nav class="sh-footer__links" aria-label="Rodapé">
+        <a class="sh-footer__link" id="wa-ajuda" href="https://wa.me/5561982497559" target="_blank" rel="noopener">Dúvidas? Fale com o responsável pela adoração</a>
+        <a class="sh-footer__link" href="https://brasilia.comshalom.workers.dev">Portal Shalom Brasília</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
-  <script src="../js/config.js"></script>
-  <script src="app.js"></script>
+  <script src="/ds/v3/js/shalom-ds.js" defer></script>
+  <script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+  <script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 
 </html>

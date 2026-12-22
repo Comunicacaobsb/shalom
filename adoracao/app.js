@@ -30,7 +30,7 @@ const DIAS = [
 ];
 const ESPECIAL = { missa: 'Missa', recolhido: 'Santíssimo recolhido' };
 const INTRO_TODOS = 'Escolha o dia e a hora. Se a hora já tem adorador, você pode somar: mais de uma pessoa na mesma hora é bom.';
-const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+const SETA = '<i data-sh-icon="seta" class="sh-btn__icon"></i>';
 
 const $ = (s) => document.querySelector(s);
 const faixa = (h) => `${h}h às ${h + 1}h`;
@@ -67,14 +67,18 @@ function rpc(nome) {
 }
 
 /* ---------- desenho ---------- */
+// Na visão dos vagos, cada hora é um botão; em "todos", uma linha com o estado escrito.
 function hora(D, x, todos) {
-  const texto = `<span class="hora__t"><span class="oculto">${D.nome}, das </span>${faixa(x.hora)}</span>`;
-  if (x.tipo !== 'normal') return `<div class="hora hora--esp">${texto}<span class="hora__e">${ESPECIAL[x.tipo]}</span></div>`;
+  const texto = `<span class="sh-visually-hidden">${D.nome}, das </span>${faixa(x.hora)}`;
+  const selo = (cor, nome) => `<div class="sh-list__meta"><span class="sh-badge sh-badge--${cor} sh-badge--sm">${nome}</span></div>`;
+  if (x.tipo !== 'normal') return `<div class="sh-list__main"><span class="sh-list__title">${texto}</span></div>${selo('neutral', ESPECIAL[x.tipo])}`;
   const url = whatsappURL(`${D.em} ${D.nome.toLowerCase()}`, faixa(x.hora));
-  const rotulo = todos ? `<span class="hora__e">${x.tem_adorador ? 'Com adorador' : 'Vago'}</span>` : '';
-  return `<a class="hora" data-estado="${x.tem_adorador ? 'com' : 'vago'}" href="${url}" target="_blank" rel="noopener">${texto}${rotulo}</a>`;
+  const link = `href="${url}" target="_blank" rel="noopener"`;
+  if (!todos) return `<a class="sh-btn sh-btn--secondary sh-btn--block" ${link}><span class="sh-btn__label">${texto}</span></a>`;
+  return `<div class="sh-list__main"><a class="sh-list__title" ${link}>${texto}</a></div>${x.tem_adorador ? selo('neutral', 'Com adorador') : selo('warning', 'Vago')}`;
 }
-const listaHoras = (D, linhas, todos) => `<ul class="horas${todos ? ' horas--todas' : ''}" aria-label="${D.nome}">${linhas.map((x) => `<li>${hora(D, x, todos)}</li>`).join('')}</ul>`;
+const listaHoras = (D, linhas, todos) => `<ul class="${todos ? 'sh-list' : 'horas'}" aria-label="${D.nome}">${linhas.map((x) => `<li${todos ? ' class="sh-list__row"' : ''}>${hora(D, x, todos)}</li>`).join('')}</ul>`;
+const painelDia = (titulo, corpo) => `<section class="sh-panel"><div class="sh-panel__head">${titulo}</div><div class="sh-panel__body">${corpo}</div></section>`;
 
 function desenhar(horas) {
   const semana = DIAS.map((D) => {
@@ -86,22 +90,20 @@ function desenhar(horas) {
     ? `Ainda faltam adoradores em ${plural(total, 'hora', 'horas')} da semana. Escolha a que você pode assumir.`
     : 'Todos os horários da semana têm adorador. Você pode somar a qualquer um.';
 
-  $('#vagos').innerHTML = semana.map(({ D, vagas, especiais }) => `<li class="dia">
-    <h3 class="titulo dia__nome">${D.nome}</h3>
-    <div class="dia__corpo">
-      ${vagas.length ? listaHoras(D, vagas, false) : `<p class="cheio">Todos os horários com adorador. Você pode somar a qualquer um.</p>
-      <button type="button" class="bt" data-ver-dia="${D.ds}">Ver os horários de ${D.nome.toLowerCase()}${SETA}</button>`}
-      ${especiais.length ? `<ul class="esp">${especiais.map((x) => `<li>${ESPECIAL[x.tipo]} às ${x.hora}h</li>`).join('')}</ul>` : ''}
-    </div>
-  </li>`).join('');
+  $('#vagos').innerHTML = semana.map(({ D, vagas, especiais }) => `<li>${painelDia(
+    `<h3 class="sh-panel__title">${D.nome}</h3>`,
+    `${vagas.length ? listaHoras(D, vagas, false) : `<p class="sh-body">Todos os horários com adorador. Você pode somar a qualquer um.</p>
+      <button type="button" class="sh-btn sh-btn--secondary" data-ver-dia="${D.ds}"><span class="sh-btn__label">Ver os horários de ${D.nome.toLowerCase()}</span>${SETA}</button>`}
+      ${especiais.length ? `<ul class="sh-cluster">${especiais.map((x) => `<li class="sh-caption">${ESPECIAL[x.tipo]} às ${x.hora}h</li>`).join('')}</ul>` : ''}`
+  )}</li>`).join('');
 
-  $('#dias').innerHTML = semana.map(({ D, vagas }, i) => `<label class="op"><input type="radio" name="dia" value="${D.ds}"${i ? '' : ' checked'}><span>${D.nome} <small>${vagas.length ? plural(vagas.length, 'vago', 'vagos') : 'sem vaga'}</small></span></label>`).join('');
+  $('#dias').innerHTML = semana.map(({ D, vagas }, i) => `<label class="sh-radio sh-radio--card"><input class="sh-radio__input" type="radio" name="dia" value="${D.ds}"${i ? '' : ' checked'}><span class="sh-radio__box"></span><span class="sh-radio__label">${D.nome}</span><span class="sh-radio__hint">${vagas.length ? plural(vagas.length, 'vago', 'vagos') : 'sem vaga'}</span></label>`).join('');
 
-  $('#paineis').innerHTML = semana.map(({ D, linhas, vagas }) => `<div class="painel" data-dia="${D.ds}">
-    <h3 class="titulo dia__nome" id="dia-${D.ds}" tabindex="-1">${D.nome}</h3>
-    <p class="painel__resumo">${vagas.length ? `${plural(vagas.length, 'horário vago', 'horários vagos')}. As horas com adorador também podem ser escolhidas.` : 'Todos os horários com adorador. Você pode somar a qualquer um.'}</p>
-    ${listaHoras(D, linhas, true)}
-  </div>`).join('');
+  $('#paineis').innerHTML = semana.map(({ D, linhas, vagas }) => `<div class="painel" data-dia="${D.ds}">${painelDia(
+    `<h3 class="sh-panel__title" id="dia-${D.ds}" tabindex="-1">${D.nome}</h3>`,
+    `<p class="sh-body">${vagas.length ? `${plural(vagas.length, 'horário vago', 'horários vagos')}. As horas com adorador também podem ser escolhidas.` : 'Todos os horários com adorador. Você pode somar a qualquer um.'}</p>
+    ${listaHoras(D, linhas, true)}`
+  )}</div>`).join('');
 
   aplicar();
 }
@@ -120,7 +122,7 @@ function aplicar() {
 function estado(e) {
   $('#carregando').hidden = e !== 'carregando';
   $('#erro').hidden = e !== 'erro';
-  $('#conteudo').hidden = e !== 'ok';
+  $('#lista').hidden = e !== 'ok';
 }
 
 // ponytail: sem tempo-limite próprio; a falha aparece quando o navegador desiste da conexão.
@@ -138,7 +140,7 @@ async function carregar(focar) {
 }
 
 /* ---------- ações ---------- */
-$('#conteudo').addEventListener('change', aplicar);
+$('#lista').addEventListener('change', aplicar);
 
 // Dia sem vaga: "Ver os horários de quinta" leva direto àquele dia.
 $('#vagos').addEventListener('click', (ev) => {

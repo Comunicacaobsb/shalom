@@ -1,0 +1,14 @@
+/* Acamp's · só arrumação. Cor, letra e raio são do Shalom DS e do tema acamps. */
+.marca { display: block; inline-size: clamp(6rem, 28vw, 10rem); block-size: auto; }
+.abertura { display: grid; gap: var(--sh-space-8); align-items: center; }
+.abertura h1 { margin: 0; }
+.logo-evento { display: block; inline-size: min(100%, 36rem); block-size: auto; }
+.foto { margin: 0; justify-self: center; inline-size: min(100%, 35rem); }
+.foto img { display: block; inline-size: 100%; block-size: auto; }
+@media (min-width: 60rem) { .abertura { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.fichas { display: grid; }
+.opcao p { margin: var(--sh-space-1) 0 0; text-align: center; }
+.mapa { --sh-frame-ratio: 4 / 3; }
+.mapa iframe { border: 0; }
+.mala { columns: 14rem 2; }
+address { font-style: normal; }
