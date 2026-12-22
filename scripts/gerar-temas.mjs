@@ -27,7 +27,8 @@ const TEMAS = {
   sh82: {
     acao: '#FDD720', luz: '#C79A00', pagina: '#FFFFFF', apoio: '#F6F3EA', rebaixo: '#EDE9DC',
     frio: '#F4F1EA', quente: '#FFE76B', profundo: '#1F1F1F', noite: '#1F1F1F', acaoNoite: '#FDD720',
-    ajustes: { claro: neutro('#1F1F1F', '#55524A') },
+    /* Fundo atrás das janelas em carvão: o escuro puxado do amarelo fica esverdeado. */
+    ajustes: { claro: { ...neutro('#1F1F1F', '#55524A'), '--sh-surface-scrim': 'rgb(31 31 31 / 0.66)' }, escuro: { '--sh-surface-scrim': 'rgb(12 12 12 / 0.72)' } },
   },
   /* Livraria: azul da loja, aprovado em outubro. */
   livraria: {

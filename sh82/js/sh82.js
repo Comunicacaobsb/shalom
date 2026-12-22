@@ -41,7 +41,7 @@
   function hora(h) { if (!h) return ""; var p = String(h).split(":"); return Number(p[0]) + "h" + (p[1] && p[1] !== "00" ? p[1] : ""); }
   function hojeSP() { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
   function horaSP(iso) { if (!iso) return ""; var d = new Date(iso); if (!isFinite(d.getTime())) return ""; return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).format(d).replace(":", "h"); }
-  function ic(id, cls) { return '<svg class="' + (cls || "ic") + '" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
+  function ic(nome, cls) { return '<i data-sh-icon="' + nome + '"' + (cls ? ' class="' + cls + '"' : "") + "></i>"; }
   function fmtTel(v) {
     var d = String(v || "").replace(/\D/g, "").slice(0, 11);
     if (d.length <= 2) return d ? "(" + d : "";
@@ -255,34 +255,33 @@
 
   /* ---------------- render ---------------- */
   // Redesenha sem perder o foco (data-k identifica o controle) nem o cursor do campo.
+  function porChave(k) { return k ? document.querySelector('[data-k="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]') : null; }
   function pintar(fn) {
     var a = document.activeElement, k = a && a.getAttribute ? a.getAttribute("data-k") : null;
-    var sel = a && a.tagName === "INPUT" ? [a.selectionStart, a.selectionEnd] : null;
+    var sel = a && a.tagName === "INPUT" && a.type !== "number" && a.type !== "radio" ? [a.selectionStart, a.selectionEnd] : null;
     fn();
     if (k) {
-      var el = document.querySelector('[data-k="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]');
+      var el = porChave(k);
       if (el && el !== document.activeElement) {
         el.focus({ preventScroll: true });
         if (sel && el.setSelectionRange) { try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { /* tipo sem seleção */ } }
       }
     }
   }
-  function digitando() { var a = document.activeElement; return !!(a && a.matches && a.matches("#camada .campo input")); }
+  function digitando() { var a = document.activeElement; return !!(a && a.matches && a.matches("#camada input.sh-input")); }
   function renderTudo() { renderTopo(); renderPub(); renderRodape(); renderBarra(); renderCamada(); }
 
   function renderTopo() {
     if (!S.C) return;
     var u = S.C.unidade || {}, nome = String(u.nome || "Lanchonete Shalom").trim(), marca = u.marca || "SH82";
-    var raiz = document.documentElement.style;
-    if (u.cor) raiz.setProperty("--y", u.cor);
-    if (u.cor_fundo) { raiz.setProperty("--ink", u.cor_fundo); var tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", u.cor_fundo); }
-    if (u.cor_fundo) document.documentElement.toggleAttribute("data-claro", luminancia(u.cor_fundo) > 0.18);
+    var tema = window.sh82Tema ? window.sh82Tema("unidade", u.cor, u.cor_fundo) : "";
+    document.documentElement.setAttribute("data-sh-theme", tema || "sh82");
     document.title = nome + " | " + marca + " · Cardápio";
-    var i = nome.indexOf(" ");
-    var h1 = $("#heroNome");
-    h1.innerHTML = (i > 0 ? "<span>" + esc(nome.slice(0, i)) + "</span> <span>" + esc(nome.slice(i + 1)) + "</span>" : "<span>" + esc(nome) + "</span>") + '<span class="sr"> | ' + esc(marca) + "</span>";
-    // Evento: nome e datas (o local, que costuma ser longo, fica no rodapé).
-    $("#heroSub").textContent = u.tipo === "evento" ? marca + " · " + ddmm(u.inicio) + " a " + ddmm(u.fim) + " · Cardápio" : (u.local ? u.local + " · " : "") + "Cardápio";
+    $("#marcaTopo").textContent = marca;
+    $("#heroMarca").textContent = marca;
+    $("#heroNome").textContent = nome;
+    // Evento: datas (o local, que costuma ser longo, fica nas informações).
+    $("#heroSub").textContent = u.tipo === "evento" ? ddmm(u.inicio) + " a " + ddmm(u.fim) + " · Cardápio" : (u.local ? u.local + " · " : "") + "Cardápio";
   }
 
   /* Horário do item (ex.: almoço a partir das 12h): fora dele o item aparece, mas não dá para pedir. */
@@ -298,27 +297,61 @@
     return !!((it.hora_de && a < it.hora_de) || (it.hora_ate && a >= it.hora_ate));
   }
 
+  function selo(texto, tipo) { return '<span class="sh-badge sh-badge--sm' + (tipo ? " sh-badge--" + tipo : "") + '">' + esc(texto) + "</span>"; }
+  function alerta(tipo, icone, corpo, papel) {
+    return '<div class="sh-alert sh-alert--' + tipo + '"' + (papel ? ' role="' + papel + '"' : "") + ">" + ic(icone, "sh-alert__icon") + '<div class="sh-alert__content">' + corpo + "</div></div>";
+  }
+  function textoAlerta(t) { return '<p class="sh-alert__text">' + t + "</p>"; }
+  function botao(rotulo, attrs, classes, icone) {
+    return '<button type="button" class="sh-btn' + (classes ? " " + classes : "") + '" ' + attrs + ">" + (icone ? ic(icone, "sh-btn__icon") : "") + '<span class="sh-btn__label">' + rotulo + "</span></button>";
+  }
+  function botaoIcone(icone, attrs, classes) {
+    return '<button type="button" class="sh-btn sh-btn--icon sh-btn--sm' + (classes ? " " + classes : "") + '" ' + attrs + ">" + ic(icone, "sh-btn__icon") + "</button>";
+  }
+  function vazio(t) { return '<p class="sh-body">' + t + "</p>"; }
+  function nota(t) { return '<p class="sh-caption">' + esc(t) + "</p>"; }
+  // Campo de quantidade do DS. O script do DS avisa o toque (sh:quantity:change) e a página decide.
+  function quantidade(o) {
+    return '<div class="sh-quantity" data-sh-quantity data-qtd="' + o.tipo + '"' + (o.id != null ? ' data-id="' + esc(o.id) + '"' : "") + (o.i != null ? ' data-i="' + o.i + '"' : "") + ">" +
+      '<button type="button" class="sh-quantity__minus" data-k="' + esc(o.km) + '" aria-label="' + o.tirar + '">' + ic(o.lixo ? "excluir" : "menos") + "</button>" +
+      '<input class="sh-quantity__value" type="number" inputmode="numeric" min="0" max="' + o.max + '" step="1" value="' + o.q + '" readonly aria-label="Quantidade de ' + o.nome + '">' +
+      '<button type="button" class="sh-quantity__plus" data-k="' + esc(o.kp) + '" aria-label="' + o.mais + '">' + ic("mais") + "</button></div>";
+  }
+  function maximo(q) { return Math.max(q, Math.min(MAX_LINHA, q + MAX_TOTAL - qtdCarrinho())); }
+
   function botaoItem(it, grande) {
-    if (it.esgotado) return '<span class="tag">Acabou hoje</span>';
-    if (foraDaHora(it)) return '<span class="tag">' + esc(cap(horarioItem(it))) + "</span>";
-    var pode = podePedir(), q = qtdDe(it.id), nome = esc(it.nome);
+    if (it.esgotado) return selo("Acabou hoje", "danger");
+    if (foraDaHora(it)) return selo(cap(horarioItem(it)));
+    var pode = podePedir(), q = qtdDe(it.id), nome = esc(it.nome), off = pode ? "" : " disabled";
     if (it.sabores && it.sabores.length) {
-      return '<button class="' + (grande ? "btn-y" : "mais") + '" type="button" data-act="sabor" data-id="' + esc(it.id) + '" data-k="sab-' + esc(it.id) + '"' + (pode ? "" : " disabled") +
-        ' aria-label="' + (q ? q + " " + nome + " no pedido. Mudar sabores" : "Escolher sabores de " + nome) + '">' +
-        (grande ? (q ? q + " no pedido · mudar" : "Escolher sabores") : ic("i-plus")) + "</button>";
+      var attrs = 'data-act="sabor" data-id="' + esc(it.id) + '" data-k="sab-' + esc(it.id) + '" aria-haspopup="dialog"' + off +
+        ' aria-label="' + (q ? q + " " + nome + " no pedido. Mudar sabores" : "Escolher sabores de " + nome) + '"';
+      return botao(q ? q + " no pedido · mudar" : (grande ? "Escolher sabores" : "Sabores"), attrs, "sh-btn--sm" + (grande ? " sh-btn--primary" : ""));
     }
     if (q && pode) {
-      return '<div class="passos" role="group" aria-label="' + nome + ' no pedido">' +
-        '<button type="button" data-act="menos" data-id="' + esc(it.id) + '" data-k="m-' + esc(it.id) + '" aria-label="Tirar um ' + nome + '">' + ic(q === 1 ? "i-trash" : "i-minus") + "</button>" +
-        "<output>" + q + "</output>" +
-        '<button type="button" data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '" aria-label="Mais um ' + nome + '"' + (q >= MAX_LINHA || qtdCarrinho() >= MAX_TOTAL ? " disabled" : "") + ">" + ic("i-plus") + "</button></div>";
+      return quantidade({ tipo: "item", id: it.id, q: q, max: maximo(q), nome: nome, km: "m-" + it.id, kp: "a-" + it.id, lixo: q === 1, tirar: "Tirar um " + nome, mais: "Mais um " + nome });
     }
-    return '<button class="mais" type="button" data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '"' + (pode ? "" : " disabled") + ' aria-label="Adicionar ' + nome + ' ao pedido">' + ic("i-plus") + "</button>";
+    return botaoIcone("mais", 'data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '"' + off + ' aria-label="Adicionar ' + nome + ' ao pedido"', grande ? "sh-btn--primary" : "");
+  }
+
+  function prato(it, desc, grande, nivel) {
+    return '<article class="sh-dish"' + (it.esgotado ? ' data-state="indisponivel"' : "") + '><div class="sh-dish__body">' +
+      "<" + nivel + ' class="sh-dish__name">' + esc(it.nome) + "</" + nivel + ">" +
+      (desc ? '<p class="sh-dish__desc">' + esc(desc) + "</p>" : "") +
+      '<div class="sh-dish__footer"><span class="sh-dish__price">' + precoTxt(it) + "</span>" + botaoItem(it, grande) + "</div></div></article>";
   }
 
   function faixaPedido(p, varios, k) {
-    return '<button class="meu" type="button" data-act="status" data-token="' + esc(p.token) + '" data-k="' + k + esc(p.numero) + '">' + ic("i-bag") +
-      "<span>" + (varios ? "Pedido" : "Seu pedido") + " <b>" + esc(p.numero) + "</b> · " + esc(ESTADO_TXT[p.status] || p.status) + "</span>" + ic("i-right") + "</button>";
+    var nome = (varios ? "Pedido " : "Seu pedido ") + esc(p.numero);
+    return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + nome + '</p><p class="sh-list__sub">' + esc(ESTADO_TXT[p.status] || p.status) + "</p></div>" +
+      '<div class="sh-list__actions">' + botao("Acompanhar", 'data-act="status" data-token="' + esc(p.token) + '" data-k="' + k + esc(p.numero) + '" aria-haspopup="dialog" aria-label="Acompanhar o pedido ' + esc(p.numero) + '"', "sh-btn--sm") + "</div></li>";
+  }
+
+  function tituloSecao(id, titulo, extra) {
+    return '<div class="sh-page__section-head"><h2 class="sh-heading-3" id="' + id + '">' + titulo + "</h2>" + (extra ? '<span class="sh-caption">' + esc(extra) + "</span>" : "") + "</div>";
+  }
+  function grupo(g) {
+    return '<h3 class="sh-title">' + esc(g.nome) + '</h3><div class="pratos">' + g.itens.map(linhaItem).join("") + "</div>";
   }
 
   function renderPub() {
@@ -326,29 +359,29 @@
     if (S.carga === "carregando") return;
     host.removeAttribute("aria-busy");
     var meus = pedidosVisiveis();
-    var faixas = meus.length ? '<div class="meus" aria-label="Seus pedidos de hoje">' + meus.map(function (p) { return faixaPedido(p, meus.length > 1, "meu-"); }).join("") + "</div>" : "";
+    var faixas = meus.length ? '<ul class="sh-list" aria-label="Seus pedidos de hoje">' + meus.map(function (p) { return faixaPedido(p, meus.length > 1, "meu-"); }).join("") + "</ul>" : "";
 
     if (S.carga === "erro") {
-      host.innerHTML = faixas +
-        '<div class="falha-carga" role="alert"><div><strong>Não conseguimos carregar o cardápio agora.</strong><p>' +
-        esc(S.erroCarga || "Confira sua internet e tente de novo. Se continuar, peça o cardápio no balcão.") +
-        '</p></div><button class="btn-y" type="button" data-act="recarregar" data-k="recarregar">' + ic("i-refresh") + "Tentar de novo</button></div>";
+      host.innerHTML = faixas + alerta("danger", "alerta", textoAlerta(esc(S.erroCarga || "Não conseguimos carregar o cardápio agora. Confira sua internet e tente de novo.")), "alert") +
+        '<div class="sh-cluster">' + botao("Tentar de novo", 'data-act="recarregar" data-k="recarregar"', "sh-btn--primary", "atualizar") + "</div>";
       return;
     }
 
     var C = S.C, s = sit(), d = dow(C.hoje), esp = (C.dias && C.dias[0] && C.dias[0].especiais) || [];
     var u = C.unidade || {};
-    var h = '<p class="situacao" data-aberto="' + (s.aberto ? "sim" : "nao") + '"><span class="situacao__ponto" aria-hidden="true"></span>' + esc(textoSituacao()) + "</p>";
-    if (S.desatualizado) h += '<p class="desatualizado">' + ic("i-alert", "ic ic--sm") + "Sem conexão agora. Mostrando o cardápio carregado às " + esc(horaSP(new Date(S.ultimaCarga).toISOString())) + ".</p>";
-    if (u.aviso) h += '<p class="aviso">' + esc(u.aviso) + "</p>";
+    var h = "";
+    if (s.aberto) h += '<p><span class="sh-badge sh-badge--success"><span class="sh-badge__dot" aria-hidden="true"></span>' + esc(textoSituacao()) + "</span></p>";
+    else h += alerta("info", "relogio", '<p class="sh-alert__title">' + esc(textoSituacao()) + "</p>" + textoAlerta("Pedidos pelo celular abrem no horário. Você já pode olhar o cardápio."), "note");
+    if (S.desatualizado) h += alerta("warning", "alerta", textoAlerta("Sem conexão agora. Mostrando o cardápio carregado às " + esc(horaSP(new Date(S.ultimaCarga).toISOString())) + "."), "note");
+    if (u.aviso) h += alerta("info", "avisos", textoAlerta(esc(u.aviso)), "note");
     h += faixas;
     if (S.avisos.length) {
-      h += '<div class="alerta" role="status">' + ic("i-info") + '<div class="alerta__txt">' + S.avisos.map(function (a) { return "<p>" + esc(a) + "</p>"; }).join("") +
-        '<button class="alerta__acao" type="button" data-act="ok-avisos" data-k="ok-avisos">Entendi</button></div></div>';
+      h += alerta("info", "informacao", S.avisos.map(function (a) { return textoAlerta(esc(a)); }).join("") +
+        "<p>" + botao("Entendi", 'data-act="ok-avisos" data-k="ok-avisos"', "sh-btn--sm") + "</p>", "status");
     }
-    if (!s.aberto) h += '<div class="alerta" role="note">' + ic("i-clock") + '<div class="alerta__txt"><strong>Pedidos pelo celular abrem no horário.</strong>Você já pode olhar o cardápio.</div></div>';
-    else if (!s.recebendo) h += '<div class="alerta" role="note">' + ic("i-info") + '<div class="alerta__txt"><strong>Pedidos pelo celular pausados agora.</strong>Faça seu pedido direto no balcão.</div></div>';
+    if (s.aberto && !s.recebendo) h += alerta("warning", "informacao", '<p class="sh-alert__title">Pedidos pelo celular pausados agora.</p>' + textoAlerta("Faça seu pedido direto no balcão."), "note");
 
+    var quandoHoje = DIAS[d] + ", " + ddmm(C.hoje);
     // Evento: tudo o que sai hoje (todos os dias e só hoje) num bloco só, pelos grupos do painel.
     if (u.tipo === "evento") {
       var todos = (C.padrao || []).concat(esp);
@@ -357,34 +390,29 @@
       var fora = todos.filter(function (i) { return !cs[i.categoria_id]; });
       if (fora.length) gs.push({ nome: "Outros", itens: fora });
       gs = gs.filter(function (g) { return g.itens.length; });
-      h += '<section class="sec" aria-labelledby="hHoje"><h2 class="h" id="hHoje">Hoje <small>' + esc(DIAS[d]) + ", " + esc(ddmm(C.hoje)) + "</small></h2>";
-      h += gs.length ? gs.map(function (g) { return '<h3 class="grupo">' + esc(g.nome) + '</h3><ul class="lista">' + g.itens.map(linhaItem).join("") + "</ul>"; }).join("")
-        : '<p class="vazio">O cardápio de hoje ainda não foi cadastrado.</p>';
-      if (notaDoDia(d)) h += '<p class="nota">' + ic("i-info") + esc(notaDoDia(d)) + "</p>";
+      h += '<section class="sh-page__section" aria-labelledby="hHoje">' + tituloSecao("hHoje", "Hoje", quandoHoje);
+      h += gs.length ? gs.map(grupo).join("") : vazio("O cardápio de hoje ainda não foi cadastrado.");
+      if (notaDoDia(d)) h += nota(notaDoDia(d));
       h += "</section>";
     } else {
-    // Hoje
-    h += '<section class="sec" aria-labelledby="hHoje"><h2 class="h" id="hHoje">Hoje <small>' + esc(DIAS[d]) + ", " + esc(ddmm(C.hoje)) + "</small></h2>";
-    h += esp.length ? esp.map(function (it) {
-      var desc = [it.descricao || (it.sabores && it.sabores.length ? it.sabores.map(function (x) { return x.nome; }).join(", ") : ""), cap(horarioItem(it))].filter(Boolean).join(" · ");
-      return '<article class="esp"' + (it.esgotado ? " data-acabou" : "") + '><h3 class="esp__nm">' + esc(it.nome) + (it.esgotado ? '<span class="sr"> (acabou hoje)</span>' : "") + "</h3>" +
-        '<p class="esp__preco">' + precoTxt(it) + "</p>" + (desc ? '<p class="esp__desc">' + esc(desc) + "</p>" : "") +
-        '<div class="esp__acao">' + botaoItem(it, true) + "</div></article>";
-    }).join("") : '<p class="vazio">Hoje vale o menu padrão.</p>';
-    if (notaDoDia(d)) h += '<p class="nota">' + ic("i-info") + esc(notaDoDia(d)) + "</p>";
-    h += "</section>";
+      // Hoje
+      h += '<section class="sh-page__section" aria-labelledby="hHoje">' + tituloSecao("hHoje", "Hoje", quandoHoje);
+      h += esp.length ? '<div class="pratos">' + esp.map(function (it) {
+        var desc = [it.descricao || (it.sabores && it.sabores.length ? it.sabores.map(function (x) { return x.nome; }).join(", ") : ""), cap(horarioItem(it))].filter(Boolean).join(" · ");
+        return prato(it, desc, true, "h3");
+      }).join("") + "</div>" : vazio("Hoje vale o menu padrão.");
+      if (notaDoDia(d)) h += nota(notaDoDia(d));
+      h += "</section>";
 
-    // Menu padrão, agrupado pelas categorias na ordem do servidor
-    var grupos = (C.categorias || []).map(function (c) { return { nome: c.nome, itens: (C.padrao || []).filter(function (i) { return i.categoria_id === c.id; }) }; });
-    var ids = {}; (C.categorias || []).forEach(function (c) { ids[c.id] = 1; });
-    var soltos = (C.padrao || []).filter(function (i) { return !ids[i.categoria_id]; });
-    if (soltos.length) grupos.push({ nome: "Outros", itens: soltos });
-    grupos = grupos.filter(function (g) { return g.itens.length; });
-    h += '<section class="sec" aria-labelledby="hPadrao"><h2 class="h" id="hPadrao">Menu padrão <small>todo dia</small></h2>';
-    h += grupos.length ? grupos.map(function (g) {
-      return '<h3 class="grupo">' + esc(g.nome) + '</h3><ul class="lista">' + g.itens.map(linhaItem).join("") + "</ul>";
-    }).join("") : '<p class="vazio">O menu padrão ainda não foi cadastrado.</p>';
-    h += "</section>";
+      // Menu padrão, agrupado pelas categorias na ordem do servidor
+      var grupos = (C.categorias || []).map(function (c) { return { nome: c.nome, itens: (C.padrao || []).filter(function (i) { return i.categoria_id === c.id; }) }; });
+      var ids = {}; (C.categorias || []).forEach(function (c) { ids[c.id] = 1; });
+      var soltos = (C.padrao || []).filter(function (i) { return !ids[i.categoria_id]; });
+      if (soltos.length) grupos.push({ nome: "Outros", itens: soltos });
+      grupos = grupos.filter(function (g) { return g.itens.length; });
+      h += '<section class="sh-page__section" aria-labelledby="hPadrao">' + tituloSecao("hPadrao", "Menu padrão", "todo dia");
+      h += grupos.length ? grupos.map(grupo).join("") : vazio("O menu padrão ainda não foi cadastrado.");
+      h += "</section>";
     }
 
     // Próximos dias
@@ -392,17 +420,17 @@
     if (prox.length) {
       var datas = prox.map(function (x) { return x.data; });
       if (!S.diaSel || datas.indexOf(S.diaSel) === -1) S.diaSel = datas[0];
-      h += '<section class="sec" aria-labelledby="hProx"><h2 class="h" id="hProx">Próximos dias</h2><div class="dias" role="group" aria-label="Escolha um dia">';
+      h += '<section class="sh-page__section" aria-labelledby="hProx">' + tituloSecao("hProx", "Próximos dias") + '<div class="sh-cluster" role="group" aria-label="Escolha um dia">';
       h += prox.map(function (x, i) {
         var dd = dow(x.data), tem = (x.especiais && x.especiais.length) || notaDoDia(dd);
-        return '<button class="dia" type="button" data-act="dia" data-s="' + esc(x.data) + '" data-k="dia-' + i + '" aria-pressed="' + (S.diaSel === x.data) + '"' + (tem ? " data-tem" : "") +
-          ' aria-label="' + esc(DIAS[dd] + ", " + ddmm(x.data) + (tem ? ", tem especial ou aviso" : "")) + '"><small>' + DIAS_C[dd] + "</small><b>" + esc(String(x.data).slice(8, 10)) + "</b><i></i></button>";
+        return '<button class="sh-chip" type="button" data-act="dia" data-s="' + esc(x.data) + '" data-k="dia-' + i + '" aria-pressed="' + (S.diaSel === x.data) + '"' +
+          ' aria-label="' + esc(DIAS[dd] + ", " + ddmm(x.data) + (tem ? ", tem especial ou aviso" : "")) + '">' + (tem ? ic("estrela") : "") + DIAS_C[dd] + " " + esc(String(x.data).slice(8, 10)) + "</button>";
       }).join("") + "</div>";
       var sel = prox.filter(function (x) { return x.data === S.diaSel; })[0], sd = dow(sel.data), se = sel.especiais || [];
-      h += '<div class="diainfo" aria-live="polite"><p class="diainfo__t">' + esc(cap(DIAS[sd]) + ", " + ddmm(sel.data)) + "</p>" +
-        (se.length ? '<ul class="lista">' + se.map(function (it) { return '<li><div class="lin"><span class="lin__nm">' + esc(it.nome) + '</span><span class="lin__guia" aria-hidden="true"></span><span class="lin__preco">' + precoTxt(it) + "</span></div><span></span></li>"; }).join("") + "</ul>"
-          : '<p class="vazio">' + (u.tipo === "evento" ? "Só os itens de todos os dias." : "Só o menu padrão.") + "</p>") +
-        (notaDoDia(sd) ? '<p class="nota">' + ic("i-info") + esc(notaDoDia(sd)) + "</p>" : "") + "</div></section>";
+      h += '<div class="sh-panel" aria-live="polite"><div class="sh-panel__body"><p class="sh-title">' + esc(cap(DIAS[sd]) + ", " + ddmm(sel.data)) + "</p>" +
+        (se.length ? '<ul class="sh-list">' + se.map(function (it) { return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(it.nome) + '</p></div><div class="sh-list__meta">' + precoTxt(it) + "</div></li>"; }).join("") + "</ul>"
+          : vazio(u.tipo === "evento" ? "Só os itens de todos os dias." : "Só o menu padrão.")) +
+        (notaDoDia(sd) ? nota(notaDoDia(sd)) : "") + "</div></div></section>";
     }
     host.innerHTML = h;
   }
@@ -410,9 +438,7 @@
   function linhaItem(it) {
     // Fora do horário, o horário já está no lugar do botão; não repete na descrição.
     var desc = [it.descricao, foraDaHora(it) ? "" : cap(horarioItem(it))].filter(Boolean).join(" · ");
-    return "<li" + (it.esgotado ? " data-acabou" : "") + '><div class="lin"><span class="lin__nm">' + esc(it.nome) + (it.esgotado ? '<span class="sr"> (acabou hoje)</span>' : "") +
-      '</span><span class="lin__guia" aria-hidden="true"></span><span class="lin__preco">' + precoTxt(it) + "</span></div><div>" + botaoItem(it) + "</div>" +
-      (desc ? '<p class="lista__desc">' + esc(desc) + "</p>" : "") + "</li>";
+    return prato(it, desc, false, "h4");
   }
 
   function linkInstagram(v) {
@@ -426,157 +452,170 @@
   }
   function renderRodape() {
     var f = $("#rodape");
-    if (!S.C) { f.innerHTML = ""; return; }
+    if (!S.C) { f.hidden = true; f.innerHTML = ""; return; }
     var u = S.C.unidade || {}, hs = S.C.horarios || [], hd = dow(S.C.hoje), porDia = {};
     hs.forEach(function (x) { porDia[x.dia] = x; });
-    var h = "";
+    var blocos = [];
+    function bloco(titulo, corpo) { blocos.push('<div class="sh-panel"><div class="sh-panel__body"><h2 class="sh-title">' + titulo + "</h2>" + corpo + "</div></div>"); }
     if (hs.length) {
-      h += '<div><h2>Horário</h2><dl class="horas">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) {
-        var x = porDia[d], hoje = d === hd ? " data-hoje" : "";
+      bloco("Horário", '<ul class="sh-list">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) {
+        var x = porDia[d];
         var txt = x && x.aberto ? hora(x.abre) + " às " + hora(x.fecha) : "Fechado";
-        return "<dt" + hoje + ">" + esc(cap(DIAS[d])) + (hoje ? '<span class="sr"> (hoje)</span>' : "") + "</dt><dd" + hoje + ">" + esc(txt) + "</dd>";
-      }).join("") + "</dl></div>";
+        return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(cap(DIAS[d])) + (d === hd ? " (hoje)" : "") + '</p></div><div class="sh-list__meta">' + esc(txt) + "</div></li>";
+      }).join("") + "</ul>");
     }
-    if (u.pagamento && u.pagamento.length) h += '<div><h2>Pagamento no balcão</h2><ul class="chips">' + u.pagamento.map(function (p) { return '<li class="tag">' + esc(p) + "</li>"; }).join("") + "</ul></div>";
-    if (u.endereco) h += "<div><h2>Onde fica</h2><p>" + esc(u.endereco) + "</p></div>";
-    if (u.instagram || u.whatsapp) h += "<div><h2>Contato</h2><p>" + [u.instagram ? linkInstagram(u.instagram) : "", u.whatsapp ? linkWhats(u.whatsapp) : ""].filter(Boolean).join(" · ") + "</p></div>";
-    h += '<p class="rodape__casa">Pedidos pelo celular valem depois da confirmação no balcão. <a href="../">SH82</a></p>';
-    f.innerHTML = h;
+    if (u.pagamento && u.pagamento.length) bloco("Pagamento no balcão", '<ul class="sh-cluster" role="list">' + u.pagamento.map(function (p) { return "<li>" + selo(p) + "</li>"; }).join("") + "</ul>");
+    if (u.endereco) bloco("Onde fica", '<p class="sh-body">' + esc(u.endereco) + "</p>");
+    if (u.instagram || u.whatsapp) bloco("Contato", '<p class="sh-body">' + [u.instagram ? linkInstagram(u.instagram) : "", u.whatsapp ? linkWhats(u.whatsapp) : ""].filter(Boolean).join(" · ") + "</p>");
+    f.innerHTML = '<div class="sh-grid sh-grid--auto infos" style="--sh-grid-min: 16rem">' + blocos.join("") + "</div>";
+    f.hidden = !blocos.length;
   }
 
   function renderBarra() {
-    var b = $("#barra");
-    if (!S.C || !S.carrinho.length || S.carga !== "ok") { b.innerHTML = ""; return; }
-    var q = qtdCarrinho(), txtQ = q + " " + (q === 1 ? "item" : "itens"), txtT = BRL(totalCarrinho());
-    var atual = $(".carrinho", b);
-    if (atual) { $(".carrinho__qtd", atual).textContent = txtQ; $(".carrinho__tot", atual).textContent = txtT; return; }  // sem replay da animação
-    b.innerHTML = '<button class="carrinho" type="button" data-act="ver" data-k="carrinho" aria-haspopup="dialog"><span class="carrinho__qtd">' + esc(txtQ) +
-      '</span><span class="carrinho__tot">' + esc(txtT) + '</span><span class="carrinho__ver">Ver pedido' + ic("i-right", "ic ic--sm") + "</span></button>";
+    var b = $("#barra"), api = window.ShalomDSIntegrations;
+    if (!S.C || !S.carrinho.length || S.carga !== "ok") {
+      if (!b.hidden && api) api.closeCartBar(b);
+      return;
+    }
+    var q = qtdCarrinho();
+    $("#barraQtd").textContent = q + " " + (q === 1 ? "item" : "itens");
+    $("#barraTot").textContent = BRL(totalCarrinho());
+    if ((b.hidden || b.getAttribute("data-state") !== "open") && api) api.openCartBar(b);
   }
 
   /* ---------------- folhas ---------------- */
   function folha(titulo, sub, corpo, pe) {
-    return '<div class="camada" data-act="fora"><section class="folha" role="dialog" aria-modal="true" aria-labelledby="fT"' + (sub ? ' aria-describedby="fS"' : "") + ' tabindex="-1">' +
-      '<header class="folha__topo"><div><h2 id="fT">' + titulo + "</h2>" + (sub ? '<p id="fS">' + sub + "</p>" : "") + "</div>" +
-      '<button class="fechar" type="button" data-act="fechar" data-k="fechar" aria-label="Fechar">' + ic("i-x") + "</button></header>" +
-      '<div class="folha__corpo">' + corpo + "</div>" + (pe ? '<div class="folha__pe">' + pe + "</div>" : "") + "</section></div>";
+    return '<span class="sh-sheet__grip" aria-hidden="true"></span><header class="sh-sheet__head"><div><h2 class="sh-sheet__title" id="fT">' + titulo + "</h2>" +
+      (sub ? '<p class="sh-sheet__lede">' + sub + "</p>" : "") + "</div>" +
+      '<button type="button" class="sh-sheet__close" data-sh-close data-k="fechar" aria-label="Fechar">' + ic("fechar") + "</button></header>" +
+      '<div class="sh-sheet__body"><div class="sh-stack">' + corpo + "</div></div>" + (pe ? '<footer class="sh-sheet__foot">' + pe + "</footer>" : "");
   }
 
   function renderCamada() {
-    var L = $("#camada"), f = S.folha;
-    if (!f) { L.innerHTML = ""; return; }
-    var jaAberta = !!L.querySelector(".folha");
-    if (f.tipo === "sabor") L.innerHTML = folhaSabor(f);
-    else if (f.tipo === "pedido") L.innerHTML = folhaPedido();
-    else if (f.tipo === "status") L.innerHTML = folhaStatus(f);
-    if (jaAberta) L.querySelector(".folha").classList.add("folha--fixa");   // redesenho: sem repetir a entrada
-    if (!L.contains(document.activeElement)) {
-      var alvo = (f.tipo === "sabor" && L.querySelector('[data-act="sab-mais"]:not([disabled])')) || L.querySelector(".folha");
+    var D = $("#camada"), caixa = $("#folhaBox"), f = S.folha;
+    if (!f) return;
+    if (f.tipo === "sabor") caixa.innerHTML = folhaSabor(f);
+    else if (f.tipo === "pedido") caixa.innerHTML = folhaPedido();
+    else if (f.tipo === "status") caixa.innerHTML = folhaStatus(f);
+    if (!D.open && window.ShalomSurface) window.ShalomSurface.open(D, porChave(S.abriu));
+    if (!D.contains(document.activeElement)) {
+      var alvo = (f.tipo === "sabor" && D.querySelector(".sh-quantity__plus:not([disabled]), [data-act='sab-mais']:not([disabled])")) || D.querySelector("[data-sh-close]");
       if (alvo) alvo.focus({ preventScroll: true });
     }
   }
 
   function folhaSabor(f) {
     var it = porId(f.id);
-    if (!it) return folha("Item indisponível", "", '<p class="vazio">Este item não está mais no cardápio de hoje.</p>', "");
+    if (!it) return folha("Item indisponível", "", vazio("Este item não está mais no cardápio de hoje."), "");
     var tot = 0, valor = 0;
     it.sabores.forEach(function (sb) { var q = f.qtds[sb.nome] || 0; tot += q; valor += q * sb.preco_centavos; });
     var outros = qtdCarrinho() - qtdDe(it.id), tinha = qtdDe(it.id) > 0;
-    var corpo = '<ul aria-label="Sabores">' + it.sabores.map(function (s, i) {
+    var corpo = '<ul class="sh-list" aria-label="Sabores">' + it.sabores.map(function (s, i) {
       var q = f.qtds[s.nome] || 0, n = esc(s.nome);
       var podeMais = q < MAX_LINHA && outros + tot < MAX_TOTAL;
-      return '<li class="linha"><span class="linha__nm">' + n + '</span><span class="linha__sub">' + esc(BRL(s.preco_centavos)) + " cada</span>" +
-        (q ? '<div class="passos" role="group" aria-label="' + n + '"><button type="button" data-act="sab-menos" data-i="' + i + '" data-k="sm-' + i + '" aria-label="Tirar um de ' + n + '">' + ic("i-minus") + "</button><output>" + q +
-          '</output><button type="button" data-act="sab-mais" data-i="' + i + '" data-k="sa-' + i + '" aria-label="Mais um de ' + n + '"' + (podeMais ? "" : " disabled") + ">" + ic("i-plus") + "</button></div>"
-          : '<button class="mais" type="button" data-act="sab-mais" data-i="' + i + '" data-k="sa-' + i + '" aria-label="Adicionar um de ' + n + '"' + (podeMais ? "" : " disabled") + ">" + ic("i-plus") + "</button>") + "</li>";
+      var controle = q
+        ? quantidade({ tipo: "sabor", i: i, q: q, max: podeMais ? MAX_LINHA : q, nome: n, km: "sm-" + i, kp: "sa-" + i, tirar: "Tirar um de " + n, mais: "Mais um de " + n })
+        : botaoIcone("mais", 'data-act="sab-mais" data-i="' + i + '" data-k="sa-' + i + '" aria-label="Adicionar um de ' + n + '"' + (podeMais ? "" : " disabled"));
+      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + n + '</p><p class="sh-list__sub">' + esc(BRL(s.preco_centavos)) + ' cada</p></div><div class="sh-list__actions">' + controle + "</div></li>";
     }).join("") + "</ul>";
-    var rot = tot ? (tinha ? "Atualizar pedido" : "Adicionar ao pedido") + " · " + tot + " · " + BRL(valor) : tinha ? "Tirar do pedido" : "Escolha pelo menos um sabor";
-    var pe = (podePedir() ? "" : '<p class="falha falha--info">' + ic("i-clock") + "<span>Os pedidos pelo celular não estão abertos agora.</span></p>") +
-      '<button class="btn-y btn-y--bloco" type="button" data-act="sab-ok" data-k="sab-ok"' + ((tot || tinha) && podePedir() ? "" : " disabled") + ">" + esc(rot) + "</button>";
+    var rot = tot ? (tinha ? "Atualizar pedido" : "Adicionar ao pedido") + " · " + tot + " · " + BRL(valor) : tinha ? "Tirar do pedido" : "Escolha um sabor";
+    if (!podePedir()) corpo += alerta("info", "relogio", textoAlerta("Os pedidos pelo celular não estão abertos agora."));
+    var pe = botao(esc(rot), 'data-act="sab-ok" data-k="sab-ok"' + ((tot || tinha) && podePedir() ? "" : " disabled"), "sh-btn--primary sh-btn--block");
     return folha(esc(it.nome), "Escolha quantos quer de cada sabor", corpo, pe);
+  }
+
+  function campo(o) {
+    return '<div class="sh-field sh-field--required"' + (o.erro ? ' data-state="error"' : "") + '><label class="sh-field__label" for="' + o.id + '">' + o.rotulo + "</label>" +
+      '<input class="sh-input" id="' + o.id + '" data-campo="' + o.campo + '" data-k="' + o.id + '" ' + o.attrs + ' value="' + esc(o.valor) + '"' + (o.erro ? ' aria-invalid="true" aria-describedby="e' + o.id + '"' : "") + ">" +
+      (o.erro ? '<p class="sh-field__error" id="e' + o.id + '">' + esc(o.erro) + "</p>" : "") + "</div>";
+  }
+  function opcao(valor, marcada, titulo, texto) {
+    return '<label class="sh-option-card"><input class="sh-option-card__input" type="radio" name="juntar" value="' + valor + '" data-k="pj' + valor + '"' + (marcada ? " checked" : "") + ">" +
+      '<span class="sh-option-card__indicator"></span><span class="sh-option-card__body"><span class="sh-option-card__title">' + titulo + '</span><span class="sh-option-card__text">' + texto + "</span></span></label>";
   }
 
   function folhaPedido() {
     var E = S.envio, alvo = alvoJuntar(), junta = !!(alvo && S.juntar), tot = totalCarrinho();
-    var corpo = "<ul>" + S.carrinho.map(function (l, i) {
+    var corpo = '<ul class="sh-list" aria-label="Itens do pedido">' + S.carrinho.map(function (l, i) {
       var it = porId(l.id), nome = esc(it ? it.nome : l.nomeVisto || "Item");
       var podeMais = l.qtd < MAX_LINHA && qtdCarrinho() < MAX_TOTAL;
-      return '<li class="linha"><span class="linha__nm">' + nome + '</span><span class="linha__sub">' + (l.sabor ? esc(l.sabor) + " · " : "") + esc(BRL(precoLinha(l))) + " cada</span>" +
-        '<div class="passos" role="group" aria-label="' + nome + (l.sabor ? ", " + esc(l.sabor) : "") + '"><button type="button" data-act="l-menos" data-i="' + i + '" data-k="lm-' + esc(l.id + (l.sabor || "")) + '" aria-label="' + (l.qtd === 1 ? "Tirar " + nome + " do pedido" : "Tirar um " + nome) + '">' + ic(l.qtd === 1 ? "i-trash" : "i-minus") +
-        "</button><output>" + l.qtd + '</output><button type="button" data-act="l-mais" data-i="' + i + '" data-k="la-' + esc(l.id + (l.sabor || "")) + '" aria-label="Mais um ' + nome + '"' + (podeMais ? "" : " disabled") + ">" + ic("i-plus") + "</button></div></li>";
+      var chave = l.id + (l.sabor || "");
+      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + nome + '</p><p class="sh-list__sub">' + (l.sabor ? esc(l.sabor) + " · " : "") + esc(BRL(precoLinha(l))) + " cada</p></div>" +
+        '<div class="sh-list__actions">' + quantidade({ tipo: "linha", i: i, q: l.qtd, max: podeMais ? MAX_LINHA : l.qtd, nome: nome, km: "lm-" + chave, kp: "la-" + chave, lixo: l.qtd === 1,
+          tirar: l.qtd === 1 ? "Tirar " + nome + " do pedido" : "Tirar um " + nome, mais: "Mais um " + nome }) + "</div></li>";
     }).join("") + "</ul>" +
-      '<p class="total"><span>Total</span><span>' + esc(BRL(tot)) + "</span></p>";
-    if (!podePedir()) corpo += '<p class="falha falha--info">' + ic("i-clock") + "<span>" + esc(sit().aberto ? "Os pedidos pelo celular estão pausados agora. Faça seu pedido no balcão." : "A lanchonete está fechada agora. Os pedidos pelo celular abrem no horário.") + "</span></p>";
-    if (E.info) corpo += '<p class="falha falha--info" role="status">' + ic("i-info") + "<span>" + esc(E.info) + "</span></p>";
+      '<dl class="sh-definition sh-definition--inline"><div class="sh-definition__item"><dt>Total</dt><dd>' + esc(BRL(tot)) + "</dd></div></dl>";
+    if (!podePedir()) corpo += alerta("info", "relogio", textoAlerta(esc(sit().aberto ? "Os pedidos pelo celular estão pausados agora. Faça seu pedido no balcão." : "A lanchonete está fechada agora. Os pedidos pelo celular abrem no horário.")));
+    if (E.info) corpo += alerta("info", "informacao", textoAlerta(esc(E.info)), "status");
     if (alvo) {
-      corpo += '<div class="juntar"><p class="juntar__t" id="jT">Você já tem o pedido <b>' + esc(alvo.numero) + '</b> esperando confirmação no balcão.</p><div class="opcoes" role="radiogroup" aria-labelledby="jT">' +
-        '<button class="opcao" type="button" role="radio" aria-checked="' + S.juntar + '" tabindex="' + (S.juntar ? 0 : -1) + '" data-act="juntar" data-v="1" data-k="pj1"><span class="opcao__bola" aria-hidden="true"></span><span class="opcao__nm">Juntar ao pedido ' + esc(alvo.numero) +
-        "<small>Um número só no balcão. Total vai a " + esc(BRL((alvo.total_centavos || 0) + tot)) + ".</small></span></button>" +
-        '<button class="opcao" type="button" role="radio" aria-checked="' + !S.juntar + '" tabindex="' + (S.juntar ? -1 : 0) + '" data-act="juntar" data-v="0" data-k="pj0"><span class="opcao__bola" aria-hidden="true"></span><span class="opcao__nm">Fazer um pedido separado<small>Com outro número, acompanhado à parte.</small></span></button></div></div>';
+      corpo += '<fieldset class="sh-fieldset"><legend class="sh-fieldset__legend">Você já tem o pedido ' + esc(alvo.numero) + ' esperando confirmação no balcão.</legend><div class="sh-fieldset__body"><div class="sh-option-list">' +
+        opcao("1", S.juntar, "Juntar ao pedido " + esc(alvo.numero), "Um número só no balcão. Total vai a " + esc(BRL((alvo.total_centavos || 0) + tot)) + ".") +
+        opcao("0", !S.juntar, "Fazer um pedido separado", "Com outro número, acompanhado à parte.") + "</div></div></fieldset>";
     }
     if (!junta) {
-      var en = E.campos.nome, et = E.campos.tel;
-      corpo += '<div class="campo"><label for="fNome">Seu nome</label><input id="fNome" data-campo="nome" data-k="fNome" autocomplete="given-name" maxlength="60" value="' + esc(S.form.nome) + '"' +
-        (en ? ' aria-invalid="true" aria-describedby="eNome"' : "") + ">" + (en ? '<p class="campo__erro" id="eNome">' + ic("i-alert", "ic ic--sm") + esc(en) + "</p>" : "") + "</div>" +
-        '<div class="campo"><label for="fTel">Telefone com DDD</label><input id="fTel" data-campo="tel" data-k="fTel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(61) 99999-9999" value="' + esc(S.form.tel) + '"' +
-        (et ? ' aria-invalid="true" aria-describedby="eTel"' : "") + ">" + (et ? '<p class="campo__erro" id="eTel">' + ic("i-alert", "ic ic--sm") + esc(et) + "</p>" : "") + "</div>" +
-        '<p class="privacidade">Usamos seu nome e telefone só para este pedido. Os dois são apagados em 30 dias.' +
-        (S.lembrado ? ' Este aparelho lembra os dois para o próximo pedido. <button type="button" data-act="esquecer" data-k="esquecer">Esquecer neste aparelho</button>' : " Este aparelho guarda os dois para o próximo pedido.") + "</p>";
+      corpo += campo({ id: "fNome", campo: "nome", rotulo: "Seu nome", attrs: 'type="text" autocomplete="given-name" maxlength="60"', valor: S.form.nome, erro: E.campos.nome }) +
+        campo({ id: "fTel", campo: "tel", rotulo: "Telefone com DDD", attrs: 'type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(61) 99999-9999"', valor: S.form.tel, erro: E.campos.tel }) +
+        '<p class="sh-caption">Usamos seu nome e telefone só para este pedido. Os dois são apagados em 30 dias.' +
+        (S.lembrado ? " Este aparelho lembra os dois para o próximo pedido." : " Este aparelho guarda os dois para o próximo pedido.") + "</p>" +
+        (S.lembrado ? '<div class="sh-cluster">' + botao("Esquecer neste aparelho", 'data-act="esquecer" data-k="esquecer"', "sh-btn--ghost sh-btn--sm") + "</div>" : "");
     }
-    corpo += '<div class="isca" aria-hidden="true"><label for="fSite">Site</label><input id="fSite" name="site" type="text" tabindex="-1" autocomplete="off" value=""></div>';
-    if (E.erro) corpo += '<p class="falha" role="alert">' + ic("i-alert") + "<span>" + esc(E.erro) + "</span></p>";
+    corpo += '<div class="sh-visually-hidden" aria-hidden="true"><label for="fSite">Site</label><input id="fSite" name="site" type="text" tabindex="-1" autocomplete="off" value=""></div>';
+    if (E.erro) corpo += alerta("danger", "alerta", textoAlerta(esc(E.erro)), "alert");
     var rot = E.enviando ? "Enviando…" : E.erro && E.idem ? "Tentar de novo" : junta ? "Juntar ao " + alvo.numero + " · + " + BRL(tot) : "Enviar pedido · " + BRL(tot);
-    var pe = '<button class="btn-y btn-y--bloco" type="button" data-act="enviar" data-k="enviar"' + (podePedir() ? "" : " disabled") + (E.enviando ? ' aria-disabled="true" aria-busy="true"' : "") + ">" + esc(rot) + "</button>";
+    var pe = botao(esc(rot), 'data-act="enviar" data-k="enviar"' + (podePedir() ? "" : " disabled") + (E.enviando ? ' aria-disabled="true" aria-busy="true"' : ""), "sh-btn--primary sh-btn--block");
     return folha("Seu pedido", "Confira e envie. O pagamento é no balcão.", corpo, pe);
   }
 
   function folhaStatus(f) {
     var p = S.pedidos[f.token];
-    if (!p) return folha("Pedido", "", '<p class="vazio">Buscando seu pedido…</p>', "");
+    if (!p) return folha("Pedido", "", vazio("Buscando seu pedido…"), "");
     var outros = pedidosVisiveis().filter(function (o) { return o.token !== p.token; });
     var ordem = ["recebido", "confirmado", "entregue"], at = ordem.indexOf(p.status);
     var ET = [["Recebido", "O balcão já está vendo seu pedido.", p.criado_em], ["Confirmado no balcão", "Pagamento feito. Já vai sair.", p.confirmado_em], ["Entregue", "Bom apetite!", p.entregue_em]];
-    var corpo = (f.aviso ? '<p class="falha falha--info" role="status">' + ic("i-info") + "<span>" + esc(f.aviso) + "</span></p>" : "") +
-      '<p class="codigo"><b>' + esc(p.numero) + "</b><span>número do pedido</span></p>";
-    if (p.status === "recebido") corpo += '<div class="instrucao"><strong>Agora vá ao balcão.</strong>Diga seu nome ou o número ' + esc(p.numero) + " e confirme o pagamento. O pedido só é preparado depois disso.</div>";
+    var corpo = (f.aviso ? alerta("info", "informacao", textoAlerta(esc(f.aviso)), "status") : "") +
+      '<p class="codigo"><span class="sh-display-sm">' + esc(p.numero) + '</span><span class="sh-caption">número do pedido</span></p>';
+    if (p.status === "recebido") corpo += alerta("warning", "informacao", '<p class="sh-alert__title">Agora vá ao balcão.</p>' + textoAlerta("Diga seu nome ou o número " + esc(p.numero) + " e confirme o pagamento. O pedido só é preparado depois disso."), "note");
     if (p.status === "cancelado") {
-      corpo += '<div class="alerta alerta--folha" role="note">' + ic("i-info") + '<div class="alerta__txt"><strong>' + esc(p.motivo || "Cancelado pelo balcão.") + "</strong>Se tiver dúvida, fale com quem está no balcão.</div></div>";
+      corpo += alerta("danger", "alerta", '<p class="sh-alert__title">' + esc(p.motivo || "Cancelado pelo balcão.") + "</p>" + textoAlerta("Se tiver dúvida, fale com quem está no balcão."), "note");
     } else {
-      corpo += '<ol class="etapas" aria-label="Situação do pedido">' + ET.map(function (e, i) {
+      corpo += '<ol class="sh-timeline" aria-label="Situação do pedido">' + ET.map(function (e, i) {
         var feita = i < at || p.status === "entregue", atual = i === at && p.status !== "entregue";
-        var quando = i <= at && e[2] ? horaSP(e[2]) + " · " : "";
-        return '<li class="etapa" ' + (feita ? "data-feita" : atual ? "data-atual" : "data-pendente") + '><span class="etapa__marca" aria-hidden="true">' + (i <= at ? ic("i-check", "ic ic--sm") : i + 1) + "</span><div>" +
-          '<p class="etapa__t">' + e[0] + (atual ? " · agora" : "") + '<span class="sr">' + (feita ? " (feito)" : atual ? " (etapa atual)" : " (ainda não)") + "</span></p>" +
-          (i <= at ? '<p class="etapa__d">' + esc(quando) + e[1] + "</p>" : "") + "</div></li>";
+        var quando = i <= at && e[2] ? horaSP(e[2]) : "";
+        return '<li class="sh-timeline__item"' + (feita ? ' data-state="done"' : atual ? ' aria-current="step"' : "") + '><span class="sh-timeline__marker" aria-hidden="true"></span>' +
+          (quando ? '<time class="sh-timeline__date" datetime="' + esc(e[2]) + '">' + esc(quando) + "</time>" : "") +
+          '<h3 class="sh-timeline__title">' + e[0] + '<span class="sh-visually-hidden">' + (feita ? " (feito)" : atual ? " (etapa atual)" : " (ainda não)") + "</span></h3>" +
+          (i <= at ? '<p class="sh-timeline__text">' + e[1] + "</p>" : "") + "</li>";
       }).join("") + "</ol>";
     }
-    if (p.itens_novos && p.status === "recebido") corpo += '<p class="nota" style="padding:0">' + ic("i-check") + "Os itens novos já entraram neste pedido.</p>";
-    corpo += "<ul>" + (p.itens || []).map(function (i) { return '<li class="linha"><span class="linha__nm">' + esc(i.quantidade) + "× " + esc(i.nome) + '</span><span class="linha__sub">' + esc(i.sabor || "") + "</span></li>"; }).join("") + "</ul>";
-    if (outros.length) corpo += '<div class="outros"><p class="outros__t">Seus outros pedidos</p>' + outros.map(function (o) { return faixaPedido(o, true, "ou-"); }).join("") + "</div>";
+    if (p.itens_novos && p.status === "recebido") corpo += nota("Os itens novos já entraram neste pedido.");
+    corpo += '<ul class="sh-list" aria-label="Itens">' + (p.itens || []).map(function (i) { return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(i.quantidade) + "× " + esc(i.nome) + "</p>" + (i.sabor ? '<p class="sh-list__sub">' + esc(i.sabor) + "</p>" : "") + "</div></li>"; }).join("") + "</ul>";
+    if (outros.length) corpo += '<h3 class="sh-title">Seus outros pedidos</h3><ul class="sh-list">' + outros.map(function (o) { return faixaPedido(o, true, "ou-"); }).join("") + "</ul>";
     var pe = p.status === "entregue" || p.status === "cancelado"
-      ? '<button class="btn-y btn-y--bloco" type="button" data-act="novo" data-k="novo">Fazer outro pedido</button>'
-      : '<button class="btn-o btn-o--bloco" type="button" data-act="fechar" data-k="voltar">Voltar ao cardápio</button>';
+      ? botao("Fazer outro pedido", 'data-act="novo" data-k="novo"', "sh-btn--primary sh-btn--block")
+      : '<button type="button" class="sh-btn sh-btn--ghost sh-btn--block" data-sh-close data-k="voltar"><span class="sh-btn__label">Voltar ao cardápio</span></button>';
     var titulo = p.status === "cancelado" ? "Pedido cancelado" : p.status === "entregue" ? "Pedido entregue" : "Pedido enviado";
     return folha(titulo, esc((p.nome ? p.nome + " · " : "") + BRL(p.total_centavos)), corpo, pe);
   }
 
   function abrirFolha(f, opener) {
     S.folha = f; S.abriu = opener || null;
-    document.body.classList.add("travado");
-    $("#app").inert = true; $("#barra").inert = true;
-    $("#app").setAttribute("aria-hidden", "true"); $("#barra").setAttribute("aria-hidden", "true");
     renderCamada();
   }
-  function fecharFolha() {
+  // Depois de fechar (por nós ou pelo DS: Esc, fundo, X), o foco volta para quem abriu, mesmo redesenhado.
+  function devolverFoco() {
     var k = S.abriu;
-    S.folha = null;
-    document.body.classList.remove("travado");
-    $("#app").inert = false; $("#barra").inert = false;
-    $("#app").removeAttribute("aria-hidden"); $("#barra").removeAttribute("aria-hidden");
-    renderCamada(); renderPub(); renderBarra();
-    var el = k ? document.querySelector('[data-k="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]') : null;
-    (el || $("#conteudo")).focus({ preventScroll: true });
+    setTimeout(function () { if (S.folha) return; var el = porChave(k) || $("#conteudo"); el.focus({ preventScroll: true }); }, 80);
   }
+  function fecharFolha() {
+    var D = $("#camada");
+    S.folha = null;
+    if (D.open && window.ShalomSurface) window.ShalomSurface.close(D);
+    renderPub(); renderBarra();
+  }
+  $("#camada").addEventListener("close", function () {
+    if (S.folha) { S.folha = null; renderPub(); renderBarra(); }
+    devolverFoco();
+  });
 
   /* ---------------- carrinho ---------------- */
   function anunciar(t) { var a = $("#anuncio"); a.textContent = ""; setTimeout(function () { a.textContent = t; }, 60); }
@@ -644,7 +683,7 @@
       S.folha = { tipo: "status", token: p.token, aviso: p.repetido ? "Este pedido já tinha chegado ao balcão. Nada foi enviado em dobro." : "" };
       S.abriu = "meu-" + p.numero;
       renderTudo();
-      var f = $(".folha"); if (f) f.focus();
+      var f = $("#camada [data-sh-close]"); if (f) f.focus();
       anunciar((p.juntado ? "Itens juntados ao pedido " : "Pedido enviado. Número ") + p.numero + ". Agora vá ao balcão para confirmar.");
     });
   }
@@ -675,16 +714,15 @@
     }
     pintar(renderCamada); focarErro();
   }
-  function focarErro() { var e = $("#camada .falha[role=alert]"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "nearest" }); var b = $('[data-act="enviar"]'); if (b && !b.disabled && !$("#camada").contains(document.activeElement)) b.focus(); }
+  function focarErro() { var e = $("#camada [role=alert]"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "nearest" }); var b = $('[data-act="enviar"]'); if (b && !b.disabled && !$("#camada").contains(document.activeElement)) b.focus(); }
 
   /* ---------------- eventos ---------------- */
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-act]");
     if (!b || b.disabled) return;
     var a = b.getAttribute("data-act"), id = b.getAttribute("data-id");
-    if (a === "fora") { if (ev.target === b) fecharFolha(); return; }
     switch (a) {
-      case "recarregar": if (!cliente()) { location.reload(); break; } S.carga = "carregando"; $("#pub").innerHTML = '<p class="vazio" role="status" style="padding:1rem 1.25rem">Carregando…</p>'; carregarCardapio(); break;
+      case "recarregar": if (!cliente()) { location.reload(); break; } S.carga = "carregando"; $("#pub").innerHTML = '<p class="sh-body" role="status">Carregando…</p>'; carregarCardapio(); break;
       case "ok-avisos": S.avisos = []; pintar(renderPub); $("#conteudo").focus({ preventScroll: true }); break;
       case "mais": addItem(id); break;
       case "menos": tirarItem(id); break;
@@ -692,16 +730,7 @@
         var q = {}; S.carrinho.forEach(function (l) { if (l.id === id && l.sabor) q[l.sabor] = l.qtd; });
         abrirFolha({ tipo: "sabor", id: id, qtds: q }, b.getAttribute("data-k")); break;
       }
-      case "sab-mais": case "sab-menos": {
-        var f = S.folha, it = porId(f.id), s = it && it.sabores[+b.getAttribute("data-i")];
-        if (!s) break;
-        var atual = f.qtds[s.nome] || 0;
-        f.qtds[s.nome] = a === "sab-mais" ? atual + 1 : Math.max(0, atual - 1);
-        pintar(renderCamada);
-        if (a === "sab-menos" && !f.qtds[s.nome]) { var mb = $('[data-k="sa-' + b.getAttribute("data-i") + '"]'); if (mb) mb.focus(); }
-        anunciar(s.nome + ": " + (f.qtds[s.nome] || 0));
-        break;
-      }
+      case "sab-mais": mexerSabor(+b.getAttribute("data-i"), 1); break;
       case "sab-ok": {
         var f2 = S.folha, it2 = porId(f2.id); if (!it2) break;
         var resto = S.carrinho.filter(function (l) { return l.id !== f2.id; });
@@ -714,23 +743,40 @@
       }
       case "ver": S.juntar = true; abrirFolha({ tipo: "pedido" }, "carrinho"); break;
       case "fechar": fecharFolha(); break;
-      case "l-mais": case "l-menos": {
-        var i = +b.getAttribute("data-i"), l = S.carrinho[i]; if (!l) break;
-        var it3 = porId(l.id), nm = it3 ? it3.nome : l.nomeVisto || "Item";
-        if (a === "l-mais") { if (l.qtd < MAX_LINHA && qtdCarrinho() < MAX_TOTAL) l.qtd++; }
-        else if (--l.qtd <= 0) S.carrinho.splice(i, 1);
-        if (!S.carrinho.length) { salvarCarrinho(); S.envio = { idem: null, enviando: false, erro: "", info: "", campos: {} }; fecharFolha(); anunciar("Pedido vazio."); break; }
-        mudouCarrinho(nm + (l.sabor ? " " + l.sabor : "") + ": " + (l.qtd > 0 ? l.qtd : 0) + ". " + resumoCarrinho());
-        if (l.qtd <= 0) { var pri = $('#camada [data-act="l-menos"]'); if (pri) pri.focus(); }
-        break;
-      }
-      case "juntar": S.juntar = b.getAttribute("data-v") === "1"; S.envio.campos = {}; pintar(renderCamada); break;
       case "enviar": enviar(); break;
       case "esquecer": gravar(CHAVE.cliente, null); S.lembrado = false; S.form = { nome: "", tel: "" }; renderCamada(); anunciar("Nome e telefone apagados deste aparelho."); var fn = $("#fNome"); if (fn) fn.focus(); break;
       case "status": abrirFolha({ tipo: "status", token: b.getAttribute("data-token") }, b.getAttribute("data-k")); break;
       case "novo": { var t = S.folha && S.folha.token; S.abriu = null; if (t) tirarToken(t); fecharFolha(); break; }
       case "dia": S.diaSel = b.getAttribute("data-s"); pintar(renderPub); break;
     }
+  });
+
+  function mexerSabor(i, delta) {
+    var f = S.folha, it = f && porId(f.id), s = it && it.sabores[i];
+    if (!s) return;
+    f.qtds[s.nome] = Math.max(0, (f.qtds[s.nome] || 0) + delta);
+    pintar(renderCamada);
+    if (delta < 0 && !f.qtds[s.nome]) { var mb = $('[data-k="sa-' + i + '"]'); if (mb) mb.focus(); }
+    anunciar(s.nome + ": " + (f.qtds[s.nome] || 0));
+  }
+  function mexerLinha(i, delta) {
+    var l = S.carrinho[i]; if (!l) return;
+    var it = porId(l.id), nm = it ? it.nome : l.nomeVisto || "Item";
+    if (delta > 0) { if (l.qtd < MAX_LINHA && qtdCarrinho() < MAX_TOTAL) l.qtd++; }
+    else if (--l.qtd <= 0) S.carrinho.splice(i, 1);
+    if (!S.carrinho.length) { salvarCarrinho(); S.envio = { idem: null, enviando: false, erro: "", info: "", campos: {} }; fecharFolha(); anunciar("Pedido vazio."); return; }
+    mudouCarrinho(nm + (l.sabor ? " " + l.sabor : "") + ": " + (l.qtd > 0 ? l.qtd : 0) + ". " + resumoCarrinho());
+    if (l.qtd <= 0) { var pri = $("#camada .sh-quantity__minus"); if (pri) pri.focus(); }
+  }
+  // O DS avisa o toque em menos/mais; quem guarda a quantidade é esta página.
+  document.addEventListener("sh:quantity:change", function (ev) {
+    var host = ev.target, tipo = host.getAttribute("data-qtd");
+    if (!tipo) return;
+    ev.preventDefault();
+    var delta = ev.detail.value > ev.detail.previous ? 1 : -1;
+    if (tipo === "item") { var id = host.getAttribute("data-id"); if (delta > 0) addItem(id); else tirarItem(id); }
+    else if (tipo === "sabor") mexerSabor(+host.getAttribute("data-i"), delta);
+    else mexerLinha(+host.getAttribute("data-i"), delta);
   });
 
   document.addEventListener("input", function (ev) {
@@ -741,28 +787,18 @@
       if (v !== ev.target.value) ev.target.value = v;
     }
     S.form[c] = ev.target.value;
-    if (S.envio.campos[c]) { delete S.envio.campos[c]; ev.target.removeAttribute("aria-invalid"); var e = ev.target.parentNode.querySelector(".campo__erro"); if (e) e.remove(); }
+    if (S.envio.campos[c]) {
+      delete S.envio.campos[c]; ev.target.removeAttribute("aria-invalid");
+      var caixa = ev.target.parentNode, e = caixa.querySelector(".sh-field__error");
+      caixa.removeAttribute("data-state"); if (e) e.remove();
+    }
   });
-
+  document.addEventListener("change", function (ev) {
+    if (!ev.target.matches || !ev.target.matches('#camada input[name="juntar"]')) return;
+    S.juntar = ev.target.value === "1"; S.envio.campos = {}; pintar(renderCamada);
+  });
   document.addEventListener("keydown", function (ev) {
-    if (!S.folha) return;
-    if (ev.key === "Escape") { ev.preventDefault(); fecharFolha(); return; }
-    if (ev.key === "Enter" && ev.target.matches && ev.target.matches(".campo input")) { ev.preventDefault(); enviar(); return; }
-    // Setas trocam a opção do grupo "Juntar / separado" (padrão de radiogroup).
-    if ((ev.key === "ArrowDown" || ev.key === "ArrowUp" || ev.key === "ArrowLeft" || ev.key === "ArrowRight") && ev.target.matches && ev.target.matches(".opcao")) {
-      ev.preventDefault();
-      S.juntar = !S.juntar; S.envio.campos = {};
-      renderCamada(); var o = $('[data-k="' + (S.juntar ? "pj1" : "pj0") + '"]'); if (o) o.focus();
-      return;
-    }
-    if (ev.key === "Tab") {
-      var focaveis = Array.prototype.filter.call(document.querySelectorAll("#camada button:not([disabled]), #camada input:not([tabindex='-1']), #camada a[href], #camada [tabindex='0']"), function (el) { return el.offsetParent !== null || el === document.activeElement; });
-      if (!focaveis.length) { ev.preventDefault(); return; }
-      var pri = focaveis[0], ult = focaveis[focaveis.length - 1];
-      if (!$("#camada").contains(document.activeElement)) { ev.preventDefault(); pri.focus(); return; }
-      if (ev.shiftKey && (document.activeElement === pri || document.activeElement === $(".folha"))) { ev.preventDefault(); ult.focus(); }
-      else if (!ev.shiftKey && document.activeElement === ult) { ev.preventDefault(); pri.focus(); }
-    }
+    if (S.folha && ev.key === "Enter" && ev.target.matches && ev.target.matches("#camada input.sh-input")) { ev.preventDefault(); enviar(); }
   });
 
   /* ---------------- ciclo de vida ---------------- */

@@ -10,10 +10,6 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ddmm(s) { s = String(s); return s.slice(8, 10) + "/" + s.slice(5, 7); }
   function hora(h) { var p = String(h).split(":"); return Number(p[0]) + "h" + (p[1] && p[1] !== "00" ? p[1] : ""); }
-  function luminancia(hex) {
-    var c = [1, 3, 5].map(function (i) { var v = parseInt(String(hex).slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  }
   function situacao(s) {
     if (!s) return "";
     if (s.aberto) return "Aberta agora" + (s.fecha_as ? " · até " + hora(s.fecha_as) : "");
@@ -29,29 +25,33 @@
     }
     return cfg;
   }
+  // Lanchonete de centro é um cartão; a de evento é um bloco na cor do evento.
   function cartao(u) {
-    var href = String(u.id) + "/";
-    var sit = '<span class="hub__sit" data-aberto="' + (u.situacao && u.situacao.aberto ? "sim" : "nao") + '">' + esc(situacao(u.situacao)) + "</span>";
-    var seta = '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-right"/></svg>';
+    var aberto = !!(u.situacao && u.situacao.aberto), texto = situacao(u.situacao);
+    var sit = aberto ? '<p><span class="sh-badge sh-badge--success sh-badge--sm"><span class="sh-badge__dot" aria-hidden="true"></span>' + esc(texto) + "</span></p>"
+      : '<p class="sh-caption">' + esc(texto) + "</p>";
+    var href = esc(String(u.id) + "/");
     if (u.tipo !== "evento")
-      return '<a class="hub__card" href="' + esc(href) + '"><span class="hub__txt"><span class="hub__nome">' + esc(u.marca) + " · " + esc(u.local) + "</span>" + sit + "</span>" + seta + "</a>";
-    var claro = luminancia(u.cor_fundo) > 0.18;
-    var estilo = "--ev-cor:" + u.cor + ";--ev-fundo:" + u.cor_fundo + ";--ev-texto:" + (claro ? "color-mix(in srgb," + u.cor + ",#000 55%)" : "#F4F1EA");
-    return '<a class="hub__card hub__card--evento" style="' + esc(estilo) + '" href="' + esc(href) + '"><span class="hub__txt"><span class="hub__nome">' + esc(u.marca) +
-      "</span><span class=\"hub__sit\">" + esc(ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? " · " + u.local : "")) + "</span>" + sit + "</span>" + seta + "</a>";
+      return '<li><article class="sh-card sh-card--interactive"><div class="sh-card__body"><h3 class="sh-card__title"><a class="sh-card__link" href="' + href + '">' + esc(u.marca) + " · " + esc(u.local) + "</a></h3>" + sit + "</div></article></li>";
+    var tema = (window.sh82Tema && window.sh82Tema(u.id, u.cor, u.cor_fundo)) || "sh82";
+    return '<li data-sh-theme="' + esc(tema) + '"><article class="sh-tile sh-tile--deep"><h3 class="sh-tile__title"><a class="sh-tile__link" href="' + href + '">' + esc(u.marca) + "</a></h3>" +
+      '<p class="sh-tile__meta">' + esc(ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? " · " + u.local : "")) + "</p>" + sit + "</article></li>";
+  }
+  function secao(id, titulo, lista) {
+    return '<section class="sh-page__section" aria-labelledby="' + id + '"><h2 class="sh-heading-3" id="' + id + '">' + titulo + '</h2><ul class="sh-stack cartoes" role="list">' + lista.map(cartao).join("") + "</ul></section>";
   }
   function pintar(lista) {
     var host = document.getElementById("hub");
     host.removeAttribute("aria-busy");
     var cevs = lista.filter(function (u) { return u.tipo !== "evento"; }), eventos = lista.filter(function (u) { return u.tipo === "evento"; });
-    var h = '<section class="sec" aria-labelledby="hCevs"><h2 class="h" id="hCevs">Nos centros de evangelização</h2><div class="hub">' + cevs.map(cartao).join("") + "</div></section>";
-    if (eventos.length) h += '<section class="sec" aria-labelledby="hEv"><h2 class="h" id="hEv">Em eventos</h2><div class="hub">' + eventos.map(cartao).join("") + "</div></section>";
+    var h = secao("hCevs", "Nos centros de evangelização", cevs);
+    if (eventos.length) h += secao("hEv", "Em eventos", eventos);
     host.innerHTML = h;
   }
   function falhar() {
     var host = document.getElementById("hub");
     host.removeAttribute("aria-busy");
-    host.innerHTML = '<section class="sec"><p class="falha-carga" role="alert">Não conseguimos carregar as lanchonetes agora. Confira sua internet e recarregue a página.</p></section>';
+    host.innerHTML = '<div class="sh-alert sh-alert--danger" role="alert"><i data-sh-icon="alerta" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">Não conseguimos carregar as lanchonetes agora. Confira sua internet e recarregue a página.</p></div></div>';
   }
   var cfg = configuracao();
   if (!cfg.url || !cfg.anonKey || !window.supabase) return falhar();
