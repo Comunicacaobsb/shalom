@@ -1,5 +1,4 @@
 @font-face{font-family:"Capela Kyrios";src:url(fontes/CapelaKyrios-Regular.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Capela Kyrios Original";src:url(fontes/CapelaKyriosOriginal-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Montserrat;font-weight:100 900;src:url(fontes/montserrat-normal-latin.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:light;
@@ -16,9 +15,7 @@ h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);line-height:1.15;font-weight:6
 h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 p{max-width:62ch;text-wrap:pretty}
 a{color:var(--vinho);text-underline-offset:.2em;text-decoration-thickness:1px}
-.k,.o{font-weight:400;letter-spacing:0;line-height:1.25}
-.k{font-family:"Capela Kyrios",cursive}
-.o{font-family:"Capela Kyrios Original",cursive}
+.k{font-family:"Capela Kyrios",cursive;font-weight:400;letter-spacing:0;line-height:1.25}
 .suave{color:var(--tinta-suave)}
 section{padding:clamp(3.5rem,8vw,6.5rem) var(--borda)}
 .abre{display:grid;gap:.875rem;margin-block-end:clamp(1.75rem,4vw,3rem)}
@@ -47,8 +44,12 @@ section{padding:clamp(3.5rem,8vw,6.5rem) var(--borda)}
 .escrita:has([value=cal]:checked){--fundo:var(--areia);--letra:var(--vinho);--texto:var(--tinta);--apoio:#574039;--trilho:#2b1a1714;--foco:var(--vinho)}
 .escrita .suave{color:var(--apoio)}
 .escrita :focus-visible{outline-color:var(--foco)}
-.escrita textarea{display:block;width:100%;min-height:1.7em;padding:.18em .36em .3em .5em;border:0;border-radius:var(--raio);corner-shape:squircle;background:var(--trilho);color:var(--letra);caret-color:var(--letra);font-size:calc(var(--tam,96)*1px);line-height:1.22;resize:none;overflow:hidden;field-sizing:content;transition:color .36s var(--saida)}
-.escrita textarea::placeholder{color:var(--letra);opacity:.78}
+.campo{position:relative;font-size:calc(var(--tam,96)*1px)}
+.escrita textarea{display:block;width:100%;min-height:1.7em;padding:.18em .5em .3em .5em;border:2px solid var(--letra);border-radius:var(--raio);corner-shape:squircle;background:var(--trilho);color:var(--letra);caret-color:var(--letra);font-size:1em;line-height:1.22;cursor:text;scroll-margin-block-start:13rem;resize:none;overflow:hidden;field-sizing:content;transition:color .36s var(--saida)}
+.escrita textarea::placeholder{color:var(--letra);opacity:1}
+/* cursor piscando no campo vazio, antes do toque */
+.campo:has(textarea:placeholder-shown:not(:focus))::before{content:"";position:absolute;inset:.42em auto auto .24em;width:max(2px,.035em);height:.95em;background:var(--letra);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.campo::before{animation:pisca 1.1s steps(1) infinite}@keyframes pisca{50%{opacity:0}}}
 .escrita textarea::selection{background:var(--letra);color:var(--fundo)}
 .ajustes{display:flex;flex-wrap:wrap;align-items:end;gap:1.25rem 2rem;margin-block-start:1.5rem}
 .ajustes legend,.ajustes .rot,.sugere p{display:block;margin-block-end:.5rem;padding:0;font-weight:600;font-size:1rem}
@@ -65,20 +66,22 @@ fieldset{min-width:0;margin:0;padding:0;border:0}
 .regua input::-webkit-slider-thumb{-webkit-appearance:none;width:1.75rem;height:1.75rem;margin-block-start:-.625rem;border:0;border-radius:.75rem;corner-shape:squircle;background:var(--letra)}
 .regua input::-moz-range-thumb{width:1.75rem;height:1.75rem;border:0;border-radius:.75rem;background:var(--letra)}
 .regua output{font-weight:500;color:var(--apoio);font-variant-numeric:tabular-nums}
+.limpar{min-height:3.25rem;padding:.5rem 1.125rem;border:0;border-radius:1.125rem;corner-shape:squircle;background:var(--trilho);color:inherit;font:600 1rem/1.2 Montserrat,sans-serif;cursor:pointer}
+.escrita:has(textarea:placeholder-shown) .limpar{visibility:hidden}
 .sugere{margin-block-start:1.75rem}
 .sugere div{display:flex;flex-wrap:wrap;gap:.5rem}
 .sugere button{min-height:2.75rem;padding:.5rem 1rem;border:0;border-radius:1rem;corner-shape:squircle;background:var(--trilho);color:inherit;font:500 .9375rem/1.2 Montserrat,sans-serif;cursor:pointer}
-@media (hover:hover){.sugere button:hover{background:color-mix(in srgb,var(--texto) 22%,transparent)}}
+@media (hover:hover){.sugere button:hover,.limpar:hover{background:color-mix(in srgb,var(--texto) 22%,transparent)}}
 
-/* fotos e versões */
-.colunas,.fotos li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,2.5vw,2rem)}
+/* fotos */
+.colunas,.fotos li{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3.5rem)}
 .colunas{margin-block-end:1rem}
 .colunas,.fotos small{font:500 .9375rem/1.4 Montserrat,sans-serif;color:var(--tinta-suave)}
-.colunas span+span{padding-inline-start:1rem}
 .fotos{display:grid;gap:clamp(1.5rem,3vw,2.25rem)}
 .fotos li{align-items:center}
 .fotos img{display:block;width:100%;height:auto;border-radius:var(--raio);corner-shape:squircle}
-.fotos p{padding-inline:.25em 0;color:var(--vinho);font-size:clamp(2.25rem,4.9vw,4.375rem);line-height:1.15}
+.fotos p{padding-inline:.25em 0;color:var(--vinho);font-size:clamp(2.75rem,6.4vw,6rem);line-height:1.15}
+.fotos li+li p{font-size:clamp(4rem,9.5vw,8.5rem)}
 .fotos small{display:none}
 
 /* frase */
@@ -103,10 +106,10 @@ fieldset{min-width:0;margin:0;padding:0;border:0}
 .letras.outras li{color:var(--tinta)}
 
 .baixar{background:var(--areia)}
-.arquivos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block-end:clamp(2.5rem,5vw,4rem)}
-.arquivos li{display:grid;gap:.75rem;align-content:start;justify-items:start;padding:clamp(1.5rem,3vw,2.25rem);border-radius:var(--raio);corner-shape:squircle;background:var(--cal)}
-.arquivos .nome{padding-inline-start:.1em;color:var(--vinho);font-size:clamp(2.5rem,4.6vw,3.75rem);line-height:1.2}
-.arquivos .botao{margin-block-start:.5rem}
+.arquivo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,4vw,3.5rem);margin-block-end:clamp(2.5rem,5vw,4rem);padding:clamp(1.5rem,4vw,3rem);border-radius:var(--raio);corner-shape:squircle;background:var(--cal)}
+.arquivo>div{display:grid;gap:.75rem;justify-items:start}
+.arquivo .nome{padding-inline-start:.1em;color:var(--vinho);font-size:clamp(3rem,7vw,6rem);line-height:1.25}
+.arquivo .botao{margin-block-start:.5rem}
 
 footer{padding:2.5rem var(--borda) 3rem;background:var(--vinho-fundo);color:#e6cfc4;font-size:.9375rem}
 footer a{display:inline-block;padding-block:.8rem;color:var(--cal)}
@@ -118,11 +121,15 @@ footer :focus-visible{outline-color:var(--ouro)}
   .teto{max-width:32rem}
 }
 @media (max-width:44rem){
-  .arquivos{grid-template-columns:minmax(0,1fr)}
+  .arquivo{grid-template-columns:minmax(0,1fr)}
   .colunas{display:none}
   .fotos{gap:3rem}
   .fotos li{grid-template-columns:minmax(0,1fr);gap:.5rem}
   .fotos small{display:block;margin-block-start:.75rem}
-  .fotos p{font-size:clamp(2.75rem,13vw,4rem)}
+  .fotos p{font-size:clamp(2.75rem,15vw,5rem)}
+  .fotos li+li p{font-size:clamp(4rem,21vw,7rem)}
+  .ajustes{column-gap:.5rem}
+  .limpar{padding-inline:1rem}
+  .regua{order:1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

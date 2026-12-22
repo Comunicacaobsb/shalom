@@ -33,13 +33,13 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YXNT4YQP1H');</script>
 </head>
 <body>
-<a class="pular" href="#escreva">Ir para o teste de escrita</a>
+<a class="pular" href="#texto">Ir para o teste de escrita</a>
 <main>
   <section class="topo">
     <div>
       <h1 class="k" aria-label="Capela Kyrios"><span aria-hidden="true">Capela</span><span aria-hidden="true">Kyrios</span></h1>
       <p>As letras escritas à mão nas paredes e no teto da Capela Kyrios, da Comunidade Católica Shalom em Brasília, agora são uma fonte. Com ela, qualquer palavra pode ter o traço da capela.</p>
-      <div class="acoes"><a class="botao" href="#escreva">Escrever com ela</a><a class="botao claro" href="#baixar">Baixar a fonte</a></div>
+      <div class="acoes"><a class="botao" href="#texto">Escrever com ela</a><a class="botao claro" href="#baixar">Baixar a fonte</a></div>
     </div>
     <svg class="teto" viewBox="0 0 1000 1000" role="img" aria-label="O círculo do teto da capela, com a frase Ninguém pode dizer que Jesus é o Senhor senão pelo Espírito Santo escrita em volta com a fonte">
       <defs><path id="volta" d="M500 134a366 366 0 1 1 -.01 0"/></defs>
@@ -49,24 +49,24 @@
   </section>
 
   <section class="escrita" id="escreva" aria-labelledby="t-escreva">
-    <div class="abre"><h2 id="t-escreva">Escreva com ela</h2><p class="suave" id="dica">Toque na frase e digite o que quiser, com acentos e ç.</p></div>
-    <textarea class="k" id="texto" rows="1" maxlength="160" aria-label="Seu texto na fonte Capela Kyrios" aria-describedby="dica" placeholder="Escreva aqui" spellcheck="false" autocomplete="off">Meu Senhor e meu Deus!</textarea>
+    <div class="abre"><h2 id="t-escreva">Escreva com ela</h2><p class="suave" id="dica">Clique ou toque no campo e digite. O texto aparece com a letra da capela.</p></div>
+    <div class="campo"><textarea class="k" id="texto" rows="1" maxlength="160" aria-label="Escreva aqui para testar a fonte Capela Kyrios" aria-describedby="dica" placeholder="Escreva aqui" spellcheck="false" autocomplete="off"></textarea></div>
     <div class="ajustes">
-      <fieldset><legend>Versão</legend><div class="trilho"><label><input type="radio" name="versao" value="k" checked>Legível</label><label><input type="radio" name="versao" value="o">Original</label></div></fieldset>
       <fieldset><legend>Fundo</legend><div class="trilho"><label><input type="radio" name="fundo" value="vinho" checked>Vinho</label><label><input type="radio" name="fundo" value="cal">Claro</label></div></fieldset>
       <div class="regua"><label class="rot" for="tam">Tamanho <output id="tam-v" for="tam">96</output></label><input type="range" id="tam" min="32" max="180" step="2" value="96"></div>
+      <button class="limpar" type="button">Limpar</button>
     </div>
     <div class="sugere" role="group" aria-labelledby="t-sug"><p id="t-sug">Ou comece por uma destas</p><div><button type="button">Adoração ao Santíssimo</button><button type="button">Vem, Espírito Santo!</button><button type="button">Eu sou o Kyrios</button><button type="button">Retiro de Quaresma</button><button type="button">Coração em oração</button></div></div>
   </section>
 
   <section aria-labelledby="t-fotos">
-    <div class="abre"><h2 id="t-fotos">Da parede para a fonte</h2><p class="suave">As letras que existem na capela foram medidas nas fotos, seguindo o caminho e a espessura do traço. Há duas versões. A Original repete sempre as formas do teto, em que o “s” lembra um “r” e o “r” lembra um “v”. A Legível usa outras formas do “s” e do “o” que também estão na capela, e um “r” de perna mais curta, para se ler melhor em palavras novas.</p></div>
-    <div class="colunas" aria-hidden="true"><span>Na capela</span><span>Original</span><span>Legível</span></div>
+    <div class="abre"><h2 id="t-fotos">Da parede para a fonte</h2><p class="suave">As letras que existem na capela foram medidas nas fotos, seguindo o caminho e a espessura do traço. Na frase do teto, o “s” lembra um “r” e o “r” lembra um “v”. Por isso, a fonte usa outras formas do “s” e do “o” que também estão na capela, e um “r” de perna mais curta, para se ler bem em palavras novas.</p></div>
+    <div class="colunas" aria-hidden="true"><span>Na capela</span><span>Com a fonte</span></div>
     <ul class="fotos">
-      <li><img src="imagens/parede.webp" width="760" height="333" loading="lazy" alt="Na parede da capela: Meu Senhor e meu Deus!"><div><small>Original</small><p class="o">Meu Senhor e&nbsp;meu Deus!</p></div><div><small>Legível</small><p class="k">Meu Senhor e&nbsp;meu Deus!</p></div></li>
-      <li><img src="imagens/livro.webp" width="700" height="605" loading="lazy" alt="No livro da imagem do Kyrios: Eu sou o Kyrios"><div><small>Original</small><p class="o">Eu sou o<br>Kyrios</p></div><div><small>Legível</small><p class="k">Eu sou o<br>Kyrios</p></div></li>
-      <li><img src="imagens/teto-que-jesus.webp" width="760" height="392" loading="lazy" alt="No teto da capela: que Jesus"><div><small>Original</small><p class="o">que Jesus</p></div><div><small>Legível</small><p class="k">que Jesus</p></div></li>
-      <li><img src="imagens/teto-espirito.webp" width="760" height="423" loading="lazy" alt="No teto da capela: Espírito"><div><small>Original</small><p class="o">Espírito</p></div><div><small>Legível</small><p class="k">Espírito</p></div></li>
+      <li><img src="imagens/parede.webp" width="760" height="333" loading="lazy" alt="Na parede da capela: Meu Senhor e meu Deus!"><div><small>Com a fonte</small><p class="k">Meu Senhor e&nbsp;meu Deus!</p></div></li>
+      <li><img src="imagens/livro.webp" width="700" height="605" loading="lazy" alt="No livro da imagem do Kyrios: Eu sou o Kyrios"><div><small>Com a fonte</small><p class="k">Eu sou o<br>Kyrios</p></div></li>
+      <li><img src="imagens/teto-que-jesus.webp" width="760" height="392" loading="lazy" alt="No teto da capela: que Jesus"><div><small>Com a fonte</small><p class="k">que Jesus</p></div></li>
+      <li><img src="imagens/teto-espirito.webp" width="760" height="423" loading="lazy" alt="No teto da capela: Espírito"><div><small>Com a fonte</small><p class="k">Espírito</p></div></li>
     </ul>
   </section>
 
@@ -76,19 +76,16 @@
     <div class="abre"><h2 id="t-letras">Todas as letras</h2><p class="suave">A capela não tem o alfabeto inteiro. As letras que faltavam nasceram das que existem, com a mesma inclinação e a mesma espessura. Todos os acentos do português estão incluídos.</p></div>
     <div class="grupos">
       <div class="grupo"><header><h3>Medidas na capela</h3><p>O traço veio das fotos.</p></header><ul class="letras k"><li>a</li><li>d</li><li>e</li><li>g</li><li>h</li><li>i</li><li>l</li><li>m</li><li>n</li><li>o</li><li>p</li><li>q</li><li>s</li><li>t</li><li>u</li><li>y</li><li>z</li><li>ã</li><li>é</li><li>í</li><li>A</li><li>C</li><li>D</li><li>E</li><li>J</li><li>K</li><li>M</li><li>N</li><li>R</li><li>S</li><li>V</li><li>!</li></ul></div>
-      <div class="grupo"><header><h3>Criadas a partir delas</h3><p>Montadas com partes das letras da capela ou desenhadas no mesmo traço. O “r” foi adaptado do original.</p></header><ul class="letras outras k"><li>b</li><li>c</li><li>f</li><li>j</li><li>k</li><li>r</li><li>v</li><li>w</li><li>x</li><li>ç</li><li>B</li><li>F</li><li>G</li><li>H</li><li>I</li><li>L</li><li>O</li><li>P</li><li>Q</li><li>T</li><li>U</li><li>W</li><li>X</li><li>Y</li><li>Z</li><li>Ç</li><li>$</li><li>%</li><li>&amp;</li><li>(</li><li>)</li><li>*</li><li>+</li><li>,</li><li>-</li><li>.</li><li>/</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>:</li><li>;</li><li>?</li><li>@</li><li>“</li><li>”</li><li>†</li></ul></div>
+      <div class="grupo"><header><h3>Criadas a partir delas</h3><p>Montadas com partes das letras da capela ou desenhadas no mesmo traço. O “r” foi adaptado do que está na capela.</p></header><ul class="letras outras k"><li>b</li><li>c</li><li>f</li><li>j</li><li>k</li><li>r</li><li>v</li><li>w</li><li>x</li><li>ç</li><li>B</li><li>F</li><li>G</li><li>H</li><li>I</li><li>L</li><li>O</li><li>P</li><li>Q</li><li>T</li><li>U</li><li>W</li><li>X</li><li>Y</li><li>Z</li><li>Ç</li><li>$</li><li>%</li><li>&amp;</li><li>(</li><li>)</li><li>*</li><li>+</li><li>,</li><li>-</li><li>.</li><li>/</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>:</li><li>;</li><li>?</li><li>@</li><li>“</li><li>”</li><li>†</li></ul></div>
     </div>
   </section>
 
   <section class="baixar" id="baixar" aria-labelledby="t-baixar">
     <div class="abre"><h2 id="t-baixar">Baixe para o seu computador</h2><p class="suave">Versão 0.1, ainda em avaliação. As letras podem receber ajustes.</p></div>
-    <ul class="arquivos">
-      <li><p class="nome k">Meu Senhor</p><h3>Capela Kyrios Legível</h3><p>Para títulos, convites e frases novas.</p><a class="botao" href="fontes/CapelaKyrios-Regular.ttf" download>Baixar a Legível</a></li>
-      <li><p class="nome o">Meu Senhor</p><h3>Capela Kyrios Original</h3><p>Com as formas da frase do teto da capela.</p><a class="botao" href="fontes/CapelaKyriosOriginal-Regular.ttf" download>Baixar a Original</a></li>
-    </ul>
+    <div class="arquivo"><p class="nome k" aria-hidden="true">Capela Kyrios</p><div><h3>Capela Kyrios</h3><p>Para títulos, convites e frases curtas. O mesmo arquivo serve para Mac e Windows.</p><a class="botao" href="fontes/CapelaKyrios-Regular.ttf" download>Baixar a fonte</a></div></div>
     <div class="usos">
       <div><h3>Como instalar</h3>
-        <ol><li><span>Baixe o arquivo no computador, Mac ou Windows.</span></li><li><span>Abra com dois cliques e escolha Instalar.</span></li><li><span>Feche e abra de novo o programa em que vai escrever. Na lista de fontes, a Legível aparece como “Capela Kyrios” e a Original como “Capela Kyrios Original”.</span></li></ol>
+        <ol><li><span>Baixe o arquivo no computador, Mac ou Windows.</span></li><li><span>Abra com dois cliques e escolha Instalar.</span></li><li><span>Feche e abra de novo o programa em que vai escrever. Na lista de fontes, ela aparece como “Capela Kyrios”.</span></li></ol>
         <p class="suave">No celular, use o teste de escrita desta página.</p></div>
       <div><h3>Para ficar bonito</h3>
         <ul><li><strong>Use em poucas palavras e em tamanho grande.</strong> Em texto longo ou letra miúda, ela cansa a leitura.</li><li><strong>Só a primeira letra em maiúscula.</strong> Tudo em maiúsculas, as letras se atropelam.<p class="k">Shalom</p></li><li><strong>Deixe folga à esquerda.</strong> O J, o S e o E começam antes da margem.</li></ul></div>
@@ -100,16 +97,18 @@
 (function () {
   var t = document.getElementById('texto'), r = document.getElementById('tam'), v = document.getElementById('tam-v');
   // Navegador sem field-sizing: a caixa cresce pelo script.
-  var cresce = CSS.supports('field-sizing', 'content') ? function () {} : function () { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
-  function tamanho() { t.style.setProperty('--tam', r.value); v.textContent = r.value; cresce(); }
-  if (innerWidth < 704) { r.max = 120; r.value = 56; }
+  var cresce = CSS.supports('field-sizing', 'content') ? function () {} : function () { t.style.height = 'auto'; t.style.height = t.scrollHeight + t.offsetHeight - t.clientHeight + 'px'; };
+  function tamanho() { t.parentNode.style.setProperty('--tam', r.value); v.textContent = r.value; cresce(); }
+  function escreve(texto) { t.value = texto; cresce(); }
+  var tela = document.documentElement.clientWidth;
+  if (tela < 704) { r.max = Math.min(120, 2 * Math.floor(tela / 8)); r.value = tela < 360 ? 48 : 56; }
   r.addEventListener('input', tamanho);
   t.addEventListener('input', cresce);
-  document.querySelectorAll('[name=versao]').forEach(function (x) { x.addEventListener('change', function () { t.className = x.value; cresce(); }); });
-  document.querySelectorAll('.sugere button').forEach(function (b) { b.addEventListener('click', function () { t.value = b.textContent; cresce(); }); });
+  document.querySelectorAll('.sugere button').forEach(function (b) { b.addEventListener('click', function () { escreve(b.textContent); }); });
+  document.querySelector('.limpar').addEventListener('click', function () { escreve(''); t.focus(); });
+  document.querySelector('.botao[href="#texto"]').addEventListener('click', function () { t.focus({ preventScroll: true }); });
   addEventListener('resize', cresce);
   if (document.fonts) document.fonts.ready.then(cresce);
-  t.className = document.querySelector('[name=versao]:checked').value; // o navegador pode restaurar a escolha ao recarregar
   tamanho();
 })();
 </script>
