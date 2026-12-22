@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "site-ds3",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/qa/servir.mjs", "5213"],
+      "port": 5213
+    },
+    {
       "name": "Static Server (Python)",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8000"],

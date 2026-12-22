@@ -61,9 +61,7 @@ Imagens (decisão D6 — teto de 300 KB):
 - ruído incompressível (2000×2000, blocos aleatórios de 3 px) → **recusado** com
   "Não foi possível deixar a imagem abaixo de 300 KB…", sem gravar nada;
 - arquivo que não é imagem → recusado, sem gravar nada;
-- a arte de **evento** (`<site>/<slug>-<data>.webp`, bucket `eventos`) e a foto de
-  **produto do cardápio** (`sh82cafe/<uuid>.webp`, bucket `cardapio`) passam pela
-  mesma compressão.
+- a arte de **evento** (`<site>/<slug>-<data>.webp`, bucket `eventos`) passa pela mesma compressão.
 
 E ainda:
 
@@ -72,7 +70,7 @@ E ainda:
   mais o arquivo do site);
 - o bloco "Trazer para o painel" (`#eventImport`) e os avisos de dados locais
   (`#capaNotice`/`#schedNotice`) não existem mais no HTML;
-- o cardápio do SH-82 e a tela de Usuários continuam abrindo sem erro de console;
+- a tela de Usuários continua abrindo sem erro de console;
 - do campo Título dá para chegar ao botão **Salvar capa** só com Tab, com foco visível;
 - nenhum erro de console durante todo o percurso.
 

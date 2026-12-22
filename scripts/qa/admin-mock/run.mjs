@@ -13,7 +13,7 @@
    (docs/seeds/2026-09-07-seed-cev.json). Percorre os editores de Capa,
    Horários e Eventos das três páginas de Centro de Evangelização, confere o
    que é lido e o que seria gravado (window.__mockDB), a compressão das
-   imagens enviadas (capa, evento e cardápio: nunca acima de 300 KB), as
+   imagens enviadas (capa e evento: nunca acima de 300 KB), as
    recusas (imagem incompressível e arquivo que não é imagem), a ausência de
    qualquer requisição a js/data.js e a ausência de erros de console.
    Sai com código 1 se algo falhar.
@@ -143,7 +143,7 @@ const PNG_1x1 = Buffer.from(
 );
 // Quill não é baixado no teste; este substituto expõe só o que o painel usa
 // (new Quill(seletor).root), para o editor de evento salvar a descrição.
-const QUILL_STUB = `window.Quill = function (sel) { this.root = document.querySelector(sel) || document.createElement("div"); };`;
+const QUILL_STUB = `window.Quill = function (sel) { var raiz = document.querySelector(sel) || document.createElement("div"); this.root = raiz; this.clipboard = { convert: function (o) { return (o && o.html) || ""; } }; this.setContents = function (html) { raiz.innerHTML = html; }; };`;
 
 const consoleErrors = [];
 const dataJsRequests = [];
@@ -244,17 +244,7 @@ async function main() {
 
   await runUploads(page, files);
 
-  /* ---- cardápio e usuários continuam funcionando ---- */
-  currentStep = "sh82cafe/menu";
-  const before = consoleErrors.length;
-  await goRoute(page, "#page/sh82cafe/menu");
-  await page.waitForSelector("#tab-cardapio.is-editor-visible", { timeout: 8000 });
-  await page.waitForFunction(() => !/Carregando/.test(document.querySelector("#prodList").textContent), null, { timeout: 8000 });
-  check("cardápio do SH-82 abre sem erro de console", consoleErrors.length === before, consoleErrors.slice(before).join(" | "));
-  await shot(page, "sh82cafe-cardapio");
-
-  await runUploadProduto(page, files);
-
+  /* ---- usuários continuam funcionando (a edição de cardápio saiu do painel) ---- */
   currentStep = "users";
   const beforeUsers = consoleErrors.length;
   await goRoute(page, "#users");
@@ -617,31 +607,6 @@ async function runUploads(page, files) {
   await shot(page, "evento-upload");
   await page.click("#modalCancel");
   await page.waitForSelector("#eventModal", { state: "hidden", timeout: 8000 });
-}
-
-async function runUploadProduto(page, files) {
-  currentStep = "sh82cafe/cardapio/upload";
-  await page.click("#newProductBtn");
-  await page.waitForSelector("#productModal:not(.hidden)", { timeout: 8000 });
-  const hint = (await page.textContent("#pm-upload-status")).trim();
-  check("cardápio · ajuda do uploader fala em compressão automática até 300 KB",
-    /comprimida automaticamente \(até 300 KB\)/.test(hint), hint);
-  const prod = await upload(page, "#pm-image-file", "#pm-upload-status", files.capa);
-  check("cardápio · a foto do produto é comprimida e sobe", prod.novos.length === 1, `${prod.status} (${prod.segundos}s)`);
-  if (prod.novos.length === 1) {
-    const f = prod.novos[0];
-    check(`cardápio · blob final tem no máximo 300 KB (${Math.round(f.size / 1024)} KB)`, f.size <= LIMIT, String(f.size));
-    check("cardápio · caminho fica na pasta da própria página",
-      /^sh82cafe\/[0-9a-f-]{36}\.(webp|jpg)$/.test(f.path), f.path);
-    check("cardápio · contentType combina com a extensão",
-      (f.path.endsWith(".webp") ? "image/webp" : "image/jpeg") === (f.options && f.options.contentType),
-      `${f.path} · ${f.options && f.options.contentType}`);
-    eq("cardápio · vai para o bucket cardapio", f.bucket, "cardapio");
-    check("cardápio · status mostra o tamanho final em KB", /Imagem enviada \(\d+ KB\)/.test(prod.status), prod.status);
-  }
-  await shot(page, "cardapio-upload");
-  await page.click("#pmCancel");
-  await page.waitForSelector("#productModal", { state: "hidden", timeout: 8000 });
 }
 
 main().catch((err) => {
