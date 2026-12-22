@@ -29,7 +29,7 @@
   function dow(s) { return new Date(String(s).slice(0, 10) + "T12:00:00Z").getUTCDay(); }
   function ddmm(s) { s = String(s); return s.slice(8, 10) + "/" + s.slice(5, 7); }
   function hora(h) { if (!h) return ""; var p = String(h).split(":"); return Number(p[0]) + "h" + (p[1] && p[1] !== "00" ? p[1] : ""); }
-  function ic(id) { return '<svg class="ic" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
+  function ic(nome, cls) { return '<i data-sh-icon="' + nome + '"' + (cls ? ' class="' + cls + '"' : "") + "></i>"; }
   function fmtTel(v) {
     var d = String(v || "").replace(/\D/g, "").slice(0, 11);
     if (d.length <= 2) return d ? "(" + d : "";
@@ -175,19 +175,43 @@
 
   /* ---------------- desenho ---------------- */
   // Redesenha sem perder o foco (data-k identifica o controle) nem o cursor do campo.
+  function porChave(k) { return k ? document.querySelector('[data-k="' + CSS.escape(k) + '"]') : null; }
   function pintar(fn) {
     var a = document.activeElement, k = a && a.getAttribute ? a.getAttribute("data-k") : null;
-    var sel = a && a.tagName === "INPUT" && a.type !== "search" ? [a.selectionStart, a.selectionEnd] : a && a.type === "search" ? [a.value.length, a.value.length] : null;
+    var sel = a && a.tagName === "INPUT" && a.type !== "search" && a.type !== "number" && a.type !== "radio" ? [a.selectionStart, a.selectionEnd] : a && a.type === "search" ? [a.value.length, a.value.length] : null;
     fn();
     if (!k) return;
-    var el = document.querySelector('[data-k="' + CSS.escape(k) + '"]');
+    // Se o botão tocado sumiu (quantidade zerou), o foco vai para o mais parecido, ou para o fechar da janela.
+    var el = porChave(k) || porChave(k.replace(/-m$/, "-p")) || (S.folha ? $("#camada [data-sh-close]") : null);
     if (el && el !== document.activeElement) {
       el.focus({ preventScroll: true });
       if (sel && el.setSelectionRange) { try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { /* tipo sem seleção */ } }
     }
   }
-  function digitando() { var a = document.activeElement; return !!(a && a.matches && a.matches("#camada .campo input")); }
+  // Só focar deixa a mensagem de erro escondida atrás do rodapé da janela.
+  function mostrarCampo(c) { if (c.tagName === "INPUT" && c.parentNode.scrollIntoView) c.parentNode.scrollIntoView({ block: "center" }); }
+  function digitando() { var a = document.activeElement; return !!(a && a.matches && a.matches("#camada input.sh-input")); }
   function tudo() { renderTopo(); renderPub(); renderRodape(); renderBarra(); renderCamada(); }
+
+  function selo(texto, tipo) { return '<span class="sh-badge sh-badge--sm' + (tipo ? " sh-badge--" + tipo : "") + '">' + esc(texto) + "</span>"; }
+  function alerta(tipo, icone, corpo, papel) {
+    return '<div class="sh-alert sh-alert--' + tipo + '"' + (papel ? ' role="' + papel + '"' : "") + ">" + ic(icone, "sh-alert__icon") + '<div class="sh-alert__content">' + corpo + "</div></div>";
+  }
+  function textoAlerta(t) { return '<p class="sh-alert__text">' + t + "</p>"; }
+  function botaoTexto(rotulo, attrs, classes, icone) {
+    return '<button type="button" class="sh-btn' + (classes ? " " + classes : "") + '" ' + attrs + ">" + (icone ? ic(icone, "sh-btn__icon") : "") + '<span class="sh-btn__label">' + rotulo + "</span></button>";
+  }
+  function botaoIcone(icone, attrs) { return '<button type="button" class="sh-btn sh-btn--icon sh-btn--sm" ' + attrs + ">" + ic(icone, "sh-btn__icon") + "</button>"; }
+  function vazio(t, papel) { return '<p class="sh-body"' + (papel ? ' role="' + papel + '"' : "") + ">" + t + "</p>"; }
+  function nota(t) { return '<p class="sh-caption">' + t + "</p>"; }
+  // Campo de quantidade do DS. O script do DS avisa o toque (sh:quantity:change) e a página decide.
+  function quantidade(o) {
+    var dv = o.sabor ? ' data-v="' + esc(o.sabor) + '"' : "";
+    return '<div class="sh-quantity" data-sh-quantity data-id="' + esc(o.id) + '"' + dv + ">" +
+      '<button type="button" class="sh-quantity__minus" data-k="' + esc(o.km) + '" aria-label="Tirar um de ' + o.nome + '">' + ic(o.lixo ? "excluir" : "menos") + "</button>" +
+      '<input class="sh-quantity__value" type="number" inputmode="numeric" min="0" max="' + o.max + '" step="1" value="' + o.q + '" readonly aria-label="Quantidade de ' + o.nome + '">' +
+      '<button type="button" class="sh-quantity__plus" data-k="' + esc(o.kp) + '" aria-label="Mais um de ' + o.nome + '">' + ic("mais") + "</button></div>";
+  }
 
   function textoSituacao() {
     var s = sit();
@@ -200,64 +224,67 @@
   function renderTopo() {
     if (!S.C) return;
     var u = S.C.unidade || {};
-    $("#sit").innerHTML = '<p class="topo__sit"><span class="topo__ponto" aria-hidden="true"' + (sit().aberto ? "" : " data-fechada") + "></span>" + esc(textoSituacao()) + "</p>" +
-      (u.endereco ? '<p class="topo__end">' + esc(u.endereco) + "</p>" : "");
+    $("#sit").innerHTML = '<p class="sh-hero__sub">' + esc(textoSituacao()) + (u.endereco ? "<br>" + esc(u.endereco) : "") + "</p>";
   }
 
   function botao(it) {
-    var q = qtdItem(it.id), d = disp(it);
-    if (d <= 0 && !q) return '<span class="tag">Esgotado</span>';
+    var q = qtdItem(it.id), d = disp(it), nome = esc(it.nome);
+    if (d <= 0 && !q) return selo("Esgotado", "danger");
     if (!pode()) return "";
-    if (it.sabores && it.sabores.length)
-      return '<button class="mais" type="button" data-act="opcoes" data-id="' + it.id + '" data-k="a-' + it.id + '" aria-label="' + (q ? q + " na reserva. Mudar opções de " : "Escolher opção de ") + esc(it.nome) + '">' + (q ? "<b>" + q + "</b>" : ic("i-plus")) + "</button>";
-    if (q)
-      return '<div class="passos" role="group" aria-label="' + esc(it.nome) + ' na reserva"><button type="button" data-act="menos" data-id="' + it.id + '" data-k="m-' + it.id + '" aria-label="Tirar um">' + ic("i-minus") +
-        "</button><output>" + q + '</output><button type="button" data-act="mais" data-id="' + it.id + '" data-k="p-' + it.id + '" aria-label="Mais um"' + (q >= d ? " disabled" : "") + ">" + ic("i-plus") + "</button></div>";
-    return '<button class="mais" type="button" data-act="mais" data-id="' + it.id + '" data-k="a-' + it.id + '" aria-label="Reservar ' + esc(it.nome) + '">' + ic("i-plus") + "</button>";
+    if (it.sabores && it.sabores.length) {
+      var attrs = 'data-act="opcoes" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '" aria-haspopup="dialog" aria-label="' + (q ? q + " na reserva. Mudar opções de " + nome : "Escolher opção de " + nome) + '"';
+      return botaoTexto(q ? q + " na reserva · mudar" : "Escolher", attrs, "sh-btn--sm");
+    }
+    if (q) return quantidade({ id: it.id, q: q, max: Math.max(q, Math.min(d, MAX_LINHA)), nome: nome, km: "m-" + it.id, kp: "a-" + it.id });
+    return botaoIcone("mais", 'data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '" aria-label="Reservar ' + nome + '"');
   }
   function precoHtml(it) {
     var varias = it.sabores && it.sabores.length;
     var por = varias ? Math.min.apply(null, it.sabores.map(function (s) { return preco(it, s.nome); })) : preco(it);
     var de = varias ? Math.min.apply(null, it.sabores.map(function (s) { return s.preco_centavos; })) : it.preco_centavos;
-    var faixa = varias && it.sabores.some(function (s) { return preco(it, s.nome) !== por; }) ? "<small>a partir de</small>" : "";
-    return faixa + (por < de ? '<s><span class="sr">de </span>' + BRL(de) + '</s><span><span class="sr">por </span>' + BRL(por) + "</span>" : "<span>" + BRL(por) + "</span>");
+    var faixa = varias && it.sabores.some(function (s) { return preco(it, s.nome) !== por; }) ? '<span class="sh-caption">a partir de</span> ' : "";
+    return faixa + (por < de ? '<s class="sh-caption"><span class="sh-visually-hidden">de </span>' + BRL(de) + '</s> <span><span class="sh-visually-hidden">por </span>' + BRL(por) + "</span>" : "<span>" + BRL(por) + "</span>");
   }
   function linha(it) {
     var d = disp(it), esg = d <= 0;
     var sub = [it.autor ? esc(it.autor) : "",
       it.sabores && it.sabores.length ? esc(it.sabores.filter(function (s) { return disp(it, s.nome) > 0; }).map(function (s) { return s.nome; }).join(", ") || "Sem opções disponíveis") : "",
-      !esg && d <= 2 ? '<span class="pouco">Restam ' + d + "</span>" : ""].filter(Boolean).join(" · ");
-    return '<li class="lin"' + (esg ? " data-esgotado" : "") + '><span class="lin__txt"><span class="lin__nm">' + esc(it.nome) + "</span>" + (sub ? '<span class="lin__sub">' + sub + "</span>" : "") +
-      '</span><span class="lin__preco">' + precoHtml(it) + "</span>" + botao(it) + "</li>";
+      !esg && d <= 2 ? "Restam " + d : ""].filter(Boolean).join(" · ");
+    return '<article class="sh-dish"' + (esg ? ' data-state="indisponivel"' : "") + '><div class="sh-dish__body"><h3 class="sh-dish__name">' + esc(it.nome) + "</h3>" +
+      (sub ? '<p class="sh-dish__desc">' + sub + "</p>" : "") + '<div class="sh-dish__footer"><span class="sh-dish__price">' + precoHtml(it) + "</span>" + botao(it) + "</div></div></article>";
   }
   function renderPub() {
     var el = $("#pub");
     el.removeAttribute("aria-busy");
     if (S.carga === "erro") {
-      el.innerHTML = '<p class="vazio" role="alert">Não conseguimos abrir o catálogo agora. Confira sua internet.</p><p style="padding:0 1.25rem"><button class="btn btn--borda" type="button" data-act="recarregar">' + ic("i-refresh") + "Tentar de novo</button></p>";
+      el.innerHTML = alerta("danger", "alerta", textoAlerta("Não conseguimos abrir o catálogo agora. Confira sua internet."), "alert") +
+        '<div class="sh-cluster">' + botaoTexto("Tentar de novo", 'data-act="recarregar" data-k="recarregar"', "sh-btn--primary", "atualizar") + "</div>";
       return;
     }
     if (!S.C) return;
     var u = S.C.unidade || {}, h = "";
-    if (u.aviso) h += '<p class="aviso">' + esc(u.aviso) + "</p>";
-    if (!pode()) h += '<p class="aviso">As reservas pelo celular estão pausadas agora. Fale com a livraria pelo WhatsApp ou passe lá.</p>';
+    if (u.aviso) h += alerta("warning", "avisos", textoAlerta(esc(u.aviso)), "note");
+    if (!pode()) h += alerta("warning", "informacao", textoAlerta("As reservas pelo celular estão pausadas agora. Fale com a livraria pelo WhatsApp ou passe lá."), "note");
     var promos = S.C.promocoes || [];
-    if (promos.length) h += '<p class="promo">' + ic("i-tag") + "<span>" + promos.slice(0, 2).map(function (p) { return "<b>" + esc(p.nome) + "</b> até " + ddmm(p.ate); }).join(" · ") + (promos.length > 2 ? " · e mais " + (promos.length - 2) : "") + ". Enquanto durar o estoque.</span></p>";
+    if (promos.length) h += alerta("info", "estrela", textoAlerta(promos.slice(0, 2).map(function (p) { return "<strong>" + esc(p.nome) + "</strong> até " + ddmm(p.ate); }).join(" · ") + (promos.length > 2 ? " · e mais " + (promos.length - 2) : "") + ". Enquanto durar o estoque."), "note");
     var minhas = ativas();
-    if (minhas.length) h += '<div class="meus">' + minhas.map(function (p) {
-      return '<button class="meu" type="button" data-act="status" data-token="' + esc(p.token) + '" data-k="meu-' + p.numero + '">' + ic("i-bag") + "<span>Reserva <b>" + p.numero + "</b> · " + textoEtapa(p) + (p.retirar_ate ? " · até " + quando(p.retirar_ate) : "") + "</span>" + ic("i-right") + "</button>";
-    }).join("") + "</div>";
+    if (minhas.length) h += '<ul class="sh-list" aria-label="Suas reservas">' + minhas.map(function (p) {
+      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">Reserva ' + esc(p.numero) + '</p><p class="sh-list__sub">' + esc(textoEtapa(p) + (p.retirar_ate ? " · até " + quando(p.retirar_ate) : "")) + "</p></div>" +
+        '<div class="sh-list__actions">' + botaoTexto("Acompanhar", 'data-act="status" data-token="' + esc(p.token) + '" data-k="meu-' + esc(p.numero) + '" aria-haspopup="dialog" aria-label="Acompanhar a reserva ' + esc(p.numero) + '"', "sh-btn--sm") + "</div></li>";
+    }).join("") + "</ul>";
     var cats = S.C.categorias || [];
-    h += '<div class="busca"><div class="busca__in"><label class="busca__campo">' + ic("i-search") + '<span class="sr">Buscar título ou autor</span><input type="search" data-act="busca" data-k="busca" placeholder="Buscar título ou autor" value="' + esc(S.busca) + '" autocomplete="off"></label>' +
-      (cats.length > 1 ? '<div class="fichas" role="group" aria-label="Grupos">' + [{ id: "todos", nome: "Tudo" }].concat(cats).map(function (c) {
-        return '<button class="ficha" type="button" data-act="cat" data-id="' + esc(c.id) + '" data-k="c-' + esc(c.id) + '" aria-pressed="' + (S.cat === c.id) + '">' + esc(c.nome.split(" & ")[0]) + "</button>";
-      }).join("") + "</div>" : "") + "</div></div>";
+    h += '<div class="sh-field"><label class="sh-field__label" for="busca">Buscar título ou autor</label><div class="sh-search">' + ic("buscar", "sh-search__icon") +
+      '<input class="sh-input sh-search__input" type="search" id="busca" data-busca data-k="busca" value="' + esc(S.busca) + '" autocomplete="off"></div></div>';
+    if (cats.length > 1) h += '<div class="sh-cluster" role="group" aria-label="Grupos">' + [{ id: "todos", nome: "Tudo" }].concat(cats).map(function (c) {
+      return '<button class="sh-chip" type="button" data-act="cat" data-id="' + esc(c.id) + '" data-k="c-' + esc(c.id) + '" aria-pressed="' + (S.cat === c.id) + '">' + esc(c.nome.split(" & ")[0]) + "</button>";
+    }).join("") + "</div>";
     var t = S.busca.trim().toLocaleLowerCase("pt-BR");
     var lista = (S.C.padrao || []).filter(function (i) { return (S.cat === "todos" || i.categoria_id === S.cat) && (!t || (i.nome + " " + (i.autor || "")).toLocaleLowerCase("pt-BR").indexOf(t) !== -1); });
     var grupos = cats.map(function (c) { return { c: c, l: lista.filter(function (i) { return i.categoria_id === c.id; }) }; }).filter(function (g) { return g.l.length; });
     h += grupos.length ? grupos.map(function (g) {
-      return '<section class="grupo" aria-labelledby="g-' + g.c.id + '"><h2 class="grupo__t" id="g-' + g.c.id + '">' + esc(g.c.nome) + "<small>" + g.l.length + "</small></h2><ul>" + g.l.map(linha).join("") + "</ul></section>";
-    }).join("") : '<p class="vazio">' + (t ? "Nada com “" + esc(S.busca) + "”. Tente outra palavra ou pergunte à livraria." : "O catálogo está sendo preparado. Volte em breve.") + "</p>";
+      return '<section class="sh-page__section" aria-labelledby="g-' + esc(g.c.id) + '"><div class="sh-page__section-head"><h2 class="sh-heading-3" id="g-' + esc(g.c.id) + '">' + esc(g.c.nome) + '</h2><span class="sh-caption">' + g.l.length + "</span></div>" +
+        '<div class="pratos">' + g.l.map(linha).join("") + "</div></section>";
+    }).join("") : vazio(t ? "Nada com “" + esc(S.busca) + "”. Tente outra palavra ou pergunte à livraria." : "O catálogo está sendo preparado. Volte em breve.");
     el.innerHTML = h;
   }
   function linkWhats(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length < 10) return ""; return "https://wa.me/" + (d.length <= 11 ? "55" + d : d); }
@@ -266,108 +293,118 @@
     var u = S.C.unidade || {}, w = linkWhats(u.whatsapp);
     var pag = (u.pagamento || []).join(", ").replace(/, ([^,]*)$/, " e $1");
     var hs = (S.C.horarios || []).filter(function (x) { return x.aberto; });
-    $("#rodape").innerHTML = "<p>Reserve aqui, pague e retire na livraria até o dia escolhido." + (pag ? " Pagamento na livraria: " + esc(pag) + "." : "") + "</p>" +
-      (hs.length ? "<p>Horário: " + hs.map(function (x) { return DIAS_C[x.dia] + " " + hora(x.abre) + "–" + hora(x.fecha); }).join(" · ") + "</p>" : "") +
-      (w ? '<p>Dúvidas: <a href="' + w + '" target="_blank" rel="noopener">WhatsApp da livraria ' + esc(u.whatsapp) + "</a></p>" : "") +
-      '<p><a href="https://livrariashalom.org" target="_blank" rel="noopener">Loja online da Livraria Shalom</a></p>';
+    $("#rodape").innerHTML = '<p class="sh-body">Reserve aqui, pague e retire na livraria até o dia escolhido.' + (pag ? " Pagamento na livraria: " + esc(pag) + "." : "") + "</p>" +
+      (hs.length ? '<p class="sh-body">Horário: ' + hs.map(function (x) { return DIAS_C[x.dia] + " " + hora(x.abre) + " às " + hora(x.fecha); }).join(" · ") + "</p>" : "") +
+      (w ? '<p class="sh-body">Dúvidas: <a href="' + w + '" target="_blank" rel="noopener">WhatsApp da livraria ' + esc(u.whatsapp) + "</a></p>" : "") +
+      '<p class="sh-body"><a href="https://livrariashalom.org" target="_blank" rel="noopener">Loja online da Livraria Shalom</a></p>';
   }
   function renderBarra() {
-    var q = qtdCarrinho();
-    $("#barra").innerHTML = !q || !pode() ? "" : '<div class="barra"><span class="barra__txt">' + q + (q === 1 ? " item" : " itens") + " · " + BRL(totalCarrinho()) + '</span><button class="btn btn--claro" type="button" data-act="reservar" data-k="reservar">Reservar</button></div>';
+    var b = $("#barra"), api = window.ShalomDSIntegrations, q = qtdCarrinho();
+    if (!q || !pode()) { if (!b.hidden && api) api.closeCartBar(b); return; }
+    $("#barraQtd").textContent = q + (q === 1 ? " item" : " itens");
+    $("#barraTot").textContent = BRL(totalCarrinho());
+    if ((b.hidden || b.getAttribute("data-state") !== "open") && api) api.openCartBar(b);
   }
 
+  /* ---------------- folhas ---------------- */
   function folha(titulo, sub, corpo, pe) {
-    return '<div class="camada" data-act="fora"><section class="folha" role="dialog" aria-modal="true" aria-labelledby="fT"' + (sub ? ' aria-describedby="fS"' : "") + ' tabindex="-1">' +
-      '<header class="folha__topo"><div><h2 id="fT">' + titulo + "</h2>" + (sub ? '<p id="fS">' + sub + "</p>" : "") + "</div>" +
-      '<button class="fechar" type="button" data-act="fechar" data-k="fechar" aria-label="Fechar">' + ic("i-x") + "</button></header>" +
-      '<div class="folha__corpo">' + corpo + "</div>" + (pe ? '<div class="folha__pe">' + pe + "</div>" : "") + "</section></div>";
+    return '<span class="sh-sheet__grip" aria-hidden="true"></span><header class="sh-sheet__head"><div><h2 class="sh-sheet__title" id="fT">' + titulo + "</h2>" +
+      (sub ? '<p class="sh-sheet__lede">' + sub + "</p>" : "") + "</div>" +
+      '<button type="button" class="sh-sheet__close" data-sh-close data-k="fechar" aria-label="Fechar">' + ic("fechar") + "</button></header>" +
+      '<div class="sh-sheet__body"><div class="sh-stack">' + corpo + "</div></div>" + (pe ? '<footer class="sh-sheet__foot">' + pe + "</footer>" : "");
   }
-  function passos(id, sabor, q, max, k) {
-    var dv = sabor ? ' data-v="' + esc(sabor) + '"' : "";
-    return '<div class="passos" role="group" aria-label="' + esc(sabor || "Quantidade") + '"><button type="button" data-act="menos" data-id="' + id + '"' + dv + ' data-k="' + k + '-m" aria-label="Tirar um"' + (q ? "" : " disabled") + ">" + ic(q === 1 && k.indexOf("r") === 0 ? "i-trash" : "i-minus") +
-      "</button><output>" + q + '</output><button type="button" data-act="mais" data-id="' + id + '"' + dv + ' data-k="' + k + '-p" aria-label="Mais um"' + (q >= max ? " disabled" : "") + ">" + ic("i-plus") + "</button></div>";
+  function botaoFechar(rotulo, k, classes) { return '<button type="button" class="sh-btn ' + classes + ' sh-btn--block" data-sh-close data-k="' + k + '"><span class="sh-btn__label">' + rotulo + "</span></button>"; }
+  function linhaLista(titulo, sub, fim) {
+    return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + titulo + "</p>" + (sub ? '<p class="sh-list__sub">' + sub + "</p>" : "") + "</div>" + (fim ? '<div class="sh-list__actions">' + fim + "</div>" : "") + "</li>";
+  }
+  function total(rotulo, valor) { return '<dl class="sh-definition sh-definition--inline"><div class="sh-definition__item"><dt>' + rotulo + "</dt><dd>" + BRL(valor) + "</dd></div></dl>"; }
+  function passos(id, sabor, q, max, k, nome, naReserva) {
+    if (!q) return botaoIcone("mais", 'data-act="mais" data-id="' + esc(id) + '"' + (sabor ? ' data-v="' + esc(sabor) + '"' : "") + ' data-k="' + k + '-p" aria-label="Adicionar um de ' + nome + '"' + (q >= max ? " disabled" : ""));
+    return quantidade({ id: id, sabor: sabor, q: q, max: Math.max(q, max), nome: nome, km: k + "-m", kp: k + "-p", lixo: q === 1 && naReserva });
   }
   function folhaOpcoes(f) {
     var it = porId(f.id);
     if (!it) return "";
-    var corpo = it.sabores.map(function (s, i) {
+    var corpo = '<ul class="sh-list" aria-label="Opções">' + it.sabores.map(function (s, i) {
       var d = disp(it, s.nome), q = noCarrinho(it.id, s.nome);
-      return '<div class="linha-res"><span><b>' + esc(s.nome) + "</b> · " + BRL(preco(it, s.nome)) + '<br><span class="nota">' + (d <= 0 ? "Esgotado" : d <= 2 ? "Restam " + d : "Disponível") + "</span></span>" + passos(it.id, s.nome, q, d, "o" + i) + "</div>";
-    }).join("");
-    return folha(esc(it.nome), "Escolha quantos de cada.", corpo, '<button class="btn btn--az btn--larga" type="button" data-act="fechar" data-k="pronto">Pronto</button>');
+      return linhaLista(esc(s.nome), BRL(preco(it, s.nome)) + " · " + (d <= 0 ? "Esgotado" : d <= 2 ? "Restam " + d : "Disponível"), passos(it.id, s.nome, q, Math.min(d, MAX_LINHA), "o" + i, esc(s.nome), false));
+    }).join("") + "</ul>";
+    return folha(esc(it.nome), "Escolha quantos de cada.", corpo, botaoFechar("Pronto", "pronto", "sh-btn--primary"));
   }
   function folhaReserva() {
     var E = S.envio, dias = (S.C && S.C.dias_retirada) || [];
-    var corpo = (E.erro ? '<p class="erro" role="alert">' + esc(E.erro) + "</p>" : "") +
-      S.carrinho.map(function (l, i) {
+    var corpo = (E.erro ? alerta("danger", "alerta", textoAlerta(esc(E.erro)), "alert") : "") +
+      '<ul class="sh-list" aria-label="Itens da reserva">' + S.carrinho.map(function (l, i) {
         var it = porId(l.id); if (!it) return "";
         var cheio = precoCheio(it, l.sabor), p = preco(it, l.sabor);
-        return '<div class="linha-res"><span><b>' + esc(it.nome) + "</b>" + (l.sabor ? " · " + esc(l.sabor) : "") + '<br><span class="nota">' + l.qtd + " × " + (p < cheio ? "<s>" + BRL(cheio) + "</s> " : "") + BRL(p) + "</span></span>" + passos(l.id, l.sabor, l.qtd, Math.min(disp(it, l.sabor), MAX_LINHA), "r" + i) + "</div>";
-      }).join("") +
-      '<p class="total"><span>Total na livraria</span><span>' + BRL(totalCarrinho()) + "</span></p>" +
-      '<div class="campo"><span class="campo__rot" id="rotAte">Vou buscar até</span>' +
-      (dias.length ? '<div class="dias" role="radiogroup" aria-labelledby="rotAte">' + dias.map(function (s) {
-        var on = S.ate === s;
-        return '<button class="dia" type="button" role="radio" data-act="ate" data-s="' + s + '" data-k="d-' + s + '" aria-checked="' + on + '" tabindex="' + (on ? "0" : "-1") + '">' + rotDia(s) + "</button>";
-      }).join("") + "</div>" : '<p class="erro">A livraria não tem dia aberto nos próximos dias. Fale com ela pelo WhatsApp.</p>') +
-      '<p class="nota">Se não der para buscar até lá, a reserva vence sozinha e o item volta para a prateleira.</p></div>' +
+        return linhaLista(esc(it.nome) + (l.sabor ? " · " + esc(l.sabor) : ""), l.qtd + " × " + (p < cheio ? "<s>" + BRL(cheio) + "</s> " : "") + BRL(p), passos(l.id, l.sabor, l.qtd, Math.min(disp(it, l.sabor), MAX_LINHA), "r" + i, esc(it.nome), true));
+      }).join("") + "</ul>" +
+      total("Total na livraria", totalCarrinho()) +
+      (dias.length ? '<fieldset class="sh-fieldset"><legend class="sh-fieldset__legend">Vou buscar até</legend><div class="sh-fieldset__body sh-fieldset__body--options dias">' + dias.map(function (s) {
+        return '<label class="sh-radio"><input class="sh-radio__input" type="radio" name="ate" value="' + s + '" data-k="d-' + s + '"' + (S.ate === s ? " checked" : "") + '><span class="sh-radio__box"></span><span class="sh-radio__label">' + rotDia(s) + "</span></label>";
+      }).join("") + "</div></fieldset>" : alerta("danger", "alerta", textoAlerta("A livraria não tem dia aberto nos próximos dias. Fale com ela pelo WhatsApp."))) +
+      nota("Se não der para buscar até lá, a reserva vence sozinha e o item volta para a prateleira.") +
       campo("nome", "fNome", "Seu nome", "given-name", "text", "") +
       campo("tel", "fTel", "Telefone com DDD", "tel", "tel", "(61) 99999-9999") +
-      '<div class="isca" aria-hidden="true"><label for="fSite">Site</label><input id="fSite" tabindex="-1" autocomplete="off"></div>' +
-      '<p class="nota">Usamos nome e telefone só para esta reserva.' + (ler(CHAVE.cliente, null) ? ' <button class="btn--link" type="button" data-act="esquecer">Apagar deste aparelho</button>' : "") + "</p>";
-    var pe = !S.carrinho.length ? '<button class="btn btn--az btn--larga" type="button" data-act="fechar" data-k="ok">Voltar ao catálogo</button>'
-      : '<button class="btn btn--az btn--larga" type="button" data-act="enviar" data-k="enviar"' + (E.enviando || !dias.length ? " disabled" : "") + ">" + (E.enviando ? "Enviando…" : "Reservar · " + BRL(totalCarrinho())) + "</button>";
+      '<div class="sh-visually-hidden" aria-hidden="true"><label for="fSite">Site</label><input id="fSite" tabindex="-1" autocomplete="off"></div>' +
+      nota("Usamos nome e telefone só para esta reserva.") +
+      (ler(CHAVE.cliente, null) ? '<div class="sh-cluster">' + botaoTexto("Apagar deste aparelho", 'data-act="esquecer" data-k="esquecer"', "sh-btn--ghost sh-btn--sm") + "</div>" : "");
+    var pe = !S.carrinho.length ? botaoFechar("Voltar ao catálogo", "ok", "sh-btn--primary")
+      : botaoTexto(E.enviando ? "Enviando…" : "Reservar · " + BRL(totalCarrinho()), 'data-act="enviar" data-k="enviar"' + (E.enviando || !dias.length ? " disabled" : ""), "sh-btn--primary sh-btn--block");
     return folha("Sua reserva", "Pague e retire na livraria até o dia que escolher.", corpo, pe);
   }
   function campo(c, id, rot, auto, tipo, ph) {
     var erro = S.envio.campos[c];
-    return '<div class="campo"><label for="' + id + '">' + rot + '</label><input id="' + id + '" data-campo="' + c + '" data-k="' + id + '" autocomplete="' + auto + '"' + (tipo === "tel" ? ' inputmode="tel"' : "") +
+    return '<div class="sh-field sh-field--required"' + (erro ? ' data-state="error"' : "") + '><label class="sh-field__label" for="' + id + '">' + rot + '</label><input class="sh-input" type="' + tipo + '" id="' + id + '" data-campo="' + c + '" data-k="' + id + '" autocomplete="' + auto + '"' + (tipo === "tel" ? ' inputmode="tel"' : "") +
       (ph ? ' placeholder="' + ph + '"' : "") + ' value="' + esc(S.form[c] || "") + '"' + (erro ? ' aria-invalid="true" aria-describedby="' + id + '-e"' : "") + ">" +
-      (erro ? '<p class="campo__erro" id="' + id + '-e">' + esc(erro) + "</p>" : "") + "</div>";
+      (erro ? '<p class="sh-field__error" id="' + id + '-e">' + esc(erro) + "</p>" : "") + "</div>";
   }
   function folhaStatus(f) {
     var p = S.pedidos[f.token];
     if (!p) return "";
     var cancelada = p.status === "cancelado", k = ["recebido", "confirmado", "entregue"].indexOf(p.status);
     var w = linkWhats(S.C && S.C.unidade && S.C.unidade.whatsapp);
-    var corpo = (f.aviso ? '<p class="aviso" style="margin:0">' + esc(f.aviso) + "</p>" : "") +
-      '<p class="cod" aria-label="Número ' + p.numero + '">' + p.numero + '</p><p class="nota">Diga seu nome e este número no balcão.</p>' +
-      (!cancelada && p.status !== "entregue" ? '<p class="nota"><b>' + (p.pago ? "Pagamento recebido" : "Pagamento na livraria") + "</b>" + (p.pago ? " · é só buscar" : "") + "</p>" : "") +
-      (cancelada ? "" : '<ol class="etapas" aria-label="Situação da reserva">' + ["Recebida pela livraria", "Separada · é só buscar", "Retirada"].map(function (t, i) {
-        return '<li class="etapa"' + (i <= k ? " data-feito" : "") + '><span class="etapa__m">' + (i + 1) + "</span>" + t + (i === k ? '<span class="sr"> (agora)</span>' : "") + "</li>";
+    var corpo = (f.aviso ? alerta("info", "informacao", textoAlerta(esc(f.aviso)), "status") : "") +
+      '<p class="codigo"><span class="sh-display-sm">' + esc(p.numero) + '</span><span class="sh-caption">Diga seu nome e este número no balcão.</span></p>' +
+      (!cancelada && p.status !== "entregue" ? alerta("info", "informacao", '<p class="sh-alert__title">' + (p.pago ? "Pagamento recebido" : "Pagamento na livraria") + "</p>" + (p.pago ? textoAlerta("É só buscar.") : ""), "note") : "") +
+      (cancelada ? "" : '<ol class="sh-timeline" aria-label="Situação da reserva">' + ["Recebida pela livraria", "Separada · é só buscar", "Retirada"].map(function (t, i) {
+        return '<li class="sh-timeline__item"' + (i < k ? ' data-state="done"' : i === k ? ' aria-current="step"' : "") + '><span class="sh-timeline__marker" aria-hidden="true"></span><h3 class="sh-timeline__title">' + t + (i === k ? '<span class="sh-visually-hidden"> (agora)</span>' : "") + "</h3></li>";
       }).join("") + "</ol>") +
-      "<div>" + (p.itens || []).map(function (x) { return '<div class="linha-res"><span>' + x.quantidade + " × " + esc(x.nome) + (x.sabor ? " · " + esc(x.sabor) : "") + "</span><span>" + BRL(x.preco_centavos * x.quantidade) + "</span></div>"; }).join("") +
-      '<p class="total" style="margin-top:.6rem"><span>Total</span><span>' + BRL(p.total_centavos) + "</span></p></div>";
-    var pe = (w ? '<a class="btn btn--borda btn--larga" href="' + w + '" target="_blank" rel="noopener">' + ic("i-chat") + "Falar com a livraria no WhatsApp</a>" : "") +
-      '<button class="btn btn--az btn--larga" type="button" data-act="fechar" data-k="ok">Voltar ao catálogo</button>';
+      '<ul class="sh-list" aria-label="Itens">' + (p.itens || []).map(function (x) { return linhaLista(x.quantidade + " × " + esc(x.nome) + (x.sabor ? " · " + esc(x.sabor) : ""), BRL(x.preco_centavos * x.quantidade)); }).join("") + "</ul>" +
+      total("Total", p.total_centavos);
+    var pe = (w ? '<a class="sh-btn sh-btn--block" href="' + w + '" target="_blank" rel="noopener">' + ic("mensagem", "sh-btn__icon") + '<span class="sh-btn__label">WhatsApp da livraria</span></a>' : "") +
+      botaoFechar("Voltar ao catálogo", "ok", "sh-btn--primary");
     var sub = cancelada ? esc(p.motivo ? "Motivo: " + p.motivo : "A livraria cancelou esta reserva.") : p.status === "entregue" ? "Retirada. Obrigado!" : p.retirar_ate ? "Pague e retire na livraria até " + quando(p.retirar_ate) + "." : "";
     return folha(cancelada ? "Reserva cancelada" : "Reserva " + p.numero, sub, corpo, pe);
   }
   function renderCamada() {
-    var L = $("#camada"), f = S.folha;
-    if (!f) { L.innerHTML = ""; return; }
-    var jaAberta = !!L.querySelector(".folha");
-    L.innerHTML = f.tipo === "opcoes" ? folhaOpcoes(f) : f.tipo === "reserva" ? folhaReserva() : folhaStatus(f);
-    var fo = L.querySelector(".folha");
-    if (!fo) { fecharFolha(); return; }
-    if (jaAberta) fo.classList.add("folha--fixa");
-    if (!L.contains(document.activeElement)) fo.focus({ preventScroll: true });
+    var D = $("#camada"), caixa = $("#folhaBox"), f = S.folha;
+    if (!f) return;
+    var html = f.tipo === "opcoes" ? folhaOpcoes(f) : f.tipo === "reserva" ? folhaReserva() : folhaStatus(f);
+    if (!html) { fecharFolha(); return; }
+    caixa.innerHTML = html;
+    if (!D.open && window.ShalomSurface) window.ShalomSurface.open(D, porChave(S.abriu));
+    if (!D.contains(document.activeElement)) { var x = D.querySelector("[data-sh-close]"); if (x) x.focus({ preventScroll: true }); }
   }
   function abrirFolha(f, opener) {
     S.folha = f; S.abriu = opener || null;
-    document.body.classList.add("travado");
-    $("#app").inert = true; $("#barra").inert = true;
     renderCamada();
   }
-  function fecharFolha() {
+  // Depois de fechar (por nós ou pelo DS: Esc, fundo, X), o foco volta para quem abriu, mesmo redesenhado.
+  function devolverFoco() {
     var k = S.abriu;
-    S.folha = null;
-    document.body.classList.remove("travado");
-    $("#app").inert = false; $("#barra").inert = false;
-    pintar(function () { renderCamada(); renderPub(); renderBarra(); });
-    var el = k ? document.querySelector('[data-k="' + CSS.escape(k) + '"]') : null;
-    (el || $("#conteudo")).focus({ preventScroll: true });
+    setTimeout(function () { if (S.folha) return; var el = porChave(k) || $("#conteudo"); el.focus({ preventScroll: true }); }, 80);
   }
+  function fecharFolha() {
+    var D = $("#camada");
+    S.folha = null;
+    if (D.open && window.ShalomSurface) window.ShalomSurface.close(D);
+    renderPub(); renderBarra();
+  }
+  $("#camada").addEventListener("close", function () {
+    if (S.folha) { S.folha = null; renderPub(); renderBarra(); }
+    devolverFoco();
+  });
 
   /* ---------------- carrinho ---------------- */
   function mudar(id, sabor, delta) {
@@ -395,7 +432,7 @@
     if (nome.length < 2) E.campos.nome = "Escreva seu nome para a livraria achar sua reserva.";
     if (tel.length < 10 || tel.length > 11) E.campos.tel = "Confira o telefone: são 10 ou 11 números, com DDD.";
     if (!S.ate) E.erro = "Escolha até que dia vai buscar.";
-    if (E.campos.nome || E.campos.tel || E.erro) { pintar(renderCamada); var c = $(E.campos.nome ? "#fNome" : E.campos.tel ? "#fTel" : ".erro"); if (c && c.focus) c.focus(); return; }
+    if (E.campos.nome || E.campos.tel || E.erro) { pintar(renderCamada); var c = $(E.campos.nome ? "#fNome" : E.campos.tel ? "#fTel" : "#camada [data-sh-close]"); if (c && c.focus) { c.focus(); mostrarCampo(c); } return; }
     if (!E.idem) E.idem = chaveAleatoria();     // uma chave por tentativa; reusada no "tentar de novo"
     var isca = $("#fSite");
     E.enviando = true;
@@ -414,7 +451,7 @@
       S.folha = { tipo: "status", token: p.token, aviso: p.repetido ? "Esta reserva já tinha chegado. Nada foi enviado em dobro." : "" };
       S.abriu = "meu-" + p.numero;
       tudo();
-      var f = $(".folha"); if (f) f.focus();
+      var f = $("#camada [data-sh-close]"); if (f) f.focus();
       anunciar("Reserva feita. Número " + p.numero + ". Pague e retire até " + quando(p.retirar_ate) + ".");
       carregar(true);   // o estoque mudou
     });
@@ -426,7 +463,7 @@
     var cod = err.message, hint = err.hint || "Não foi possível fazer a reserva.";
     if (cod === "NOME_INVALIDO" || cod === "TELEFONE_INVALIDO") {
       E.campos[cod === "NOME_INVALIDO" ? "nome" : "tel"] = hint;
-      pintar(renderCamada); var c = $(cod === "NOME_INVALIDO" ? "#fNome" : "#fTel"); if (c) c.focus(); return;
+      pintar(renderCamada); var c = $(cod === "NOME_INVALIDO" ? "#fNome" : "#fTel"); if (c) { c.focus(); mostrarCampo(c); } return;
     }
     E.erro = hint;
     // Estoque, catálogo ou dia de retirada mudaram: recarrega e ajusta a reserva.
@@ -440,49 +477,42 @@
     if (!b || b.disabled) return;
     var a = b.getAttribute("data-act"), id = b.getAttribute("data-id"), v = b.getAttribute("data-v");
     switch (a) {
-      case "fora": if (ev.target === b) fecharFolha(); break;
-      case "fechar": fecharFolha(); break;
-      case "recarregar": S.carga = "carregando"; $("#pub").innerHTML = '<p class="vazio" role="status">Carregando…</p>'; carregar(); break;
+      case "recarregar": S.carga = "carregando"; $("#pub").innerHTML = '<p class="sh-body" role="status">Carregando…</p>'; carregar(); break;
       case "cat": S.cat = id; pintar(renderPub); break;
       case "mais": mudar(id, v, 1); break;
       case "menos": mudar(id, v, -1); break;
       case "opcoes": abrirFolha({ tipo: "opcoes", id: id }, b.getAttribute("data-k")); break;
       case "reservar": S.envio.erro = ""; abrirFolha({ tipo: "reserva" }, "reservar"); break;
-      case "ate": S.ate = b.getAttribute("data-s"); pintar(renderCamada); break;
       case "enviar": enviar(); break;
       case "status": abrirFolha({ tipo: "status", token: b.getAttribute("data-token") }, b.getAttribute("data-k")); break;
       case "esquecer": gravar(CHAVE.cliente, null); S.form = { nome: "", tel: "" }; pintar(renderCamada); anunciar("Nome e telefone apagados deste aparelho."); var n = $("#fNome"); if (n) n.focus(); break;
     }
   });
+  // O DS avisa o toque em menos/mais; quem guarda a quantidade é esta página.
+  document.addEventListener("sh:quantity:change", function (ev) {
+    var host = ev.target, id = host.getAttribute("data-id");
+    if (!id) return;
+    ev.preventDefault();
+    mudar(id, host.getAttribute("data-v"), ev.detail.value > ev.detail.previous ? 1 : -1);
+  });
   document.addEventListener("input", function (ev) {
     var t = ev.target;
-    if (t.getAttribute("data-act") === "busca") { S.busca = t.value; pintar(renderPub); return; }
-    var c = t.getAttribute("data-campo");
+    if (t.hasAttribute && t.hasAttribute("data-busca")) { S.busca = t.value; pintar(renderPub); return; }
+    var c = t.getAttribute && t.getAttribute("data-campo");
     if (!c) return;
     if (c === "tel") { var f = fmtTel(t.value); if (f !== t.value) t.value = f; }
     S.form[c] = t.value;
-    if (S.envio.campos[c]) { delete S.envio.campos[c]; t.removeAttribute("aria-invalid"); var e = t.parentNode.querySelector(".campo__erro"); if (e) e.remove(); }
+    if (S.envio.campos[c]) {
+      delete S.envio.campos[c]; t.removeAttribute("aria-invalid");
+      var caixa = t.parentNode, e = caixa.querySelector(".sh-field__error");
+      caixa.removeAttribute("data-state"); if (e) e.remove();
+    }
+  });
+  document.addEventListener("change", function (ev) {
+    if (ev.target.matches && ev.target.matches('#camada input[name="ate"]')) S.ate = ev.target.value;
   });
   document.addEventListener("keydown", function (ev) {
-    if (!S.folha) return;
-    if (ev.key === "Escape") { ev.preventDefault(); fecharFolha(); return; }
-    if (ev.key === "Enter" && ev.target.matches(".campo input")) { ev.preventDefault(); enviar(); return; }
-    // Setas trocam o dia de retirada (padrão de radiogroup).
-    if (ev.target.matches(".dia") && /^Arrow/.test(ev.key)) {
-      ev.preventDefault();
-      var dias = S.C.dias_retirada, i = dias.indexOf(S.ate) + (ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : -1);
-      S.ate = dias[(i + dias.length) % dias.length];
-      renderCamada(); var d = $('[data-k="d-' + S.ate + '"]'); if (d) d.focus();
-      return;
-    }
-    if (ev.key === "Tab") {
-      var f = Array.prototype.filter.call(document.querySelectorAll("#camada button:not([disabled]):not([tabindex='-1']), #camada input:not([tabindex='-1']), #camada a[href]"), function (el) { return el.offsetParent !== null; });
-      if (!f.length) { ev.preventDefault(); return; }
-      var pri = f[0], ult = f[f.length - 1];
-      if (!$("#camada").contains(document.activeElement)) { ev.preventDefault(); pri.focus(); }
-      else if (ev.shiftKey && (document.activeElement === pri || document.activeElement === $(".folha"))) { ev.preventDefault(); ult.focus(); }
-      else if (!ev.shiftKey && document.activeElement === ult) { ev.preventDefault(); pri.focus(); }
-    }
+    if (S.folha && ev.key === "Enter" && ev.target.matches && ev.target.matches("#camada input.sh-input")) { ev.preventDefault(); enviar(); }
   });
 
   /* ---------------- ciclo de vida ---------------- */

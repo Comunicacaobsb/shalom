@@ -656,7 +656,7 @@
       if (tel.length < 10 || tel.length > 11) E.campos.tel = "Confira o telefone: são 10 ou 11 números, com DDD.";
       if (E.campos.nome || E.campos.tel) {
         renderCamada();
-        var c = $(E.campos.nome ? "#fNome" : "#fTel"); if (c) c.focus();
+        var c = $(E.campos.nome ? "#fNome" : "#fTel"); if (c) { c.focus(); if (c.parentNode.scrollIntoView) c.parentNode.scrollIntoView({ block: "center" }); }
         return;
       }
     }
@@ -697,7 +697,7 @@
     if (cod === "NOME_INVALIDO" || cod === "TELEFONE_INVALIDO") {
       E.campos = {}; E.campos[cod === "NOME_INVALIDO" ? "nome" : "tel"] = hint;
       pintar(renderCamada);
-      var c = $(cod === "NOME_INVALIDO" ? "#fNome" : "#fTel"); if (c) c.focus();
+      var c = $(cod === "NOME_INVALIDO" ? "#fNome" : "#fTel"); if (c) { c.focus(); if (c.parentNode.scrollIntoView) c.parentNode.scrollIntoView({ block: "center" }); }
       return;
     }
     if (cod === "JUNTAR_INDISPONIVEL") {
