@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Shalom DS — layout
+   Substitui .container / .row / .col-* do Bootstrap.
+
+   Duas famílias:
+     1. Primitivos de composição (stack, cluster, sidebar, switcher, cover,
+        center, reel, frame) — resolvem 90% das seções sem media query.
+     2. Grade explícita (.sh-grid + --sh-grid-span) para quando a coluna
+        importa de verdade.
+
+   Breakpoints: 480 / 768 / 1024 / 1280. Media queries não leem custom
+   properties, então os valores estão escritos à mão aqui e no tokens.json.
+   Para componentes, prefira @container: o cartão não precisa saber o
+   tamanho da janela, só o do próprio espaço.
+   ========================================================================== */
+
+@layer sh.layout {
+
+  /* ------------------------------------------------------------ containers */
+
+  .sh-container,
+  .sh-container-prose,
+  .sh-container-text,
+  .sh-container-wide,
+  .sh-container-admin {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--sh-gutter);
+  }
+  .sh-container        { max-width: calc(var(--sh-container) + var(--sh-gutter) * 2); }
+  .sh-container-prose  { max-width: calc(var(--sh-container-prose) + var(--sh-gutter) * 2); }
+  .sh-container-text   { max-width: calc(var(--sh-container-text) + var(--sh-gutter) * 2); }
+  .sh-container-wide   { max-width: calc(var(--sh-container-wide) + var(--sh-gutter) * 2); }
+  .sh-container-admin  { max-width: calc(var(--sh-container-admin) + var(--sh-gutter) * 2); }
+  .sh-container-full   { width: 100%; padding-inline: var(--sh-gutter); }
+
+  /* Escapa do container e volta a ser largura total, sem overflow lateral. */
+  .sh-bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  /* -------------------------------------------------------------- seções */
+
+  .sh-section {
+    padding-block: var(--sh-space-section);
+  }
+  .sh-section--tight { padding-block: var(--sh-space-10); }
+  .sh-section--flush { padding-block: 0; }
+
+  .sh-section--page    { background-color: var(--sh-surface-page); background-image: var(--sh-surface-page-texture); }
+  .sh-section--subtle  { background-color: var(--sh-surface-subtle); }
+  .sh-section--sunken  { background-color: var(--sh-surface-sunken); }
+  .sh-section--inverse { background-color: var(--sh-surface-inverse); color: var(--sh-text-inverse); }
+  .sh-section--brand   { background-color: var(--sh-surface-brand); color: var(--sh-text-on-brand); }
+
+  /* ------------------------------------------- primitivos de composição */
+
+  /* Empilha e distribui o mesmo respiro entre irmãos. */
+  .sh-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sh-stack-gap, var(--sh-space-4));
+  }
+  .sh-stack > * { margin-block: 0; }
+  /* Empurra um filho para o fim (rodapé de cartão de altura igual). */
+  .sh-stack > .sh-stack__push { margin-block-start: auto; }
+
+  /* Enfileira e quebra sozinho. Para tags, ações, metadados. */
+  .sh-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-cluster-gap, var(--sh-space-3));
+    align-items: var(--sh-cluster-align, center);
+    justify-content: var(--sh-cluster-justify, flex-start);
+  }
+
+  /* Duas colunas que viram uma quando o espaço acaba. Sem media query. */
+  .sh-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-sidebar-gap, var(--sh-space-8));
+  }
+  .sh-sidebar > :first-child {
+    flex-basis: var(--sh-sidebar-width, 20rem);
+    flex-grow: 1;
+  }
+  .sh-sidebar > :last-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-inline-size: var(--sh-sidebar-min, 55%);
+  }
+  .sh-sidebar--end > :first-child { order: 2; }
+  .sh-sidebar--end > :last-child  { order: 1; }
+
+  /* Itens de mesmo peso que trocam de linha para coluna por conta própria. */
+  .sh-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-switcher-gap, var(--sh-space-6));
+  }
+  .sh-switcher > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--sh-switcher-threshold, 34rem) - 100%) * 999);
+  }
+
+  /* Herói: conteúdo centrado com topo e base opcionais. */
+  .sh-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sh-space-6);
+    min-block-size: var(--sh-cover-height, 100svh);
+    padding-block: var(--sh-space-10);
+  }
+  .sh-cover > .sh-cover__top    { margin-block-end: auto; }
+  .sh-cover > .sh-cover__bottom { margin-block-start: auto; }
+
+  .sh-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--sh-space-4);
+  }
+
+  /* Carrossel honesto: rolagem nativa com encaixe, sem JS. */
+  .sh-reel {
+    display: flex;
+    gap: var(--sh-space-4);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    padding-block-end: var(--sh-space-2);
+    scrollbar-width: thin;
+  }
+  .sh-reel > * {
+    flex: 0 0 var(--sh-reel-item, min(20rem, 82%));
+    scroll-snap-align: start;
+  }
+
+  /* Mídia com proporção fixa e recorte previsível. */
+  .sh-frame {
+    position: relative;
+    aspect-ratio: var(--sh-frame-ratio, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--sh-radius-media);
+    corner-shape: var(--sh-corner-media);
+    background-color: var(--sh-surface-sunken);
+  }
+  .sh-frame > img,
+  .sh-frame > video,
+  .sh-frame > iframe {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .sh-frame--square   { --sh-frame-ratio: 1 / 1; }
+  .sh-frame--portrait { --sh-frame-ratio: 4 / 5; }
+  .sh-frame--poster   { --sh-frame-ratio: 3 / 4; }
+  .sh-frame--wide     { --sh-frame-ratio: 21 / 9; }
+
+  /* --------------------------------------------------------------- grade */
+
+  .sh-grid {
+    display: grid;
+    gap: var(--sh-grid-gap);
+    grid-template-columns: repeat(var(--sh-grid-cols, 1), minmax(0, 1fr));
+  }
+  /* Grade que se adapta sem breakpoint: informe a largura mínima do item. */
+  .sh-grid--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--sh-grid-min, 17rem), 100%), 1fr));
+  }
+  /* Quatro itens ficam em quatro, em dois ou em um, nunca em três mais um. O
+     mínimo sobe para 34% (duas colunas) enquanto os quatro não cabem na linha. */
+  .sh-grid--auto:has(> :nth-child(4):last-child) {
+    --_min: var(--sh-grid-min, 17rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(max(var(--_min), min(34%, (var(--_min) * 4 + var(--sh-grid-gap) * 3 - 100%) * 9999)), 100%), 1fr));
+  }
+  /* Três itens ficam em três ou em um, nunca em dois mais um. */
+  .sh-grid--auto:has(> :nth-child(3):last-child) {
+    --_min: var(--sh-grid-min, 14rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(max(var(--_min), (var(--_min) * 3 + var(--sh-grid-gap) * 2 - 100%) * 9999), 100%), 1fr));
+  }
+  .sh-grid > [data-sh-span] { grid-column: span var(--sh-span, 1); }
+
+  /* O :not() é obrigatório. Sem ele estas duas regras têm a mesma
+     especificidade de .sh-grid--auto e são declaradas depois: acima de 768px a
+     grade "sem breakpoint" era anulada e voltava a --sh-grid-cols. Excluir o
+     modificador aqui preserva a API — quem declara --sh-grid-cols-md/lg em uma
+     .sh-grid comum continua idêntico; quem pediu --auto passa a recebê-lo em
+     todas as larguras, que é o que o modificador promete. */
+  @media (min-width: 48rem) {   /* md — 768px */
+    .sh-grid:not(.sh-grid--auto) { grid-template-columns: repeat(var(--sh-grid-cols-md, var(--sh-grid-cols, 1)), minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {   /* lg — 1024px */
+    .sh-grid:not(.sh-grid--auto) { grid-template-columns: repeat(var(--sh-grid-cols-lg, var(--sh-grid-cols-md, var(--sh-grid-cols, 1))), minmax(0, 1fr)); }
+  }
+
+  /* ------------------------------------------- consultas de contêiner */
+  /* Marque o pai e o componente responde ao espaço real que recebeu. */
+  .sh-cq        { container-type: inline-size; }
+  .sh-cq--card  { container: sh-card / inline-size; }
+  .sh-cq--panel { container: sh-panel / inline-size; }
+
+  /* ----------------------------------------------- utilitários mínimos */
+  /* A regra: só entra utilitário que um componente não resolveria melhor. */
+
+  /* Só o atalho de teclado aparece com o foco. Título que recebe foco por script
+     (tabindex="-1") continua escondido: aparecer empurraria a tela. */
+  .sh-visually-hidden[tabindex="-1"],
+  .sh-visually-hidden:not(:focus):not(:active) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* O contorno não é enfeite: --sh-surface-brand é a única superfície do
+     sistema que muda de claridade por tema, e no acamp's claro ela é o creme
+     sobre a página laranja — 2,79:1 de silhueta, abaixo dos 3:1 que a WCAG
+     1.4.11 exige de um controle. --sh-focus-color é a tinta que o sistema JÁ
+     garante legível contra a página nos seis cenários (6,36 no pior caso,
+     acamp's claro; 10,40 no melhor) e é o par certo aqui por natureza: o
+     skip-link só existe quando está focado. Nos temas em que o preenchimento
+     já resolve, o fio some dentro dele — nada muda na tela. */
+  .sh-skip-link {
+    position: absolute;
+    inset-block-start: var(--sh-space-2);
+    inset-inline-start: var(--sh-space-2);
+    z-index: var(--sh-layer-tooltip);
+    padding: var(--sh-space-3) var(--sh-space-4);
+    border: var(--sh-border-width-hair) solid var(--sh-focus-color);
+    border-radius: var(--sh-radius-control);
+    corner-shape: var(--sh-corner-control);
+    background-color: var(--sh-surface-brand);
+    color: var(--sh-text-on-brand);
+    font-weight: var(--sh-weight-strong);
+    transform: translateY(-200%);
+    transition: transform var(--sh-motion-enter) var(--sh-motion-ease-enter);
+  }
+  .sh-skip-link:focus-visible { transform: translateY(0); }
+
+  .sh-sticky {
+    position: sticky;
+    inset-block-start: var(--sh-sticky-offset, 0);
+    z-index: var(--sh-layer-sticky);
+  }
+
+  .sh-scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Área com rolagem própria (DEC-053): painel, lista ou barra lateral que
+     rola por dentro sem levar a página junto. A barra é fina e sem trilho;
+     o polegar fica num tom de borda leve e acende para o tom de borda de
+     controle (3:1, o mínimo de um limite) com o ponteiro em cima ou o foco
+     dentro. O espaço da barra fica reservado, então o conteúdo não pula
+     quando ela aparece. A área precisa de altura limitada: max-block-size,
+     ou min-block-size: 0 num item de grid ou flex. Sem nada focável dentro,
+     ela leva tabindex="0", role="region" e aria-label, para o teclado rolar.
+     --quiet esconde o polegar até o ponteiro ou o foco chegarem, e então o
+     mostra no tom leve: para barras laterais e painéis que quase não rolam.
+     O tom vem de --sh-scroll-thumb, que a página pode trocar. */
+  .sh-scroll {
+    --sh-scroll-thumb: var(--sh-border-control);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .sh-scroll:hover,
+  .sh-scroll:focus-within { --sh-scroll-thumb: var(--sh-border-control); }
+  .sh-scroll--quiet { --sh-scroll-thumb: transparent; }
+  .sh-scroll--quiet:hover,
+  .sh-scroll--quiet:focus-within { --sh-scroll-thumb: var(--sh-border-control); }
+  /* Mesmo portão do reset: onde scrollbar-color existe, ele manda e o
+     navegador ignora o ::-webkit-scrollbar abaixo. */
+  @supports (scrollbar-color: auto) {
+    .sh-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--sh-scroll-thumb) transparent;
+    }
+  }
+  /* Safari: sem scrollbar-color, a barra se desenha por aqui. */
+  .sh-scroll::-webkit-scrollbar { inline-size: 0.375rem; block-size: 0.375rem; }
+  .sh-scroll::-webkit-scrollbar-track,
+  .sh-scroll::-webkit-scrollbar-corner { background: transparent; }
+  .sh-scroll::-webkit-scrollbar-thumb {
+    border-radius: var(--sh-radius-pill);
+    corner-shape: var(--sh-corner-pill);
+    background-color: var(--sh-scroll-thumb);
+  }
+
+  .sh-hide         { display: none; }
+  .sh-hide-md      { display: none; }
+  @media (min-width: 48rem) { .sh-hide-md { display: revert; } .sh-show-md-only { display: none; } }
+  @media (min-width: 64rem) { .sh-hide-lg { display: none; } }
+
+  .sh-flow > * + * { margin-block-start: var(--sh-flow-space, var(--sh-space-4)); }
+
+  .sh-full-bleed-media { inline-size: 100%; block-size: auto; }
+
+  /* Alvo de toque mínimo. Cresce a área clicável sem crescer o desenho. */
+  .sh-touch {
+    position: relative;
+  }
+  .sh-touch::after {
+    content: '';
+    position: absolute;
+    inset: 50% 50%;
+    inline-size: max(100%, var(--sh-touch-target));
+    block-size: max(100%, var(--sh-touch-target));
+    translate: -50% -50%;
+  }
+
+  /* ======================================================================
+     Troca de página e de tela (DEC-052)
+     Entre páginas do mesmo site, o navegador guarda uma foto da página
+     antiga e anima a nova por cima dela (View Transitions). Aqui a antiga
+     sai rápido e só então a nova sobe um pouco e aparece, como na IA da
+     House. O que é igual nas duas fica parado e troca na hora, se a página
+     marcar: data-sh-persist="header" no cabeçalho, "sidebar" na barra
+     lateral do app, "topbar" na barra de topo, "bottom-nav" no menu de
+     baixo. A marca é explícita porque o nome de cada parte precisa ser único
+     na página, e páginas de exemplo têm vários cabeçalhos.
+     Entre páginas, o @view-transition no fim deste arquivo liga sozinho.
+     Numa SPA (o Portal), quem troca a tela chama ShalomDS.transition(fn).
+     Navegador sem View Transitions troca direto, sem nada quebrado; com
+     movimento reduzido, idem.
+     ====================================================================== */
+  ::view-transition-old(root) {
+    animation: sh-page-out var(--sh-motion-page-exit) var(--sh-motion-ease-exit) both;
+  }
+  ::view-transition-new(root) {
+    animation: sh-page-in var(--sh-motion-page-enter) var(--sh-motion-ease-enter) both;
+    animation-delay: calc(var(--sh-motion-page-exit) * 0.5);
+  }
+  @keyframes sh-page-out { to { opacity: 0; } }
+  @keyframes sh-page-in  { from { opacity: 0; translate: 0 var(--sh-motion-rise); } }
+
+  /* Partes fixas. O nome só existe durante uma troca de página; na troca de
+     tema não entra, para o círculo revelar a tela toda. */
+  :root:active-view-transition:not([data-sh-vt="theme"]) [data-sh-persist="header"] { view-transition-name: sh-persist-header; }
+  :root:active-view-transition:not([data-sh-vt="theme"]) [data-sh-persist="sidebar"] { view-transition-name: sh-persist-sidebar; }
+  :root:active-view-transition:not([data-sh-vt="theme"]) [data-sh-persist="topbar"] { view-transition-name: sh-persist-topbar; }
+  :root:active-view-transition:not([data-sh-vt="theme"]) [data-sh-persist="bottom-nav"] { view-transition-name: sh-persist-bottom-nav; }
+  ::view-transition-group(sh-persist-header),
+  ::view-transition-group(sh-persist-sidebar),
+  ::view-transition-group(sh-persist-topbar),
+  ::view-transition-group(sh-persist-bottom-nav),
+  ::view-transition-new(sh-persist-header),
+  ::view-transition-new(sh-persist-sidebar),
+  ::view-transition-new(sh-persist-topbar),
+  ::view-transition-new(sh-persist-bottom-nav) { animation: none; }
+  ::view-transition-old(sh-persist-header),
+  ::view-transition-old(sh-persist-sidebar),
+  ::view-transition-old(sh-persist-topbar),
+  ::view-transition-old(sh-persist-bottom-nav) { display: none; }
+
+  /* Troca de tema: ShalomDS.transition(fn, { origin }) revela o tema novo
+     num círculo que nasce do botão. A animação do círculo é do JS; aqui as
+     duas fotos ficam paradas, uma sobre a outra. */
+  :root[data-sh-vt="theme"]::view-transition-old(root),
+  :root[data-sh-vt="theme"]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* Liga a troca animada entre páginas do mesmo site. Fica fora da camada
+   porque @view-transition não é regra de estilo. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}

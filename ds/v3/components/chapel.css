@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Shalom DS — Lote K: Capela Kyrios
+   sh-vitral · sh-chapel-letter
+
+   O que é oração tem voz própria. Usa-se com data-sh-theme="kyrios" na
+   Adoração e na Vigília inteiras. Fora delas, só o vitral pequeno, como
+   lembrança (na Início, por exemplo).
+   JS: js/shalom-ds-chapel.js desenha os vidros.
+   ========================================================================== */
+
+@layer sh.components {
+
+  /* ======================================================================
+     sh-vitral — cada hora é um vidro
+     <div class="sh-vitral" data-sh-vitral="6-22" data-sh-vitral-state="2,1,0,…"
+          role="group" aria-label="Horas de adoração de terça"></div>
+     Estado de cada hora: 0 ninguém, 1 falta uma pessoa, 2 completa.
+     A luz do vidro reforça; quem informa é o texto embaixo da hora.
+     ====================================================================== */
+  .sh-vitral { display: grid; grid-template-columns: repeat(var(--sh-vitral-cols, 4), minmax(0, 1fr)); row-gap: var(--sh-space-3); margin-inline: -0.125rem; }
+  .sh-vitral__hour { display: grid; gap: 0.375rem; align-content: start; justify-items: center; min-inline-size: 0; padding: 0; border: 0; background: none; color: var(--sh-text-muted); font: inherit; font-size: var(--sh-font-size-xs); line-height: var(--sh-leading-snug); cursor: pointer; }
+  .sh-vitral__glass { display: block; inline-size: 100%; block-size: var(--sh-vitral-height, 6.5rem); overflow: visible; pointer-events: none; transition: filter var(--sh-motion-state) var(--sh-motion-ease-feedback); }
+  .sh-vitral__glass path { fill: color-mix(in srgb, var(--c) var(--sh-vitral-light, 9%), var(--sh-surface-raised)); stroke: var(--sh-vitral-lead, var(--sh-surface-default)); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill var(--sh-motion-expressive) var(--sh-motion-ease-enter); transition-delay: calc(var(--n, 0) * 42ms); }
+  .sh-vitral__glass .sh-vitral__lead { fill: none; stroke-width: 6px; }
+  [data-sh-vitral-art] { display: block; }
+  [data-sh-vitral-art] path { --sh-vitral-light: 100%; }
+  .sh-vitral__hour[data-sh-light="1"] path { --sh-vitral-light: 44%; }
+  .sh-vitral__hour[data-sh-light="2"] path { --sh-vitral-light: 100%; }
+  .sh-vitral[data-sh-dim] path { --sh-vitral-light: 9%; }
+  .sh-vitral__hour b { padding: 0.1875rem 0.5rem; border-radius: var(--sh-radius-pill); corner-shape: var(--sh-corner-pill); color: var(--sh-text-strong); font-weight: var(--sh-weight-strong); white-space: nowrap; transition: background-color var(--sh-motion-state) var(--sh-motion-ease-feedback), color var(--sh-motion-state) var(--sh-motion-ease-feedback); }
+  .sh-vitral__hour[aria-pressed="true"] b { background-color: var(--sh-action-primary-bg); color: var(--sh-action-primary-fg); }
+  /* É esta palavra que diz onde falta gente: mesmo tamanho da hora. */
+  .sh-vitral__hour small { color: var(--sh-text-default); font-size: inherit; }
+  /* Um anel só, no nome da hora: o do botão seria cortado pelos vidros. */
+  .sh-vitral__hour:focus-visible { outline: none; box-shadow: none; }
+  .sh-vitral__hour:focus-visible b { box-shadow: var(--sh-focus-ring); }
+  @media (hover: hover) and (pointer: fine) {
+    .sh-vitral__hour:hover .sh-vitral__glass { filter: brightness(1.07) saturate(1.08); }
+    .sh-vitral__hour:hover:not([aria-pressed="true"]) b { background-color: var(--sh-surface-hover); }
+  }
+
+  /* ======================================================================
+     sh-chapel-letter — a letra da Capela, desenhada para o vitral
+     Um ponto por tela, 32px ou mais, nunca toda em maiúsculas. As letras
+     são ligadas: não mexer no espaço entre elas. A fonte ainda depende do
+     ok do autor; sem ela, entra a Fraunces.
+     ====================================================================== */
+  .sh-chapel-letter { color: var(--sh-text-strong); font-family: 'Capela Kyrios', var(--sh-font-accent); font-size: var(--sh-chapel-letter-size, clamp(2.25rem, 9.6cqi, 3.25rem)); font-weight: 400; line-height: 1.1; letter-spacing: normal; text-wrap: balance; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sh-vitral__glass path { transition: none; }
+  }
+}

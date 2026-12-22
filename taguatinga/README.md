@@ -22,15 +22,14 @@ Na ordem em que aparecem, todas com os mesmos ids/classes da Asa Sul:
 
 ## Arquivos
 
+Aparência: Shalom DS 3 (`/ds/v3/`), com o mesmo modelo para os três centros. Arrumação em
+`../css/centro.css`; comportamento em `../js/header.js`, `../js/centro.js`, `../js/centro-capa.js`,
+`../js/centro-eventos.js`, `../js/centro-evento.js` e `../js/share.js`.
+
 ```
 taguatinga/
 ├── index.html                    Página principal
 ├── evento.html                   Molde da página de detalhe de um evento
-├── css/styles.css                Cópia verbatim de asasul/css/styles.css + bloco
-│                                  "Ajustes locais" no fim (chave Pix dupla, hero sem foto)
-├── js/events.js                  Adaptador de eventos — só Supabase, sem fallback local
-├── js/evento.js                  Lógica da página de detalhe do evento
-├── js/main.js                    Interações da página (menu, carrossel, Pix, notícias)
 ├── scripts/build-event-pages.mjs Gera e/<slug>/index.html a partir do banco (ou de um
 │                                  JSON --from-json)
 ├── e/<slug>/index.html           Páginas de evento geradas (não editar à mão)
@@ -68,9 +67,8 @@ mostra "A confirmar" nos horários e fica sem a seção de eventos até alguém 
 O topo da página (imagem de fundo, título e frase de apoio do hero) vem de `settings` no
 Supabase (`site = "taguatinga"`, `key = "home"`). Sem essa linha (erro de consulta), a página
 mantém o que já está no HTML/no cache, sem mexer. A última capa aplicada fica em cache
-(`localStorage["shalom:home:taguatinga"]`): um script inline logo após a `section.hero` aplica
-esse cache de imediato (sem esperar rede), e `js/main.js` busca o Supabase em seguida e
-reconcilia — com troca suave da imagem (`.hero__bg img.is-swapping`) quando ela muda. A
+(`localStorage["shalom:home:taguatinga"]`): `../js/centro-capa.js`, logo após a abertura, aplica
+esse cache de imediato (sem esperar rede), e `../js/centro.js` busca o Supabase em seguida. A
 `og:image`/`twitter:image` do `<head>` continuam estáticas (o WhatsApp não executa JavaScript):
 trocar a imagem de preview do link exige editar o HTML e publicar.
 
@@ -83,7 +81,7 @@ desta pasta — qualquer mudança nele é responsabilidade de quem edita `admin/
 
 ## Feed de notícias compartilhado
 
-`#noticias` lê `../asasul/data/noticias.json` (ver `js/main.js`) — o mesmo feed usado pela
+`#noticias` lê `../asasul/data/noticias.json` (ver `../js/centro.js`) — o mesmo feed usado pela
 página da Asa Sul, gerado a cada hora pelo workflow `asasul-news.yml` a partir dos três
 primeiros cards de `comshalom.org/brasilia`. As notícias são da missão, não de um centro
 específico; por isso Taguatinga não tem `data/noticias.json` próprio. Se o feed falhar (rede

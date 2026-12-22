@@ -1,0 +1,25 @@
+/* Centros de evangelização · só arrumação. Cor, letra e raio são do Shalom DS. */
+ul.horarios, ul.noticias { list-style: none; margin: 0; padding: 0; }
+.horarios { --sh-stack-gap: var(--sh-space-2); overflow-wrap: anywhere; }
+.noticias > li > * { block-size: 100%; }
+
+#eventsCarousel { --sh-reel-item: min(18rem, 82%); }
+.cartaz { --sh-card-media-ratio: 4 / 5; display: grid; }
+.cartaz > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cartaz-vazio { aspect-ratio: 4 / 5; display: grid; place-content: center; gap: var(--sh-space-2); padding: var(--sh-space-4); text-align: center; }
+
+.mapa { --sh-frame-ratio: 4 / 3; }
+.mapa iframe, .calendario iframe, .instagram iframe { border: 0; }
+.calendario, .instagram { aspect-ratio: auto; block-size: 34rem; }
+@media (min-width: 48rem) { .mapa { --sh-frame-ratio: 21 / 9; } }
+
+.sh-media__frame > img { inline-size: 100%; }
+
+/* Página de um evento: cartaz numa coluna, texto na outra; no celular, um abaixo do outro. */
+.evento { --sh-page-aside: 1.25fr; }
+.evento__cartaz { inline-size: min(100%, 26rem); justify-self: center; }
+
+/* Em tela estreita o claro/escuro sai da barra e passa para o menu. */
+.tema-gaveta { align-self: start; }
+@media (min-width: 24rem) { .tema-gaveta { display: none; } }
+@media (max-width: 23.99rem) { .tema-barra { display: none; } }

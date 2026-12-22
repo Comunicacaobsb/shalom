@@ -1,0 +1,507 @@
+/* ==========================================================================
+   Shalom DS — Lote I: composição
+   sh-bento · sh-tile · sh-scene · sh-glow · sh-rail · sh-stories · sh-story
+
+   O bento é a forma da casa: blocos de tamanhos diferentes que cabem juntos.
+   Um bloco se separa do outro pela COR do campo (--sh-tile-*), nunca por
+   contorno. No celular ele continua bento: duas colunas, blocos pequenos,
+   um cheio com ilustração. Nunca vira uma pilha de cartões iguais.
+
+   Regras de uso
+     · um bloco cheio (com cena) por dobra; os outros são pequenos;
+     · no máximo um sh-tile--deep por tela;
+     · bloco pequeno tem ícone, nome e UM dado. Mais que isso é bloco largo;
+     · no toque não existe hover: nada pode depender dele para ser entendido.
+
+   JS (opcional): js/shalom-ds-expressive.js liga a luz e o visor de stories
+   e, com o teclado, rola o trilho até o bloco focado aparecer por inteiro.
+   ========================================================================== */
+
+@layer sh.components {
+
+  /* ======================================================================
+     sh-bento
+     <div class="sh-bento">
+       <a  class="sh-tile sh-tile--cool sh-tile--large" href="…">…</a>
+       <a  class="sh-tile" href="…">…</a>
+       <a  class="sh-tile sh-tile--warm" href="…">…</a>
+     </div>
+     Colunas: 2 no celular, 4 a partir de 48rem, 6 a partir de 72rem.
+     ====================================================================== */
+  .sh-bento {
+    display: grid;
+    grid-template-columns: repeat(var(--sh-bento-cols, 2), minmax(0, 1fr));
+    grid-auto-rows: minmax(var(--sh-bento-row, 7rem), auto);
+    grid-auto-flow: dense;
+    gap: var(--sh-bento-gap, var(--sh-space-3));
+  }
+  @media (min-width: 48rem) { .sh-bento { --sh-bento-cols: var(--sh-bento-cols-md, 4); --sh-bento-row: 8.5rem; } }
+  @media (min-width: 72rem) { .sh-bento { --sh-bento-cols: var(--sh-bento-cols-lg, 6); --sh-bento-gap: 0.875rem; } }
+
+  /* Passos numerados: um <ol>. Um por linha no celular, todos lado a lado no
+     computador. Nunca dois em cima e um embaixo: a ordem se perde. */
+  .sh-bento--steps { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  @media (min-width: 48rem) {
+    .sh-bento--steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  }
+
+  /* ======================================================================
+     sh-tile › __icon · __title · __text · __value · __meta · __actions
+     Cor:     --cool --warm --quiet (padrão) --blush --deep
+     Tamanho: (1×1) --wide (2×1) --tall (1×2) --large (2×2) --full (linha)
+              --md-2 --md-4: colunas só no tablet
+              --lg-2 --lg-3 --lg-4: colunas só no computador
+     Forma:   --hero (abertura, texto e cena lado a lado) --media (só a foto)
+     Ação:    a própria <a>/<button> ou sh-tile__link esticado dentro dele
+     ====================================================================== */
+  .sh-tile {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sh-tile-gap, var(--sh-space-1));
+    min-inline-size: 0;
+    overflow: clip;
+    padding: var(--sh-tile-padding, 0.875rem);
+    border: 0;
+    border-radius: var(--sh-tile-radius, var(--sh-radius-xl));
+    corner-shape: var(--sh-corner-surface);
+    background-color: var(--sh-tile-bg, var(--sh-tile-quiet));
+    color: var(--sh-text-default);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+  }
+  .sh-tile--large, .sh-tile--full { --sh-tile-padding: var(--sh-space-4); }
+  @media (min-width: 48rem) {
+    .sh-tile { --sh-tile-radius: var(--sh-radius-surface); --sh-tile-padding: var(--sh-space-5); --sh-tile-title-size: var(--sh-font-size-md); }
+    .sh-tile--large, .sh-tile--full { --sh-tile-padding: var(--sh-space-6); }
+  }
+
+  .sh-tile--cool  { --sh-tile-bg: var(--sh-tile-cool); }
+  .sh-tile--warm  { --sh-tile-bg: var(--sh-tile-warm); }
+  .sh-tile--quiet { --sh-tile-bg: var(--sh-tile-quiet); }
+  .sh-tile--blush { --sh-tile-bg: var(--sh-tile-blush); }
+  /* A tinta clara deste bloco vem de tokens/semantic.css, pela própria classe. */
+  .sh-tile--deep  { --sh-tile-bg: var(--sh-tile-deep); }
+
+  .sh-tile--wide  { grid-column: span 2; }
+  .sh-tile--tall  { grid-row: span 2; }
+  .sh-tile--large { grid-column: span 2; grid-row: span 2; }
+  .sh-tile--full  { grid-column: 1 / -1; }
+
+  /* No celular são duas colunas. Quando sobra um bloco pequeno sozinho no fim,
+     ele fecha a linha: nunca fica uma casa vazia. */
+  @media (max-width: 47.99rem) {
+    .sh-bento:not(.sh-bento--steps, :has(> :is(.sh-tile--tall, .sh-tile--large))) > :nth-child(odd of :not(.sh-tile--wide, .sh-tile--full)):last-child { grid-column: 1 / -1; }
+  }
+
+  /* Largura só no tablet, na grade de 4: fecha a linha quando sobraria um vão. */
+  @media (min-width: 48rem) and (max-width: 71.99rem) {
+    .sh-tile--md-2 { grid-column: span 2; }
+    .sh-tile--md-4 { grid-column: 1 / -1; }
+  }
+  /* Largura só no computador, na grade de 6. Embaixo disso vale o tamanho de cima. */
+  @media (min-width: 72rem) {
+    .sh-tile--lg-2 { grid-column: span 2; }
+    .sh-tile--lg-3 { grid-column: span 3; }
+    .sh-tile--lg-4 { grid-column: span 4; }
+  }
+
+  .sh-tile > * { position: relative; z-index: 1; margin: 0; }
+  /* O texto da lista alinha com o título do bloco, não o fundo da linha. */
+  .sh-tile > .sh-list { margin-inline: calc(var(--sh-list-padding-inline, var(--sh-space-2)) * -1); --sh-list-padding-inline: var(--sh-space-2); }
+
+  .sh-tile__icon { margin-block-end: auto; }
+  .sh-tile__title {
+    font-family: var(--sh-font-text);
+    font-size: var(--sh-tile-title-size, 0.9375rem);
+    font-weight: var(--sh-weight-strong);
+    line-height: var(--sh-leading-snug);
+    letter-spacing: var(--sh-tracking-tight);
+    color: var(--sh-text-strong);
+    text-wrap: balance;
+  }
+  .sh-tile--large, .sh-tile--full { --sh-tile-title-size: var(--sh-font-size-h4); --sh-tile-gap: var(--sh-space-2); }
+  .sh-tile__text, .sh-tile__meta {
+    font-size: var(--sh-font-size-sm);
+    line-height: var(--sh-leading-snug);
+    color: var(--sh-text-muted);
+  }
+  .sh-tile__value {
+    font-family: var(--sh-font-display);
+    font-size: var(--sh-font-size-h2);
+    font-weight: var(--sh-weight-strong);
+    line-height: 1;
+    letter-spacing: var(--sh-tracking-tight);
+    color: var(--sh-text-strong);
+    font-variant-numeric: lining-nums;
+  }
+  .sh-tile__actions { display: flex; flex-wrap: wrap; gap: var(--sh-space-2); margin-block-start: auto; padding-block-start: var(--sh-space-3); }
+  .sh-tile__push { margin-block-start: auto; }
+
+  /* --------------------------------------------------- bloco que se toca */
+  .sh-tile__link { color: inherit; text-decoration: none; }
+  .sh-tile__link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+  /* z-index vale em item de flex mesmo sem position: sem o auto, o link ficava
+     preso no título e tocar no texto do bloco não abria nada. */
+  .sh-tile > :has(> .sh-tile__link),
+  .sh-tile > .sh-tile__link { position: static; z-index: auto; }
+  .sh-tile__link:focus-visible { outline: none; box-shadow: none; }
+  /* O que se toca por cima do link esticado (um botão no canto). */
+  .sh-tile__above { z-index: 3 !important; }
+
+  a.sh-tile, button.sh-tile, .sh-tile:has(.sh-tile__link) {
+    cursor: pointer;
+    transition:
+      translate  var(--sh-motion-state) var(--sh-motion-ease-enter),
+      scale      var(--sh-motion-feedback) var(--sh-motion-ease-enter),
+      box-shadow var(--sh-motion-state) var(--sh-motion-ease-feedback);
+  }
+  /* No toque a resposta é o aperto: imediata, sem depender de hover. */
+  a.sh-tile:active, button.sh-tile:active, .sh-tile:has(.sh-tile__link:active) {
+    scale: 0.98;
+    transition-duration: var(--sh-motion-press);
+  }
+  .sh-tile:focus-visible, .sh-tile:has(.sh-tile__link:focus-visible) { outline: none; box-shadow: var(--sh-focus-ring); }
+  @media (hover: hover) and (pointer: fine) {
+    a.sh-tile:hover, button.sh-tile:hover, .sh-tile:has(.sh-tile__link):hover { translate: 0 -3px; box-shadow: var(--sh-shadow-float); }
+    a.sh-tile:active, button.sh-tile:active, .sh-tile:has(.sh-tile__link:active) { translate: 0 0; }
+    a.sh-tile:hover > .sh-scene > img, .sh-tile:has(.sh-tile__link):hover > .sh-scene > img { scale: 1.03; }
+  }
+
+  /* ======================================================================
+     sh-scene — a ilustração em sangria, dentro de um bloco
+     <div class="sh-scene sh-scene--bottom" aria-hidden="true">
+       <img class="sh-scene__day" src="…"><img class="sh-scene__night" src="…">
+     </div>
+     A noite aparece sozinha no escuro. Sem versão da noite, a do dia baixa
+     um pouco a luz. Cena decorativa fica fora do leitor de tela.
+     ====================================================================== */
+  .sh-scene { overflow: clip; }
+  .sh-tile > .sh-scene { position: absolute; z-index: 0; inset: 0; }
+  .sh-scene > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: var(--sh-scene-fit, var(--_fit, cover));
+    object-position: var(--sh-scene-focus, var(--_focus, 50% 50%));
+    transition: scale calc(var(--sh-motion-expressive) * 1.2) var(--sh-motion-ease-enter);
+  }
+  /* Num pedaço do bloco (--bottom, --end, abertura) a cena entra inteira e
+     encosta embaixo: nunca corta a cabeça de alguém. As que foram desenhadas para
+     tocar uma borda já trazem o próprio ajuste: a página não escreve nada. */
+  .sh-scene--bottom, .sh-scene--end, .sh-tile--hero > .sh-scene, .sh-card__media.sh-scene { --_fit: contain; --_focus: 100% 100%; }
+  .sh-scene--bottom, .sh-card__media.sh-scene { --_focus: 50% 100%; }
+  .sh-scene > img[src*="cenas/evento"] { --_fit: cover; --_focus: 50% 100%; }
+  .sh-scene > img[src*="cenas/providencia"] { --_fit: cover; --_focus: 50% 70%; }
+  .sh-scene > img[src*="cenas/acolhida"] { --_focus: 50% 100%; }
+  .sh-scene > img:is([src*="cenas/manha"], [src*="cenas/formacao"]) { --_focus: 100% 100%; }
+  .sh-scene--whole > img { object-fit: contain; object-position: var(--sh-scene-focus, var(--_focus, 100% 100%)); }
+  :is(.sh-media__frame, .sh-empty__illustration).sh-scene { --_focus: 50% 100%; }
+  /* Com legenda por cima, embaixo, o desenho sobe. */
+  .sh-media__frame.sh-scene:has(> .sh-media__overlay) > img { --_focus: 50% 20%; }
+  /* Embaixo: ocupa o que o texto deixou. Texto maior, cena menor; se faltar
+     altura o bloco cresce. O texto nunca fica por cima do desenho. */
+  .sh-tile > .sh-scene--bottom, .sh-tile > .sh-scene--whole:where(:not(.sh-scene--end)) {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: 1 1 0;
+    min-block-size: var(--sh-scene-min, 6.5rem);
+    max-block-size: var(--sh-scene-size, 62%);
+    margin: auto calc(var(--sh-tile-padding, 0.875rem) * -1) calc(var(--sh-tile-padding, 0.875rem) * -1);
+  }
+  .sh-tile > :is(.sh-scene--bottom, .sh-scene--whole) > img { position: absolute; inset: 0; }
+  /* Ao lado: o texto fica na outra metade. */
+  .sh-tile > .sh-scene--end { inset-inline-start: auto; inline-size: var(--sh-scene-size, 55%); }
+  .sh-tile:has(> .sh-scene--end):not(.sh-tile--hero) > :not(.sh-scene) { max-inline-size: 52%; }
+  .sh-scene > .sh-scene__day   { display: var(--sh-scheme-day); }
+  .sh-scene > .sh-scene__night { display: var(--sh-scheme-night); }
+  .sh-scene > .sh-scene__day:only-child { display: block; filter: var(--sh-scheme-dim); }
+
+  /* Abertura. No bloco grande, o botão reserva o próprio lugar e a cena usa o que
+     sobra: ela nunca passa por baixo dele. No celular o texto vem em cima, na
+     largura toda, e a cena fica ao lado do botão; no computador, texto à esquerda
+     e cena à direita, na altura toda. Na linha inteira (--full) a cena vem
+     embaixo do texto e das ações até 64rem, e ao lado a partir daí. */
+  .sh-tile--hero { min-block-size: var(--sh-tile-hero-size-sm, 15rem); }
+  .sh-tile--hero > .sh-scene { inset: auto 0 0 auto; inline-size: 50%; block-size: 62%; }
+  .sh-tile--hero > :not(.sh-scene) { max-inline-size: var(--sh-tile-hero-text, 34ch); }
+  .sh-tile--hero > .sh-tile__actions > .sh-btn { flex: none; white-space: nowrap; }
+  .sh-tile--hero:not(.sh-tile--full) {
+    display: grid;
+    grid-template-columns: minmax(min-content, calc(100% - var(--sh-scene-size, 55%))) minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    column-gap: var(--sh-space-2);
+    row-gap: 0;
+  }
+  .sh-tile--hero:not(.sh-tile--full) > :not(.sh-scene, .sh-tile__actions) { grid-column: 1 / -1; margin-block-end: var(--sh-tile-gap, var(--sh-space-1)); }
+  .sh-tile--hero:not(.sh-tile--full) > .sh-tile__actions { grid-area: 7 / 1; align-self: end; max-inline-size: none; }
+  .sh-tile--hero:not(.sh-tile--full) > .sh-scene {
+    position: relative;
+    inset: auto;
+    grid-area: 7 / 2;
+    inline-size: auto;
+    block-size: auto;
+    min-block-size: var(--sh-scene-size-sm, 8.5rem);
+    margin: 0 calc(var(--sh-tile-padding) * -1) calc(var(--sh-tile-padding) * -1) 0;
+  }
+  .sh-tile--hero > .sh-scene > img { position: absolute; inset: 0; }
+  @media (max-width: 63.99rem) { .sh-tile--hero.sh-tile--full > .sh-tile__actions { max-inline-size: none; } }
+  /* Dois botões na abertura do celular: lado a lado se couberem, senão um embaixo
+     do outro, os dois com a largura da linha. */
+  @media (max-width: 47.99rem) {
+    .sh-tile--hero.sh-tile--full > .sh-tile__actions > .sh-btn:not(:only-child) { flex: 1 1 auto; }
+  }
+  /* Até 1024 a linha inteira fica empilhada: em 768 a cena ao lado passava por
+     cima do título. */
+  @media (max-width: 63.99rem) {
+    .sh-tile--hero.sh-tile--full > .sh-scene {
+      position: relative;
+      inset: auto;
+      order: 1;
+      inline-size: auto;
+      block-size: var(--sh-scene-size-sm, 14rem);
+      margin: auto calc(var(--sh-tile-padding) * -1) calc(var(--sh-tile-padding) * -1);
+    }
+    .sh-tile--hero.sh-tile--full > .sh-scene { --_focus: 50% 100%; }
+  }
+  @media (min-width: 48rem) {
+    .sh-tile--hero:not(.sh-tile--full) { min-block-size: var(--sh-tile-hero-size, 15rem); }
+    .sh-tile--hero:not(.sh-tile--full) > :not(.sh-scene, .sh-tile__actions) { grid-column: 1; }
+    .sh-tile--hero:not(.sh-tile--full) > .sh-scene { grid-row: 1 / -1; margin-block-start: calc(var(--sh-tile-padding) * -1); }
+    .sh-tile--hero.sh-tile--full { --sh-tile-padding: var(--sh-space-8); }
+    .sh-tile--hero.sh-tile--full > .sh-tile__actions { margin-block-start: var(--sh-space-3); }
+    .sh-tile--hero.sh-tile--full > .sh-scene { block-size: var(--sh-scene-size-md, 20rem); }
+  }
+  @media (min-width: 64rem) {
+    /* Na linha inteira, texto e ações formam um grupo só, no meio da altura. */
+    .sh-tile--hero.sh-tile--full { --sh-tile-padding: var(--sh-tile-hero-padding, var(--sh-space-10)); justify-content: center; min-block-size: var(--sh-tile-hero-size, 15rem); }
+    .sh-tile--hero.sh-tile--full > .sh-scene { inset: 0 0 0 auto; inline-size: min(var(--sh-scene-size, 58%), 52%); block-size: auto; }
+    .sh-tile--hero.sh-tile--full > :not(.sh-scene) { max-inline-size: min(var(--sh-tile-hero-text, 34ch), 46%); }
+    .sh-tile--hero.sh-tile--full > .sh-tile__actions { max-inline-size: 46%; }
+  }
+  @media (min-width: 80rem) {
+    .sh-tile--hero.sh-tile--full > .sh-scene { inline-size: var(--sh-scene-size, 58%); }
+    .sh-tile--hero.sh-tile--full > :not(.sh-scene) { max-inline-size: min(var(--sh-tile-hero-text, 34ch), 48%); }
+    .sh-tile--hero.sh-tile--full > .sh-tile__actions { max-inline-size: 48%; }
+  }
+
+  /* Uma foto ou obra ocupa o bloco inteiro, sem texto por cima. */
+  .sh-tile--media { padding: 0; }
+  .sh-tile--media > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  /* Ornamento de canto: ramo de oliveira, folha. Sempre atrás do texto. */
+  .sh-tile > .sh-tile__ornament { position: absolute; z-index: 0; inset: -1rem -1.5rem auto auto; inline-size: var(--sh-tile-ornament-size, 10rem); opacity: 0.5; }
+
+  /* ======================================================================
+     sh-glow — a luz que acompanha o ponteiro
+     O JS põe UM <span class="sh-glow"> em cada bloco de [data-sh-glow].
+     Mancha larga, sem borda: a queda segue uma curva de sino até sumir.
+     Não existe no toque nem com movimento reduzido.
+     ====================================================================== */
+  .sh-tile > .sh-glow {
+    --_c: var(--sh-glow-rgb);
+    --_f: var(--sh-glow-strength);
+    position: absolute;
+    z-index: 0;
+    inset: 0 auto auto 0;
+    inline-size: 38rem;
+    block-size: 38rem;
+    margin: -19rem 0 0 -19rem;
+    background-image: radial-gradient(closest-side,
+      rgb(var(--_c) / var(--_f)), rgb(var(--_c) / calc(var(--_f) * 0.88)) 14%, rgb(var(--_c) / calc(var(--_f) * 0.64)) 28%,
+      rgb(var(--_c) / calc(var(--_f) * 0.38)) 43%, rgb(var(--_c) / calc(var(--_f) * 0.18)) 58%, rgb(var(--_c) / calc(var(--_f) * 0.06)) 74%,
+      rgb(var(--_c) / calc(var(--_f) * 0.015)) 88%, rgb(var(--_c) / 0));
+    opacity: 0;
+    transition: opacity calc(var(--sh-motion-expressive) * 1.2) var(--sh-motion-ease-enter);
+    pointer-events: none;
+  }
+  [data-sh-glow-on] > .sh-tile > .sh-glow, .sh-tile[data-sh-glow-on] > .sh-glow { opacity: 1; }
+
+  /* ======================================================================
+     sh-rail — o trilho lateral de blocos pequenos
+     <ul class="sh-reel sh-rail" aria-label="Atalhos">
+       <li><a class="sh-tile" href="…">…</a></li>
+     </ul>
+     É .sh-reel com blocos: rolagem do próprio aparelho, encaixe suave, e o
+     próximo bloco sempre aparecendo pela metade, que é o convite a rolar.
+     Com setas e posição, componha com sh-carousel.
+     ====================================================================== */
+  .sh-rail {
+    --sh-reel-item: var(--sh-rail-item, 8.75rem);
+    gap: var(--sh-space-3);
+    /* A rolagem recorta o que passa da borda: o respiro nunca é menor que o
+       anel de foco, e a margem negativa devolve o alinhamento. */
+    --_anel: calc(var(--sh-focus-offset) + var(--sh-focus-width));
+    --_lado: max(var(--sh-rail-bleed, 0rem), var(--_anel));
+    margin: calc(var(--sh-space-1) - var(--_anel)) calc(var(--_lado) * -1);
+    padding: var(--_anel) var(--_lado);
+    scroll-padding-inline: var(--_lado);
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+    list-style: none;
+  }
+  .sh-rail::-webkit-scrollbar { display: none; }
+  /* Quando todos cabem, a fila ocupa a largura inteira em vez de sobrar no fim. */
+  .sh-rail > * { display: grid; flex-grow: 1; min-inline-size: 0; max-inline-size: 14rem; }
+  .sh-rail .sh-tile { --sh-tile-padding: 0.875rem; --sh-tile-title-size: 0.9375rem; min-block-size: var(--sh-rail-height, 7.5rem); }
+  .sh-rail--wide .sh-tile { --sh-tile-padding: var(--sh-space-4); }
+  .sh-rail--wide { --sh-rail-item: min(16.5rem, 74%); --sh-rail-height: 11rem; }
+  .sh-rail--wide > * { max-inline-size: 22rem; }
+  /* No computador, quatro cartões que passariam por poucos pixels cedem e cabem. */
+  @media (width >= 64rem) { .sh-rail--wide > * { flex-shrink: 1; min-inline-size: 15.5rem; } }
+  .sh-rail:focus-visible { outline: none; border-radius: var(--sh-radius-xl); corner-shape: var(--sh-corner-surface); box-shadow: var(--sh-focus-ring); }
+
+  /* ======================================================================
+     sh-stories — a fila de bolinhas
+     <ul class="sh-reel sh-stories" aria-label="Novidades da missão">
+       <li><button class="sh-stories__item" type="button" data-sh-story="#st-1">
+         <span class="sh-stories__ring"><img src="…" alt=""></span>
+         <span class="sh-stories__name">Vigília</span>
+       </button></li>
+     </ul>
+     O anel aceso é novidade; visto, ele apaga (data-sh-seen) e o nome
+     acessível ganha "já visto". São círculos de verdade: é o formato que a
+     pessoa já conhece.
+     ====================================================================== */
+  .sh-stories {
+    --sh-reel-item: var(--sh-stories-item, 4.75rem);
+    /* A bolinha, e não a caixa do nome, alinha com a margem da página. */
+    --_folga: calc((var(--sh-stories-item, 4.75rem) - var(--sh-stories-size, 4rem)) / 2);
+    gap: var(--sh-space-2);
+    /* Mesmo respiro do trilho, para o anel de foco não ser cortado. */
+    --_anel: calc(var(--sh-focus-offset) + var(--sh-focus-width));
+    --_lado: max(var(--sh-rail-bleed, 0rem), var(--_anel));
+    margin: calc(var(--sh-space-1) - var(--_anel)) calc(var(--_lado) * -1) calc(var(--sh-space-1) - var(--_anel)) calc(var(--_lado) * -1 - var(--_folga));
+    padding: var(--_anel) var(--_lado);
+    scroll-padding-inline: var(--_lado);
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+    list-style: none;
+  }
+  .sh-stories::-webkit-scrollbar { display: none; }
+  .sh-stories__item {
+    display: grid;
+    gap: var(--sh-space-2);
+    justify-items: center;
+    inline-size: 100%;
+    padding: var(--sh-space-1) 0;
+    border: 0;
+    border-radius: var(--sh-radius-lg);
+    corner-shape: var(--sh-corner-surface);
+    background: none;
+    color: var(--sh-text-default);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: scale var(--sh-motion-feedback) var(--sh-motion-ease-enter);
+  }
+  .sh-stories__item:active { scale: 0.95; transition-duration: var(--sh-motion-press); }
+  .sh-stories__item:focus-visible { outline: none; box-shadow: var(--sh-focus-ring); }
+  .sh-stories__ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--sh-stories-size, 4rem);
+    aspect-ratio: 1;
+    padding: 0.3125rem;
+    border-radius: var(--sh-radius-circle);
+    corner-shape: var(--sh-corner-circle);
+    box-shadow: inset 0 0 0 0.15625rem var(--sh-icon-light);
+    transition: box-shadow var(--sh-motion-state) var(--sh-motion-ease-feedback);
+  }
+  .sh-stories__item[data-sh-seen] .sh-stories__ring { box-shadow: inset 0 0 0 0.09375rem var(--sh-border-control); }
+  .sh-stories__ring > * {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: clip;
+    border-radius: var(--sh-radius-circle);
+    corner-shape: var(--sh-corner-circle);
+    background-color: var(--sh-stories-bg, var(--sh-tile-cool));
+    object-fit: cover;
+  }
+  /* Dentro da bolinha cabe uma foto ou um recorte de cena (object-position e scale no <img>). */
+  .sh-stories__ring > .sh-scene { display: block; }
+  .sh-stories__ring > .sh-scene > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* Monitor comum: o navegador encolhe a cena de uma vez e o traço sai serrilhado. Em camada própria, ele suaviza. */
+  @media (max-resolution: 1.25dppx) { .sh-stories__ring img { will-change: transform; } }
+  .sh-stories__name {
+    max-inline-size: 100%;
+    overflow: hidden;
+    font-size: var(--sh-font-size-xs);
+    line-height: var(--sh-leading-snug);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ======================================================================
+     sh-story — o visor que abre da bolinha
+     <dialog class="sh-story" id="st-1" aria-label="Vigília de sexta">
+       <div class="sh-story__track">
+         <article class="sh-story__slide sh-tile--deep">…</article>
+       </div>
+     </dialog>
+     O JS escreve as barras, o fechar e o voltar/avançar. NADA avança
+     sozinho: quem passa é a pessoa, no toque, na seta ou arrastando.
+     ====================================================================== */
+  .sh-story {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: auto;
+    overflow: clip;
+    padding: 0;
+    border: 0;
+    background-color: var(--sh-tile-deep);
+    color: var(--sh-text-default);
+  }
+  .sh-story::backdrop { background-color: var(--sh-surface-scrim); }
+  .sh-story__track { display: flex; block-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; scrollbar-width: none; }
+  .sh-story__track::-webkit-scrollbar { display: none; }
+  .sh-story__slide {
+    position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    gap: var(--sh-space-3);
+    overflow: clip;
+    padding: calc(var(--sh-space-20) + env(safe-area-inset-top, 0px)) var(--sh-space-6) var(--sh-space-8);
+    background-color: var(--sh-tile-bg, var(--sh-tile-cool));
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .sh-story__slide > * { position: relative; z-index: 1; margin: 0; }
+  .sh-story__slide > .sh-scene { position: absolute; z-index: 0; inset: 42% 0 0; }
+  .sh-story__title { font-family: var(--sh-font-display); font-size: var(--sh-font-size-h2); font-weight: var(--sh-weight-strong); line-height: var(--sh-leading-tight); letter-spacing: var(--sh-tracking-tight); color: var(--sh-text-strong); text-wrap: balance; }
+  .sh-story__text { font-size: var(--sh-font-size-md); line-height: var(--sh-leading-relaxed); max-inline-size: 34ch; }
+  /* Botões de ação ficam por cima das metades que passam a cena. */
+  .sh-story__slide > .sh-btn, .sh-story__actions { z-index: 4; align-self: flex-start; }
+  .sh-story__bars { position: absolute; z-index: 3; inset: calc(var(--sh-space-3) + env(safe-area-inset-top, 0px)) var(--sh-space-4) auto; display: flex; gap: var(--sh-space-1); }
+  .sh-story__bar { flex: 1; block-size: 0.1875rem; border-radius: var(--sh-radius-pill); corner-shape: var(--sh-corner-pill); background-color: var(--sh-text-strong); opacity: 0.28; transition: opacity var(--sh-motion-state) var(--sh-motion-ease-feedback); }
+  .sh-story__bar[data-sh-on] { opacity: 1; }
+  .sh-story__close { position: absolute !important; z-index: 5; inset: calc(var(--sh-space-6) + env(safe-area-inset-top, 0px)) var(--sh-space-3) auto auto; }
+  .sh-story__go { position: absolute; z-index: 2; inset-block: 5rem 0; inline-size: 34%; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sh-story__go--prev { inset-inline-start: 0; }
+  .sh-story__go--next { inset-inline-end: 0; inline-size: 66%; }
+  .sh-story__go[disabled] { cursor: default; }
+  .sh-story__go:focus-visible { outline: none; border-radius: var(--sh-radius-xl); corner-shape: var(--sh-corner-surface); box-shadow: inset 0 0 0 var(--sh-focus-width) var(--sh-focus-color); }
+  @media (min-width: 48rem) {
+    .sh-story { inline-size: 25rem; block-size: min(44rem, calc(100dvh - 4rem)); border-radius: var(--sh-radius-surface); corner-shape: var(--sh-corner-surface); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sh-tile, .sh-scene > img, .sh-stories__item { transition: none; }
+    a.sh-tile:hover, button.sh-tile:hover, .sh-tile:has(.sh-tile__link):hover { translate: 0 0; }
+    a.sh-tile:hover > .sh-scene > img, .sh-tile:has(.sh-tile__link):hover > .sh-scene > img { scale: 1; }
+    a.sh-tile:active, button.sh-tile:active, .sh-tile:has(.sh-tile__link:active), .sh-stories__item:active { scale: 1; }
+    .sh-tile > .sh-glow { display: none; }
+  }
+}

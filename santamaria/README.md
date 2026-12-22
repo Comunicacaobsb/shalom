@@ -13,15 +13,12 @@ Grupos de Oração, Adoração, Serviços, Oração e Aconselhamento), `#eventos
 
 ## Arquivos
 
+Aparência: Shalom DS 3 (`/ds/v3/`), com o mesmo modelo para os três centros. Arrumação em
+`../css/centro.css`; comportamento em `../js/header.js`, `../js/centro.js`, `../js/centro-capa.js`,
+`../js/centro-eventos.js`, `../js/centro-evento.js` e `../js/share.js`.
+
 - `index.html` — página principal.
 - `evento.html` — molde da página de detalhe de um evento (usa `?id=<slug>`).
-- `css/styles.css` — cópia verbatim de `asasul/css/styles.css` (mesmos tokens, mesmo
-  layout) + bloco final "Ajustes locais" (dois blocos de chave Pix + gradiente do hero
-  sem foto).
-- `js/events.js` — adaptador de eventos — só a tabela `events` do Supabase (site
-  `santamaria`), sem fallback local.
-- `js/evento.js` — monta a página de detalhe do evento a partir do slug.
-- `js/main.js` — interações da página (menu, copiar Pix, horários, carrossel, notícias).
 - `scripts/build-event-pages.mjs` — gera `e/<slug>/index.html` a partir do banco (ou de
   um JSON equivalente ao seed, com `--from-json`) e de `evento.html`, com a `og:image`
   de cada evento "assada" no HTML.
@@ -63,10 +60,9 @@ O topo da página (imagem de fundo, título e frase de apoio do hero) vem de `se
 Supabase (`site = "santamaria"`, `key = "home"`). Sem essa linha (erro de consulta), a página
 mantém o que já está no HTML/no cache, sem mexer — hoje isso é o gradiente descrito em "Hero sem
 foto" abaixo, já que não há `<img>` no hero estático. A última capa aplicada fica em cache
-(`localStorage["shalom:home:santamaria"]`): um script inline logo após a `section.hero` aplica
-esse cache de imediato (sem esperar rede), e `js/main.js` busca o Supabase em seguida e
-reconcilia — com troca suave da imagem (`.hero__bg img.is-swapping`) quando ela muda. Assim, uma
-foto do centro enviada pelo painel aparece sem precisar de commit. A `og:image`/`twitter:image`
+(`localStorage["shalom:home:santamaria"]`): `../js/centro-capa.js`, logo após a abertura, aplica
+esse cache de imediato e `../js/centro.js` busca o Supabase em seguida. Uma foto do centro enviada
+pelo painel aparece sem precisar de commit. A `og:image`/`twitter:image`
 do `<head>` continuam estáticas (o WhatsApp não executa JavaScript): trocar a imagem de preview
 do link exige editar o HTML e publicar.
 
@@ -80,7 +76,7 @@ as categorias — o painel substitui o bloco inteiro, não mescla com o que já 
 
 ## Feed de notícias (compartilhado)
 
-`js/main.js` busca `../asasul/data/noticias.json` — o mesmo feed usado pela página da
+`../js/centro.js` busca `../asasul/data/noticias.json` — o mesmo feed usado pela página da
 Asa Sul, gerado a cada hora pelo workflow `asasul-news.yml` a partir do portal
 comshalom.org/brasilia. As notícias são da missão, não de um centro específico, por
 isso não há `data/noticias.json` próprio aqui. Se o feed falhar ou a rede local
@@ -102,20 +98,14 @@ molde e escreve `e/<slug>/index.html` com meta tags Open Graph/Twitter e
 certa mesmo sem JavaScript rodar a busca por slug), apagando as pastas de `e/` cujo slug não
 existe mais na fonte.
 
-## Hero sem foto
+## Abertura sem foto
 
-Santa Maria não tem foto do centro disponível no repositório. O hero usa
-`<div class="hero__bg hero__bg--nophoto"></div>`, com um gradiente institucional
-definido no bloco "Ajustes locais" do CSS (mesma linguagem visual da seção de
-comunhão de bens). A `og:image` da página usa `images/shalom-brasilia.jpg`
+Santa Maria não tem foto do centro no repositório: sem imagem, a abertura usa a versão sem foto
+do DS (`sh-hero--event`). A `og:image` da página usa `images/shalom-brasilia.jpg`
 (imagem genérica da missão) até que exista uma foto própria.
 
-Quando houver uma foto do centro: salve-a como `../images/shalom-santa-maria.webp`,
-troque a `div` do hero em `index.html` por
-`<div class="hero__bg"><img src="../images/shalom-santa-maria.webp" alt="Centro de Evangelização Shalom Santa Maria" fetchpriority="high" /></div>`
-(instrução também deixada em comentário HTML antes da `section.hero`) e atualize a
-`og:image` no `<head>` para o mesmo arquivo. Ou envie a foto pelo painel (módulo Capa) —
-nesse caso não precisa editar o HTML: a imagem passa a vir do banco.
+Quando houver uma foto do centro, envie pelo painel (módulo Capa): a imagem passa a vir do banco,
+sem editar o HTML. Para a prévia do link, atualize também a `og:image` no `<head>`.
 
 ## Pendências (spec, seção 9 — não bloqueiam esta implementação)
 

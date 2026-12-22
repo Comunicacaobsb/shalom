@@ -1,0 +1,394 @@
+/* ARQUIVO GERADO por scripts/gerar-tokens.mjs a partir de tokens/tokens.json — NÃO EDITE À MÃO; edite o JSON e regenere */
+
+/* ===========================================================================
+   Shalom DS — tema: Capela Kyrios (Adoração e Vigília)
+
+   Cal, vinho do manto, ouro e a luz do vitral. Aprovado em 22/12/2026 para a
+   Adoração e a Vigília inteiras; substitui a paleta de madeira de 29/10/2026.
+   Não tem data para aposentar: vale enquanto a sala for esta.
+
+   Tema por semente (3.0): as cores de "$semente" em tokens.json passam pelo
+   motor js/shalom-ds-theme.js, que escreve o mapa inteiro, claro e escuro, com
+   o contraste corrigido. Para mudar o tema, mude a semente.
+
+   Uso:  <html data-sh-theme="kyrios">
+         <main data-sh-theme="kyrios">   (só um trecho da página também vale)
+   =========================================================================== */
+
+@layer sh.theme {
+  [data-sh-theme="kyrios"],
+  :where([data-sh-theme="kyrios"]) [data-theme="light"]:where(:not([data-sh-theme])) {
+    /* -------------------------------------------------- gerado da semente */
+    --sh-tone-rgb:      125 35 49;
+    --sh-shadow-rgb:    84 37 41;
+    --sh-shadow-float:  0 2px 6px rgb(84 37 41 / 0.06), 0 18px 44px -12px rgb(84 37 41 / 0.2);
+
+    --sh-surface-page:           #fbf7ef;
+    --sh-surface-default:        #f1e8d9;
+    --sh-surface-sunken:         #e6d9c4;
+    --sh-surface-raised:         #fefdfb;
+    --sh-surface-subtle:         #ebefed;
+    --sh-surface-field:          #fefdfb;
+    --sh-surface-marked:         #fefdfb;
+    --sh-surface-selected:       #e8d7d3;
+    --sh-surface-hover:          rgb(125 35 49 / 0.07);
+    --sh-surface-active:         rgb(125 35 49 / 0.13);
+    --sh-surface-tone:           rgb(125 35 49 / 0.09);
+    --sh-surface-disabled:       #e6d9c4;
+    --sh-surface-inverse:        #571722;
+    --sh-surface-brand:          #7d2331;
+    --sh-surface-brand-subtle:   #e8d7d3;
+    --sh-surface-accent:         #d9a02a;
+    --sh-surface-accent-subtle:  #f8e9c4;
+    --sh-surface-accent-border:  #7a5703;
+    --sh-surface-sheen:          linear-gradient(100deg, transparent 0%, rgb(217 160 42 / 0.16) 50%, transparent 100%);
+    --sh-surface-scrim:          rgb(84 37 41 / 0.7);
+
+    --sh-glass-veil:         rgb(84 37 41 / 0.74);
+    --sh-glass-veil-hover:   rgb(84 37 41 / 0.81);
+    --sh-glass-veil-active:  rgb(84 37 41 / 0.88);
+    --sh-glass-solid:        rgb(84 37 41 / 1);
+
+    --sh-tile-cool:   #e1eaec;
+    --sh-tile-warm:   #f8e9c4;
+    --sh-tile-quiet:  #f1e8d9;
+    --sh-tile-blush:  #f1dfd6;
+    --sh-tile-deep:   #571722;
+
+    --sh-icon-ink:    #541f25;
+    --sh-icon-light:  #d9a02a;
+
+    --sh-glow-rgb:       255 255 255;
+    --sh-glow-strength:  0.5;
+
+    --sh-text-strong:               #371115;
+    --sh-text-default:              #4e3637;
+    --sh-text-muted:                #6d5757;
+    --sh-text-placeholder:          #6d5757;
+    --sh-text-disabled:             #6d5757;
+    --sh-text-link:                 #7d2331;
+    --sh-text-link-hover:           #6a0e22;
+    --sh-text-link-visited:         #6a0e22;
+    --sh-text-brand:                #7d2331;
+    --sh-text-accent:               #7a5703;
+    --sh-text-on-brand:             #ffffff;
+    --sh-text-on-brand-muted:       #ffffff;
+    --sh-text-on-brand-link:        #ffffff;
+    --sh-text-on-brand-link-hover:  #ffffff;
+    --sh-text-on-accent:            #250e10;
+
+    --sh-border-hair:             rgb(125 35 49 / 0.14);
+    --sh-border-control:          #8c7374;
+    --sh-border-strong:           #6d5757;
+    --sh-border-indicator:        #6d5757;
+    --sh-border-brand:            #7d2331;
+    --sh-border-accent:           #7a5703;
+    --sh-border-on-brand-strong:  #ffffff;
+    --sh-border-inverse:          #6d5757;
+    --sh-border-disabled:         #e6d9c4;
+
+    --sh-action-primary-bg:         #7d2331;
+    --sh-action-primary-bg-hover:   #6b1023;
+    --sh-action-primary-bg-active:  #590419;
+    --sh-action-primary-fg:         #ffffff;
+
+    --sh-action-secondary-bg:         rgb(125 35 49 / 0.1);
+    --sh-action-secondary-bg-hover:   rgb(125 35 49 / 0.16);
+    --sh-action-secondary-bg-active:  rgb(125 35 49 / 0.22);
+    --sh-action-secondary-fg:         #7d2331;
+
+    --sh-action-ghost-fg:         #7d2331;
+    --sh-action-ghost-bg-hover:   rgb(125 35 49 / 0.08);
+    --sh-action-ghost-bg-active:  rgb(125 35 49 / 0.14);
+
+    --sh-action-accent-bg:         #d9a02a;
+    --sh-action-accent-bg-hover:   #e3aa37;
+    --sh-action-accent-bg-active:  #edb343;
+    --sh-action-accent-fg:         #250e10;
+
+    --sh-action-disabled-bg:  #e6d9c4;
+    --sh-action-disabled-fg:  #6d5757;
+
+    --sh-focus-halo:      #fbf7ef;
+    --sh-focus-color:     #7d2331;
+    --sh-focus-on-brand:  #ffffff;
+
+    --sh-dove-ink:        #7a5703;
+    --sh-dove-watermark:  #8c7374;
+    --sh-text-inverse:    #fbe5e6;
+
+    --sh-tile-on-deep:        #fbe5e6;
+    --sh-tile-on-deep-muted:  #ddbfc0;
+
+    /* ------------------------------------------------------- só da Capela */
+    /* Fraunces nos títulos: é a letra que reza. O grão do reboco fica só no
+       fundo da página. O vitral tem nove vidros, do azul ao vermelho. */
+    --sh-font-display:          'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+    --sh-font-display-weight:   var(--sh-weight-medium);
+    --sh-font-display-axes:     'SOFT' 60, 'WONK' 1, 'opsz' 48;
+    --sh-surface-page-texture:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .17 0 0 0 1.4 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.1'/%3E%3C/svg%3E");
+  }
+
+  /* Dentro do bloco noturno: a mesma tinta clara nos dois esquemas. */
+  [data-sh-theme="kyrios"] [data-sh-surface="inverse"],
+  [data-sh-theme="kyrios"] :is([data-sh-surface="deep"], .sh-tile--deep) {
+    --sh-tone-rgb:        248 226 227;
+    --sh-surface-hover:   rgb(248 226 227 / 0.1);
+    --sh-surface-active:  rgb(248 226 227 / 0.18);
+    --sh-surface-tone:    rgb(248 226 227 / 0.14);
+
+    --sh-text-strong:        #ffffff;
+    --sh-text-default:       #fbe5e6;
+    --sh-text-muted:         #ddbfc0;
+    --sh-text-link:          #f3b94a;
+    --sh-text-link-hover:    #fecb71;
+    --sh-text-link-visited:  #f3b94a;
+    --sh-text-brand:         #ddbfc0;
+    --sh-text-accent:        #f3b94a;
+
+    --sh-border-hair:       rgb(248 226 227 / 0.16);
+    --sh-border-subtle:     transparent;
+    --sh-border-default:    transparent;
+    --sh-border-control:    #ddbfc0;
+    --sh-border-strong:     #ddbfc0;
+    --sh-border-indicator:  #ddbfc0;
+    --sh-border-brand:      #ddbfc0;
+    --sh-border-accent:     #f3b94a;
+    --sh-focus-color:       #f3b94a;
+
+    --sh-action-primary-bg:         #ffedee;
+    --sh-action-primary-bg-hover:   #ffffff;
+    --sh-action-primary-bg-active:  #f8e2e3;
+    --sh-action-primary-fg:         #571722;
+    --sh-action-primary-border:     transparent;
+
+    --sh-action-secondary-bg:         rgb(248 226 227 / 0.14);
+    --sh-action-secondary-bg-hover:   rgb(248 226 227 / 0.22);
+    --sh-action-secondary-bg-active:  rgb(248 226 227 / 0.3);
+    --sh-action-secondary-fg:         #ffffff;
+    --sh-action-secondary-border:     transparent;
+
+    --sh-action-ghost-fg:         #f8e2e3;
+    --sh-action-ghost-bg-hover:   rgb(248 226 227 / 0.1);
+    --sh-action-ghost-bg-active:  rgb(248 226 227 / 0.18);
+
+    --sh-icon-ink:    #f8e2e3;
+    --sh-icon-light:  #f3b94a;
+    --sh-dove-ink:    #f3b94a;
+  }
+
+  /* ----------- 1. segue o aparelho (a página pediu com data-theme="auto") */
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] [data-sh-theme="kyrios"]:where(:not([data-theme="light"])),
+    :root[data-theme="auto"][data-sh-theme="kyrios"] {
+      /* ------------------------------------------------ gerado da semente */
+      --sh-tone-rgb:      236 220 189;
+      --sh-shadow-rgb:    10 6 7;
+      --sh-shadow-float:  0 2px 6px rgb(10 6 7 / 0.3), 0 18px 44px -12px rgb(10 6 7 / 0.6);
+
+      --sh-surface-page:           #1c1113;
+      --sh-surface-default:        #281c1e;
+      --sh-surface-sunken:         #35282a;
+      --sh-surface-raised:         #342729;
+      --sh-surface-subtle:         #231719;
+      --sh-surface-field:          #211618;
+      --sh-surface-marked:         #5c4c4e;
+      --sh-surface-selected:       #423134;
+      --sh-surface-hover:          rgb(236 220 189 / 0.09);
+      --sh-surface-active:         rgb(236 220 189 / 0.16);
+      --sh-surface-tone:           rgb(236 220 189 / 0.13);
+      --sh-surface-disabled:       #35282a;
+      --sh-surface-inverse:        #4b161f;
+      --sh-surface-brand:          #ecbd58;
+      --sh-surface-brand-subtle:   #423134;
+      --sh-surface-accent:         #d9a02a;
+      --sh-surface-accent-subtle:  #342b1b;
+      --sh-surface-accent-border:  #d9a02a;
+      --sh-surface-sheen:          linear-gradient(100deg, transparent 0%, rgb(217 160 42 / 0.16) 50%, transparent 100%);
+      --sh-surface-scrim:          rgb(10 6 7 / 0.74);
+
+      --sh-glass-veil:         rgb(10 6 7 / 0.78);
+      --sh-glass-veil-hover:   rgb(10 6 7 / 0.84);
+      --sh-glass-veil-active:  rgb(10 6 7 / 0.9);
+      --sh-glass-solid:        rgb(10 6 7 / 1);
+
+      --sh-tile-cool:   #332326;
+      --sh-tile-warm:   #342b1b;
+      --sh-tile-quiet:  #281c1e;
+      --sh-tile-blush:  #382919;
+      --sh-tile-deep:   #4b161f;
+
+      --sh-icon-ink:    #f0e5d0;
+      --sh-icon-light:  #d9a02a;
+
+      --sh-glow-rgb:       236 189 88;
+      --sh-glow-strength:  0.1;
+
+      --sh-text-strong:               #f9f6f1;
+      --sh-text-default:              #e9e2d6;
+      --sh-text-muted:                #bfb5a1;
+      --sh-text-placeholder:          #bfb5a1;
+      --sh-text-disabled:             #bfb5a1;
+      --sh-text-link:                 #ecbd58;
+      --sh-text-link-hover:           #fdcd69;
+      --sh-text-link-visited:         #fdcd69;
+      --sh-text-brand:                #ecbd58;
+      --sh-text-accent:               #d9a02a;
+      --sh-text-on-brand:             #1c1113;
+      --sh-text-on-brand-muted:       #1c1113;
+      --sh-text-on-brand-link:        #1c1113;
+      --sh-text-on-brand-link-hover:  #1c1113;
+      --sh-text-on-accent:            #1c1113;
+
+      --sh-border-hair:             rgb(236 220 189 / 0.13);
+      --sh-border-control:          #94787d;
+      --sh-border-strong:           #bfb5a1;
+      --sh-border-indicator:        #bfb5a1;
+      --sh-border-brand:            #ecbd58;
+      --sh-border-accent:           #d9a02a;
+      --sh-border-on-brand-strong:  #1c1113;
+      --sh-border-inverse:          #bfb5a1;
+      --sh-border-disabled:         #35282a;
+
+      --sh-action-primary-bg:         #ecbd58;
+      --sh-action-primary-bg-hover:   #f9ca66;
+      --sh-action-primary-bg-active:  #fdd78b;
+      --sh-action-primary-fg:         #1c1113;
+
+      --sh-action-secondary-bg:         rgb(236 220 189 / 0.13);
+      --sh-action-secondary-bg-hover:   rgb(236 220 189 / 0.2);
+      --sh-action-secondary-bg-active:  rgb(236 220 189 / 0.28);
+      --sh-action-secondary-fg:         #f3e3c3;
+
+      --sh-action-ghost-fg:         #f3e3c3;
+      --sh-action-ghost-bg-hover:   rgb(236 220 189 / 0.1);
+      --sh-action-ghost-bg-active:  rgb(236 220 189 / 0.18);
+
+      --sh-action-accent-bg:         #d9a02a;
+      --sh-action-accent-bg-hover:   #e3aa37;
+      --sh-action-accent-bg-active:  #edb343;
+      --sh-action-accent-fg:         #1c1113;
+
+      --sh-action-disabled-bg:  #35282a;
+      --sh-action-disabled-fg:  #bfb5a1;
+
+      --sh-focus-halo:      #1c1113;
+      --sh-focus-color:     #ecbd58;
+      --sh-focus-on-brand:  #1c1113;
+
+      --sh-dove-ink:        #d9a02a;
+      --sh-dove-watermark:  #94787d;
+      --sh-text-inverse:    #fbe5e6;
+
+      --sh-tile-on-deep:        #fbe5e6;
+      --sh-tile-on-deep-muted:  #ddbfc0;
+    }
+  }
+
+  /* ---------------------------------------- 2. escolhido (a pessoa pediu) */
+  [data-theme="dark"] [data-sh-theme="kyrios"]:where(:not([data-theme="light"])),
+  [data-theme="dark"][data-sh-theme="kyrios"],
+  :where([data-sh-theme="kyrios"]) [data-theme="dark"]:where(:not([data-sh-theme])) {
+    /* -------------------------------------------------- gerado da semente */
+    --sh-tone-rgb:      236 220 189;
+    --sh-shadow-rgb:    10 6 7;
+    --sh-shadow-float:  0 2px 6px rgb(10 6 7 / 0.3), 0 18px 44px -12px rgb(10 6 7 / 0.6);
+
+    --sh-surface-page:           #1c1113;
+    --sh-surface-default:        #281c1e;
+    --sh-surface-sunken:         #35282a;
+    --sh-surface-raised:         #342729;
+    --sh-surface-subtle:         #231719;
+    --sh-surface-field:          #211618;
+    --sh-surface-marked:         #5c4c4e;
+    --sh-surface-selected:       #423134;
+    --sh-surface-hover:          rgb(236 220 189 / 0.09);
+    --sh-surface-active:         rgb(236 220 189 / 0.16);
+    --sh-surface-tone:           rgb(236 220 189 / 0.13);
+    --sh-surface-disabled:       #35282a;
+    --sh-surface-inverse:        #4b161f;
+    --sh-surface-brand:          #ecbd58;
+    --sh-surface-brand-subtle:   #423134;
+    --sh-surface-accent:         #d9a02a;
+    --sh-surface-accent-subtle:  #342b1b;
+    --sh-surface-accent-border:  #d9a02a;
+    --sh-surface-sheen:          linear-gradient(100deg, transparent 0%, rgb(217 160 42 / 0.16) 50%, transparent 100%);
+    --sh-surface-scrim:          rgb(10 6 7 / 0.74);
+
+    --sh-glass-veil:         rgb(10 6 7 / 0.78);
+    --sh-glass-veil-hover:   rgb(10 6 7 / 0.84);
+    --sh-glass-veil-active:  rgb(10 6 7 / 0.9);
+    --sh-glass-solid:        rgb(10 6 7 / 1);
+
+    --sh-tile-cool:   #332326;
+    --sh-tile-warm:   #342b1b;
+    --sh-tile-quiet:  #281c1e;
+    --sh-tile-blush:  #382919;
+    --sh-tile-deep:   #4b161f;
+
+    --sh-icon-ink:    #f0e5d0;
+    --sh-icon-light:  #d9a02a;
+
+    --sh-glow-rgb:       236 189 88;
+    --sh-glow-strength:  0.1;
+
+    --sh-text-strong:               #f9f6f1;
+    --sh-text-default:              #e9e2d6;
+    --sh-text-muted:                #bfb5a1;
+    --sh-text-placeholder:          #bfb5a1;
+    --sh-text-disabled:             #bfb5a1;
+    --sh-text-link:                 #ecbd58;
+    --sh-text-link-hover:           #fdcd69;
+    --sh-text-link-visited:         #fdcd69;
+    --sh-text-brand:                #ecbd58;
+    --sh-text-accent:               #d9a02a;
+    --sh-text-on-brand:             #1c1113;
+    --sh-text-on-brand-muted:       #1c1113;
+    --sh-text-on-brand-link:        #1c1113;
+    --sh-text-on-brand-link-hover:  #1c1113;
+    --sh-text-on-accent:            #1c1113;
+
+    --sh-border-hair:             rgb(236 220 189 / 0.13);
+    --sh-border-control:          #94787d;
+    --sh-border-strong:           #bfb5a1;
+    --sh-border-indicator:        #bfb5a1;
+    --sh-border-brand:            #ecbd58;
+    --sh-border-accent:           #d9a02a;
+    --sh-border-on-brand-strong:  #1c1113;
+    --sh-border-inverse:          #bfb5a1;
+    --sh-border-disabled:         #35282a;
+
+    --sh-action-primary-bg:         #ecbd58;
+    --sh-action-primary-bg-hover:   #f9ca66;
+    --sh-action-primary-bg-active:  #fdd78b;
+    --sh-action-primary-fg:         #1c1113;
+
+    --sh-action-secondary-bg:         rgb(236 220 189 / 0.13);
+    --sh-action-secondary-bg-hover:   rgb(236 220 189 / 0.2);
+    --sh-action-secondary-bg-active:  rgb(236 220 189 / 0.28);
+    --sh-action-secondary-fg:         #f3e3c3;
+
+    --sh-action-ghost-fg:         #f3e3c3;
+    --sh-action-ghost-bg-hover:   rgb(236 220 189 / 0.1);
+    --sh-action-ghost-bg-active:  rgb(236 220 189 / 0.18);
+
+    --sh-action-accent-bg:         #d9a02a;
+    --sh-action-accent-bg-hover:   #e3aa37;
+    --sh-action-accent-bg-active:  #edb343;
+    --sh-action-accent-fg:         #1c1113;
+
+    --sh-action-disabled-bg:  #35282a;
+    --sh-action-disabled-fg:  #bfb5a1;
+
+    --sh-focus-halo:      #1c1113;
+    --sh-focus-color:     #ecbd58;
+    --sh-focus-on-brand:  #1c1113;
+
+    --sh-dove-ink:        #d9a02a;
+    --sh-dove-watermark:  #94787d;
+    --sh-text-inverse:    #fbe5e6;
+
+    --sh-tile-on-deep:        #fbe5e6;
+    --sh-tile-on-deep-muted:  #ddbfc0;
+  }
+}

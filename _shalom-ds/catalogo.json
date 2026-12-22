@@ -1,0 +1,9869 @@
+{
+ "sobre": "Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system.",
+ "versao": "3.0.0",
+ "classes": [
+  "sh-accordion",
+  "sh-accordion--boxed",
+  "sh-accordion--flush",
+  "sh-accordion__item",
+  "sh-accordion__panel",
+  "sh-accordion__trigger",
+  "sh-alert",
+  "sh-alert--banner",
+  "sh-alert--danger",
+  "sh-alert--info",
+  "sh-alert--inline",
+  "sh-alert--success",
+  "sh-alert--warning",
+  "sh-alert__actions",
+  "sh-alert__content",
+  "sh-alert__dismiss",
+  "sh-alert__icon",
+  "sh-alert__text",
+  "sh-alert__title",
+  "sh-app-shell",
+  "sh-app-shell--inset",
+  "sh-app-shell--mobile",
+  "sh-app-shell__aside",
+  "sh-app-shell__body",
+  "sh-app-shell__brand",
+  "sh-app-shell__brand-mark",
+  "sh-app-shell__brand-word",
+  "sh-app-shell__collapse-btn",
+  "sh-app-shell__foot",
+  "sh-app-shell__main",
+  "sh-app-shell__menu-btn",
+  "sh-app-shell__mobile-nav",
+  "sh-app-shell__scrim",
+  "sh-app-shell__sidebar",
+  "sh-app-shell__site-picker",
+  "sh-app-shell__topbar",
+  "sh-auth",
+  "sh-auth--scene",
+  "sh-auth__brand",
+  "sh-auth__card",
+  "sh-auth__divider",
+  "sh-auth__foot",
+  "sh-auth__lede",
+  "sh-auth__links",
+  "sh-auth__notice",
+  "sh-auth__oauth",
+  "sh-auth__scene",
+  "sh-auth__submit",
+  "sh-auth__title",
+  "sh-avatar",
+  "sh-avatar--accent",
+  "sh-avatar--inverse",
+  "sh-avatar--lg",
+  "sh-avatar--md",
+  "sh-avatar--sm",
+  "sh-avatar--square",
+  "sh-avatar--xl",
+  "sh-avatar-group",
+  "sh-avatar-group__more",
+  "sh-avatar__img",
+  "sh-avatar__initials",
+  "sh-back-link",
+  "sh-back-link__icon",
+  "sh-badge",
+  "sh-badge--accent",
+  "sh-badge--brand",
+  "sh-badge--danger",
+  "sh-badge--info",
+  "sh-badge--neutral",
+  "sh-badge--outline",
+  "sh-badge--sm",
+  "sh-badge--solid",
+  "sh-badge--success",
+  "sh-badge--warning",
+  "sh-badge__dot",
+  "sh-bento",
+  "sh-bento--steps",
+  "sh-bleed",
+  "sh-body",
+  "sh-body-lg",
+  "sh-body-sm",
+  "sh-breadcrumb",
+  "sh-breadcrumb__item",
+  "sh-breadcrumb__link",
+  "sh-breadcrumb__sep",
+  "sh-btn",
+  "sh-btn--accent",
+  "sh-btn--block",
+  "sh-btn--danger",
+  "sh-btn--ghost",
+  "sh-btn--glass",
+  "sh-btn--icon",
+  "sh-btn--lg",
+  "sh-btn--link",
+  "sh-btn--pill",
+  "sh-btn--primary",
+  "sh-btn--secondary",
+  "sh-btn--sm",
+  "sh-btn__icon",
+  "sh-btn__label",
+  "sh-btn__spinner",
+  "sh-calendar",
+  "sh-calendar--compact",
+  "sh-calendar--readonly",
+  "sh-calendar--sticky",
+  "sh-calendar__count",
+  "sh-calendar__countnum",
+  "sh-calendar__countword",
+  "sh-calendar__day",
+  "sh-calendar__dayheading",
+  "sh-calendar__dayname",
+  "sh-calendar__daynum",
+  "sh-calendar__daypanel",
+  "sh-calendar__daystrip",
+  "sh-calendar__daystripday",
+  "sh-calendar__daystriplabel",
+  "sh-calendar__daystriplist",
+  "sh-calendar__daystripname",
+  "sh-calendar__daystripnum",
+  "sh-calendar__filterlabel",
+  "sh-calendar__filters",
+  "sh-calendar__grid",
+  "sh-calendar__gridwrap",
+  "sh-calendar__legend",
+  "sh-calendar__legenditem",
+  "sh-calendar__mark",
+  "sh-calendar__marks",
+  "sh-calendar__nav",
+  "sh-calendar__next",
+  "sh-calendar__prev",
+  "sh-calendar__slot",
+  "sh-calendar__slots",
+  "sh-calendar__slotstate",
+  "sh-calendar__slottime",
+  "sh-calendar__slotwho",
+  "sh-calendar__status",
+  "sh-calendar__title",
+  "sh-calendar__today",
+  "sh-calendar__toolbar",
+  "sh-calendar__views",
+  "sh-calendar__week",
+  "sh-calendar__weekday",
+  "sh-calendar__weekdays",
+  "sh-campo",
+  "sh-caption",
+  "sh-card",
+  "sh-card--compact",
+  "sh-card--featured",
+  "sh-card--flat",
+  "sh-card--glass",
+  "sh-card--horizontal",
+  "sh-card--interactive",
+  "sh-card--raised",
+  "sh-card__body",
+  "sh-card__eyebrow",
+  "sh-card__footer",
+  "sh-card__link",
+  "sh-card__media",
+  "sh-card__meta",
+  "sh-card__text",
+  "sh-card__title",
+  "sh-carousel",
+  "sh-carousel--auto",
+  "sh-carousel__arrow",
+  "sh-carousel__arrows",
+  "sh-carousel__controls",
+  "sh-carousel__dot",
+  "sh-carousel__dots",
+  "sh-carousel__progress",
+  "sh-carousel__slide",
+  "sh-carousel__track",
+  "sh-cart-bar",
+  "sh-cart-bar__action",
+  "sh-cart-bar__count",
+  "sh-cart-bar__total",
+  "sh-center",
+  "sh-chapel-letter",
+  "sh-checkbox",
+  "sh-checkbox--card",
+  "sh-checkbox--inline",
+  "sh-checkbox--sm",
+  "sh-checkbox__box",
+  "sh-checkbox__hint",
+  "sh-checkbox__input",
+  "sh-checkbox__label",
+  "sh-chip",
+  "sh-chip--sm",
+  "sh-chip__icon",
+  "sh-chip__remove",
+  "sh-clamp-2",
+  "sh-clamp-3",
+  "sh-clamp-4",
+  "sh-cluster",
+  "sh-container",
+  "sh-container-admin",
+  "sh-container-full",
+  "sh-container-prose",
+  "sh-container-text",
+  "sh-container-wide",
+  "sh-copy",
+  "sh-copy--pre",
+  "sh-copy--quiet",
+  "sh-copy__button",
+  "sh-copy__icon",
+  "sh-copy__icon--done",
+  "sh-copy__status",
+  "sh-copy__value",
+  "sh-countdown",
+  "sh-countdown--compact",
+  "sh-countdown--lg",
+  "sh-countdown__block",
+  "sh-countdown__clock",
+  "sh-countdown__ended",
+  "sh-countdown__label",
+  "sh-countdown__summary",
+  "sh-countdown__value",
+  "sh-cover",
+  "sh-cover__bottom",
+  "sh-cover__top",
+  "sh-cq",
+  "sh-cq--card",
+  "sh-cq--panel",
+  "sh-credential",
+  "sh-credential__code",
+  "sh-credential__event",
+  "sh-credential__head",
+  "sh-credential__meta",
+  "sh-credential__name",
+  "sh-credential__qr",
+  "sh-credential__qr-icon",
+  "sh-credential__qr-placeholder",
+  "sh-credential__status",
+  "sh-datatable",
+  "sh-datatable__bulk",
+  "sh-datatable__bulk-actions",
+  "sh-datatable__bulk-label",
+  "sh-datatable__count",
+  "sh-datatable__density",
+  "sh-datatable__density-btn",
+  "sh-datatable__filters",
+  "sh-datatable__footer",
+  "sh-datatable__search",
+  "sh-datatable__toolbar",
+  "sh-date",
+  "sh-date__day",
+  "sh-date__grid",
+  "sh-date__head",
+  "sh-date__move",
+  "sh-date__title",
+  "sh-definition",
+  "sh-definition--inline",
+  "sh-definition__item",
+  "sh-dish",
+  "sh-dish--compact",
+  "sh-dish__body",
+  "sh-dish__category",
+  "sh-dish__desc",
+  "sh-dish__footer",
+  "sh-dish__media",
+  "sh-dish__media--empty",
+  "sh-dish__name",
+  "sh-dish__price",
+  "sh-display-lg",
+  "sh-display-md",
+  "sh-display-sm",
+  "sh-display-xl",
+  "sh-divider",
+  "sh-divider--dove",
+  "sh-divider--strong",
+  "sh-divider--subtle",
+  "sh-divider--vertical",
+  "sh-divider__dove",
+  "sh-done",
+  "sh-done__check",
+  "sh-done__ring",
+  "sh-dove",
+  "sh-dove--divider",
+  "sh-dove--empty",
+  "sh-dove--loading",
+  "sh-dove--seal",
+  "sh-dove--watermark",
+  "sh-drawer",
+  "sh-drawer--bottom",
+  "sh-drawer--end",
+  "sh-drawer--start",
+  "sh-drawer--top",
+  "sh-drawer__body",
+  "sh-drawer__close",
+  "sh-drawer__foot",
+  "sh-drawer__head",
+  "sh-drawer__panel",
+  "sh-drawer__title",
+  "sh-editor",
+  "sh-editor__count",
+  "sh-editor__footer",
+  "sh-editor__status",
+  "sh-editor__surface",
+  "sh-editor__toolbar",
+  "sh-embed",
+  "sh-embed__frame",
+  "sh-embed__notice",
+  "sh-embed__placeholder",
+  "sh-embed__status",
+  "sh-empty",
+  "sh-empty--compact",
+  "sh-empty__action",
+  "sh-empty__illustration",
+  "sh-empty__text",
+  "sh-empty__title",
+  "sh-erro",
+  "sh-error-state",
+  "sh-error-state--compact",
+  "sh-error-state__action",
+  "sh-error-state__illustration",
+  "sh-error-state__text",
+  "sh-error-state__title",
+  "sh-eyebrow",
+  "sh-fab",
+  "sh-fab--start",
+  "sh-fab--top",
+  "sh-fab--whatsapp",
+  "sh-fab__icon",
+  "sh-fan",
+  "sh-fan__leaf",
+  "sh-fan__name",
+  "sh-fan__scene",
+  "sh-fan__text",
+  "sh-field",
+  "sh-field--compact",
+  "sh-field--inline",
+  "sh-field--optional",
+  "sh-field--required",
+  "sh-field__counter",
+  "sh-field__error",
+  "sh-field__hint",
+  "sh-field__label",
+  "sh-fieldset",
+  "sh-fieldset--boxed",
+  "sh-fieldset--flush",
+  "sh-fieldset--sunken",
+  "sh-fieldset__body",
+  "sh-fieldset__body--options",
+  "sh-fieldset__error",
+  "sh-fieldset__hint",
+  "sh-fieldset__legend",
+  "sh-file",
+  "sh-file__browse",
+  "sh-file__drop",
+  "sh-file__error",
+  "sh-file__icon",
+  "sh-file__input",
+  "sh-file__item",
+  "sh-file__item-icon",
+  "sh-file__list",
+  "sh-file__meta",
+  "sh-file__name",
+  "sh-file__progress",
+  "sh-file__prompt",
+  "sh-file__remove",
+  "sh-file__size",
+  "sh-flow",
+  "sh-footer",
+  "sh-footer--compact",
+  "sh-footer--editorial",
+  "sh-footer--sitemap",
+  "sh-footer__bar",
+  "sh-footer__col",
+  "sh-footer__col--brand",
+  "sh-footer__col-title",
+  "sh-footer__columns",
+  "sh-footer__copy",
+  "sh-footer__eyebrow",
+  "sh-footer__inner",
+  "sh-footer__legal",
+  "sh-footer__line",
+  "sh-footer__link",
+  "sh-footer__links",
+  "sh-footer__logo",
+  "sh-footer__note",
+  "sh-footer__statement",
+  "sh-form-actions",
+  "sh-form-actions--between",
+  "sh-form-actions--bordered",
+  "sh-form-actions--start",
+  "sh-form-actions--sticky",
+  "sh-form-actions__group",
+  "sh-form-actions__note",
+  "sh-frame",
+  "sh-frame--portrait",
+  "sh-frame--poster",
+  "sh-frame--square",
+  "sh-frame--wide",
+  "sh-full-bleed-media",
+  "sh-glow",
+  "sh-grid",
+  "sh-grid--auto",
+  "sh-header",
+  "sh-header--admin",
+  "sh-header--compact",
+  "sh-header--glass",
+  "sh-header--transparent",
+  "sh-header__actions",
+  "sh-header__brand",
+  "sh-header__inner",
+  "sh-header__nav",
+  "sh-header__toggle",
+  "sh-heading-1",
+  "sh-heading-2",
+  "sh-heading-3",
+  "sh-heading-4",
+  "sh-heat",
+  "sh-heat--compact",
+  "sh-heat--week",
+  "sh-heat-legend",
+  "sh-heat-legend__item",
+  "sh-heat-legend__label",
+  "sh-heat-legend__swatch",
+  "sh-heat-wrap",
+  "sh-heat__cell",
+  "sh-heat__corner",
+  "sh-heat__day",
+  "sh-heat__header",
+  "sh-heat__pct",
+  "sh-heat__row",
+  "sh-heat__time",
+  "sh-heat__week",
+  "sh-heat__weeks",
+  "sh-hero",
+  "sh-hero--compact",
+  "sh-hero--cover",
+  "sh-hero--event",
+  "sh-hero--plain",
+  "sh-hero--rounded",
+  "sh-hero--split",
+  "sh-hero__actions",
+  "sh-hero__cue",
+  "sh-hero__eyebrow",
+  "sh-hero__eyebrow--glass",
+  "sh-hero__inner",
+  "sh-hero__media",
+  "sh-hero__meta",
+  "sh-hero__scrim",
+  "sh-hero__sub",
+  "sh-hero__title",
+  "sh-hide",
+  "sh-hide-lg",
+  "sh-hide-md",
+  "sh-icon",
+  "sh-icon--duo",
+  "sh-icon--inline",
+  "sh-icon--lg",
+  "sh-icon--sm",
+  "sh-icon--solo",
+  "sh-icon--xl",
+  "sh-icon__ink",
+  "sh-icon__light",
+  "sh-input",
+  "sh-input--lg",
+  "sh-input--numeric",
+  "sh-input--sm",
+  "sh-input-group",
+  "sh-input-group__affix",
+  "sh-label",
+  "sh-list",
+  "sh-list--compact",
+  "sh-list--grouped",
+  "sh-list--truncate",
+  "sh-list__actions",
+  "sh-list__group-label",
+  "sh-list__handle",
+  "sh-list__main",
+  "sh-list__meta",
+  "sh-list__row",
+  "sh-list__select",
+  "sh-list__sub",
+  "sh-list__thumb",
+  "sh-list__title",
+  "sh-loading",
+  "sh-loading--compact",
+  "sh-loading__action",
+  "sh-loading__spinner",
+  "sh-loading__text",
+  "sh-loading__title",
+  "sh-logo",
+  "sh-logo--full",
+  "sh-logo--inverse",
+  "sh-logo--lg",
+  "sh-logo--mark",
+  "sh-logo--sm",
+  "sh-logo--stacked",
+  "sh-logo__mark",
+  "sh-logo__word",
+  "sh-map",
+  "sh-map__frame",
+  "sh-map__notice",
+  "sh-map__placeholder",
+  "sh-map__status",
+  "sh-measure",
+  "sh-measure-narrow",
+  "sh-media",
+  "sh-media--contain",
+  "sh-media--flush",
+  "sh-media--free",
+  "sh-media--photo",
+  "sh-media--portrait",
+  "sh-media--poster",
+  "sh-media--raised",
+  "sh-media--square",
+  "sh-media--story",
+  "sh-media--wide",
+  "sh-media--zoom",
+  "sh-media__caption",
+  "sh-media__credit",
+  "sh-media__eyebrow",
+  "sh-media__frame",
+  "sh-media__headline",
+  "sh-media__overlay",
+  "sh-menu",
+  "sh-menu--end",
+  "sh-menu--wide",
+  "sh-menu--with-icons",
+  "sh-menu__group",
+  "sh-menu__group-label",
+  "sh-menu__icon",
+  "sh-menu__item",
+  "sh-menu__item--danger",
+  "sh-menu__separator",
+  "sh-modal",
+  "sh-modal--full",
+  "sh-modal--lg",
+  "sh-modal--md",
+  "sh-modal--sm",
+  "sh-modal__body",
+  "sh-modal__box",
+  "sh-modal__close",
+  "sh-modal__foot",
+  "sh-modal__foot-start",
+  "sh-modal__head",
+  "sh-modal__lede",
+  "sh-modal__title",
+  "sh-mono",
+  "sh-mono-sm",
+  "sh-morph",
+  "sh-morph__head",
+  "sh-morph__in",
+  "sh-morph__skin",
+  "sh-nav",
+  "sh-nav--bottom",
+  "sh-nav--floating",
+  "sh-nav--horizontal",
+  "sh-nav--pills",
+  "sh-nav--sidebar",
+  "sh-nav--vertical",
+  "sh-nav__badge",
+  "sh-nav__icon",
+  "sh-nav__icon--outline",
+  "sh-nav__icon--solid",
+  "sh-nav__item",
+  "sh-nav__label",
+  "sh-nav__link",
+  "sh-nav__list",
+  "sh-need-item",
+  "sh-need-item__action",
+  "sh-need-item__body",
+  "sh-need-item__meta",
+  "sh-need-item__name",
+  "sh-no-print",
+  "sh-option-card",
+  "sh-option-card--compact",
+  "sh-option-card__body",
+  "sh-option-card__indicator",
+  "sh-option-card__input",
+  "sh-option-card__meta",
+  "sh-option-card__price",
+  "sh-option-card__text",
+  "sh-option-card__title",
+  "sh-option-list",
+  "sh-page",
+  "sh-page--narrow",
+  "sh-page--public",
+  "sh-page__actions",
+  "sh-page__head",
+  "sh-page__head--public",
+  "sh-page__intro",
+  "sh-page__more",
+  "sh-page__search",
+  "sh-page__section",
+  "sh-page__section-head",
+  "sh-page__split",
+  "sh-page__tools",
+  "sh-pagination",
+  "sh-pagination__ellipsis",
+  "sh-pagination__link",
+  "sh-pagination__link--next",
+  "sh-pagination__link--prev",
+  "sh-panel",
+  "sh-panel--brand",
+  "sh-panel--compact",
+  "sh-panel--danger",
+  "sh-panel--inverse",
+  "sh-panel--sunken",
+  "sh-panel__actions",
+  "sh-panel__body",
+  "sh-panel__foot",
+  "sh-panel__head",
+  "sh-panel__title",
+  "sh-payment-option",
+  "sh-payment-option__fee",
+  "sh-payment-option__fee--free",
+  "sh-payment-option__icon",
+  "sh-pix",
+  "sh-pix--compact",
+  "sh-pix__details",
+  "sh-pix__key",
+  "sh-pix__lede",
+  "sh-pix__meta",
+  "sh-pix__qr",
+  "sh-pix__qr-frame",
+  "sh-pix__qr-placeholder",
+  "sh-pix__title",
+  "sh-popover",
+  "sh-popover--lg",
+  "sh-popover--sm",
+  "sh-popover__actions",
+  "sh-popover__arrow",
+  "sh-popover__body",
+  "sh-popover__close",
+  "sh-popover__head",
+  "sh-popover__title",
+  "sh-progress",
+  "sh-progress--lg",
+  "sh-progress--ring",
+  "sh-progress--sm",
+  "sh-progress--steps",
+  "sh-progress__fill",
+  "sh-progress__label",
+  "sh-progress__step",
+  "sh-progress__track",
+  "sh-prose",
+  "sh-prose--center",
+  "sh-prose--loose",
+  "sh-prose--narrow",
+  "sh-prose--wide",
+  "sh-prose__cite",
+  "sh-prose__lede",
+  "sh-prose__list",
+  "sh-prose__list--ordered",
+  "sh-prose__note",
+  "sh-prose__quote",
+  "sh-prose__subtitle",
+  "sh-prose__title",
+  "sh-pulse",
+  "sh-quantity",
+  "sh-quantity--block",
+  "sh-quantity--sm",
+  "sh-quantity__minus",
+  "sh-quantity__plus",
+  "sh-quantity__status",
+  "sh-quantity__value",
+  "sh-quote",
+  "sh-radio",
+  "sh-radio--card",
+  "sh-radio--inline",
+  "sh-radio--sm",
+  "sh-radio__box",
+  "sh-radio__hint",
+  "sh-radio__input",
+  "sh-radio__label",
+  "sh-rail",
+  "sh-rail--wide",
+  "sh-reel",
+  "sh-reveal",
+  "sh-ripple",
+  "sh-scanner",
+  "sh-scanner__corner",
+  "sh-scanner__corner--bl",
+  "sh-scanner__corner--br",
+  "sh-scanner__corner--tl",
+  "sh-scanner__corner--tr",
+  "sh-scanner__fallback",
+  "sh-scanner__frame",
+  "sh-scanner__icon",
+  "sh-scanner__icon--error",
+  "sh-scanner__icon--idle",
+  "sh-scanner__icon--reading",
+  "sh-scanner__icon--success",
+  "sh-scanner__status",
+  "sh-scanner__text",
+  "sh-scanner__viewport",
+  "sh-scene",
+  "sh-scene--bottom",
+  "sh-scene--end",
+  "sh-scene--whole",
+  "sh-scene__day",
+  "sh-scene__night",
+  "sh-scroll",
+  "sh-scroll--quiet",
+  "sh-scroll-x",
+  "sh-search",
+  "sh-search--lg",
+  "sh-search__clear",
+  "sh-search__icon",
+  "sh-search__input",
+  "sh-search__status",
+  "sh-section",
+  "sh-section--brand",
+  "sh-section--flush",
+  "sh-section--inverse",
+  "sh-section--page",
+  "sh-section--subtle",
+  "sh-section--sunken",
+  "sh-section--tight",
+  "sh-segmented",
+  "sh-segmented--lg",
+  "sh-segmented--stretch",
+  "sh-segmented__icon",
+  "sh-segmented__input",
+  "sh-segmented__label",
+  "sh-segmented__option",
+  "sh-select",
+  "sh-select--lg",
+  "sh-select--searchable",
+  "sh-select--sm",
+  "sh-select__caret",
+  "sh-select__check",
+  "sh-select__empty",
+  "sh-select__group",
+  "sh-select__group-label",
+  "sh-select__listbox",
+  "sh-select__native",
+  "sh-select__option",
+  "sh-select__option-label",
+  "sh-select__popover",
+  "sh-select__search",
+  "sh-select__trigger",
+  "sh-select__validator",
+  "sh-select__value",
+  "sh-share",
+  "sh-share__actions",
+  "sh-share__button",
+  "sh-share__button--whatsapp",
+  "sh-share__copy",
+  "sh-share__label",
+  "sh-sheet",
+  "sh-sheet--end",
+  "sh-sheet--start",
+  "sh-sheet__body",
+  "sh-sheet__box",
+  "sh-sheet__close",
+  "sh-sheet__foot",
+  "sh-sheet__foot-start",
+  "sh-sheet__grip",
+  "sh-sheet__head",
+  "sh-sheet__lede",
+  "sh-sheet__title",
+  "sh-shell-collapsed",
+  "sh-show-md-only",
+  "sh-sidebar",
+  "sh-sidebar--end",
+  "sh-site-picker",
+  "sh-site-picker__icon",
+  "sh-skeleton",
+  "sh-skeleton--avatar",
+  "sh-skeleton--media",
+  "sh-skeleton--row",
+  "sh-skeleton--text",
+  "sh-skeleton--title",
+  "sh-skill-card",
+  "sh-skill-card__footer",
+  "sh-skill-card__name",
+  "sh-skill-card__skills",
+  "sh-skip-link",
+  "sh-spinner",
+  "sh-spinner--inline",
+  "sh-spinner--lg",
+  "sh-spinner--md",
+  "sh-spinner--sm",
+  "sh-stack",
+  "sh-stack__push",
+  "sh-stagger",
+  "sh-stat",
+  "sh-stat--inline",
+  "sh-stat--kpi",
+  "sh-stat__delta",
+  "sh-stat__delta--down",
+  "sh-stat__delta--flat",
+  "sh-stat__delta--negative",
+  "sh-stat__delta--positive",
+  "sh-stat__delta-icon",
+  "sh-stat__hint",
+  "sh-stat__label",
+  "sh-stat__value",
+  "sh-stepper",
+  "sh-stepper__index",
+  "sh-stepper__label",
+  "sh-stepper__link",
+  "sh-stepper__list",
+  "sh-stepper__progress",
+  "sh-stepper__state",
+  "sh-stepper__status",
+  "sh-stepper__step",
+  "sh-sticky",
+  "sh-stories",
+  "sh-stories__item",
+  "sh-stories__name",
+  "sh-stories__ring",
+  "sh-story",
+  "sh-story__actions",
+  "sh-story__bar",
+  "sh-story__bars",
+  "sh-story__close",
+  "sh-story__go",
+  "sh-story__go--next",
+  "sh-story__go--prev",
+  "sh-story__slide",
+  "sh-story__text",
+  "sh-story__title",
+  "sh-story__track",
+  "sh-summary",
+  "sh-summary--sticky",
+  "sh-summary__body",
+  "sh-summary__caret",
+  "sh-summary__head",
+  "sh-summary__head-label",
+  "sh-summary__installments",
+  "sh-summary__row",
+  "sh-summary__row--discount",
+  "sh-summary__row-label",
+  "sh-summary__row-value",
+  "sh-summary__total",
+  "sh-summary__total-label",
+  "sh-summary__total-value",
+  "sh-swap",
+  "sh-swap__l",
+  "sh-switch",
+  "sh-switch--card",
+  "sh-switch--inline",
+  "sh-switch--sm",
+  "sh-switch__hint",
+  "sh-switch__input",
+  "sh-switch__label",
+  "sh-switch__off",
+  "sh-switch__on",
+  "sh-switch__state",
+  "sh-switch__thumb",
+  "sh-switch__track",
+  "sh-switcher",
+  "sh-table",
+  "sh-table--compact",
+  "sh-table--stack",
+  "sh-table--sticky-head",
+  "sh-table--striped",
+  "sh-table-wrap",
+  "sh-table__cell--numeric",
+  "sh-table__select",
+  "sh-table__sort-btn",
+  "sh-table__sort-icon",
+  "sh-tabs",
+  "sh-tabs--enclosed",
+  "sh-tabs--pills",
+  "sh-tabs--scrollable",
+  "sh-tabs__list",
+  "sh-tabs__panel",
+  "sh-tabs__tab",
+  "sh-tabular",
+  "sh-text-accent",
+  "sh-text-balance",
+  "sh-text-brand",
+  "sh-text-danger",
+  "sh-text-info",
+  "sh-text-muted",
+  "sh-text-pretty",
+  "sh-text-strong",
+  "sh-text-success",
+  "sh-text-warning",
+  "sh-ticket",
+  "sh-ticket--closed",
+  "sh-ticket--free",
+  "sh-ticket--limited",
+  "sh-ticket--sold-out",
+  "sh-ticket__deadline",
+  "sh-ticket__fee",
+  "sh-ticket__main",
+  "sh-ticket__name",
+  "sh-ticket__note",
+  "sh-ticket__price",
+  "sh-ticket__quantity",
+  "sh-ticket__side",
+  "sh-ticket__stock",
+  "sh-ticket__unavailable",
+  "sh-tile",
+  "sh-tile--blush",
+  "sh-tile--cool",
+  "sh-tile--deep",
+  "sh-tile--full",
+  "sh-tile--hero",
+  "sh-tile--large",
+  "sh-tile--lg-2",
+  "sh-tile--lg-3",
+  "sh-tile--lg-4",
+  "sh-tile--md-2",
+  "sh-tile--md-4",
+  "sh-tile--media",
+  "sh-tile--quiet",
+  "sh-tile--tall",
+  "sh-tile--warm",
+  "sh-tile--wide",
+  "sh-tile__above",
+  "sh-tile__actions",
+  "sh-tile__icon",
+  "sh-tile__link",
+  "sh-tile__meta",
+  "sh-tile__ornament",
+  "sh-tile__push",
+  "sh-tile__text",
+  "sh-tile__title",
+  "sh-tile__value",
+  "sh-timeline",
+  "sh-timeline--compact",
+  "sh-timeline--program",
+  "sh-timeline__date",
+  "sh-timeline__day",
+  "sh-timeline__item",
+  "sh-timeline__marker",
+  "sh-timeline__state",
+  "sh-timeline__text",
+  "sh-timeline__title",
+  "sh-title",
+  "sh-title-lg",
+  "sh-title-sm",
+  "sh-toast",
+  "sh-toast--danger",
+  "sh-toast--info",
+  "sh-toast--loading",
+  "sh-toast--success",
+  "sh-toast-region",
+  "sh-toast-region--assertive",
+  "sh-toast-region--center",
+  "sh-toast-region--start",
+  "sh-toast-region--top",
+  "sh-toast__action",
+  "sh-toast__dismiss",
+  "sh-toast__icon",
+  "sh-toast__message",
+  "sh-tooltip",
+  "sh-tooltip--instant",
+  "sh-tooltip--wide",
+  "sh-tooltip__bubble",
+  "sh-touch",
+  "sh-uploader",
+  "sh-uploader__actions",
+  "sh-uploader__error",
+  "sh-uploader__gallery",
+  "sh-uploader__item",
+  "sh-uploader__meta",
+  "sh-uploader__name",
+  "sh-uploader__progress",
+  "sh-uploader__size",
+  "sh-uploader__thumb",
+  "sh-user-menu",
+  "sh-user-menu--compact",
+  "sh-user-menu__caret",
+  "sh-user-menu__identity",
+  "sh-user-menu__info",
+  "sh-user-menu__name",
+  "sh-user-menu__role",
+  "sh-user-menu__trigger",
+  "sh-view-avisado",
+  "sh-visually-hidden",
+  "sh-vitral",
+  "sh-vitral__glass",
+  "sh-vitral__hour",
+  "sh-vitral__lead"
+ ],
+ "comportamento": {
+  "data-sh-shell-collapse": [
+   "shalom-ds-admin.js"
+  ],
+  "data-sh-shell-menu": [
+   "shalom-ds-admin.js"
+  ],
+  "data-sh-olive": [
+   "shalom-ds-chapel.js"
+  ],
+  "data-sh-vitral": [
+   "shalom-ds-chapel.js"
+  ],
+  "data-sh-vitral-art": [
+   "shalom-ds-chapel.js"
+  ],
+  "data-sh-date": [
+   "shalom-ds-data.js",
+   "shalom-ds-form.js"
+  ],
+  "data-sh-fan": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-glow": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-morph": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-morph-close": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-story": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-swap": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-theme-toggle": [
+   "shalom-ds-expressive.js"
+  ],
+  "data-sh-carousel": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-carousel-dots": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-carousel-next": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-carousel-prev": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-carousel-progress": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-carousel-progress-wrap": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-carousel-track": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-countdown": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-countdown-unit": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-share": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-share-native": [
+   "shalom-ds-extras.js"
+  ],
+  "data-sh-toast-duration": [
+   "shalom-ds-feedback.js"
+  ],
+  "data-sh-day": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-file": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-file-remove": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-form": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-format": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-hours": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-keep": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-max": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-min": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-move": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-option": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-quantity": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-search-clear": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-select": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-select-label": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-value": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-when": [
+   "shalom-ds-form.js"
+  ],
+  "data-sh-brand": [
+   "shalom-ds-icons.js"
+  ],
+  "data-sh-icon": [
+   "shalom-ds-icons.js"
+  ],
+  "data-sh-cart-bar": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-cart-bar-close": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-cart-bar-close-all": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-cart-bar-open": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-embed": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-integration-activate": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-map": [
+   "shalom-ds-integrations.js"
+  ],
+  "data-sh-drawer-close": [
+   "shalom-ds-navigation.js"
+  ],
+  "data-sh-drawer-open": [
+   "shalom-ds-navigation.js"
+  ],
+  "data-sh-menu-toggle": [
+   "shalom-ds-navigation.js"
+  ],
+  "data-sh-close": [
+   "shalom-ds-surface.js"
+  ],
+  "data-sh-copy": [
+   "shalom-ds-surface.js"
+  ],
+  "data-sh-copy-button": [
+   "shalom-ds-surface.js"
+  ],
+  "data-sh-open": [
+   "shalom-ds-surface.js"
+  ],
+  "data-sh-counter": [
+   "shalom-ds.js"
+  ],
+  "data-sh-dismiss": [
+   "shalom-ds.js"
+  ],
+  "data-sh-dismissible": [
+   "shalom-ds.js"
+  ],
+  "data-sh-double-tap": [
+   "shalom-ds.js"
+  ],
+  "data-sh-toggle": [
+   "shalom-ds.js"
+  ]
+ },
+ "atributos": [
+  "data-sh-accept-error",
+  "data-sh-anchor",
+  "data-sh-anchored",
+  "data-sh-backdrop",
+  "data-sh-brand",
+  "data-sh-carousel",
+  "data-sh-carousel-dots",
+  "data-sh-carousel-item-name",
+  "data-sh-carousel-label",
+  "data-sh-carousel-next",
+  "data-sh-carousel-prev",
+  "data-sh-carousel-progress",
+  "data-sh-carousel-progress-wrap",
+  "data-sh-carousel-track",
+  "data-sh-cart-bar",
+  "data-sh-cart-bar-action",
+  "data-sh-cart-bar-close",
+  "data-sh-cart-bar-close-all",
+  "data-sh-cart-bar-open",
+  "data-sh-close",
+  "data-sh-copy",
+  "data-sh-copy-button",
+  "data-sh-copy-done",
+  "data-sh-copy-value",
+  "data-sh-count-label",
+  "data-sh-countdown",
+  "data-sh-countdown-target",
+  "data-sh-countdown-unit",
+  "data-sh-counter",
+  "data-sh-date",
+  "data-sh-dawn",
+  "data-sh-day",
+  "data-sh-day-state",
+  "data-sh-dim",
+  "data-sh-disabled",
+  "data-sh-dismiss",
+  "data-sh-dismissible",
+  "data-sh-double-tap",
+  "data-sh-drawer-close",
+  "data-sh-drawer-open",
+  "data-sh-embed",
+  "data-sh-empty",
+  "data-sh-enhanced",
+  "data-sh-error",
+  "data-sh-error-format",
+  "data-sh-fan",
+  "data-sh-file",
+  "data-sh-file-remove",
+  "data-sh-form",
+  "data-sh-format",
+  "data-sh-glow",
+  "data-sh-glow-on",
+  "data-sh-heat-level",
+  "data-sh-heat-week-state",
+  "data-sh-hours",
+  "data-sh-icon",
+  "data-sh-icon-label",
+  "data-sh-icon-ready",
+  "data-sh-icon-size",
+  "data-sh-integration-activate",
+  "data-sh-integration-active",
+  "data-sh-keep",
+  "data-sh-light",
+  "data-sh-map",
+  "data-sh-max",
+  "data-sh-max-size",
+  "data-sh-menu-toggle",
+  "data-sh-min",
+  "data-sh-morph",
+  "data-sh-morph-close",
+  "data-sh-move",
+  "data-sh-multiple",
+  "data-sh-nudge",
+  "data-sh-numeric",
+  "data-sh-off",
+  "data-sh-olive",
+  "data-sh-on",
+  "data-sh-once",
+  "data-sh-one",
+  "data-sh-open",
+  "data-sh-option",
+  "data-sh-persist",
+  "data-sh-placeholder",
+  "data-sh-play",
+  "data-sh-position-base",
+  "data-sh-quantity",
+  "data-sh-ready",
+  "data-sh-refocus",
+  "data-sh-reveal",
+  "data-sh-reveal-armed",
+  "data-sh-reveal-visible",
+  "data-sh-scroll-lock",
+  "data-sh-search",
+  "data-sh-search-clear",
+  "data-sh-search-label",
+  "data-sh-searchable",
+  "data-sh-seen",
+  "data-sh-seen-label",
+  "data-sh-select",
+  "data-sh-select-label",
+  "data-sh-share",
+  "data-sh-share-native",
+  "data-sh-share-text",
+  "data-sh-share-title",
+  "data-sh-share-url",
+  "data-sh-shell-collapse",
+  "data-sh-shell-menu",
+  "data-sh-side",
+  "data-sh-slot-state",
+  "data-sh-span",
+  "data-sh-step",
+  "data-sh-story",
+  "data-sh-summary",
+  "data-sh-surface",
+  "data-sh-swap",
+  "data-sh-theme",
+  "data-sh-theme-toggle",
+  "data-sh-toast-duration",
+  "data-sh-toggle",
+  "data-sh-value",
+  "data-sh-view",
+  "data-sh-vitral",
+  "data-sh-vitral-art",
+  "data-sh-vitral-hour",
+  "data-sh-vitral-mine",
+  "data-sh-vitral-state",
+  "data-sh-vt",
+  "data-sh-when",
+  "data-sh-who"
+ ],
+ "partesSoltas": [
+  "sh-auth__brand",
+  "sh-auth__card",
+  "sh-auth__divider",
+  "sh-auth__lede",
+  "sh-auth__oauth",
+  "sh-auth__submit",
+  "sh-auth__title",
+  "sh-editor__status",
+  "sh-field__error",
+  "sh-page__actions",
+  "sh-page__head",
+  "sh-page__head--public",
+  "sh-page__intro",
+  "sh-page__search",
+  "sh-page__split",
+  "sh-page__tools",
+  "sh-scene__day",
+  "sh-scene__night"
+ ],
+ "tokens": {
+  "todos": [
+   "--sh-action-accent-bg",
+   "--sh-action-accent-bg-active",
+   "--sh-action-accent-bg-hover",
+   "--sh-action-accent-border",
+   "--sh-action-accent-fg",
+   "--sh-action-danger-bg",
+   "--sh-action-danger-bg-active",
+   "--sh-action-danger-bg-hover",
+   "--sh-action-danger-border",
+   "--sh-action-danger-fg",
+   "--sh-action-disabled-bg",
+   "--sh-action-disabled-border",
+   "--sh-action-disabled-fg",
+   "--sh-action-ghost-bg",
+   "--sh-action-ghost-bg-active",
+   "--sh-action-ghost-bg-hover",
+   "--sh-action-ghost-border",
+   "--sh-action-ghost-fg",
+   "--sh-action-primary-bg",
+   "--sh-action-primary-bg-active",
+   "--sh-action-primary-bg-active-on-scrim",
+   "--sh-action-primary-bg-hover",
+   "--sh-action-primary-bg-hover-on-scrim",
+   "--sh-action-primary-bg-on-scrim",
+   "--sh-action-primary-border",
+   "--sh-action-primary-border-on-scrim",
+   "--sh-action-primary-fg",
+   "--sh-action-primary-fg-on-scrim",
+   "--sh-action-secondary-bg",
+   "--sh-action-secondary-bg-active",
+   "--sh-action-secondary-bg-hover",
+   "--sh-action-secondary-border",
+   "--sh-action-secondary-fg",
+   "--sh-alert-bg",
+   "--sh-alert-border",
+   "--sh-alert-ink",
+   "--sh-alert-padding",
+   "--sh-auth-bg",
+   "--sh-auth-scene-size",
+   "--sh-auth-width",
+   "--sh-avatar-bg",
+   "--sh-avatar-border",
+   "--sh-avatar-corner",
+   "--sh-avatar-fg",
+   "--sh-avatar-font-size",
+   "--sh-avatar-overlap",
+   "--sh-avatar-radius",
+   "--sh-avatar-ring",
+   "--sh-avatar-size",
+   "--sh-badge-bg",
+   "--sh-badge-border",
+   "--sh-badge-fg",
+   "--sh-badge-font-size",
+   "--sh-badge-line",
+   "--sh-badge-padding-inline",
+   "--sh-bento-cols",
+   "--sh-bento-cols-lg",
+   "--sh-bento-cols-md",
+   "--sh-bento-gap",
+   "--sh-bento-row",
+   "--sh-black",
+   "--sh-border-accent",
+   "--sh-border-brand",
+   "--sh-border-control",
+   "--sh-border-danger",
+   "--sh-border-default",
+   "--sh-border-disabled",
+   "--sh-border-hair",
+   "--sh-border-indicator",
+   "--sh-border-info",
+   "--sh-border-inverse",
+   "--sh-border-on-brand",
+   "--sh-border-on-brand-strong",
+   "--sh-border-strong",
+   "--sh-border-subtle",
+   "--sh-border-success",
+   "--sh-border-warning",
+   "--sh-border-width-hair",
+   "--sh-border-width-heavy",
+   "--sh-border-width-thick",
+   "--sh-border-width-thin",
+   "--sh-bp-lg",
+   "--sh-bp-md",
+   "--sh-bp-sm",
+   "--sh-bp-xl",
+   "--sh-btn-bg",
+   "--sh-btn-bg-active",
+   "--sh-btn-bg-hover",
+   "--sh-btn-border",
+   "--sh-btn-corner",
+   "--sh-btn-fg",
+   "--sh-btn-fg-hover",
+   "--sh-btn-font-size",
+   "--sh-btn-icon-size",
+   "--sh-btn-padding-inline",
+   "--sh-btn-press-scale",
+   "--sh-btn-radius",
+   "--sh-btn-shadow",
+   "--sh-btn-size",
+   "--sh-calendar-blocked-bg",
+   "--sh-calendar-blocked-border",
+   "--sh-calendar-blocked-fg",
+   "--sh-calendar-busy-bg",
+   "--sh-calendar-busy-border",
+   "--sh-calendar-busy-fg",
+   "--sh-calendar-cell-min",
+   "--sh-calendar-corner",
+   "--sh-calendar-day-bg",
+   "--sh-calendar-day-bg-hover",
+   "--sh-calendar-day-border",
+   "--sh-calendar-day-fg",
+   "--sh-calendar-daystrip-gap",
+   "--sh-calendar-free-bg",
+   "--sh-calendar-free-border",
+   "--sh-calendar-free-fg",
+   "--sh-calendar-gap",
+   "--sh-calendar-mark-block",
+   "--sh-calendar-mark-corner",
+   "--sh-calendar-mark-fill",
+   "--sh-calendar-mark-ink",
+   "--sh-calendar-mark-outline",
+   "--sh-calendar-mark-radius",
+   "--sh-calendar-mark-rule",
+   "--sh-calendar-mark-size",
+   "--sh-calendar-mine-bg",
+   "--sh-calendar-mine-border",
+   "--sh-calendar-mine-fg",
+   "--sh-calendar-past-fg",
+   "--sh-calendar-radius",
+   "--sh-calendar-selected-bg",
+   "--sh-calendar-selected-border",
+   "--sh-calendar-slot-bg",
+   "--sh-calendar-slot-bg-hover",
+   "--sh-calendar-slot-border",
+   "--sh-calendar-slot-fg",
+   "--sh-calendar-sticky-bg",
+   "--sh-calendar-sticky-offset",
+   "--sh-calendar-sticky-top",
+   "--sh-calendar-today-bg",
+   "--sh-calendar-today-fg",
+   "--sh-card-bg",
+   "--sh-card-body-min",
+   "--sh-card-border-color",
+   "--sh-card-border-width",
+   "--sh-card-gap",
+   "--sh-card-media-ratio",
+   "--sh-card-media-size",
+   "--sh-card-padding",
+   "--sh-card-shadow",
+   "--sh-carousel-dot-active-size",
+   "--sh-carousel-dot-bg",
+   "--sh-carousel-dot-bg-active",
+   "--sh-carousel-dot-gap",
+   "--sh-carousel-dot-size",
+   "--sh-carousel-gap",
+   "--sh-cart-bar-min-height",
+   "--sh-cart-bar-offset",
+   "--sh-cart-bar-reserve",
+   "--sh-chapel-letter-size",
+   "--sh-chip-bg",
+   "--sh-chip-bg-hover",
+   "--sh-chip-border",
+   "--sh-chip-fg",
+   "--sh-chip-font-size",
+   "--sh-chip-padding-inline",
+   "--sh-chip-size",
+   "--sh-choice-bg",
+   "--sh-choice-border",
+   "--sh-choice-card-bg",
+   "--sh-choice-card-border",
+   "--sh-choice-font-size",
+   "--sh-choice-gap",
+   "--sh-choice-ink",
+   "--sh-choice-size",
+   "--sh-cluster-align",
+   "--sh-cluster-gap",
+   "--sh-cluster-justify",
+   "--sh-container",
+   "--sh-container-admin",
+   "--sh-container-prose",
+   "--sh-container-text",
+   "--sh-container-wide",
+   "--sh-copy-bg",
+   "--sh-copy-padding",
+   "--sh-copy-value-min",
+   "--sh-corner-circle",
+   "--sh-corner-control",
+   "--sh-corner-field",
+   "--sh-corner-indicator",
+   "--sh-corner-media",
+   "--sh-corner-pill",
+   "--sh-corner-surface",
+   "--sh-countdown-block-gap",
+   "--sh-countdown-block-min",
+   "--sh-countdown-gap",
+   "--sh-countdown-label-ink",
+   "--sh-countdown-summary-ink",
+   "--sh-countdown-summary-strong",
+   "--sh-countdown-value-size",
+   "--sh-cover-height",
+   "--sh-credential-bg",
+   "--sh-credential-border",
+   "--sh-credential-shadow",
+   "--sh-credential-width",
+   "--sh-danger-100",
+   "--sh-danger-200",
+   "--sh-danger-300",
+   "--sh-danger-400",
+   "--sh-danger-50",
+   "--sh-danger-500",
+   "--sh-danger-600",
+   "--sh-danger-700",
+   "--sh-danger-800",
+   "--sh-danger-900",
+   "--sh-danger-950",
+   "--sh-date-width",
+   "--sh-definition-min",
+   "--sh-dish-media-size",
+   "--sh-dish-padding",
+   "--sh-divider-color",
+   "--sh-divider-space",
+   "--sh-divider-width",
+   "--sh-done-size",
+   "--sh-dove-fill",
+   "--sh-dove-ink",
+   "--sh-dove-inset-block",
+   "--sh-dove-inset-inline",
+   "--sh-dove-opacity",
+   "--sh-dove-size",
+   "--sh-dove-watermark",
+   "--sh-dove-watermark-size",
+   "--sh-drawer-bg",
+   "--sh-drawer-scrim",
+   "--sh-drawer-shadow",
+   "--sh-drawer-size",
+   "--sh-duration-base",
+   "--sh-duration-bloom",
+   "--sh-duration-brisk",
+   "--sh-duration-calm",
+   "--sh-duration-ebb",
+   "--sh-duration-fast",
+   "--sh-duration-flow",
+   "--sh-duration-grand",
+   "--sh-duration-instant",
+   "--sh-duration-medium",
+   "--sh-duration-slow",
+   "--sh-duration-slower",
+   "--sh-duration-snap",
+   "--sh-duration-soft",
+   "--sh-ease-drawer",
+   "--sh-ease-emphasis",
+   "--sh-ease-exit",
+   "--sh-ease-in",
+   "--sh-ease-move",
+   "--sh-ease-out",
+   "--sh-ease-spring",
+   "--sh-ease-standard",
+   "--sh-editor-min-height",
+   "--sh-embed-ratio",
+   "--sh-ember-100",
+   "--sh-ember-200",
+   "--sh-ember-300",
+   "--sh-ember-400",
+   "--sh-ember-50",
+   "--sh-ember-500",
+   "--sh-ember-600",
+   "--sh-ember-700",
+   "--sh-ember-800",
+   "--sh-ember-900",
+   "--sh-ember-950",
+   "--sh-fab-bg",
+   "--sh-fab-bg-hover",
+   "--sh-fab-border",
+   "--sh-fab-fg",
+   "--sh-fab-offset",
+   "--sh-fab-shadow",
+   "--sh-fab-size",
+   "--sh-fan-height",
+   "--sh-feedback-danger-border",
+   "--sh-feedback-danger-on-solid",
+   "--sh-feedback-danger-solid",
+   "--sh-feedback-danger-surface",
+   "--sh-feedback-danger-text",
+   "--sh-feedback-illustration-size",
+   "--sh-feedback-info-border",
+   "--sh-feedback-info-on-solid",
+   "--sh-feedback-info-solid",
+   "--sh-feedback-info-surface",
+   "--sh-feedback-info-text",
+   "--sh-feedback-state-padding",
+   "--sh-feedback-success-border",
+   "--sh-feedback-success-on-solid",
+   "--sh-feedback-success-solid",
+   "--sh-feedback-success-surface",
+   "--sh-feedback-success-text",
+   "--sh-feedback-warning-border",
+   "--sh-feedback-warning-on-solid",
+   "--sh-feedback-warning-solid",
+   "--sh-feedback-warning-surface",
+   "--sh-feedback-warning-text",
+   "--sh-field-control-min",
+   "--sh-field-gap",
+   "--sh-field-label-width",
+   "--sh-fieldset-bg",
+   "--sh-fieldset-border-color",
+   "--sh-fieldset-border-width",
+   "--sh-fieldset-gap",
+   "--sh-fieldset-legend-inset",
+   "--sh-fieldset-padding",
+   "--sh-file-bg",
+   "--sh-file-border",
+   "--sh-file-drop-size",
+   "--sh-file-item-border",
+   "--sh-flow-space",
+   "--sh-focus-color",
+   "--sh-focus-halo",
+   "--sh-focus-offset",
+   "--sh-focus-on-brand",
+   "--sh-focus-ring",
+   "--sh-focus-width",
+   "--sh-font-accent",
+   "--sh-font-accent-axes",
+   "--sh-font-display",
+   "--sh-font-display-axes",
+   "--sh-font-display-stretch",
+   "--sh-font-display-weight",
+   "--sh-font-mono",
+   "--sh-font-sans",
+   "--sh-font-size-2xl",
+   "--sh-font-size-2xs",
+   "--sh-font-size-dense",
+   "--sh-font-size-display-lg",
+   "--sh-font-size-display-md",
+   "--sh-font-size-display-sm",
+   "--sh-font-size-display-xl",
+   "--sh-font-size-h2",
+   "--sh-font-size-h3",
+   "--sh-font-size-h4",
+   "--sh-font-size-lg",
+   "--sh-font-size-md",
+   "--sh-font-size-sm",
+   "--sh-font-size-xl",
+   "--sh-font-size-xs",
+   "--sh-font-text",
+   "--sh-footer-logo-size",
+   "--sh-footer-padding",
+   "--sh-footer-statement-size",
+   "--sh-form-actions-padding",
+   "--sh-frame-ratio",
+   "--sh-glass-blur",
+   "--sh-glass-border",
+   "--sh-glass-border-on-veil",
+   "--sh-glass-filter",
+   "--sh-glass-ink",
+   "--sh-glass-keyline",
+   "--sh-glass-keyline-on-veil",
+   "--sh-glass-saturate",
+   "--sh-glass-shadow",
+   "--sh-glass-sheen",
+   "--sh-glass-solid",
+   "--sh-glass-solid-on-veil",
+   "--sh-glass-surface",
+   "--sh-glass-surface-solid",
+   "--sh-glass-veil",
+   "--sh-glass-veil-active",
+   "--sh-glass-veil-active-on-veil",
+   "--sh-glass-veil-hover",
+   "--sh-glass-veil-hover-on-veil",
+   "--sh-glass-veil-on-veil",
+   "--sh-glow-delay",
+   "--sh-glow-rgb",
+   "--sh-glow-strength",
+   "--sh-gradient-breath",
+   "--sh-gradient-dove",
+   "--sh-gradient-word",
+   "--sh-grid-cols",
+   "--sh-grid-cols-lg",
+   "--sh-grid-cols-md",
+   "--sh-grid-columns",
+   "--sh-grid-gap",
+   "--sh-grid-min",
+   "--sh-gutter",
+   "--sh-header-bg",
+   "--sh-header-border",
+   "--sh-header-height",
+   "--sh-header-shadow",
+   "--sh-heat-0-bg",
+   "--sh-heat-0-fg",
+   "--sh-heat-100-bg",
+   "--sh-heat-100-fg",
+   "--sh-heat-25-bg",
+   "--sh-heat-25-fg",
+   "--sh-heat-50-bg",
+   "--sh-heat-50-fg",
+   "--sh-heat-75-bg",
+   "--sh-heat-75-fg",
+   "--sh-heat-cell-bg",
+   "--sh-heat-cell-fg",
+   "--sh-heat-cell-size",
+   "--sh-heat-cols",
+   "--sh-heat-label-col",
+   "--sh-heat-wrap-bg",
+   "--sh-hero-bg",
+   "--sh-hero-eyebrow-ink",
+   "--sh-hero-gap",
+   "--sh-hero-justify",
+   "--sh-hero-media-position",
+   "--sh-hero-media-ratio",
+   "--sh-hero-min",
+   "--sh-hero-padding-block",
+   "--sh-hero-padding-inline",
+   "--sh-hero-radius",
+   "--sh-hero-scrim-bg",
+   "--sh-hero-scrim-inline",
+   "--sh-hero-scrim-inline-stop",
+   "--sh-hero-scrim-opacity",
+   "--sh-hero-scrim-stop",
+   "--sh-hero-split-min",
+   "--sh-hero-title-size",
+   "--sh-hero-width",
+   "--sh-icon-ink",
+   "--sh-icon-light",
+   "--sh-icon-motion",
+   "--sh-icon-size",
+   "--sh-icon-size-lg",
+   "--sh-icon-size-md",
+   "--sh-icon-size-sm",
+   "--sh-icon-size-xl",
+   "--sh-icon-stroke",
+   "--sh-icon-weight",
+   "--sh-info-100",
+   "--sh-info-200",
+   "--sh-info-300",
+   "--sh-info-400",
+   "--sh-info-50",
+   "--sh-info-500",
+   "--sh-info-600",
+   "--sh-info-700",
+   "--sh-info-800",
+   "--sh-info-900",
+   "--sh-info-950",
+   "--sh-ink-haze",
+   "--sh-ink-line",
+   "--sh-ink-line-night",
+   "--sh-ink-mist",
+   "--sh-ink-muted",
+   "--sh-ink-snow",
+   "--sh-ink-soft",
+   "--sh-input-bg",
+   "--sh-input-border",
+   "--sh-input-font-size",
+   "--sh-input-padding-inline",
+   "--sh-input-rows",
+   "--sh-input-size",
+   "--sh-layer-base",
+   "--sh-layer-dropdown",
+   "--sh-layer-header",
+   "--sh-layer-modal",
+   "--sh-layer-popover",
+   "--sh-layer-raised",
+   "--sh-layer-scrim",
+   "--sh-layer-sticky",
+   "--sh-layer-toast",
+   "--sh-layer-tooltip",
+   "--sh-leading-none",
+   "--sh-leading-normal",
+   "--sh-leading-relaxed",
+   "--sh-leading-snug",
+   "--sh-leading-tight",
+   "--sh-list-gap",
+   "--sh-list-main-min",
+   "--sh-list-padding",
+   "--sh-list-padding-inline",
+   "--sh-list-thumb-size",
+   "--sh-logo-full-size",
+   "--sh-logo-gap",
+   "--sh-logo-ink",
+   "--sh-logo-lg-size",
+   "--sh-logo-mark-ink",
+   "--sh-logo-mark-size",
+   "--sh-logo-size",
+   "--sh-logo-sm-size",
+   "--sh-logo-word-ink",
+   "--sh-logo-word-width",
+   "--sh-map-ratio",
+   "--sh-measure",
+   "--sh-measure-narrow",
+   "--sh-measure-wide",
+   "--sh-media-bg",
+   "--sh-media-border",
+   "--sh-media-corner",
+   "--sh-media-fit",
+   "--sh-media-gap",
+   "--sh-media-overlay-bg",
+   "--sh-media-overlay-padding",
+   "--sh-media-overlay-stop",
+   "--sh-media-position",
+   "--sh-media-radius",
+   "--sh-media-ratio",
+   "--sh-media-shadow",
+   "--sh-menu-",
+   "--sh-menu-bg",
+   "--sh-menu-corner",
+   "--sh-menu-min-width",
+   "--sh-menu-radius",
+   "--sh-menu-shadow",
+   "--sh-modal-inset",
+   "--sh-modal-width",
+   "--sh-motion-ease-drawer",
+   "--sh-motion-ease-enter",
+   "--sh-motion-ease-exit",
+   "--sh-motion-ease-feedback",
+   "--sh-motion-ease-move",
+   "--sh-motion-ease-spring",
+   "--sh-motion-enter",
+   "--sh-motion-exit",
+   "--sh-motion-expressive",
+   "--sh-motion-feedback",
+   "--sh-motion-loop",
+   "--sh-motion-nudge",
+   "--sh-motion-overlay-enter",
+   "--sh-motion-overlay-exit",
+   "--sh-motion-page-enter",
+   "--sh-motion-page-exit",
+   "--sh-motion-press",
+   "--sh-motion-rise",
+   "--sh-motion-scale-enter",
+   "--sh-motion-scale-press",
+   "--sh-motion-stagger",
+   "--sh-motion-state",
+   "--sh-nav-gap",
+   "--sh-nav-link-bg-current",
+   "--sh-nav-link-bg-current-active",
+   "--sh-nav-link-bg-current-hover",
+   "--sh-nav-link-border-current",
+   "--sh-nav-link-corner",
+   "--sh-nav-link-corner-current",
+   "--sh-nav-link-fg",
+   "--sh-nav-link-fg-current",
+   "--sh-nav-link-fg-hover",
+   "--sh-nav-link-padding-inline",
+   "--sh-nav-link-radius",
+   "--sh-nav-link-radius-current",
+   "--sh-navy-100",
+   "--sh-navy-1000",
+   "--sh-navy-200",
+   "--sh-navy-300",
+   "--sh-navy-400",
+   "--sh-navy-50",
+   "--sh-navy-500",
+   "--sh-navy-600",
+   "--sh-navy-700",
+   "--sh-navy-800",
+   "--sh-navy-900",
+   "--sh-navy-950",
+   "--sh-neutral-100",
+   "--sh-neutral-1000",
+   "--sh-neutral-200",
+   "--sh-neutral-300",
+   "--sh-neutral-400",
+   "--sh-neutral-50",
+   "--sh-neutral-500",
+   "--sh-neutral-600",
+   "--sh-neutral-700",
+   "--sh-neutral-800",
+   "--sh-neutral-900",
+   "--sh-neutral-950",
+   "--sh-night-1000",
+   "--sh-night-500",
+   "--sh-night-600",
+   "--sh-night-700",
+   "--sh-night-750",
+   "--sh-night-800",
+   "--sh-night-850",
+   "--sh-night-900",
+   "--sh-night-950",
+   "--sh-night-apricot",
+   "--sh-night-deep",
+   "--sh-night-deep-night",
+   "--sh-night-honey",
+   "--sh-option-bg",
+   "--sh-option-border",
+   "--sh-option-card-bg",
+   "--sh-option-card-body-min",
+   "--sh-option-card-border",
+   "--sh-option-card-padding",
+   "--sh-option-fg",
+   "--sh-option-list-gap",
+   "--sh-overlay-bg",
+   "--sh-overlay-border",
+   "--sh-overlay-cover",
+   "--sh-overlay-line",
+   "--sh-overlay-padding",
+   "--sh-page-aside",
+   "--sh-page-edge",
+   "--sh-page-edge-now",
+   "--sh-page-end",
+   "--sh-page-gap",
+   "--sh-page-intro-min",
+   "--sh-page-section-gap",
+   "--sh-page-width",
+   "--sh-panel-bg",
+   "--sh-panel-border",
+   "--sh-panel-fg",
+   "--sh-panel-gap",
+   "--sh-panel-padding",
+   "--sh-pix-qr-size",
+   "--sh-popover-arrow-x",
+   "--sh-popover-arrow-y",
+   "--sh-popover-bg",
+   "--sh-popover-border",
+   "--sh-popover-gap",
+   "--sh-popover-max-height",
+   "--sh-popover-padding",
+   "--sh-popover-width",
+   "--sh-popover-x",
+   "--sh-popover-y",
+   "--sh-progress-fill",
+   "--sh-progress-ring-hole",
+   "--sh-progress-ring-size",
+   "--sh-progress-ring-thickness",
+   "--sh-progress-thickness",
+   "--sh-progress-track",
+   "--sh-progress-value",
+   "--sh-prose-gap",
+   "--sh-prose-width",
+   "--sh-quantity-bg",
+   "--sh-quantity-border",
+   "--sh-quantity-btn",
+   "--sh-quantity-field",
+   "--sh-quantity-field-size",
+   "--sh-radius-0",
+   "--sh-radius-2xl",
+   "--sh-radius-3xl",
+   "--sh-radius-circle",
+   "--sh-radius-control",
+   "--sh-radius-field",
+   "--sh-radius-full",
+   "--sh-radius-indicator",
+   "--sh-radius-lg",
+   "--sh-radius-md",
+   "--sh-radius-media",
+   "--sh-radius-pill",
+   "--sh-radius-sm",
+   "--sh-radius-surface",
+   "--sh-radius-xl",
+   "--sh-radius-xs",
+   "--sh-rail-bleed",
+   "--sh-rail-height",
+   "--sh-rail-item",
+   "--sh-reel-item",
+   "--sh-reveal-delay",
+   "--sh-reveal-duration",
+   "--sh-reveal-ease",
+   "--sh-reveal-offset",
+   "--sh-reveal-scale",
+   "--sh-scanner-ink",
+   "--sh-scanner-status-bg",
+   "--sh-scanner-status-ink",
+   "--sh-scanner-width",
+   "--sh-scene-fit",
+   "--sh-scene-focus",
+   "--sh-scene-min",
+   "--sh-scene-size",
+   "--sh-scene-size-md",
+   "--sh-scene-size-sm",
+   "--sh-scheme-day",
+   "--sh-scheme-dim",
+   "--sh-scheme-night",
+   "--sh-scroll-lock-gutter",
+   "--sh-scroll-offset",
+   "--sh-scroll-thumb",
+   "--sh-segmented-bg",
+   "--sh-segmented-border",
+   "--sh-segmented-fg",
+   "--sh-segmented-min",
+   "--sh-segmented-track-border",
+   "--sh-select-bg",
+   "--sh-select-border",
+   "--sh-select-font-size",
+   "--sh-select-padding-inline",
+   "--sh-select-popover-max",
+   "--sh-select-size",
+   "--sh-shadow-float",
+   "--sh-shadow-hue",
+   "--sh-shadow-inset",
+   "--sh-shadow-lg",
+   "--sh-shadow-lum",
+   "--sh-shadow-md",
+   "--sh-shadow-none",
+   "--sh-shadow-raised",
+   "--sh-shadow-rgb",
+   "--sh-shadow-sat",
+   "--sh-shadow-sm",
+   "--sh-shadow-xl",
+   "--sh-sheet-height",
+   "--sh-sheet-width",
+   "--sh-shell-aside-w",
+   "--sh-shell-main-padding",
+   "--sh-shell-mobile-nav-reserve",
+   "--sh-shell-rail-w",
+   "--sh-shell-sidebar-w",
+   "--sh-sidebar-gap",
+   "--sh-sidebar-min",
+   "--sh-sidebar-width",
+   "--sh-site-picker-w",
+   "--sh-skeleton-h",
+   "--sh-skeleton-sheen",
+   "--sh-skeleton-sheen-opacity",
+   "--sh-skeleton-w",
+   "--sh-space-0",
+   "--sh-space-1",
+   "--sh-space-10",
+   "--sh-space-12",
+   "--sh-space-16",
+   "--sh-space-2",
+   "--sh-space-20",
+   "--sh-space-24",
+   "--sh-space-3",
+   "--sh-space-32",
+   "--sh-space-4",
+   "--sh-space-5",
+   "--sh-space-6",
+   "--sh-space-8",
+   "--sh-space-px",
+   "--sh-space-section",
+   "--sh-span",
+   "--sh-spinner-color",
+   "--sh-spinner-size",
+   "--sh-spinner-width",
+   "--sh-stack-gap",
+   "--sh-stagger-i",
+   "--sh-stat-value-size",
+   "--sh-stepper-index-bg",
+   "--sh-stepper-index-border",
+   "--sh-stepper-index-fg",
+   "--sh-stepper-index-size",
+   "--sh-stepper-rail",
+   "--sh-sticky-offset",
+   "--sh-stories-bg",
+   "--sh-stories-item",
+   "--sh-stories-size",
+   "--sh-success-100",
+   "--sh-success-200",
+   "--sh-success-300",
+   "--sh-success-400",
+   "--sh-success-50",
+   "--sh-success-500",
+   "--sh-success-600",
+   "--sh-success-700",
+   "--sh-success-800",
+   "--sh-success-900",
+   "--sh-success-950",
+   "--sh-summary-sticky-offset",
+   "--sh-surface-accent",
+   "--sh-surface-accent-border",
+   "--sh-surface-accent-subtle",
+   "--sh-surface-active",
+   "--sh-surface-brand",
+   "--sh-surface-brand-subtle",
+   "--sh-surface-default",
+   "--sh-surface-disabled",
+   "--sh-surface-field",
+   "--sh-surface-hover",
+   "--sh-surface-inverse",
+   "--sh-surface-marked",
+   "--sh-surface-page",
+   "--sh-surface-page-texture",
+   "--sh-surface-raised",
+   "--sh-surface-scrim",
+   "--sh-surface-selected",
+   "--sh-surface-sheen",
+   "--sh-surface-subtle",
+   "--sh-surface-sunken",
+   "--sh-surface-tone",
+   "--sh-switch-bg",
+   "--sh-switch-border",
+   "--sh-switch-pad",
+   "--sh-switch-thumb",
+   "--sh-switch-thumb-bg",
+   "--sh-switch-track-h",
+   "--sh-switch-track-w",
+   "--sh-switch-travel",
+   "--sh-switcher-gap",
+   "--sh-switcher-threshold",
+   "--sh-table-cell-wrap",
+   "--sh-table-font-size",
+   "--sh-table-stripe-bg",
+   "--sh-table-wrap-bg",
+   "--sh-tabs-gap",
+   "--sh-tabs-indicator",
+   "--sh-tabs-tab-fg",
+   "--sh-tabs-tab-fg-selected",
+   "--sh-text-accent",
+   "--sh-text-brand",
+   "--sh-text-danger",
+   "--sh-text-default",
+   "--sh-text-disabled",
+   "--sh-text-info",
+   "--sh-text-inverse",
+   "--sh-text-link",
+   "--sh-text-link-hover",
+   "--sh-text-link-visited",
+   "--sh-text-muted",
+   "--sh-text-on-accent",
+   "--sh-text-on-brand",
+   "--sh-text-on-brand-link",
+   "--sh-text-on-brand-link-hover",
+   "--sh-text-on-brand-muted",
+   "--sh-text-on-scrim",
+   "--sh-text-placeholder",
+   "--sh-text-strong",
+   "--sh-text-success",
+   "--sh-text-warning",
+   "--sh-ticket-bg",
+   "--sh-ticket-padding",
+   "--sh-tile-bg",
+   "--sh-tile-blush",
+   "--sh-tile-cool",
+   "--sh-tile-deep",
+   "--sh-tile-gap",
+   "--sh-tile-hero-padding",
+   "--sh-tile-hero-size",
+   "--sh-tile-hero-size-sm",
+   "--sh-tile-hero-text",
+   "--sh-tile-on-deep",
+   "--sh-tile-on-deep-muted",
+   "--sh-tile-ornament-size",
+   "--sh-tile-padding",
+   "--sh-tile-quiet",
+   "--sh-tile-radius",
+   "--sh-tile-title-size",
+   "--sh-tile-warm",
+   "--sh-timeline-date-ink",
+   "--sh-timeline-gap",
+   "--sh-timeline-item-gap",
+   "--sh-timeline-marker-bg",
+   "--sh-timeline-marker-ink",
+   "--sh-timeline-marker-size",
+   "--sh-timeline-marker-top",
+   "--sh-timeline-rail",
+   "--sh-timeline-rail-color",
+   "--sh-toast-border",
+   "--sh-toast-duration-ms",
+   "--sh-toast-ink",
+   "--sh-toast-play-state",
+   "--sh-toast-room",
+   "--sh-tone-rgb",
+   "--sh-tooltip-bg",
+   "--sh-tooltip-border",
+   "--sh-tooltip-delay",
+   "--sh-tooltip-delay-focus",
+   "--sh-tooltip-fg",
+   "--sh-tooltip-gap",
+   "--sh-tooltip-shift",
+   "--sh-tooltip-width",
+   "--sh-touch-target",
+   "--sh-tracking-dense",
+   "--sh-tracking-micro",
+   "--sh-tracking-normal",
+   "--sh-tracking-tight",
+   "--sh-tracking-tighter",
+   "--sh-tracking-wide",
+   "--sh-tracking-wider",
+   "--sh-uploader-thumb-min",
+   "--sh-vitral-1",
+   "--sh-vitral-2",
+   "--sh-vitral-3",
+   "--sh-vitral-4",
+   "--sh-vitral-5",
+   "--sh-vitral-6",
+   "--sh-vitral-7",
+   "--sh-vitral-8",
+   "--sh-vitral-9",
+   "--sh-vitral-cols",
+   "--sh-vitral-height",
+   "--sh-vitral-lead",
+   "--sh-vitral-light",
+   "--sh-warning-100",
+   "--sh-warning-200",
+   "--sh-warning-300",
+   "--sh-warning-400",
+   "--sh-warning-50",
+   "--sh-warning-500",
+   "--sh-warning-600",
+   "--sh-warning-700",
+   "--sh-warning-800",
+   "--sh-warning-900",
+   "--sh-warning-950",
+   "--sh-wash-apricot",
+   "--sh-wash-honey",
+   "--sh-wash-paper",
+   "--sh-wash-paper-deep",
+   "--sh-wash-sky",
+   "--sh-wash-sky-strong",
+   "--sh-weight-black",
+   "--sh-weight-bold",
+   "--sh-weight-light",
+   "--sh-weight-medium",
+   "--sh-weight-regular",
+   "--sh-weight-semibold",
+   "--sh-weight-strong",
+   "--sh-weight-stronger",
+   "--sh-white"
+  ],
+  "materiaPrima": [
+   "--sh-navy-50",
+   "--sh-navy-100",
+   "--sh-navy-200",
+   "--sh-navy-300",
+   "--sh-navy-400",
+   "--sh-navy-500",
+   "--sh-navy-600",
+   "--sh-navy-700",
+   "--sh-navy-800",
+   "--sh-navy-900",
+   "--sh-navy-950",
+   "--sh-navy-1000",
+   "--sh-ember-50",
+   "--sh-ember-100",
+   "--sh-ember-200",
+   "--sh-ember-300",
+   "--sh-ember-400",
+   "--sh-ember-500",
+   "--sh-ember-600",
+   "--sh-ember-700",
+   "--sh-ember-800",
+   "--sh-ember-900",
+   "--sh-ember-950",
+   "--sh-neutral-50",
+   "--sh-neutral-100",
+   "--sh-neutral-200",
+   "--sh-neutral-300",
+   "--sh-neutral-400",
+   "--sh-neutral-500",
+   "--sh-neutral-600",
+   "--sh-neutral-700",
+   "--sh-neutral-800",
+   "--sh-neutral-900",
+   "--sh-neutral-950",
+   "--sh-neutral-1000",
+   "--sh-success-50",
+   "--sh-success-100",
+   "--sh-success-200",
+   "--sh-success-300",
+   "--sh-success-400",
+   "--sh-success-500",
+   "--sh-success-600",
+   "--sh-success-700",
+   "--sh-success-800",
+   "--sh-success-900",
+   "--sh-success-950",
+   "--sh-warning-50",
+   "--sh-warning-100",
+   "--sh-warning-200",
+   "--sh-warning-300",
+   "--sh-warning-400",
+   "--sh-warning-500",
+   "--sh-warning-600",
+   "--sh-warning-700",
+   "--sh-warning-800",
+   "--sh-warning-900",
+   "--sh-warning-950",
+   "--sh-danger-50",
+   "--sh-danger-100",
+   "--sh-danger-200",
+   "--sh-danger-300",
+   "--sh-danger-400",
+   "--sh-danger-500",
+   "--sh-danger-600",
+   "--sh-danger-700",
+   "--sh-danger-800",
+   "--sh-danger-900",
+   "--sh-danger-950",
+   "--sh-info-50",
+   "--sh-info-100",
+   "--sh-info-200",
+   "--sh-info-300",
+   "--sh-info-400",
+   "--sh-info-500",
+   "--sh-info-600",
+   "--sh-info-700",
+   "--sh-info-800",
+   "--sh-info-900",
+   "--sh-info-950",
+   "--sh-wash-sky",
+   "--sh-wash-sky-strong",
+   "--sh-wash-honey",
+   "--sh-wash-apricot",
+   "--sh-wash-paper",
+   "--sh-wash-paper-deep",
+   "--sh-night-500",
+   "--sh-night-600",
+   "--sh-night-700",
+   "--sh-night-750",
+   "--sh-night-800",
+   "--sh-night-850",
+   "--sh-night-900",
+   "--sh-night-950",
+   "--sh-night-1000",
+   "--sh-night-deep",
+   "--sh-night-deep-night",
+   "--sh-night-honey",
+   "--sh-night-apricot",
+   "--sh-ink-muted",
+   "--sh-ink-soft",
+   "--sh-ink-line",
+   "--sh-ink-snow",
+   "--sh-ink-mist",
+   "--sh-ink-haze",
+   "--sh-ink-line-night",
+   "--sh-duration-instant",
+   "--sh-duration-snap",
+   "--sh-duration-fast",
+   "--sh-duration-brisk",
+   "--sh-duration-medium",
+   "--sh-duration-base",
+   "--sh-duration-slow",
+   "--sh-duration-slower",
+   "--sh-duration-soft",
+   "--sh-duration-calm",
+   "--sh-duration-ebb",
+   "--sh-duration-flow",
+   "--sh-duration-bloom",
+   "--sh-duration-grand",
+   "--sh-ease-standard",
+   "--sh-ease-out",
+   "--sh-ease-in",
+   "--sh-ease-emphasis",
+   "--sh-ease-move",
+   "--sh-ease-exit",
+   "--sh-ease-drawer",
+   "--sh-ease-spring"
+  ],
+  "papeis": [
+   "--sh-tone-rgb",
+   "--sh-surface-page",
+   "--sh-surface-sunken",
+   "--sh-surface-default",
+   "--sh-surface-raised",
+   "--sh-surface-subtle",
+   "--sh-surface-inverse",
+   "--sh-surface-brand",
+   "--sh-surface-brand-subtle",
+   "--sh-surface-accent",
+   "--sh-surface-accent-subtle",
+   "--sh-surface-accent-border",
+   "--sh-surface-disabled",
+   "--sh-surface-hover",
+   "--sh-surface-active",
+   "--sh-surface-selected",
+   "--sh-surface-scrim",
+   "--sh-surface-sheen",
+   "--sh-surface-page-texture",
+   "--sh-surface-field",
+   "--sh-surface-marked",
+   "--sh-surface-tone",
+   "--sh-tile-cool",
+   "--sh-tile-warm",
+   "--sh-tile-quiet",
+   "--sh-tile-blush",
+   "--sh-tile-deep",
+   "--sh-tile-on-deep",
+   "--sh-tile-on-deep-muted",
+   "--sh-icon-ink",
+   "--sh-icon-light",
+   "--sh-scheme-day",
+   "--sh-scheme-night",
+   "--sh-scheme-dim",
+   "--sh-vitral-1",
+   "--sh-vitral-2",
+   "--sh-vitral-3",
+   "--sh-vitral-4",
+   "--sh-vitral-5",
+   "--sh-vitral-6",
+   "--sh-vitral-7",
+   "--sh-vitral-8",
+   "--sh-vitral-9",
+   "--sh-glow-rgb",
+   "--sh-glow-strength",
+   "--sh-glow-delay",
+   "--sh-text-strong",
+   "--sh-text-default",
+   "--sh-text-muted",
+   "--sh-text-placeholder",
+   "--sh-text-disabled",
+   "--sh-text-inverse",
+   "--sh-text-on-brand",
+   "--sh-text-on-accent",
+   "--sh-text-on-brand-muted",
+   "--sh-text-on-brand-link",
+   "--sh-text-on-brand-link-hover",
+   "--sh-text-on-scrim",
+   "--sh-text-brand",
+   "--sh-text-accent",
+   "--sh-text-link",
+   "--sh-text-link-hover",
+   "--sh-text-link-visited",
+   "--sh-text-success",
+   "--sh-text-warning",
+   "--sh-text-danger",
+   "--sh-text-info",
+   "--sh-border-subtle",
+   "--sh-border-default",
+   "--sh-border-control",
+   "--sh-border-strong",
+   "--sh-border-brand",
+   "--sh-border-accent",
+   "--sh-border-inverse",
+   "--sh-border-on-brand",
+   "--sh-border-on-brand-strong",
+   "--sh-border-indicator",
+   "--sh-border-disabled",
+   "--sh-border-success",
+   "--sh-border-warning",
+   "--sh-border-danger",
+   "--sh-border-info",
+   "--sh-border-hair",
+   "--sh-action-primary-bg",
+   "--sh-action-primary-bg-hover",
+   "--sh-action-primary-bg-active",
+   "--sh-action-primary-fg",
+   "--sh-action-primary-border",
+   "--sh-action-secondary-bg",
+   "--sh-action-secondary-bg-hover",
+   "--sh-action-secondary-bg-active",
+   "--sh-action-secondary-fg",
+   "--sh-action-secondary-border",
+   "--sh-action-ghost-bg",
+   "--sh-action-ghost-bg-hover",
+   "--sh-action-ghost-bg-active",
+   "--sh-action-ghost-fg",
+   "--sh-action-ghost-border",
+   "--sh-action-accent-bg",
+   "--sh-action-accent-bg-hover",
+   "--sh-action-accent-bg-active",
+   "--sh-action-accent-fg",
+   "--sh-action-accent-border",
+   "--sh-action-danger-bg",
+   "--sh-action-danger-bg-hover",
+   "--sh-action-danger-bg-active",
+   "--sh-action-danger-fg",
+   "--sh-action-danger-border",
+   "--sh-action-disabled-bg",
+   "--sh-action-disabled-fg",
+   "--sh-action-disabled-border",
+   "--sh-action-primary-bg-on-scrim",
+   "--sh-action-primary-bg-hover-on-scrim",
+   "--sh-action-primary-bg-active-on-scrim",
+   "--sh-action-primary-fg-on-scrim",
+   "--sh-action-primary-border-on-scrim",
+   "--sh-glass-veil",
+   "--sh-glass-veil-hover",
+   "--sh-glass-veil-active",
+   "--sh-glass-solid",
+   "--sh-glass-ink",
+   "--sh-glass-border",
+   "--sh-glass-keyline",
+   "--sh-glass-sheen",
+   "--sh-glass-shadow",
+   "--sh-glass-blur",
+   "--sh-glass-saturate",
+   "--sh-glass-filter",
+   "--sh-glass-surface",
+   "--sh-glass-surface-solid",
+   "--sh-glass-veil-on-veil",
+   "--sh-glass-veil-hover-on-veil",
+   "--sh-glass-veil-active-on-veil",
+   "--sh-glass-solid-on-veil",
+   "--sh-glass-border-on-veil",
+   "--sh-glass-keyline-on-veil",
+   "--sh-feedback-success-surface",
+   "--sh-feedback-success-border",
+   "--sh-feedback-success-text",
+   "--sh-feedback-success-solid",
+   "--sh-feedback-success-on-solid",
+   "--sh-feedback-warning-surface",
+   "--sh-feedback-warning-border",
+   "--sh-feedback-warning-text",
+   "--sh-feedback-warning-solid",
+   "--sh-feedback-warning-on-solid",
+   "--sh-feedback-danger-surface",
+   "--sh-feedback-danger-border",
+   "--sh-feedback-danger-text",
+   "--sh-feedback-danger-solid",
+   "--sh-feedback-danger-on-solid",
+   "--sh-feedback-info-surface",
+   "--sh-feedback-info-border",
+   "--sh-feedback-info-text",
+   "--sh-feedback-info-solid",
+   "--sh-feedback-info-on-solid",
+   "--sh-focus-halo",
+   "--sh-focus-color",
+   "--sh-focus-on-brand",
+   "--sh-focus-offset",
+   "--sh-focus-width",
+   "--sh-focus-ring",
+   "--sh-radius-control",
+   "--sh-radius-surface",
+   "--sh-radius-media",
+   "--sh-radius-pill",
+   "--sh-radius-field",
+   "--sh-radius-indicator",
+   "--sh-radius-circle",
+   "--sh-corner-control",
+   "--sh-corner-surface",
+   "--sh-corner-media",
+   "--sh-corner-field",
+   "--sh-corner-indicator",
+   "--sh-corner-pill",
+   "--sh-corner-circle",
+   "--sh-motion-press",
+   "--sh-motion-feedback",
+   "--sh-motion-state",
+   "--sh-motion-enter",
+   "--sh-motion-exit",
+   "--sh-motion-overlay-enter",
+   "--sh-motion-overlay-exit",
+   "--sh-motion-page-enter",
+   "--sh-motion-page-exit",
+   "--sh-motion-expressive",
+   "--sh-motion-loop",
+   "--sh-motion-stagger",
+   "--sh-motion-rise",
+   "--sh-motion-nudge",
+   "--sh-motion-scale-enter",
+   "--sh-motion-scale-press",
+   "--sh-motion-ease-feedback",
+   "--sh-motion-ease-enter",
+   "--sh-motion-ease-exit",
+   "--sh-motion-ease-move",
+   "--sh-motion-ease-drawer",
+   "--sh-motion-ease-spring",
+   "--sh-weight-strong",
+   "--sh-weight-stronger",
+   "--sh-dove-ink",
+   "--sh-dove-watermark",
+   "--sh-dove-opacity"
+  ]
+ },
+ "icones": [
+  {
+   "nome": "inicio",
+   "rotulo": "Início",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "avisos",
+   "rotulo": "Avisos",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "formacoes",
+   "rotulo": "Formações",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "eventos",
+   "rotulo": "Eventos",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "inscricoes",
+   "rotulo": "Inscrições",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "adoracao",
+   "rotulo": "Adoração",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "vigilia",
+   "rotulo": "Vigília",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "celulas",
+   "rotulo": "Células",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "providencia",
+   "rotulo": "Providência",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "lanchonete",
+   "rotulo": "Lanchonete",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "livraria",
+   "rotulo": "Livraria",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "site",
+   "rotulo": "Site",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "administracao",
+   "rotulo": "Administração",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "pessoas",
+   "rotulo": "Pessoas",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "perfil",
+   "rotulo": "Perfil",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "ajuda",
+   "rotulo": "Ajuda",
+   "grupo": "Lugares do Portal"
+  },
+  {
+   "nome": "oracao",
+   "rotulo": "Oração",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "palavra",
+   "rotulo": "Palavra",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "trecho",
+   "rotulo": "Trecho do dia",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "eucaristia",
+   "rotulo": "Eucaristia",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "cruz",
+   "rotulo": "Cruz",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "terco",
+   "rotulo": "Terço",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "capela",
+   "rotulo": "Capela",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "catedral",
+   "rotulo": "Brasília",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "ipe",
+   "rotulo": "Ipê",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "musica",
+   "rotulo": "Louvor",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "familia",
+   "rotulo": "Família",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "acolhida",
+   "rotulo": "Acolhida",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "partilha",
+   "rotulo": "Partilha",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "semente",
+   "rotulo": "Semente",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "caminho",
+   "rotulo": "Caminho",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "retiro",
+   "rotulo": "Retiro",
+   "grupo": "Vida da missão"
+  },
+  {
+   "nome": "notificacao",
+   "rotulo": "Notificação",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "agenda",
+   "rotulo": "Agenda",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "relogio",
+   "rotulo": "Horário",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "local",
+   "rotulo": "Endereço",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "mensagem",
+   "rotulo": "Conversa",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "email",
+   "rotulo": "E-mail",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "telefone",
+   "rotulo": "Telefone",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "celular",
+   "rotulo": "Celular",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "documento",
+   "rotulo": "Documento",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "comprovante",
+   "rotulo": "Comprovante",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "ingresso",
+   "rotulo": "Ingresso",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "imagem",
+   "rotulo": "Imagem",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "relatorio",
+   "rotulo": "Relatório",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "cadeado",
+   "rotulo": "Sigilo",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "qr",
+   "rotulo": "Código",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "estrela",
+   "rotulo": "Destaque",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "ajustes",
+   "rotulo": "Ajustes",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "sol",
+   "rotulo": "Tema claro",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "lua",
+   "rotulo": "Tema escuro",
+   "grupo": "Coisas do dia a dia"
+  },
+  {
+   "nome": "pronto",
+   "rotulo": "Pronto",
+   "grupo": "Estados"
+  },
+  {
+   "nome": "informacao",
+   "rotulo": "Informação",
+   "grupo": "Estados"
+  },
+  {
+   "nome": "alerta",
+   "rotulo": "Atenção",
+   "grupo": "Estados"
+  },
+  {
+   "nome": "erro",
+   "rotulo": "Erro",
+   "grupo": "Estados"
+  },
+  {
+   "nome": "buscar",
+   "rotulo": "Buscar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "filtrar",
+   "rotulo": "Filtrar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "mais",
+   "rotulo": "Adicionar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "menos",
+   "rotulo": "Tirar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "fechar",
+   "rotulo": "Fechar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "confirmar",
+   "rotulo": "Confirmar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "editar",
+   "rotulo": "Editar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "excluir",
+   "rotulo": "Excluir",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "baixar",
+   "rotulo": "Baixar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "enviar",
+   "rotulo": "Enviar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "compartilhar",
+   "rotulo": "Compartilhar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "link",
+   "rotulo": "Copiar link",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "copiar",
+   "rotulo": "Copiar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "anexo",
+   "rotulo": "Anexar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "sair",
+   "rotulo": "Sair",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "ver",
+   "rotulo": "Mostrar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "ocultar",
+   "rotulo": "Ocultar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "desfazer",
+   "rotulo": "Desfazer",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "atualizar",
+   "rotulo": "Atualizar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "menu",
+   "rotulo": "Menu",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "opcoes",
+   "rotulo": "Mais opções",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "lista",
+   "rotulo": "Lista",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "mosaico",
+   "rotulo": "Mosaico",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "voltar",
+   "rotulo": "Voltar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "avancar",
+   "rotulo": "Avançar",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "descer",
+   "rotulo": "Abrir",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "subir",
+   "rotulo": "Recolher",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "seta",
+   "rotulo": "Ir",
+   "grupo": "Ações"
+  },
+  {
+   "nome": "externo",
+   "rotulo": "Abrir fora",
+   "grupo": "Ações"
+  }
+ ],
+ "cenas": [
+  {
+   "nome": "acolhida"
+  },
+  {
+   "nome": "adoracao"
+  },
+  {
+   "nome": "celula"
+  },
+  {
+   "nome": "evangelizacao"
+  },
+  {
+   "nome": "evento"
+  },
+  {
+   "nome": "formacao"
+  },
+  {
+   "nome": "lanchonete"
+  },
+  {
+   "nome": "livraria"
+  },
+  {
+   "nome": "manha"
+  },
+  {
+   "nome": "missionarios"
+  },
+  {
+   "nome": "oracao"
+  },
+  {
+   "nome": "providencia"
+  },
+  {
+   "nome": "vazio"
+  },
+  {
+   "nome": "vigilia"
+  }
+ ],
+ "temas": [
+  {
+   "slug": "kyrios",
+   "nome": "Capela Kyrios",
+   "arquivo": "tokens/themes/kyrios.css"
+  },
+  {
+   "slug": "jubileu-25",
+   "nome": "Jubileu de 25 anos",
+   "arquivo": "tokens/themes/jubileu-25.css"
+  },
+  {
+   "slug": "acamps",
+   "nome": "Acamp's",
+   "arquivo": "tokens/themes/acamps.css"
+  }
+ ],
+ "pecas": [
+  {
+   "slug": "bento",
+   "nome": "Bento",
+   "familia": "Bento e expressão",
+   "resumo": "Blocos de tamanhos diferentes que encaixam, inclusive no celular.",
+   "blocos": [
+    "sh-bento",
+    "sh-tile",
+    "sh-scene"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/bento.md",
+   "classes": [
+    "sh-bento",
+    "sh-bento--steps",
+    "sh-tile",
+    "sh-tile--blush",
+    "sh-tile--cool",
+    "sh-tile--deep",
+    "sh-tile--full",
+    "sh-tile--hero",
+    "sh-tile--large",
+    "sh-tile--lg-2",
+    "sh-tile--lg-3",
+    "sh-tile--lg-4",
+    "sh-tile--md-2",
+    "sh-tile--md-4",
+    "sh-tile--media",
+    "sh-tile--quiet",
+    "sh-tile--tall",
+    "sh-tile--warm",
+    "sh-tile--wide",
+    "sh-tile__above",
+    "sh-tile__actions",
+    "sh-tile__icon",
+    "sh-tile__link",
+    "sh-tile__meta",
+    "sh-tile__ornament",
+    "sh-tile__push",
+    "sh-tile__text",
+    "sh-tile__title",
+    "sh-tile__value",
+    "sh-scene",
+    "sh-scene--bottom",
+    "sh-scene--end",
+    "sh-scene--whole",
+    "sh-scene__day",
+    "sh-scene__night"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-bento"
+     ],
+     "de": "sh-bento",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tile"
+     ],
+     "de": "sh-bento",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tile__title"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__meta"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__text"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__value"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__icon"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__link"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-tile__above"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-tile__actions"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__push"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-scene"
+     ],
+     "de": "sh-bento",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-scene__day"
+     ],
+     "de": "sh-scene",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-scene__night"
+     ],
+     "de": "sh-scene",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "rail",
+   "nome": "Trilho",
+   "familia": "Bento e expressão",
+   "resumo": "Fila de blocos que corre para o lado, com o próximo aparecendo.",
+   "blocos": [
+    "sh-rail"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/rail.md",
+   "classes": [
+    "sh-rail",
+    "sh-rail--wide"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-rail"
+     ],
+     "de": "sh-rail",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-reel"
+     ],
+     "de": "sh-rail",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-tile"
+     ],
+     "de": "sh-rail",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tile__title"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__meta"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-tile__icon"
+     ],
+     "de": "sh-tile",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-scene"
+     ],
+     "de": "sh-rail",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "stories",
+   "nome": "Stories",
+   "familia": "Bento e expressão",
+   "resumo": "Bolinhas que abrem uma sequência curta, sempre no ritmo da pessoa.",
+   "blocos": [
+    "sh-stories",
+    "sh-story"
+   ],
+   "js": [
+    "shalom-ds-expressive.js"
+   ],
+   "ficha": "ia/componentes/stories.md",
+   "classes": [
+    "sh-stories",
+    "sh-stories__item",
+    "sh-stories__name",
+    "sh-stories__ring",
+    "sh-story",
+    "sh-story__actions",
+    "sh-story__bar",
+    "sh-story__bars",
+    "sh-story__close",
+    "sh-story__go",
+    "sh-story__go--next",
+    "sh-story__go--prev",
+    "sh-story__slide",
+    "sh-story__text",
+    "sh-story__title",
+    "sh-story__track"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-stories"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-reel"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-stories__item"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stories__ring"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stories__name"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-story"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-story__track"
+     ],
+     "de": "sh-story",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-story__slide"
+     ],
+     "de": "sh-story",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-story__title"
+     ],
+     "de": "sh-story",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-story__text"
+     ],
+     "de": "sh-story",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-story__actions"
+     ],
+     "de": "sh-story",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-scene"
+     ],
+     "de": "sh-stories",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "expressive",
+   "nome": "Expressão",
+   "familia": "Bento e expressão",
+   "resumo": "Palavra que troca, folhas que abrem, janela que nasce do botão, pronto desenhado e espera calma.",
+   "blocos": [
+    "sh-morph",
+    "sh-swap",
+    "sh-fan",
+    "sh-done",
+    "sh-pulse",
+    "sh-ripple"
+   ],
+   "js": [
+    "shalom-ds-expressive.js"
+   ],
+   "ficha": "ia/componentes/expressive.md",
+   "classes": [
+    "sh-morph",
+    "sh-morph__head",
+    "sh-morph__in",
+    "sh-morph__skin",
+    "sh-swap",
+    "sh-swap__l",
+    "sh-fan",
+    "sh-fan__leaf",
+    "sh-fan__name",
+    "sh-fan__scene",
+    "sh-fan__text",
+    "sh-done",
+    "sh-done__check",
+    "sh-done__ring",
+    "sh-pulse",
+    "sh-ripple"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-morph"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-morph__in"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-morph__head"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-swap"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-fan"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-fan__leaf"
+     ],
+     "de": "sh-fan",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-fan__name"
+     ],
+     "de": "sh-fan",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-fan__text"
+     ],
+     "de": "sh-fan",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-fan__scene"
+     ],
+     "de": "sh-fan",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-done"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-done__ring"
+     ],
+     "de": "sh-done",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-done__check"
+     ],
+     "de": "sh-done",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pulse"
+     ],
+     "de": "sh-morph",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "chapel",
+   "nome": "Vitral das horas",
+   "familia": "Bento e expressão",
+   "resumo": "As horas da Adoração como vidros da capela.",
+   "blocos": [
+    "sh-vitral",
+    "sh-chapel-letter"
+   ],
+   "js": [
+    "shalom-ds-chapel.js"
+   ],
+   "ficha": "ia/componentes/chapel.md",
+   "classes": [
+    "sh-vitral",
+    "sh-vitral__glass",
+    "sh-vitral__hour",
+    "sh-vitral__lead",
+    "sh-chapel-letter"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-vitral"
+     ],
+     "de": "sh-vitral",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-vitral__hour"
+     ],
+     "de": "sh-vitral",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-vitral__glass"
+     ],
+     "de": "sh-vitral",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-vitral__lead"
+     ],
+     "de": "sh-vitral",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-chapel-letter"
+     ],
+     "de": "sh-vitral",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "accordion",
+   "nome": "Sanfona",
+   "familia": "Conteúdo",
+   "resumo": "Pergunta e resposta que abre e fecha. Funciona sem JavaScript e aparece na busca do navegador.",
+   "blocos": [
+    "sh-accordion"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/accordion.md",
+   "classes": [
+    "sh-accordion",
+    "sh-accordion--boxed",
+    "sh-accordion--flush",
+    "sh-accordion__item",
+    "sh-accordion__panel",
+    "sh-accordion__trigger"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-accordion"
+     ],
+     "de": "sh-accordion",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-accordion__item"
+     ],
+     "de": "sh-accordion",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-accordion__trigger"
+     ],
+     "de": "sh-accordion",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-accordion__panel"
+     ],
+     "de": "sh-accordion",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-icon"
+     ],
+     "de": "sh-accordion",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "alert",
+   "nome": "Aviso",
+   "familia": "Retorno e camadas",
+   "resumo": "Mensagem que fica na página: informação, sucesso, atenção ou erro. Sempre com ícone e palavra.",
+   "blocos": [
+    "sh-alert"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/alert.md",
+   "classes": [
+    "sh-alert",
+    "sh-alert--banner",
+    "sh-alert--danger",
+    "sh-alert--info",
+    "sh-alert--inline",
+    "sh-alert--success",
+    "sh-alert--warning",
+    "sh-alert__actions",
+    "sh-alert__content",
+    "sh-alert__dismiss",
+    "sh-alert__icon",
+    "sh-alert__text",
+    "sh-alert__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-alert"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-alert__icon"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-alert__content"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-alert__text"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-alert__title"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-alert__actions"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-alert__dismiss"
+     ],
+     "de": "sh-alert",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "page",
+   "nome": "Página",
+   "familia": "Estrutura e navegação",
+   "resumo": "A margem, o ritmo e o topo de toda tela, sem CSS próprio.",
+   "blocos": [
+    "sh-page"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/page.md",
+   "classes": [
+    "sh-page",
+    "sh-page--narrow",
+    "sh-page--public",
+    "sh-page__actions",
+    "sh-page__head",
+    "sh-page__head--public",
+    "sh-page__intro",
+    "sh-page__more",
+    "sh-page__search",
+    "sh-page__section",
+    "sh-page__section-head",
+    "sh-page__split",
+    "sh-page__tools"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-page"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-page__head"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-page__intro"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-page__actions"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-page__section"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-page__section-head"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-page__more"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-page__tools"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-page__search"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-page__split"
+     ],
+     "de": "sh-page",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "app-shell",
+   "nome": "Casca do sistema",
+   "familia": "Estrutura e navegação",
+   "resumo": "A moldura do painel de trabalho: menu ao lado, cabeçalho em cima, conteúdo no meio.",
+   "blocos": [
+    "sh-app-shell"
+   ],
+   "js": [
+    "shalom-ds-admin.js",
+    "shalom-ds-navigation.js",
+    "shalom-ds-expressive.js"
+   ],
+   "ficha": "ia/componentes/app-shell.md",
+   "classes": [
+    "sh-app-shell",
+    "sh-app-shell--inset",
+    "sh-app-shell--mobile",
+    "sh-app-shell__aside",
+    "sh-app-shell__body",
+    "sh-app-shell__brand",
+    "sh-app-shell__brand-mark",
+    "sh-app-shell__brand-word",
+    "sh-app-shell__collapse-btn",
+    "sh-app-shell__foot",
+    "sh-app-shell__main",
+    "sh-app-shell__menu-btn",
+    "sh-app-shell__mobile-nav",
+    "sh-app-shell__scrim",
+    "sh-app-shell__sidebar",
+    "sh-app-shell__site-picker",
+    "sh-app-shell__topbar"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-app-shell"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-app-shell__sidebar"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-app-shell__brand"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__brand-mark"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__brand-word"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__collapse-btn"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__body"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-app-shell__foot"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__topbar"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-app-shell__site-picker"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__main"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-app-shell__aside"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-app-shell__mobile-nav"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-app-shell__menu-btn"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-app-shell__scrim"
+     ],
+     "de": "sh-app-shell",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "auth",
+   "nome": "Entrada",
+   "familia": "Formulário",
+   "resumo": "O cartão de entrada, com campos, mensagens de erro e ajuda para quem esqueceu a senha.",
+   "blocos": [
+    "sh-auth"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/auth.md",
+   "classes": [
+    "sh-auth",
+    "sh-auth--scene",
+    "sh-auth__brand",
+    "sh-auth__card",
+    "sh-auth__divider",
+    "sh-auth__foot",
+    "sh-auth__lede",
+    "sh-auth__links",
+    "sh-auth__notice",
+    "sh-auth__oauth",
+    "sh-auth__scene",
+    "sh-auth__submit",
+    "sh-auth__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-auth"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-auth__card"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-auth--scene"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-auth__scene"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-auth__brand"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-auth__title"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-auth__lede"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-auth__notice"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-auth__submit"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-auth__divider"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-auth__oauth"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-auth__links"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-auth__foot"
+     ],
+     "de": "sh-auth",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "avatar",
+   "nome": "Avatar",
+   "familia": "Conteúdo",
+   "resumo": "A foto da pessoa ou, sem foto, as iniciais. Também em grupo.",
+   "blocos": [
+    "sh-avatar",
+    "sh-avatar-group"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/avatar.md",
+   "classes": [
+    "sh-avatar",
+    "sh-avatar--accent",
+    "sh-avatar--inverse",
+    "sh-avatar--lg",
+    "sh-avatar--md",
+    "sh-avatar--sm",
+    "sh-avatar--square",
+    "sh-avatar--xl",
+    "sh-avatar__img",
+    "sh-avatar__initials",
+    "sh-avatar-group",
+    "sh-avatar-group__more"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-avatar"
+     ],
+     "de": "sh-avatar",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-avatar__img"
+     ],
+     "de": "sh-avatar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-avatar__initials"
+     ],
+     "de": "sh-avatar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-avatar-group"
+     ],
+     "de": "sh-avatar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-avatar-group__more"
+     ],
+     "de": "sh-avatar-group",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "badge",
+   "nome": "Selo",
+   "familia": "Conteúdo",
+   "resumo": "Uma palavra que diz o estado: Pago, Esperando, Novo. Informa, não se toca.",
+   "blocos": [
+    "sh-badge"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/badge.md",
+   "classes": [
+    "sh-badge",
+    "sh-badge--accent",
+    "sh-badge--brand",
+    "sh-badge--danger",
+    "sh-badge--info",
+    "sh-badge--neutral",
+    "sh-badge--outline",
+    "sh-badge--sm",
+    "sh-badge--solid",
+    "sh-badge--success",
+    "sh-badge--warning",
+    "sh-badge__dot"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-badge"
+     ],
+     "de": "sh-badge",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-badge__dot"
+     ],
+     "de": "sh-badge",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "breadcrumb",
+   "nome": "Trilha",
+   "familia": "Estrutura e navegação",
+   "resumo": "O caminho até aqui, com volta para cada nível.",
+   "blocos": [
+    "sh-breadcrumb",
+    "sh-back-link"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/breadcrumb.md",
+   "classes": [
+    "sh-breadcrumb",
+    "sh-breadcrumb__item",
+    "sh-breadcrumb__link",
+    "sh-breadcrumb__sep",
+    "sh-back-link",
+    "sh-back-link__icon"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-breadcrumb"
+     ],
+     "de": "sh-breadcrumb",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-breadcrumb__item"
+     ],
+     "de": "sh-breadcrumb",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-breadcrumb__link"
+     ],
+     "de": "sh-breadcrumb",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-breadcrumb__sep"
+     ],
+     "de": "sh-breadcrumb",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-back-link"
+     ],
+     "de": "sh-back-link",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [],
+     "de": "sh-breadcrumb",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-back-link__icon"
+     ],
+     "de": "sh-back-link",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "btn",
+   "nome": "Botão",
+   "familia": "Ações",
+   "resumo": "A ação. Cheio para a principal, suave para as outras, link para a mais leve.",
+   "blocos": [
+    "sh-btn"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/btn.md",
+   "classes": [
+    "sh-btn",
+    "sh-btn--accent",
+    "sh-btn--block",
+    "sh-btn--danger",
+    "sh-btn--ghost",
+    "sh-btn--glass",
+    "sh-btn--icon",
+    "sh-btn--lg",
+    "sh-btn--link",
+    "sh-btn--pill",
+    "sh-btn--primary",
+    "sh-btn--secondary",
+    "sh-btn--sm",
+    "sh-btn__icon",
+    "sh-btn__label",
+    "sh-btn__spinner"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-btn"
+     ],
+     "de": "sh-btn",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-btn__label"
+     ],
+     "de": "sh-btn",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-btn__icon"
+     ],
+     "de": "sh-btn",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-btn__spinner"
+     ],
+     "de": "sh-btn",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "calendar",
+   "nome": "Calendário",
+   "familia": "Dados",
+   "resumo": "Mês, semana e dia, com cada evento reconhecível por forma e palavra, não só por cor.",
+   "blocos": [
+    "sh-calendar"
+   ],
+   "js": [
+    "shalom-ds-data.js"
+   ],
+   "ficha": "ia/componentes/calendar.md",
+   "classes": [
+    "sh-calendar",
+    "sh-calendar--compact",
+    "sh-calendar--readonly",
+    "sh-calendar--sticky",
+    "sh-calendar__count",
+    "sh-calendar__countnum",
+    "sh-calendar__countword",
+    "sh-calendar__day",
+    "sh-calendar__dayheading",
+    "sh-calendar__dayname",
+    "sh-calendar__daynum",
+    "sh-calendar__daypanel",
+    "sh-calendar__daystrip",
+    "sh-calendar__daystripday",
+    "sh-calendar__daystriplabel",
+    "sh-calendar__daystriplist",
+    "sh-calendar__daystripname",
+    "sh-calendar__daystripnum",
+    "sh-calendar__filterlabel",
+    "sh-calendar__filters",
+    "sh-calendar__grid",
+    "sh-calendar__gridwrap",
+    "sh-calendar__legend",
+    "sh-calendar__legenditem",
+    "sh-calendar__mark",
+    "sh-calendar__marks",
+    "sh-calendar__nav",
+    "sh-calendar__slot",
+    "sh-calendar__slots",
+    "sh-calendar__slotstate",
+    "sh-calendar__slottime",
+    "sh-calendar__slotwho",
+    "sh-calendar__status",
+    "sh-calendar__title",
+    "sh-calendar__toolbar",
+    "sh-calendar__views",
+    "sh-calendar__week",
+    "sh-calendar__weekday",
+    "sh-calendar__weekdays"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-calendar"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-calendar__title",
+      "sh-calendar__toolbar"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-calendar__nav",
+      "sh-calendar__next",
+      "sh-calendar__prev",
+      "sh-calendar__today"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__views"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__filterlabel",
+      "sh-calendar__filters"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__day",
+      "sh-calendar__daynum",
+      "sh-calendar__grid",
+      "sh-calendar__gridwrap",
+      "sh-calendar__week",
+      "sh-calendar__weekday",
+      "sh-calendar__weekdays"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__dayname"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__count",
+      "sh-calendar__countnum",
+      "sh-calendar__countword",
+      "sh-calendar__mark",
+      "sh-calendar__marks"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-calendar__dayheading",
+      "sh-calendar__daypanel",
+      "sh-calendar__slot",
+      "sh-calendar__slots",
+      "sh-calendar__slotstate",
+      "sh-calendar__slottime"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__slotwho"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__daystrip",
+      "sh-calendar__daystripday",
+      "sh-calendar__daystriplabel",
+      "sh-calendar__daystriplist",
+      "sh-calendar__daystripname",
+      "sh-calendar__daystripnum"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__legend",
+      "sh-calendar__legenditem"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-calendar__status"
+     ],
+     "de": "sh-calendar",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "card",
+   "nome": "Cartão",
+   "familia": "Conteúdo",
+   "resumo": "Imagem, texto e ação num bloco só, para listas de coisas parecidas.",
+   "blocos": [
+    "sh-card"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/card.md",
+   "classes": [
+    "sh-card",
+    "sh-card--compact",
+    "sh-card--featured",
+    "sh-card--flat",
+    "sh-card--glass",
+    "sh-card--horizontal",
+    "sh-card--interactive",
+    "sh-card--raised",
+    "sh-card__body",
+    "sh-card__eyebrow",
+    "sh-card__footer",
+    "sh-card__link",
+    "sh-card__media",
+    "sh-card__meta",
+    "sh-card__text",
+    "sh-card__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-card"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-card__body"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-card__title"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-card__media"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-card__eyebrow"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-card__text"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-card__meta"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-card__footer"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-card__link"
+     ],
+     "de": "sh-card",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "carousel",
+   "nome": "Carrossel",
+   "familia": "Conteúdo",
+   "resumo": "Trilho com setas e posição, para quem prefere não arrastar. Nunca avança sozinho.",
+   "blocos": [
+    "sh-carousel"
+   ],
+   "js": [
+    "shalom-ds-extras.js"
+   ],
+   "ficha": "ia/componentes/carousel.md",
+   "classes": [
+    "sh-carousel",
+    "sh-carousel__arrow",
+    "sh-carousel__arrows",
+    "sh-carousel__controls",
+    "sh-carousel__dot",
+    "sh-carousel__dots",
+    "sh-carousel__progress",
+    "sh-carousel__slide",
+    "sh-carousel__track"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-carousel"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-carousel__track"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-carousel__slide"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-carousel__controls"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-carousel__arrows"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-carousel__arrow"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-carousel__dots"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-carousel__dot"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-carousel__progress"
+     ],
+     "de": "sh-carousel",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "checkbox",
+   "nome": "Caixa de marcar",
+   "familia": "Formulário",
+   "resumo": "Marcar uma ou várias opções.",
+   "blocos": [
+    "sh-checkbox"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/checkbox.md",
+   "classes": [
+    "sh-checkbox",
+    "sh-checkbox--card",
+    "sh-checkbox--inline",
+    "sh-checkbox--sm",
+    "sh-checkbox__box",
+    "sh-checkbox__hint",
+    "sh-checkbox__input",
+    "sh-checkbox__label"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-checkbox"
+     ],
+     "de": "sh-checkbox",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-checkbox__input"
+     ],
+     "de": "sh-checkbox",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-checkbox__box"
+     ],
+     "de": "sh-checkbox",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-checkbox__label"
+     ],
+     "de": "sh-checkbox",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-checkbox__hint"
+     ],
+     "de": "sh-checkbox",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "chip",
+   "nome": "Filtro em pílula",
+   "familia": "Ações",
+   "resumo": "Filtro que liga e desliga com um toque.",
+   "blocos": [
+    "sh-chip"
+   ],
+   "js": [
+    "shalom-ds.js"
+   ],
+   "ficha": "ia/componentes/chip.md",
+   "classes": [
+    "sh-chip",
+    "sh-chip--sm",
+    "sh-chip__icon",
+    "sh-chip__remove"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-chip"
+     ],
+     "de": "sh-chip",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-chip__icon"
+     ],
+     "de": "sh-chip",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-chip__remove"
+     ],
+     "de": "sh-chip",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "copy",
+   "nome": "Copiar",
+   "familia": "Ações",
+   "resumo": "Um valor pronto para copiar, como chave PIX ou código de inscrição, com confirmação.",
+   "blocos": [
+    "sh-copy"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/copy.md",
+   "classes": [
+    "sh-copy",
+    "sh-copy--pre",
+    "sh-copy--quiet",
+    "sh-copy__button",
+    "sh-copy__icon",
+    "sh-copy__icon--done",
+    "sh-copy__status",
+    "sh-copy__value"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-copy"
+     ],
+     "de": "sh-copy",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__value"
+     ],
+     "de": "sh-copy",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__button"
+     ],
+     "de": "sh-copy",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__status"
+     ],
+     "de": "sh-copy",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__icon"
+     ],
+     "de": "sh-copy",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-copy__icon--done"
+     ],
+     "de": "sh-copy",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "countdown",
+   "nome": "Contagem regressiva",
+   "familia": "Eventos e vendas",
+   "resumo": "Quanto falta para começar, em dias e horas.",
+   "blocos": [
+    "sh-countdown"
+   ],
+   "js": [
+    "shalom-ds-extras.js"
+   ],
+   "ficha": "ia/componentes/countdown.md",
+   "classes": [
+    "sh-countdown",
+    "sh-countdown--compact",
+    "sh-countdown--lg",
+    "sh-countdown__block",
+    "sh-countdown__clock",
+    "sh-countdown__ended",
+    "sh-countdown__label",
+    "sh-countdown__summary",
+    "sh-countdown__value"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-countdown"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-countdown__summary"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-countdown__clock"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-countdown__block"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-countdown__value"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-countdown__label"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-countdown__ended"
+     ],
+     "de": "sh-countdown",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "credential",
+   "nome": "Credencial",
+   "familia": "Eventos e vendas",
+   "resumo": "A credencial do evento, com nome, código e lote. Lê bem impressa e na tela sob o sol.",
+   "blocos": [
+    "sh-credential"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/credential.md",
+   "classes": [
+    "sh-credential",
+    "sh-credential__code",
+    "sh-credential__event",
+    "sh-credential__head",
+    "sh-credential__meta",
+    "sh-credential__name",
+    "sh-credential__qr",
+    "sh-credential__qr-icon",
+    "sh-credential__qr-placeholder",
+    "sh-credential__status"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-credential"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-credential__head"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-credential__event"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-credential__status"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-credential__qr"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-media__frame"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-credential__qr-placeholder"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-credential__qr-icon"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-credential__code"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__value"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__button"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-copy__status"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-credential__name"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-credential__meta"
+     ],
+     "de": "sh-credential",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "datatable",
+   "nome": "Tabela com filtros",
+   "familia": "Dados",
+   "resumo": "Tabela de trabalho completa: busca, filtros, seleção de várias linhas e páginas.",
+   "blocos": [
+    "sh-datatable"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/datatable.md",
+   "classes": [
+    "sh-datatable",
+    "sh-datatable__bulk",
+    "sh-datatable__bulk-actions",
+    "sh-datatable__bulk-label",
+    "sh-datatable__count",
+    "sh-datatable__density",
+    "sh-datatable__density-btn",
+    "sh-datatable__filters",
+    "sh-datatable__footer",
+    "sh-datatable__search",
+    "sh-datatable__toolbar"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-datatable"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-table",
+      "sh-table-wrap"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-datatable__toolbar"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__search"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__filters"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__density"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-datatable__density-btn"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__bulk"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__bulk-label"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__bulk-actions"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__footer"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-datatable__count"
+     ],
+     "de": "sh-datatable",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "definition",
+   "nome": "Ficha de dados",
+   "familia": "Conteúdo",
+   "resumo": "Dados curtos em pares: data, local, vagas, valor.",
+   "blocos": [
+    "sh-definition"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/definition.md",
+   "classes": [
+    "sh-definition",
+    "sh-definition--inline",
+    "sh-definition__item"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-definition"
+     ],
+     "de": "sh-definition",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-definition__item"
+     ],
+     "de": "sh-definition",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-definition",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-definition",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "dish",
+   "nome": "Item do cardápio",
+   "familia": "Eventos e vendas",
+   "resumo": "Um item da lanchonete: nome, descrição, preço e se ainda tem.",
+   "blocos": [
+    "sh-dish"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/dish.md",
+   "classes": [
+    "sh-dish",
+    "sh-dish--compact",
+    "sh-dish__body",
+    "sh-dish__category",
+    "sh-dish__desc",
+    "sh-dish__footer",
+    "sh-dish__media",
+    "sh-dish__media--empty",
+    "sh-dish__name",
+    "sh-dish__price"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-dish"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-dish__media"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-dish__media--empty"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-dish__body"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-dish__category"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-dish__name"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-dish__desc"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-dish__footer"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-dish__price"
+     ],
+     "de": "sh-dish",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-badge"
+     ],
+     "de": "sh-badge",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "cart-bar",
+   "nome": "Barra do pedido",
+   "familia": "Eventos e vendas",
+   "resumo": "A barra que acompanha o pedido, com o total e o próximo passo.",
+   "blocos": [
+    "sh-cart-bar"
+   ],
+   "js": [
+    "shalom-ds-integrations.js"
+   ],
+   "ficha": "ia/componentes/cart-bar.md",
+   "classes": [
+    "sh-cart-bar",
+    "sh-cart-bar__action",
+    "sh-cart-bar__count",
+    "sh-cart-bar__total"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-cart-bar"
+     ],
+     "de": "sh-cart-bar",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-cart-bar__count"
+     ],
+     "de": "sh-cart-bar",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-cart-bar__total"
+     ],
+     "de": "sh-cart-bar",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-cart-bar__action"
+     ],
+     "de": "sh-cart-bar",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "divider",
+   "nome": "Divisor",
+   "familia": "Conteúdo",
+   "resumo": "Uma separação leve entre assuntos. Use pouco: espaço quase sempre basta.",
+   "blocos": [
+    "sh-divider"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/divider.md",
+   "classes": [
+    "sh-divider",
+    "sh-divider--dove",
+    "sh-divider--strong",
+    "sh-divider--subtle",
+    "sh-divider--vertical",
+    "sh-divider__dove"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-divider"
+     ],
+     "de": "sh-divider",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-divider__dove"
+     ],
+     "de": "sh-divider",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "dove",
+   "nome": "Pomba",
+   "familia": "Conteúdo",
+   "resumo": "A pomba do emblema em cinco usos permitidos. Nunca gira, nunca vira ícone.",
+   "blocos": [
+    "sh-dove"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/dove.md",
+   "classes": [
+    "sh-dove",
+    "sh-dove--divider",
+    "sh-dove--empty",
+    "sh-dove--loading",
+    "sh-dove--seal",
+    "sh-dove--watermark"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-dove"
+     ],
+     "de": "sh-dove",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-dove",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-dove",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-divider",
+      "sh-divider--dove"
+     ],
+     "de": "sh-dove",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [],
+     "de": "sh-dove",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [],
+     "de": "sh-dove",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "drawer",
+   "nome": "Gaveta",
+   "familia": "Retorno e camadas",
+   "resumo": "Painel que entra pela borda, para menu ou filtros no celular.",
+   "blocos": [
+    "sh-drawer"
+   ],
+   "js": [
+    "shalom-ds-navigation.js"
+   ],
+   "ficha": "ia/componentes/drawer.md",
+   "classes": [
+    "sh-drawer",
+    "sh-drawer--bottom",
+    "sh-drawer--end",
+    "sh-drawer--start",
+    "sh-drawer--top",
+    "sh-drawer__body",
+    "sh-drawer__close",
+    "sh-drawer__foot",
+    "sh-drawer__head",
+    "sh-drawer__panel",
+    "sh-drawer__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-drawer"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-drawer__panel"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-drawer__head"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-drawer__title"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-drawer__close"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-drawer__body"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-drawer__foot"
+     ],
+     "de": "sh-drawer",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "editor",
+   "nome": "Editor de texto",
+   "familia": "Formulário",
+   "resumo": "Campo de texto com negrito, lista e link, para avisos e conteúdo.",
+   "blocos": [
+    "sh-editor"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/editor.md",
+   "classes": [
+    "sh-editor",
+    "sh-editor__count",
+    "sh-editor__footer",
+    "sh-editor__status",
+    "sh-editor__surface",
+    "sh-editor__toolbar"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-editor"
+     ],
+     "de": "sh-editor",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-editor__toolbar"
+     ],
+     "de": "sh-editor",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-editor__surface"
+     ],
+     "de": "sh-editor",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-editor__footer"
+     ],
+     "de": "sh-editor",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-editor__count"
+     ],
+     "de": "sh-editor",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-editor__status"
+     ],
+     "de": "sh-editor",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__label"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "empty",
+   "nome": "Estado vazio",
+   "familia": "Retorno e camadas",
+   "resumo": "O que dizer quando ainda não há nada, com um desenho e o primeiro passo.",
+   "blocos": [
+    "sh-empty"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/empty.md",
+   "classes": [
+    "sh-empty",
+    "sh-empty--compact",
+    "sh-empty__action",
+    "sh-empty__illustration",
+    "sh-empty__text",
+    "sh-empty__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-empty"
+     ],
+     "de": "sh-empty",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-empty__title"
+     ],
+     "de": "sh-empty",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-empty__text"
+     ],
+     "de": "sh-empty",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-empty__illustration"
+     ],
+     "de": "sh-empty",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-empty__action"
+     ],
+     "de": "sh-empty",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "error-state",
+   "nome": "Estado de erro",
+   "familia": "Retorno e camadas",
+   "resumo": "Diz o que falhou, se é passageiro, e oferece tentar de novo.",
+   "blocos": [
+    "sh-error-state"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/error-state.md",
+   "classes": [
+    "sh-error-state",
+    "sh-error-state--compact",
+    "sh-error-state__action",
+    "sh-error-state__illustration",
+    "sh-error-state__text",
+    "sh-error-state__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-error-state"
+     ],
+     "de": "sh-error-state",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-error-state__title"
+     ],
+     "de": "sh-error-state",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-error-state__text"
+     ],
+     "de": "sh-error-state",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-error-state__illustration"
+     ],
+     "de": "sh-error-state",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-error-state__action"
+     ],
+     "de": "sh-error-state",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "fab",
+   "nome": "Botão flutuante",
+   "familia": "Ações",
+   "resumo": "A ação principal sempre à mão no celular. Uma por tela, com nome.",
+   "blocos": [
+    "sh-fab"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/fab.md",
+   "classes": [
+    "sh-fab",
+    "sh-fab--start",
+    "sh-fab--top",
+    "sh-fab--whatsapp",
+    "sh-fab__icon"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-fab"
+     ],
+     "de": "sh-fab",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-fab__icon"
+     ],
+     "de": "sh-fab",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-fab",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "field",
+   "nome": "Campo",
+   "familia": "Formulário",
+   "resumo": "A moldura de todo campo: nome em cima, dica embaixo, erro que explica.",
+   "blocos": [
+    "sh-field"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/field.md",
+   "classes": [
+    "sh-field",
+    "sh-field--compact",
+    "sh-field--inline",
+    "sh-field--optional",
+    "sh-field--required",
+    "sh-field__counter",
+    "sh-field__error",
+    "sh-field__hint",
+    "sh-field__label"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-field"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-field__label"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-field",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-field__hint"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-field__error"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__counter"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "fieldset",
+   "nome": "Grupo de campos",
+   "familia": "Formulário",
+   "resumo": "Campos que respondem à mesma pergunta, juntos sob um título.",
+   "blocos": [
+    "sh-fieldset"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/fieldset.md",
+   "classes": [
+    "sh-fieldset",
+    "sh-fieldset--boxed",
+    "sh-fieldset--flush",
+    "sh-fieldset--sunken",
+    "sh-fieldset__body",
+    "sh-fieldset__body--options",
+    "sh-fieldset__hint",
+    "sh-fieldset__legend"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-fieldset"
+     ],
+     "de": "sh-fieldset",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-fieldset__legend"
+     ],
+     "de": "sh-fieldset",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-fieldset__hint"
+     ],
+     "de": "sh-fieldset",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-fieldset__body"
+     ],
+     "de": "sh-fieldset",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-fieldset__body--options"
+     ],
+     "de": "sh-fieldset",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "file",
+   "nome": "Arquivo",
+   "familia": "Formulário",
+   "resumo": "Escolher ou soltar arquivos, com tipo e tamanho aceitos à vista antes.",
+   "blocos": [
+    "sh-file"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/file.md",
+   "classes": [
+    "sh-file",
+    "sh-file__browse",
+    "sh-file__drop",
+    "sh-file__error",
+    "sh-file__icon",
+    "sh-file__input",
+    "sh-file__item",
+    "sh-file__item-icon",
+    "sh-file__list",
+    "sh-file__meta",
+    "sh-file__name",
+    "sh-file__progress",
+    "sh-file__prompt",
+    "sh-file__remove",
+    "sh-file__size"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-file"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-file__input"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-file__drop"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-file__icon"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-file__prompt"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-file__browse"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-file__meta"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-file__list"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-file__item"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-file__item-icon"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-file__name"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-file__size"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-file__remove"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-file__error"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-file__progress"
+     ],
+     "de": "sh-file",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__label"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__error"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "footer",
+   "nome": "Rodapé",
+   "familia": "Estrutura e navegação",
+   "resumo": "O fim da página, com a pomba, os links e o endereço.",
+   "blocos": [
+    "sh-footer"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/footer.md",
+   "classes": [
+    "sh-footer",
+    "sh-footer--compact",
+    "sh-footer--editorial",
+    "sh-footer--sitemap",
+    "sh-footer__bar",
+    "sh-footer__col",
+    "sh-footer__col--brand",
+    "sh-footer__col-title",
+    "sh-footer__columns",
+    "sh-footer__copy",
+    "sh-footer__eyebrow",
+    "sh-footer__inner",
+    "sh-footer__legal",
+    "sh-footer__line",
+    "sh-footer__link",
+    "sh-footer__links",
+    "sh-footer__logo",
+    "sh-footer__note",
+    "sh-footer__statement"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-footer"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-footer__logo"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-footer__link"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-footer__columns"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__col"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__col--brand"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__col-title"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__note"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-footer__bar"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__links"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__copy"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-footer__inner"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__statement"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-footer__eyebrow"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-footer__line"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-footer__legal"
+     ],
+     "de": "sh-footer",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "form-actions",
+   "nome": "Ações do formulário",
+   "familia": "Formulário",
+   "resumo": "Os botões que fecham um formulário, com a ação principal por último.",
+   "blocos": [
+    "sh-form-actions"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/form-actions.md",
+   "classes": [
+    "sh-form-actions",
+    "sh-form-actions--between",
+    "sh-form-actions--bordered",
+    "sh-form-actions--start",
+    "sh-form-actions--sticky",
+    "sh-form-actions__group",
+    "sh-form-actions__note"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-form-actions"
+     ],
+     "de": "sh-form-actions",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-form-actions__group"
+     ],
+     "de": "sh-form-actions",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-form-actions__note"
+     ],
+     "de": "sh-form-actions",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-btn"
+     ],
+     "de": "sh-btn",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "header",
+   "nome": "Cabeçalho",
+   "familia": "Estrutura e navegação",
+   "resumo": "A barra de cima do site, com marca, menu e a ação da página.",
+   "blocos": [
+    "sh-header"
+   ],
+   "js": [
+    "shalom-ds-navigation.js"
+   ],
+   "ficha": "ia/componentes/header.md",
+   "classes": [
+    "sh-header",
+    "sh-header--admin",
+    "sh-header--compact",
+    "sh-header--glass",
+    "sh-header--transparent",
+    "sh-header__actions",
+    "sh-header__brand",
+    "sh-header__inner",
+    "sh-header__nav",
+    "sh-header__toggle"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-header"
+     ],
+     "de": "sh-header",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-header__inner"
+     ],
+     "de": "sh-header",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-header__brand"
+     ],
+     "de": "sh-header",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-header__nav"
+     ],
+     "de": "sh-header",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-header__actions"
+     ],
+     "de": "sh-header",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-header__toggle"
+     ],
+     "de": "sh-header",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "heat",
+   "nome": "Mapa de ocupação",
+   "familia": "Dados",
+   "resumo": "Em que dia e hora há mais gente, numa grade de cinco tons com número.",
+   "blocos": [
+    "sh-heat",
+    "sh-heat-wrap",
+    "sh-heat-legend"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/heat.md",
+   "classes": [
+    "sh-heat",
+    "sh-heat--compact",
+    "sh-heat--week",
+    "sh-heat__cell",
+    "sh-heat__corner",
+    "sh-heat__day",
+    "sh-heat__header",
+    "sh-heat__pct",
+    "sh-heat__row",
+    "sh-heat__time",
+    "sh-heat__week",
+    "sh-heat__weeks",
+    "sh-heat-wrap",
+    "sh-heat-legend",
+    "sh-heat-legend__item",
+    "sh-heat-legend__label",
+    "sh-heat-legend__swatch"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-heat"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat-wrap"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-heat__header"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-heat__corner"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-heat__day"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-heat__row"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat__time"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat__cell"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat__pct"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat__weeks"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-heat__week"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-heat-legend"
+     ],
+     "de": "sh-heat",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-heat-legend__item"
+     ],
+     "de": "sh-heat-legend",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat-legend__swatch"
+     ],
+     "de": "sh-heat-legend",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-heat-legend__label"
+     ],
+     "de": "sh-heat-legend",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "hero",
+   "nome": "Abertura",
+   "familia": "Conteúdo",
+   "resumo": "A abertura de uma página, com título, frase, ação e imagem.",
+   "blocos": [
+    "sh-hero"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/hero.md",
+   "classes": [
+    "sh-hero",
+    "sh-hero--compact",
+    "sh-hero--cover",
+    "sh-hero--event",
+    "sh-hero--plain",
+    "sh-hero--rounded",
+    "sh-hero--split",
+    "sh-hero__actions",
+    "sh-hero__cue",
+    "sh-hero__eyebrow",
+    "sh-hero__eyebrow--glass",
+    "sh-hero__inner",
+    "sh-hero__media",
+    "sh-hero__meta",
+    "sh-hero__scrim",
+    "sh-hero__sub",
+    "sh-hero__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-hero"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-hero__inner"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-hero__title"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-hero__media"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-hero__scrim"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-hero__eyebrow"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-hero__sub"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-hero__actions"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-hero__meta"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-hero__cue"
+     ],
+     "de": "sh-hero",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "icon",
+   "nome": "Ícone",
+   "familia": "Conteúdo",
+   "resumo": "Como pôr um ícone na tela, em que tamanho e com que nome.",
+   "blocos": [
+    "sh-icon"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/icon.md",
+   "classes": [
+    "sh-icon",
+    "sh-icon--duo",
+    "sh-icon--inline",
+    "sh-icon--lg",
+    "sh-icon--sm",
+    "sh-icon--solo",
+    "sh-icon--xl",
+    "sh-icon__ink",
+    "sh-icon__light"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-icon"
+     ],
+     "de": "sh-icon",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-icon"
+     ],
+     "de": "sh-icon",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-icon__ink"
+     ],
+     "de": "sh-icon",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-icon__light"
+     ],
+     "de": "sh-icon",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "input",
+   "nome": "Entrada de texto",
+   "familia": "Formulário",
+   "resumo": "Texto de uma linha ou de várias, com o teclado certo no celular.",
+   "blocos": [
+    "sh-input",
+    "sh-input-group"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/input.md",
+   "classes": [
+    "sh-input",
+    "sh-input--lg",
+    "sh-input--numeric",
+    "sh-input--sm",
+    "sh-input-group",
+    "sh-input-group__affix"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-input"
+     ],
+     "de": "sh-input",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-input-group"
+     ],
+     "de": "sh-input",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-input-group__affix"
+     ],
+     "de": "sh-input-group",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "list",
+   "nome": "Lista",
+   "familia": "Conteúdo",
+   "resumo": "Linhas com imagem, título, detalhe e ações.",
+   "blocos": [
+    "sh-list"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/list.md",
+   "classes": [
+    "sh-list",
+    "sh-list--compact",
+    "sh-list--grouped",
+    "sh-list--truncate",
+    "sh-list__actions",
+    "sh-list__group-label",
+    "sh-list__handle",
+    "sh-list__main",
+    "sh-list__meta",
+    "sh-list__row",
+    "sh-list__select",
+    "sh-list__sub",
+    "sh-list__thumb",
+    "sh-list__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-list"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-list__row"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-list__main"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-list__title"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-list__sub"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-list__thumb"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-list__meta"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-list__actions"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-list__select"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-list__handle"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-list__group-label"
+     ],
+     "de": "sh-list",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "loading",
+   "nome": "Carregando",
+   "familia": "Retorno e camadas",
+   "resumo": "Um aviso de espera com texto, quando não se sabe o que vem.",
+   "blocos": [
+    "sh-loading"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/loading.md",
+   "classes": [
+    "sh-loading",
+    "sh-loading--compact",
+    "sh-loading__action",
+    "sh-loading__spinner",
+    "sh-loading__text",
+    "sh-loading__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-loading"
+     ],
+     "de": "sh-loading",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-loading__spinner"
+     ],
+     "de": "sh-loading",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-loading__title"
+     ],
+     "de": "sh-loading",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-loading__text"
+     ],
+     "de": "sh-loading",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-loading__action"
+     ],
+     "de": "sh-loading",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "logo",
+   "nome": "Logotipo",
+   "familia": "Conteúdo",
+   "resumo": "O logotipo no tamanho, na cor e no respiro certos.",
+   "blocos": [
+    "sh-logo"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/logo.md",
+   "classes": [
+    "sh-logo",
+    "sh-logo--full",
+    "sh-logo--inverse",
+    "sh-logo--lg",
+    "sh-logo--mark",
+    "sh-logo--sm",
+    "sh-logo--stacked",
+    "sh-logo__mark",
+    "sh-logo__word"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-logo"
+     ],
+     "de": "sh-logo",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-logo",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-logo__mark"
+     ],
+     "de": "sh-logo",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-logo__word"
+     ],
+     "de": "sh-logo",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "media",
+   "nome": "Foto e vídeo",
+   "familia": "Conteúdo",
+   "resumo": "Foto ou vídeo na proporção certa, com legenda e crédito.",
+   "blocos": [
+    "sh-media"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/media.md",
+   "classes": [
+    "sh-media",
+    "sh-media--contain",
+    "sh-media--flush",
+    "sh-media--free",
+    "sh-media--photo",
+    "sh-media--portrait",
+    "sh-media--poster",
+    "sh-media--raised",
+    "sh-media--square",
+    "sh-media--story",
+    "sh-media--wide",
+    "sh-media--zoom",
+    "sh-media__caption",
+    "sh-media__credit",
+    "sh-media__eyebrow",
+    "sh-media__frame",
+    "sh-media__headline",
+    "sh-media__overlay"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-media"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-media__frame"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-media__caption"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-media__credit"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-media__overlay"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-media__eyebrow"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-media__headline"
+     ],
+     "de": "sh-media",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "menu",
+   "nome": "Menu",
+   "familia": "Ações",
+   "resumo": "Lista de ações que abre a partir de um botão.",
+   "blocos": [
+    "sh-menu"
+   ],
+   "js": [
+    "shalom-ds-navigation.js"
+   ],
+   "ficha": "ia/componentes/menu.md",
+   "classes": [
+    "sh-menu",
+    "sh-menu--end",
+    "sh-menu--wide",
+    "sh-menu--with-icons",
+    "sh-menu__group",
+    "sh-menu__group-label",
+    "sh-menu__icon",
+    "sh-menu__item",
+    "sh-menu__item--danger",
+    "sh-menu__separator"
+   ],
+   "partes": [
+    {
+     "classes": [],
+     "de": "sh-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-menu"
+     ],
+     "de": "sh-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-menu__item"
+     ],
+     "de": "sh-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-menu__icon"
+     ],
+     "de": "sh-menu",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-menu__separator"
+     ],
+     "de": "sh-menu",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-menu__group"
+     ],
+     "de": "sh-menu",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-menu__group-label"
+     ],
+     "de": "sh-menu",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "modal",
+   "nome": "Janela",
+   "familia": "Retorno e camadas",
+   "resumo": "Uma pergunta que precisa de resposta antes de continuar, como confirmar uma exclusão.",
+   "blocos": [
+    "sh-modal"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/modal.md",
+   "classes": [
+    "sh-modal",
+    "sh-modal--full",
+    "sh-modal--lg",
+    "sh-modal--md",
+    "sh-modal--sm",
+    "sh-modal__body",
+    "sh-modal__box",
+    "sh-modal__close",
+    "sh-modal__foot",
+    "sh-modal__foot-start",
+    "sh-modal__head",
+    "sh-modal__lede",
+    "sh-modal__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-modal"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-modal__box"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-modal__head"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-modal__title"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-modal__lede"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-modal__close"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-modal__body"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-modal__foot"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-modal__foot-start"
+     ],
+     "de": "sh-modal",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "nav",
+   "nome": "Navegação",
+   "familia": "Estrutura e navegação",
+   "resumo": "Os lugares principais: menu ao lado no computador, barra embaixo no celular.",
+   "blocos": [
+    "sh-nav"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/nav.md",
+   "classes": [
+    "sh-nav",
+    "sh-nav--bottom",
+    "sh-nav--floating",
+    "sh-nav--horizontal",
+    "sh-nav--pills",
+    "sh-nav--sidebar",
+    "sh-nav--vertical",
+    "sh-nav__badge",
+    "sh-nav__icon",
+    "sh-nav__icon--outline",
+    "sh-nav__icon--solid",
+    "sh-nav__item",
+    "sh-nav__label",
+    "sh-nav__link",
+    "sh-nav__list"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-nav"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-nav__list"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-nav__item"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-nav__link"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-nav__label"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-nav__icon"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-nav__icon--outline"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-nav__icon--solid"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-nav__badge"
+     ],
+     "de": "sh-nav",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "need-item",
+   "nome": "Necessidade da Providência",
+   "familia": "Eventos e vendas",
+   "resumo": "O que a missão precisa agora, quanto falta e como oferecer.",
+   "blocos": [
+    "sh-need-item",
+    "sh-skill-card"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/need-item.md",
+   "classes": [
+    "sh-need-item",
+    "sh-need-item__action",
+    "sh-need-item__body",
+    "sh-need-item__meta",
+    "sh-need-item__name",
+    "sh-skill-card",
+    "sh-skill-card__footer",
+    "sh-skill-card__name",
+    "sh-skill-card__skills"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-need-item"
+     ],
+     "de": "sh-need-item",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-need-item__body"
+     ],
+     "de": "sh-need-item",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-need-item__name"
+     ],
+     "de": "sh-need-item",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-need-item__meta"
+     ],
+     "de": "sh-need-item",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-need-item__action"
+     ],
+     "de": "sh-need-item",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-badge"
+     ],
+     "de": "sh-badge",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-btn"
+     ],
+     "de": "sh-btn",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "option-card",
+   "nome": "Opção em cartão",
+   "familia": "Formulário",
+   "resumo": "Uma opção que merece explicação: título, descrição e preço, num cartão que se escolhe.",
+   "blocos": [
+    "sh-option-card",
+    "sh-option-list"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/option-card.md",
+   "classes": [
+    "sh-option-card",
+    "sh-option-card--compact",
+    "sh-option-card__body",
+    "sh-option-card__indicator",
+    "sh-option-card__input",
+    "sh-option-card__meta",
+    "sh-option-card__price",
+    "sh-option-card__text",
+    "sh-option-card__title",
+    "sh-option-list"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-option-card"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__input"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__indicator"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__body"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__title"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__text"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-option-card__meta"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-option-card__price"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-option-list"
+     ],
+     "de": "sh-option-card",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "pagination",
+   "nome": "Paginação",
+   "familia": "Estrutura e navegação",
+   "resumo": "Andar por uma lista longa, página por página.",
+   "blocos": [
+    "sh-pagination"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/pagination.md",
+   "classes": [
+    "sh-pagination",
+    "sh-pagination__ellipsis",
+    "sh-pagination__link",
+    "sh-pagination__link--next",
+    "sh-pagination__link--prev"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-pagination"
+     ],
+     "de": "sh-pagination",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pagination__link"
+     ],
+     "de": "sh-pagination",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pagination__ellipsis"
+     ],
+     "de": "sh-pagination",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-pagination__link--next",
+      "sh-pagination__link--prev"
+     ],
+     "de": "sh-pagination",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "panel",
+   "nome": "Painel",
+   "familia": "Conteúdo",
+   "resumo": "Uma área de trabalho com título, conteúdo e ações próprias.",
+   "blocos": [
+    "sh-panel"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/panel.md",
+   "classes": [
+    "sh-panel",
+    "sh-panel--brand",
+    "sh-panel--compact",
+    "sh-panel--danger",
+    "sh-panel--inverse",
+    "sh-panel--sunken",
+    "sh-panel__actions",
+    "sh-panel__body",
+    "sh-panel__foot",
+    "sh-panel__head",
+    "sh-panel__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-panel"
+     ],
+     "de": "sh-panel",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-panel__head"
+     ],
+     "de": "sh-panel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-panel__title"
+     ],
+     "de": "sh-panel",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-panel__actions"
+     ],
+     "de": "sh-panel",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-panel__body"
+     ],
+     "de": "sh-panel",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-panel__foot"
+     ],
+     "de": "sh-panel",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "payment-option",
+   "nome": "Forma de pagamento",
+   "familia": "Eventos e vendas",
+   "resumo": "PIX ou cartão, com a taxa à vista antes de escolher.",
+   "blocos": [
+    "sh-payment-option"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/payment-option.md",
+   "classes": [
+    "sh-payment-option",
+    "sh-payment-option__fee",
+    "sh-payment-option__fee--free",
+    "sh-payment-option__icon"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-payment-option"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__input"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__indicator"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-payment-option__icon"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-option-card__body"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__title"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-card__text"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-payment-option__fee"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-option-list"
+     ],
+     "de": "sh-payment-option",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "pix",
+   "nome": "PIX",
+   "familia": "Eventos e vendas",
+   "resumo": "O código, a chave para copiar e o valor, juntos.",
+   "blocos": [
+    "sh-pix"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/pix.md",
+   "classes": [
+    "sh-pix",
+    "sh-pix--compact",
+    "sh-pix__details",
+    "sh-pix__key",
+    "sh-pix__lede",
+    "sh-pix__meta",
+    "sh-pix__qr",
+    "sh-pix__qr-frame",
+    "sh-pix__qr-placeholder",
+    "sh-pix__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-pix"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pix__qr"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-pix__qr-frame"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-media__frame"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-pix__qr-placeholder"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-pix__details"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pix__title"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pix__lede"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-pix__key"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__value"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__button"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-copy__status"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-pix__meta"
+     ],
+     "de": "sh-pix",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "popover",
+   "nome": "Painel ancorado",
+   "familia": "Retorno e camadas",
+   "resumo": "Um painel pequeno preso ao botão que o abriu, com conteúdo e ações.",
+   "blocos": [
+    "sh-popover"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/popover.md",
+   "classes": [
+    "sh-popover",
+    "sh-popover--lg",
+    "sh-popover--sm",
+    "sh-popover__actions",
+    "sh-popover__arrow",
+    "sh-popover__body",
+    "sh-popover__close",
+    "sh-popover__head",
+    "sh-popover__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-popover"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-popover__arrow"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-popover__head"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-popover__title"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-popover__close"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-popover__body"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-popover__actions"
+     ],
+     "de": "sh-popover",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "progress",
+   "nome": "Progresso",
+   "familia": "Dados",
+   "resumo": "Quanto já foi feito, em barra, anel ou passos, sempre com o número escrito.",
+   "blocos": [
+    "sh-progress"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/progress.md",
+   "classes": [
+    "sh-progress",
+    "sh-progress--lg",
+    "sh-progress--ring",
+    "sh-progress--sm",
+    "sh-progress--steps",
+    "sh-progress__fill",
+    "sh-progress__label",
+    "sh-progress__step",
+    "sh-progress__track"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-progress"
+     ],
+     "de": "sh-progress",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-progress__track"
+     ],
+     "de": "sh-progress",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-progress__fill"
+     ],
+     "de": "sh-progress",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-progress__step"
+     ],
+     "de": "sh-progress",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-progress__label"
+     ],
+     "de": "sh-progress",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "prose",
+   "nome": "Texto corrido",
+   "familia": "Conteúdo",
+   "resumo": "Artigo, reflexão ou regra: títulos, parágrafos, listas e citações com bom ritmo de leitura.",
+   "blocos": [
+    "sh-prose"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/prose.md",
+   "classes": [
+    "sh-prose",
+    "sh-prose--center",
+    "sh-prose--loose",
+    "sh-prose--narrow",
+    "sh-prose--wide",
+    "sh-prose__cite",
+    "sh-prose__lede",
+    "sh-prose__list",
+    "sh-prose__list--ordered",
+    "sh-prose__note",
+    "sh-prose__quote",
+    "sh-prose__subtitle",
+    "sh-prose__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-prose"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-prose__title"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-prose__subtitle"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-prose__lede"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-prose__list"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-prose__quote"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-prose__cite"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-prose__note"
+     ],
+     "de": "sh-prose",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "quantity",
+   "nome": "Quantidade",
+   "familia": "Formulário",
+   "resumo": "Mais e menos, ou digitar direto, para vagas e itens do pedido.",
+   "blocos": [
+    "sh-quantity"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/quantity.md",
+   "classes": [
+    "sh-quantity",
+    "sh-quantity--block",
+    "sh-quantity--sm",
+    "sh-quantity__minus",
+    "sh-quantity__plus",
+    "sh-quantity__status",
+    "sh-quantity__value"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-quantity"
+     ],
+     "de": "sh-quantity",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-quantity__minus"
+     ],
+     "de": "sh-quantity",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-quantity__value"
+     ],
+     "de": "sh-quantity",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-quantity__plus"
+     ],
+     "de": "sh-quantity",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-quantity__status"
+     ],
+     "de": "sh-quantity",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-field__label"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__hint"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "radio",
+   "nome": "Escolha única",
+   "familia": "Formulário",
+   "resumo": "Escolher uma só opção entre poucas.",
+   "blocos": [
+    "sh-radio"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/radio.md",
+   "classes": [
+    "sh-radio",
+    "sh-radio--card",
+    "sh-radio--inline",
+    "sh-radio--sm",
+    "sh-radio__box",
+    "sh-radio__hint",
+    "sh-radio__input",
+    "sh-radio__label"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-radio"
+     ],
+     "de": "sh-radio",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-radio__input"
+     ],
+     "de": "sh-radio",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-radio__box"
+     ],
+     "de": "sh-radio",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-radio__label"
+     ],
+     "de": "sh-radio",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-radio__hint"
+     ],
+     "de": "sh-radio",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "reveal",
+   "nome": "Entrada ao rolar",
+   "familia": "Bento e expressão",
+   "resumo": "O bloco chega de leve quando a pessoa rola até ele.",
+   "blocos": [
+    "sh-reveal",
+    "sh-stagger"
+   ],
+   "js": [
+    "shalom-ds-extras.js"
+   ],
+   "ficha": "ia/componentes/reveal.md",
+   "classes": [
+    "sh-reveal",
+    "sh-stagger"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-reveal"
+     ],
+     "de": "sh-reveal",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-reveal"
+     ],
+     "de": "sh-reveal",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [],
+     "de": "sh-reveal",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "map",
+   "nome": "Mapa",
+   "familia": "Conteúdo",
+   "resumo": "Onde fica, com endereço escrito e o mapa só depois do toque.",
+   "blocos": [
+    "sh-map"
+   ],
+   "js": [
+    "shalom-ds-integrations.js"
+   ],
+   "ficha": "ia/componentes/map.md",
+   "classes": [
+    "sh-map",
+    "sh-map__frame",
+    "sh-map__notice",
+    "sh-map__placeholder",
+    "sh-map__status"
+   ],
+   "partes": [
+    {
+     "classes": [],
+     "de": "sh-map",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-map"
+     ],
+     "de": "sh-map",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-map__frame"
+     ],
+     "de": "sh-map",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-map",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-map__placeholder"
+     ],
+     "de": "sh-map",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [],
+     "de": "sh-map",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-map__notice"
+     ],
+     "de": "sh-map",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-map__status"
+     ],
+     "de": "sh-map",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-frame"
+     ],
+     "de": "sh-map",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "embed",
+   "nome": "Conteúdo externo",
+   "familia": "Conteúdo",
+   "resumo": "Vídeo ou formulário de outro site, que só carrega quando a pessoa pede.",
+   "blocos": [
+    "sh-embed"
+   ],
+   "js": [
+    "shalom-ds-integrations.js"
+   ],
+   "ficha": "ia/componentes/embed.md",
+   "classes": [
+    "sh-embed",
+    "sh-embed__frame",
+    "sh-embed__notice",
+    "sh-embed__placeholder",
+    "sh-embed__status"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-embed"
+     ],
+     "de": "sh-embed",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-embed__frame"
+     ],
+     "de": "sh-embed",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-embed",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-embed__placeholder"
+     ],
+     "de": "sh-embed",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [],
+     "de": "sh-embed",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-embed__notice"
+     ],
+     "de": "sh-embed",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-embed__status"
+     ],
+     "de": "sh-embed",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-frame"
+     ],
+     "de": "sh-embed",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "scanner",
+   "nome": "Leitor de QR",
+   "familia": "Eventos e vendas",
+   "resumo": "Ler o código da credencial na entrada do evento, com resultado claro.",
+   "blocos": [
+    "sh-scanner"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/scanner.md",
+   "classes": [
+    "sh-scanner",
+    "sh-scanner__corner",
+    "sh-scanner__corner--bl",
+    "sh-scanner__corner--br",
+    "sh-scanner__corner--tl",
+    "sh-scanner__corner--tr",
+    "sh-scanner__fallback",
+    "sh-scanner__frame",
+    "sh-scanner__icon",
+    "sh-scanner__icon--error",
+    "sh-scanner__icon--idle",
+    "sh-scanner__icon--reading",
+    "sh-scanner__icon--success",
+    "sh-scanner__status",
+    "sh-scanner__text",
+    "sh-scanner__viewport"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-scanner"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__viewport"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__frame"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__corner"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__status"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__text"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__icon"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__icon--idle"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__icon--reading"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__icon--success"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__icon--error"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-scanner__fallback"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__label"
+     ],
+     "de": "sh-scanner",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "search",
+   "nome": "Busca",
+   "familia": "Formulário",
+   "resumo": "Procurar por nome, com limpar e número de resultados.",
+   "blocos": [
+    "sh-search"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/search.md",
+   "classes": [
+    "sh-search",
+    "sh-search--lg",
+    "sh-search__clear",
+    "sh-search__icon",
+    "sh-search__input",
+    "sh-search__status"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-search"
+     ],
+     "de": "sh-search",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-search__icon"
+     ],
+     "de": "sh-search",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-search__input"
+     ],
+     "de": "sh-search",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-input"
+     ],
+     "de": "sh-search",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-search__clear"
+     ],
+     "de": "sh-search",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-search__status"
+     ],
+     "de": "sh-search",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-field__label"
+     ],
+     "de": "sh-field",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "segmented",
+   "nome": "Alternador",
+   "familia": "Ações",
+   "resumo": "Trocar entre duas a quatro visões do mesmo conteúdo.",
+   "blocos": [
+    "sh-segmented"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/segmented.md",
+   "classes": [
+    "sh-segmented",
+    "sh-segmented--lg",
+    "sh-segmented--stretch",
+    "sh-segmented__icon",
+    "sh-segmented__input",
+    "sh-segmented__label",
+    "sh-segmented__option"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-segmented"
+     ],
+     "de": "sh-segmented",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-segmented__option"
+     ],
+     "de": "sh-segmented",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-segmented__input"
+     ],
+     "de": "sh-segmented",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-segmented__label"
+     ],
+     "de": "sh-segmented",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-segmented__icon"
+     ],
+     "de": "sh-segmented",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "date",
+   "nome": "Data e hora",
+   "familia": "Formulário",
+   "resumo": "Escolher um dia ou uma hora num formulário, sem deixar passar data que não vale.",
+   "blocos": [
+    "sh-date"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/date.md",
+   "classes": [
+    "sh-date",
+    "sh-date__day",
+    "sh-date__grid",
+    "sh-date__head",
+    "sh-date__move",
+    "sh-date__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-date"
+     ],
+     "de": "sh-date",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-date",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-date__head"
+     ],
+     "de": "sh-date",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-date__title"
+     ],
+     "de": "sh-date",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-date__move"
+     ],
+     "de": "sh-date",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-date__grid"
+     ],
+     "de": "sh-date",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-date__day"
+     ],
+     "de": "sh-date",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "select",
+   "nome": "Seleção",
+   "familia": "Formulário",
+   "resumo": "Escolher uma opção entre muitas, com busca por letra e teclado.",
+   "blocos": [
+    "sh-select"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/select.md",
+   "classes": [
+    "sh-select",
+    "sh-select--lg",
+    "sh-select--sm",
+    "sh-select__caret",
+    "sh-select__check",
+    "sh-select__empty",
+    "sh-select__group",
+    "sh-select__group-label",
+    "sh-select__listbox",
+    "sh-select__native",
+    "sh-select__option",
+    "sh-select__option-label",
+    "sh-select__popover",
+    "sh-select__search",
+    "sh-select__trigger",
+    "sh-select__value"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-select"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-select",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-select",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-select__trigger"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__value"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__caret"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__popover"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__search"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__empty"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__listbox"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__option",
+      "sh-select__option-label"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__group",
+      "sh-select__group-label"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__native"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-select__check"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "share",
+   "nome": "Compartilhar",
+   "familia": "Ações",
+   "resumo": "Enviar para alguém pelo aparelho, por WhatsApp ou copiando o link.",
+   "blocos": [
+    "sh-share"
+   ],
+   "js": [
+    "shalom-ds-extras.js",
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/share.md",
+   "classes": [
+    "sh-share",
+    "sh-share__actions",
+    "sh-share__button",
+    "sh-share__button--whatsapp",
+    "sh-share__copy",
+    "sh-share__label"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-share"
+     ],
+     "de": "sh-share",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-share__label"
+     ],
+     "de": "sh-share",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-share__actions"
+     ],
+     "de": "sh-share",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-share__button"
+     ],
+     "de": "sh-share",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-share__button--whatsapp"
+     ],
+     "de": "sh-share",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-share__copy"
+     ],
+     "de": "sh-share",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "sheet",
+   "nome": "Folha",
+   "familia": "Retorno e camadas",
+   "resumo": "Folha que sobe de baixo no celular, para escolher ou ver detalhes sem sair da tela.",
+   "blocos": [
+    "sh-sheet"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/sheet.md",
+   "classes": [
+    "sh-sheet",
+    "sh-sheet--end",
+    "sh-sheet--start",
+    "sh-sheet__body",
+    "sh-sheet__box",
+    "sh-sheet__close",
+    "sh-sheet__foot",
+    "sh-sheet__foot-start",
+    "sh-sheet__grip",
+    "sh-sheet__head",
+    "sh-sheet__lede",
+    "sh-sheet__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-sheet"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-sheet__box"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-sheet__grip"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-sheet__head"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-sheet__title"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-sheet__lede"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-sheet__close"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-sheet__body"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-sheet__foot"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-sheet__foot-start"
+     ],
+     "de": "sh-sheet",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "site-picker",
+   "nome": "Troca de site",
+   "familia": "Estrutura e navegação",
+   "resumo": "Trocar o site ou evento que está sendo editado.",
+   "blocos": [
+    "sh-site-picker"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/site-picker.md",
+   "classes": [
+    "sh-site-picker",
+    "sh-site-picker__icon"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-site-picker"
+     ],
+     "de": "sh-site-picker",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-select"
+     ],
+     "de": "sh-select",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-site-picker",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-site-picker",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-site-picker",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-site-picker__icon"
+     ],
+     "de": "sh-site-picker",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "skeleton",
+   "nome": "Esqueleto",
+   "familia": "Retorno e camadas",
+   "resumo": "A forma do conteúdo enquanto ele não chega.",
+   "blocos": [
+    "sh-skeleton"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/skeleton.md",
+   "classes": [
+    "sh-skeleton",
+    "sh-skeleton--avatar",
+    "sh-skeleton--media",
+    "sh-skeleton--row",
+    "sh-skeleton--text",
+    "sh-skeleton--title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-skeleton"
+     ],
+     "de": "sh-skeleton",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-visually-hidden"
+     ],
+     "de": "sh-skeleton",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "spinner",
+   "nome": "Indicador de carga",
+   "familia": "Retorno e camadas",
+   "resumo": "O sinal pequeno de que algo está em andamento, dentro de botão ou linha.",
+   "blocos": [
+    "sh-spinner"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/spinner.md",
+   "classes": [
+    "sh-spinner",
+    "sh-spinner--inline",
+    "sh-spinner--lg",
+    "sh-spinner--md",
+    "sh-spinner--sm"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-spinner"
+     ],
+     "de": "sh-spinner",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-visually-hidden"
+     ],
+     "de": "sh-spinner",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "stat",
+   "nome": "Número",
+   "familia": "Dados",
+   "resumo": "Um número importante com nome e variação.",
+   "blocos": [
+    "sh-stat"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/stat.md",
+   "classes": [
+    "sh-stat",
+    "sh-stat--inline",
+    "sh-stat--kpi",
+    "sh-stat__delta",
+    "sh-stat__delta--down",
+    "sh-stat__delta--flat",
+    "sh-stat__delta--negative",
+    "sh-stat__delta--positive",
+    "sh-stat__delta-icon",
+    "sh-stat__hint",
+    "sh-stat__label",
+    "sh-stat__value"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-stat"
+     ],
+     "de": "sh-stat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stat__value"
+     ],
+     "de": "sh-stat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stat__label"
+     ],
+     "de": "sh-stat",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stat__delta"
+     ],
+     "de": "sh-stat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-stat__delta-icon"
+     ],
+     "de": "sh-stat",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-stat__hint"
+     ],
+     "de": "sh-stat",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "stepper",
+   "nome": "Etapas",
+   "familia": "Formulário",
+   "resumo": "Em que etapa da inscrição a pessoa está e quais já concluiu.",
+   "blocos": [
+    "sh-stepper"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/stepper.md",
+   "classes": [
+    "sh-stepper",
+    "sh-stepper__index",
+    "sh-stepper__label",
+    "sh-stepper__link",
+    "sh-stepper__list",
+    "sh-stepper__progress",
+    "sh-stepper__state",
+    "sh-stepper__status",
+    "sh-stepper__step"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-stepper"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stepper__list"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stepper__step"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stepper__index"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stepper__label"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stepper__state"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-stepper__link"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-stepper__progress"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-stepper__status"
+     ],
+     "de": "sh-stepper",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "summary",
+   "nome": "Resumo do pedido",
+   "familia": "Eventos e vendas",
+   "resumo": "Itens e total do pedido. Fechado, o total continua à vista.",
+   "blocos": [
+    "sh-summary"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/summary.md",
+   "classes": [
+    "sh-summary",
+    "sh-summary--sticky",
+    "sh-summary__body",
+    "sh-summary__caret",
+    "sh-summary__head",
+    "sh-summary__head-label",
+    "sh-summary__installments",
+    "sh-summary__row",
+    "sh-summary__row--discount",
+    "sh-summary__row-label",
+    "sh-summary__row-value",
+    "sh-summary__total",
+    "sh-summary__total-label",
+    "sh-summary__total-value"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-summary"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__head"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__head-label"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__total"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__total-label"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__total-value"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__caret"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__body"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__row"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__row-label"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__row-value"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-summary__installments"
+     ],
+     "de": "sh-summary",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "switch",
+   "nome": "Chave",
+   "familia": "Formulário",
+   "resumo": "Ligar ou desligar algo que vale na hora.",
+   "blocos": [
+    "sh-switch"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/switch.md",
+   "classes": [
+    "sh-switch",
+    "sh-switch--card",
+    "sh-switch--inline",
+    "sh-switch--sm",
+    "sh-switch__hint",
+    "sh-switch__input",
+    "sh-switch__label",
+    "sh-switch__off",
+    "sh-switch__on",
+    "sh-switch__state",
+    "sh-switch__thumb",
+    "sh-switch__track"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-switch"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-switch__input"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-switch__track"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-switch__thumb"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-switch__label"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-switch__state"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-switch__off",
+      "sh-switch__on"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-switch__hint"
+     ],
+     "de": "sh-switch",
+     "obrigatoria": "nao"
+    }
+   ]
+  },
+  {
+   "slug": "table",
+   "nome": "Tabela",
+   "familia": "Dados",
+   "resumo": "Dados em linhas e colunas. No celular, cada linha vira um bloco.",
+   "blocos": [
+    "sh-table",
+    "sh-table-wrap"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/table.md",
+   "classes": [
+    "sh-table",
+    "sh-table--compact",
+    "sh-table--stack",
+    "sh-table--sticky-head",
+    "sh-table--striped",
+    "sh-table__cell--numeric",
+    "sh-table__select",
+    "sh-table__sort-btn",
+    "sh-table__sort-icon",
+    "sh-table-wrap"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-table-wrap"
+     ],
+     "de": "sh-table-wrap",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-table"
+     ],
+     "de": "sh-table-wrap",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [],
+     "de": "sh-table",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-table__cell--numeric"
+     ],
+     "de": "sh-table",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-table__sort-btn"
+     ],
+     "de": "sh-table",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-table__sort-icon"
+     ],
+     "de": "sh-table",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-table__select"
+     ],
+     "de": "sh-table",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "tabs",
+   "nome": "Abas",
+   "familia": "Estrutura e navegação",
+   "resumo": "Partes do mesmo assunto, uma de cada vez.",
+   "blocos": [
+    "sh-tabs"
+   ],
+   "js": [
+    "shalom-ds-navigation.js"
+   ],
+   "ficha": "ia/componentes/tabs.md",
+   "classes": [
+    "sh-tabs",
+    "sh-tabs--enclosed",
+    "sh-tabs--pills",
+    "sh-tabs--scrollable",
+    "sh-tabs__list",
+    "sh-tabs__panel",
+    "sh-tabs__tab"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-tabs"
+     ],
+     "de": "sh-tabs",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tabs__list"
+     ],
+     "de": "sh-tabs",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tabs__tab"
+     ],
+     "de": "sh-tabs",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tabs__panel"
+     ],
+     "de": "sh-tabs",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "ticket",
+   "nome": "Ingresso",
+   "familia": "Eventos e vendas",
+   "resumo": "Um lote de inscrição: nome, preço, taxa e vagas.",
+   "blocos": [
+    "sh-ticket"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/ticket.md",
+   "classes": [
+    "sh-ticket",
+    "sh-ticket--closed",
+    "sh-ticket--free",
+    "sh-ticket--limited",
+    "sh-ticket--sold-out",
+    "sh-ticket__deadline",
+    "sh-ticket__fee",
+    "sh-ticket__main",
+    "sh-ticket__name",
+    "sh-ticket__note",
+    "sh-ticket__price",
+    "sh-ticket__quantity",
+    "sh-ticket__side",
+    "sh-ticket__stock",
+    "sh-ticket__unavailable"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-ticket"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-ticket__main"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-ticket__name"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-ticket__deadline"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-ticket__note"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-ticket__side"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-ticket__price"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-ticket__fee"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-ticket__stock"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-ticket__quantity"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-ticket__unavailable"
+     ],
+     "de": "sh-ticket",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "timeline",
+   "nome": "Linha do tempo",
+   "familia": "Conteúdo",
+   "resumo": "O que já aconteceu e o que vem, em ordem.",
+   "blocos": [
+    "sh-timeline"
+   ],
+   "js": [],
+   "ficha": "ia/componentes/timeline.md",
+   "classes": [
+    "sh-timeline",
+    "sh-timeline--compact",
+    "sh-timeline--program",
+    "sh-timeline__date",
+    "sh-timeline__day",
+    "sh-timeline__item",
+    "sh-timeline__marker",
+    "sh-timeline__state",
+    "sh-timeline__text",
+    "sh-timeline__title"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-timeline"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-timeline__item"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-timeline__marker"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-timeline__date"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-timeline__title"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-timeline__text"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-timeline__state"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-timeline__day"
+     ],
+     "de": "sh-timeline",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "toast",
+   "nome": "Aviso passageiro",
+   "familia": "Retorno e camadas",
+   "resumo": "Confirmação curta que aparece e some. Erro fica até a pessoa fechar.",
+   "blocos": [
+    "sh-toast",
+    "sh-toast-region"
+   ],
+   "js": [
+    "shalom-ds.js",
+    "shalom-ds-feedback.js"
+   ],
+   "ficha": "ia/componentes/toast.md",
+   "classes": [
+    "sh-toast",
+    "sh-toast--danger",
+    "sh-toast--info",
+    "sh-toast--loading",
+    "sh-toast--success",
+    "sh-toast__action",
+    "sh-toast__dismiss",
+    "sh-toast__icon",
+    "sh-toast__message",
+    "sh-toast-region",
+    "sh-toast-region--assertive",
+    "sh-toast-region--center",
+    "sh-toast-region--start",
+    "sh-toast-region--top"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-toast-region"
+     ],
+     "de": "sh-toast",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-toast"
+     ],
+     "de": "sh-toast",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-toast__icon"
+     ],
+     "de": "sh-toast",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-toast__message"
+     ],
+     "de": "sh-toast",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-toast__action"
+     ],
+     "de": "sh-toast",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-toast__dismiss"
+     ],
+     "de": "sh-toast",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "tooltip",
+   "nome": "Dica",
+   "familia": "Retorno e camadas",
+   "resumo": "Uma explicação curta ao passar o cursor ou focar. Nunca a única fonte da informação.",
+   "blocos": [
+    "sh-tooltip"
+   ],
+   "js": [
+    "shalom-ds-surface.js"
+   ],
+   "ficha": "ia/componentes/tooltip.md",
+   "classes": [
+    "sh-tooltip",
+    "sh-tooltip--instant",
+    "sh-tooltip--wide",
+    "sh-tooltip__bubble"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-tooltip"
+     ],
+     "de": "sh-tooltip",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-tooltip__bubble"
+     ],
+     "de": "sh-tooltip",
+     "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "uploader",
+   "nome": "Envio de mídia",
+   "familia": "Formulário",
+   "resumo": "Fotos e vídeos enviados, com andamento e erro de cada um.",
+   "blocos": [
+    "sh-uploader"
+   ],
+   "js": [
+    "shalom-ds-form.js"
+   ],
+   "ficha": "ia/componentes/uploader.md",
+   "classes": [
+    "sh-uploader",
+    "sh-uploader__actions",
+    "sh-uploader__error",
+    "sh-uploader__gallery",
+    "sh-uploader__item",
+    "sh-uploader__meta",
+    "sh-uploader__name",
+    "sh-uploader__progress",
+    "sh-uploader__size",
+    "sh-uploader__thumb"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-uploader"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-file"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__gallery"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-uploader__item"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__thumb"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__meta"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__name"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__size"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-uploader__progress"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__error"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-uploader__actions"
+     ],
+     "de": "sh-uploader",
+     "obrigatoria": "se"
+    }
+   ]
+  },
+  {
+   "slug": "user-menu",
+   "nome": "Menu da pessoa",
+   "familia": "Estrutura e navegação",
+   "resumo": "A foto de quem entrou, que abre perfil, aparência e sair.",
+   "blocos": [
+    "sh-user-menu"
+   ],
+   "js": [
+    "shalom-ds-navigation.js"
+   ],
+   "ficha": "ia/componentes/user-menu.md",
+   "classes": [
+    "sh-user-menu",
+    "sh-user-menu--compact",
+    "sh-user-menu__caret",
+    "sh-user-menu__identity",
+    "sh-user-menu__info",
+    "sh-user-menu__name",
+    "sh-user-menu__role",
+    "sh-user-menu__trigger"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-user-menu"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-user-menu__trigger"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-avatar"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-user-menu__info"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-user-menu__name"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-user-menu__role"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-user-menu__caret"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-menu"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-user-menu__identity"
+     ],
+     "de": "sh-user-menu",
+     "obrigatoria": "sim"
+    }
+   ]
+  }
+ ]
+}

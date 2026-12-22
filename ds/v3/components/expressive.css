@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Shalom DS — Lote J: expressão
+   ícone de duas cores · sh-swap · sh-fan · sh-morph · sh-done · sh-pulse
+   sh-ripple
+
+   "Dê para sentir, dê para ver": o movimento é lento o bastante para a
+   pessoa perceber e some rápido quando ela já foi embora. Tudo usa os papéis
+   --sh-motion-*. Tudo tem versão parada em prefers-reduced-motion.
+   JS: js/shalom-ds-expressive.js e js/shalom-ds-icons.js.
+   ========================================================================== */
+
+@layer sh.components {
+
+  /* ======================================================================
+     Ícone da marca — duas cores
+     <i data-sh-icon="adoracao" data-sh-icon-size="40"></i>
+     A tinta desenha, a luz acende um detalhe. Até 28 px entra o corte miúdo;
+     acima disso, o de detalhe. Ícone de AÇÃO (fechar,
+     buscar, seta) tem uma cor só. Nunca dentro de caixinha colorida.
+     ====================================================================== */
+  /* :where() zera a especificidade: a classe da peça (inline, pomba, leitor)
+     vence. */
+  :where([data-sh-icon]) { display: inline-flex; flex: none; inline-size: var(--sh-icon-size, var(--sh-icon-size-md)); block-size: var(--sh-icon-size, var(--sh-icon-size-md)); vertical-align: middle; }
+  /* A marca oficial: "pomba" ou "completo". A altura manda e a largura segue a
+     proporção do desenho. Tamanho por --sh-logo-size ou data-sh-icon-size. */
+  :where([data-sh-brand]) { display: inline-flex; flex: none; block-size: var(--sh-logo-size, 2rem); vertical-align: middle; }
+  [data-sh-brand] > svg { display: block; inline-size: auto; block-size: 100%; }
+  .sh-icon--duo { overflow: visible; }
+  .sh-icon--duo .sh-icon__ink   { fill: var(--sh-icon-ink); }
+  .sh-icon--duo .sh-icon__light { fill: var(--sh-icon-light); transform-box: fill-box; transform-origin: 50% 100%; }
+  .sh-icon--solo .sh-icon__ink, .sh-icon--solo .sh-icon__light { fill: currentColor; }
+  /* Dentro de botão cheio, aba atual e item atual o ícone segue o texto. */
+  .sh-btn .sh-icon--duo :is(.sh-icon__ink, .sh-icon__light),
+  [aria-current="page"] .sh-icon--duo :is(.sh-icon__ink, .sh-icon__light) { fill: currentColor; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(a, button, .sh-tile):focus-visible .sh-icon__light, .sh-icon[data-sh-play] .sh-icon__light { animation: var(--sh-icon-motion, sh-icon-glow) calc(var(--sh-motion-expressive) * 1.2) var(--sh-motion-ease-enter); }
+    @media (hover: hover) and (pointer: fine) {
+      :is(a, button, .sh-tile:has(.sh-tile__link)):hover .sh-icon__light { animation: var(--sh-icon-motion, sh-icon-glow) calc(var(--sh-motion-expressive) * 1.2) var(--sh-motion-ease-enter); }
+    }
+  }
+  .sh-icon[data-v="cresce"]  { --sh-icon-motion: sh-icon-grow; }
+  .sh-icon[data-v="soa"]     { --sh-icon-motion: sh-icon-ring; }
+  .sh-icon[data-v="escreve"] { --sh-icon-motion: sh-icon-write; }
+  .sh-icon[data-v="chama"]   { --sh-icon-motion: sh-icon-flame; }
+  .sh-icon:is([data-v="sobe"], [data-v="vapor"])      { --sh-icon-motion: sh-icon-rise; }
+  .sh-icon:is([data-v="inclina"], [data-v="balanca"]) { --sh-icon-motion: sh-icon-sway; }
+  .sh-icon[data-v="gira"]    { --sh-icon-motion: sh-icon-turn; }
+  .sh-icon:is([data-v="desenha"], [data-v="chega"])   { --sh-icon-motion: sh-icon-arrive; }
+  .sh-icon[data-v="pulsa"]   { --sh-icon-motion: sh-icon-beat; }
+  .sh-icon:is([data-v="gira"], [data-v="pulsa"]) .sh-icon__light { transform-origin: 50% 50%; }
+  @keyframes sh-icon-glow   { 30% { opacity: 0.25; } }
+  @keyframes sh-icon-grow   { 28% { transform: scale(0.72, 0.6); } 70% { transform: scale(1.06, 1.1); } }
+  @keyframes sh-icon-ring   { 30% { transform: translateX(-10%); opacity: 0.2; } 65% { transform: translateX(12%); opacity: 1; } }
+  @keyframes sh-icon-write  { 25% { transform: translate(-14%, 4%) rotate(-5deg); } 50% { transform: translate(4%, -3%) rotate(2deg); } 75% { transform: translate(-6%, 2%) rotate(-2deg); } }
+  @keyframes sh-icon-flame  { 25% { transform: scale(0.88, 1.14) skewX(5deg); } 50% { transform: scale(1.05, 0.93) skewX(-5deg); } 75% { transform: scale(0.96, 1.07) skewX(2deg); } }
+  @keyframes sh-icon-rise   { 35% { transform: translateY(14%); opacity: 0.25; } 75% { transform: translateY(-7%); opacity: 1; } }
+  @keyframes sh-icon-sway   { 25% { transform: rotate(-9deg); } 55% { transform: rotate(6deg); } 80% { transform: rotate(-2deg); } }
+  @keyframes sh-icon-turn   { to { transform: rotate(180deg); } }
+  @keyframes sh-icon-arrive { 30% { transform: translate(9%, 9%); opacity: 0; } }
+  @keyframes sh-icon-beat   { 30% { transform: scale(0.82); } 65% { transform: scale(1.12); } }
+
+  /* ======================================================================
+     sh-swap — a palavra que vira outra
+     <span class="sh-swap" data-sh-swap><span>Paz</span><span>Shalom</span></span>
+     Uma por tela, só em título. O leitor de tela lê a primeira palavra.
+     Troca com data-sh-side="b" ou, em ponteiro fino, ao passar pelo bloco.
+     ====================================================================== */
+  .sh-swap { display: inline-grid; vertical-align: bottom; }
+  .sh-swap > span { grid-area: 1 / 1; white-space: nowrap; }
+  .sh-swap > span + span:not([data-sh-ready]) { visibility: hidden; }
+  .sh-swap__l { display: inline-block; white-space: pre; transition: transform var(--sh-motion-enter) var(--sh-motion-ease-enter), opacity var(--sh-motion-state) var(--sh-motion-ease-enter); transition-delay: calc(var(--i, 0) * 22ms); }
+  .sh-swap > span + span .sh-swap__l { transform: translateY(0.7em) rotate(4deg); opacity: 0; }
+  .sh-swap[data-sh-side="b"] > span:first-of-type .sh-swap__l { transform: translateY(-0.7em) rotate(-3deg); opacity: 0; }
+  .sh-swap[data-sh-side="b"] > span + span .sh-swap__l { transform: none; opacity: 1; }
+
+  /* ======================================================================
+     sh-fan — folhas que se abrem de lado
+     <div class="sh-fan" data-sh-fan>
+       <button class="sh-fan__leaf sh-tile--cool" aria-expanded="true">
+         <span class="sh-fan__scene"><img class="sh-scene__day" src="…" alt=""><img class="sh-scene__night" src="…" alt=""></span>
+         <span class="sh-fan__text">…</span>
+         <span class="sh-fan__name"><i data-sh-icon="celulas"></i>Células</span>
+       </button>…
+     </div>
+     No celular as folhas viram uma pilha: a aberta cresce para baixo.
+     ====================================================================== */
+  .sh-fan { display: flex; flex-direction: column; gap: var(--sh-space-3); }
+  .sh-fan__leaf {
+    position: relative;
+    flex: 0 0 auto;
+    min-inline-size: 0;
+    block-size: 4rem;
+    overflow: clip;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sh-radius-xl);
+    corner-shape: var(--sh-corner-surface);
+    background-color: var(--sh-tile-bg, var(--sh-tile-cool));
+    color: var(--sh-text-strong);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: block-size var(--sh-motion-expressive) var(--sh-motion-ease-spring), flex-grow var(--sh-motion-expressive) var(--sh-motion-ease-spring);
+  }
+  .sh-fan__leaf[aria-expanded="true"] { block-size: 19rem; cursor: default; }
+  .sh-fan__leaf:focus-visible { outline: none; box-shadow: var(--sh-focus-ring); }
+  .sh-fan__scene { position: absolute; inset: 0; }
+  .sh-fan__scene > img { position: absolute; inset-block-end: 0; inset-inline-end: 0; block-size: 13rem; inline-size: auto; max-inline-size: none; opacity: 0; transition: opacity var(--sh-motion-state) var(--sh-motion-ease-enter); }
+  .sh-fan__leaf[aria-expanded="true"] .sh-fan__scene > img { opacity: 1; }
+  .sh-fan__scene > .sh-scene__day   { display: var(--sh-scheme-day); }
+  .sh-fan__scene > .sh-scene__night { display: var(--sh-scheme-night); }
+  .sh-fan__name { position: absolute; inset: 1.125rem auto auto var(--sh-space-4); display: flex; gap: var(--sh-space-2); align-items: center; font-weight: var(--sh-weight-strong); white-space: nowrap; }
+  .sh-fan__text { position: absolute; inset: 3.5rem var(--sh-space-4) auto; max-inline-size: 18rem; color: var(--sh-text-muted); font-size: var(--sh-font-size-sm); line-height: var(--sh-leading-relaxed); visibility: hidden; opacity: 0; transform: translateY(0.75rem); transition: opacity var(--sh-motion-feedback) var(--sh-motion-ease-enter), transform var(--sh-motion-state) var(--sh-motion-ease-enter), visibility 0s var(--sh-motion-feedback); }
+  .sh-fan__leaf[aria-expanded="true"] .sh-fan__text { visibility: visible; opacity: 1; transform: none; transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--sh-motion-feedback), transform var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--sh-motion-feedback); }
+  @media (min-width: 48rem) {
+    .sh-fan { flex-direction: row; block-size: var(--sh-fan-height, 24rem); }
+    .sh-fan__leaf, .sh-fan__leaf[aria-expanded="true"] { flex: 1 1 0; block-size: auto; border-radius: var(--sh-radius-surface); corner-shape: var(--sh-corner-surface); }
+    .sh-fan__leaf[aria-expanded="true"] { flex-grow: 3.6; }
+    .sh-fan__scene > img { inset-inline-end: 50%; block-size: 64%; opacity: 1; translate: 50% 0; transition: inset-inline-end var(--sh-motion-expressive) var(--sh-motion-ease-spring), translate var(--sh-motion-expressive) var(--sh-motion-ease-spring); }
+    .sh-fan__leaf[aria-expanded="true"] .sh-fan__scene > img { inset-inline-end: 1.5rem; translate: 0 0; }
+    /* Fechada, a folha é estreita: o ícone sobe e o nome quebra, sempre inteiro. */
+    .sh-fan__name { inset: var(--sh-space-5) var(--sh-space-3) auto; flex-direction: column; align-items: flex-start; font-size: var(--sh-font-size-sm); line-height: var(--sh-leading-snug); white-space: normal; hyphens: auto; }
+    .sh-fan__leaf[aria-expanded="true"] .sh-fan__name { inset: var(--sh-space-5) var(--sh-space-5) auto; flex-direction: row; align-items: center; font-size: var(--sh-font-size-md); white-space: nowrap; }
+    .sh-fan__text { inset: 3.5rem auto auto var(--sh-space-5); inline-size: 17rem; }
+  }
+
+  /* ======================================================================
+     sh-morph — a janela que nasce do botão
+     <button class="sh-btn" data-sh-morph="#ficha">Quero participar</button>
+     <dialog class="sh-morph" id="ficha" aria-labelledby="…">
+       <div class="sh-morph__in">…<button data-sh-morph-close>Fechar</button></div>
+     </dialog>
+     Uma ação curta que continua a de quem tocou. Tarefa longa é página;
+     confirmação é sh-modal.
+     ====================================================================== */
+  .sh-morph {
+    position: fixed;
+    inset: 0;
+    inline-size: min(30rem, calc(100vw - var(--sh-space-8)));
+    block-size: fit-content;
+    max-block-size: calc(100dvh - var(--sh-space-8));
+    margin: auto;
+    overflow: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sh-radius-surface);
+    corner-shape: var(--sh-corner-surface);
+    background-color: var(--sh-surface-raised);
+    box-shadow: var(--sh-shadow-float);
+    color: var(--sh-text-default);
+  }
+  .sh-morph::backdrop { background-color: var(--sh-surface-scrim); opacity: 0; transition: opacity var(--sh-motion-overlay-enter) var(--sh-motion-ease-enter); }
+  .sh-morph[data-sh-open]::backdrop { opacity: 0.62; }
+  .sh-morph__in { display: grid; gap: var(--sh-space-5); padding: var(--sh-space-6); }
+  .sh-morph__head { display: flex; gap: var(--sh-space-4); align-items: flex-start; justify-content: space-between; }
+  .sh-morph__skin { position: absolute; z-index: 5; inset: 0; pointer-events: none; }
+
+  /* ======================================================================
+     sh-done — o "pronto" desenhado na hora
+     <svg class="sh-done" viewBox="0 0 48 48" aria-hidden="true">
+       <path class="sh-done__ring" pathLength="1" d="M42 22a18 18 0 1 1-9-13.6"/>
+       <path class="sh-done__check" pathLength="1" d="m15 24 7 7 19-20"/></svg>
+     Sempre com a frase ao lado. O desenho comemora, não informa sozinho.
+     ====================================================================== */
+  .sh-done { inline-size: var(--sh-done-size, 4.5rem); block-size: var(--sh-done-size, 4.5rem); overflow: visible; }
+  .sh-done path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .sh-done__ring  { stroke: var(--sh-icon-ink); stroke-width: 3; }
+  .sh-done__check { stroke: var(--sh-icon-light); stroke-width: 4; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-done path { stroke-dashoffset: 1; }
+    .sh-done__ring  { animation: sh-draw var(--sh-motion-expressive) var(--sh-motion-ease-move) forwards; }
+    .sh-done__check { animation: sh-draw var(--sh-motion-state) var(--sh-motion-ease-enter) calc(var(--sh-motion-expressive) * 0.8) forwards; }
+  }
+  @keyframes sh-draw { to { stroke-dashoffset: 0; } }
+
+  /* sh-pulse — a chama que espera. Mesmo contrato do sh-spinner: sempre com texto. */
+  .sh-pulse { display: inline-flex; gap: var(--sh-space-3); align-items: center; color: var(--sh-text-muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-pulse .sh-icon__light { animation: sh-pulse 2.2s var(--sh-motion-ease-move) infinite; }
+  }
+  @keyframes sh-pulse { 50% { transform: scale(0.86, 0.9); opacity: 0.55; } }
+
+  /* sh-ripple — a onda do toque. O JS cria e apaga; recorta a si mesma para
+     não cortar a área de toque de 44px do botão pequeno. */
+  .sh-ripple { position: absolute; inset: 0; overflow: clip; border-radius: inherit; corner-shape: inherit; pointer-events: none; }
+  .sh-ripple::before { content: ''; position: absolute; inset: calc(var(--y) - var(--d) / 2) auto auto calc(var(--x) - var(--d) / 2); inline-size: var(--d); aspect-ratio: 1; border-radius: var(--sh-radius-circle); corner-shape: var(--sh-corner-circle); background-color: currentColor; opacity: 0.15; animation: sh-ripple var(--sh-motion-expressive) var(--sh-motion-ease-enter) forwards; }
+  @keyframes sh-ripple { from { scale: 0.2; } to { scale: 1; opacity: 0; } }
+
+  /* A troca de claro para escuro amanhece a partir do botão tocado. */
+  [data-sh-dawn]::view-transition-old(root),
+  [data-sh-dawn]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sh-swap__l, .sh-fan__leaf, .sh-fan__scene > img, .sh-fan__text { transition-duration: 0.01ms; transition-delay: 0s; }
+    .sh-ripple { display: none; }
+  }
+}

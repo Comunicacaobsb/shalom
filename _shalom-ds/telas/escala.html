@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Escala com vagas". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala da lanchonete · Shalom Brasília</title>
+<meta name="description" content="Escala da semana: dias, turnos e vagas, com escolher, tirar e desfazer.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="sh-page__head">
+  <div class="sh-page__intro">
+    <a class="sh-back-link" href="inicio.html"><i data-sh-icon="voltar" class="sh-icon sh-back-link__icon"></i><span>Início</span></a>
+    <h1 class="sh-heading-2">Escala da lanchonete</h1>
+    <p class="sh-caption" id="semana"></p>
+  </div>
+  <div class="sh-page__actions">
+    <button class="sh-btn sh-btn--ghost sh-btn--icon" type="button" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+  </div>
+</header>
+
+<main class="sh-page" id="conteudo">
+  <!-- Um painel por dia: um embaixo do outro no celular, a semana inteira à vista no computador. -->
+  <div class="sh-grid" id="dias" style="--sh-grid-cols-md: 2; --sh-grid-cols-lg: 3"></div>
+
+  <!-- O último gesto mora aqui, e não num aviso: nada aparece no meio da lista nem empurra as linhas. -->
+  <div class="sh-form-actions sh-form-actions--sticky">
+    <div class="sh-form-actions__note" role="status">
+      <p class="sh-text-strong" id="conta"></p>
+      <!-- "Salva na hora" é uma promessa: só escreva se o servidor guardar cada gesto. -->
+      <p id="ultimo">Cada mudança fica salva na hora.</p>
+    </div>
+    <div class="sh-form-actions__group">
+      <button class="sh-btn" type="button" id="desfazer" data-sh-once aria-disabled="true"><i data-sh-icon="desfazer" class="sh-btn__icon"></i><span class="sh-btn__label">Desfazer</span></button>
+    </div>
+  </div>
+</main>
+
+<template id="modelo-dia">
+  <section class="sh-panel" data-sh-surface="panel">
+    <div class="sh-panel__head">
+      <h2 class="sh-panel__title"></h2>
+      <div class="sh-panel__actions"><span class="sh-badge"></span></div>
+    </div>
+    <div class="sh-panel__body"><ul class="sh-list sh-list--grouped" style="--sh-list-main-min: 7rem"></ul></div>
+  </section>
+</template>
+<template id="modelo-turno"><li class="sh-list__group-label"></li></template>
+<!-- Com ou sem pessoa a linha é a mesma: uma linha de texto e um botão no mesmo canto. -->
+<template id="modelo-vaga">
+  <li class="sh-list__row">
+    <div class="sh-list__main"><span class="sh-list__title">Vaga livre</span></div>
+    <div class="sh-list__actions"><button class="sh-btn sh-btn--sm" type="button"><span class="sh-btn__label">Escolher</span></button></div>
+  </li>
+</template>
+<template id="modelo-pessoa">
+  <li class="sh-list__row">
+    <span class="sh-avatar" aria-hidden="true"><span class="sh-avatar__initials"></span></span>
+    <div class="sh-list__main"><button class="sh-list__title" type="button">Nome da pessoa</button><p class="sh-list__sub"></p></div>
+  </li>
+</template>
+
+<dialog class="sh-sheet" id="escolher" aria-labelledby="escolher-t">
+  <div class="sh-sheet__box">
+    <span class="sh-sheet__grip" aria-hidden="true"></span>
+    <header class="sh-sheet__head">
+      <div>
+        <h2 class="sh-sheet__title" id="escolher-t">Quem vai servir?</h2>
+        <p class="sh-sheet__lede" id="escolher-vaga">Toque no nome para pôr na escala.</p>
+      </div>
+      <button type="button" class="sh-sheet__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+    </header>
+    <div class="sh-sheet__body"><ul class="sh-list" id="pessoas" aria-labelledby="escolher-t"></ul></div>
+    <footer class="sh-sheet__foot"><button type="button" class="sh-btn sh-btn--ghost" data-sh-close>Voltar</button></footer>
+  </div>
+</dialog>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-surface.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = function (nome) { return document.getElementById(nome); };
+  var modelo = function (nome) { return id(nome).content.firstElementChild.cloneNode(true); };
+
+  /* Os dados da semana. Na sua tela eles vêm do servidor. */
+  var PESSOAS = ['Ana Ribeiro', 'Bento Farias', 'Clara Nunes', 'Davi Prado', 'Elisa Moura', 'Heitor Lopes', 'Irene Castro', 'Jonas Teles', 'Lídia Rocha', 'Marcos Vieira', 'Rute Campos', 'Tomé Alencar'];
+  var TURNOS = [{ nome: 'de manhã', titulo: 'Manhã, 8h às 12h' }, { nome: 'à tarde', titulo: 'Tarde, 13h às 17h' }];
+  /* O primeiro dia da semana. O nome de cada dia, o número e a linha do alto saem todos desta data. */
+  var INICIO = new Date(2027, 0, 11);
+  /* Cada linha é um dia, a partir do INICIO: duas pessoas de manhã e duas à tarde. Vazio é vaga livre. */
+  var DIAS = [
+    ['Ana Ribeiro', 'Bento Farias', 'Clara Nunes', ''],
+    ['Davi Prado', 'Elisa Moura', 'Heitor Lopes', 'Irene Castro'],
+    ['', 'Jonas Teles', 'Lídia Rocha', 'Ana Ribeiro'],
+    ['Marcos Vieira', 'Rute Campos', '', ''],
+    ['Tomé Alencar', 'Clara Nunes', 'Bento Farias', 'Elisa Moura'],
+    ['Heitor Lopes', '', 'Davi Prado', '']
+  ].map(function (escala, d) {
+    var data = new Date(INICIO); data.setDate(data.getDate() + d);
+    var nome = data.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '');
+    return { nome: nome[0].toUpperCase() + nome.slice(1), data: data.getDate(), mes: data.toLocaleDateString('pt-BR', { month: 'long' }), escala: escala };
+  });
+  var primeiro = DIAS[0], ultimo = DIAS[DIAS.length - 1];
+  id('semana').textContent = 'Semana de ' + primeiro.data + (primeiro.mes === ultimo.mes ? '' : ' de ' + primeiro.mes) + ' a ' + ultimo.data + ' de ' + ultimo.mes;
+
+  var vagas = [], gestos = [], aberta = null;
+
+  function livres(lista) { return lista.filter(function (v) { return !v.pessoa; }).length; }
+  function quantas(n) { return n === 1 ? '1 vaga livre' : n + ' vagas livres'; }
+
+  /* As linhas nascem uma vez só. Depois muda o que está escrito nelas, e por isso o foco não se perde. */
+  DIAS.forEach(function (dia, d) {
+    var painel = modelo('modelo-dia'), titulo = painel.querySelector('h2'), lista = painel.querySelector('ul');
+    titulo.id = 'dia-' + d; titulo.textContent = dia.nome + ', ' + dia.data;
+    painel.setAttribute('aria-labelledby', titulo.id); lista.setAttribute('aria-labelledby', titulo.id);
+    dia.selo = painel.querySelector('.sh-badge');
+    dia.escala.forEach(function (pessoa, i) {
+      var turno = TURNOS[Math.floor(i / 2)];
+      if (i % 2 === 0) { var rotulo = modelo('modelo-turno'); rotulo.textContent = turno.titulo; lista.appendChild(rotulo); }
+      var linha = modelo('modelo-vaga');
+      var vaga = { dia: dia, pessoa: pessoa, quando: dia.nome.toLowerCase() + ' ' + turno.nome, titulo: linha.querySelector('.sh-list__title'), botao: linha.querySelector('button') };
+      vaga.botao.addEventListener('click', function () {
+        if (vaga.pessoa) mudar(vaga, '', 'Saiu ' + vaga.pessoa + ', ' + vaga.quando + '.'); else abrir(vaga);
+      });
+      vagas.push(vaga); lista.appendChild(linha);
+    });
+    id('dias').appendChild(painel);
+  });
+
+  /* Tudo o que a tela diz sai daqui, do mesmo dado. Assim a linha, o selo do dia e a conta nunca discordam. */
+  function mostrar() {
+    vagas.forEach(function (v) {
+      v.titulo.textContent = v.pessoa || 'Vaga livre';
+      v.botao.classList.toggle('sh-btn--ghost', !!v.pessoa);
+      v.botao.firstElementChild.textContent = v.pessoa ? 'Tirar' : 'Escolher';
+      v.botao.setAttribute('aria-label', v.pessoa ? 'Tirar ' + v.pessoa + ', ' + v.quando : 'Escolher quem serve, ' + v.quando);
+    });
+    DIAS.forEach(function (dia) {
+      var n = livres(vagas.filter(function (v) { return v.dia === dia; }));
+      dia.selo.textContent = n ? quantas(n) : 'Completo';
+      dia.selo.classList.toggle('sh-badge--warning', n > 0);
+      dia.selo.classList.toggle('sh-badge--success', !n);
+    });
+    var faltam = livres(vagas);
+    id('conta').textContent = faltam ? quantas(faltam) + ' na semana, de ' + vagas.length : 'Semana completa';
+    /* aria-disabled, e não disabled: o botão desligado perderia o foco de quem acabou de tocar nele. */
+    id('desfazer').setAttribute('aria-disabled', String(!gestos.length));
+  }
+
+  function mudar(vaga, pessoa, frase) {
+    gestos.push({ vaga: vaga, antes: vaga.pessoa });
+    vaga.pessoa = pessoa;
+    id('ultimo').textContent = frase;
+    /* Aqui entra o envio ao servidor. Se falhar, chame desfazer() e escreva em #ultimo: "Não salvou. Tente de novo." */
+    mostrar();
+  }
+
+  function desfazer() {
+    var gesto = gestos.pop();
+    if (!gesto) return;
+    gesto.vaga.pessoa = gesto.antes;
+    id('ultimo').textContent = 'Desfeito. ' + (gesto.antes || 'Vaga livre') + ', ' + gesto.vaga.quando + '.';
+    mostrar();
+  }
+
+  /* Um toque no nome escolhe e fecha: não há o que confirmar, porque desfazer está sempre à vista. */
+  function abrir(vaga) {
+    aberta = vaga;
+    id('escolher-vaga').textContent = vaga.quando[0].toUpperCase() + vaga.quando.slice(1) + '. Toque no nome para pôr na escala.';
+    var lista = id('pessoas'); lista.textContent = '';
+    PESSOAS.forEach(function (nome) {
+      if (vagas.some(function (v) { return v.pessoa === nome && v.quando === vaga.quando; })) return;
+      var vezes = vagas.filter(function (v) { return v.pessoa === nome; }).length, linha = modelo('modelo-pessoa');
+      linha.querySelector('.sh-avatar__initials').textContent = nome.split(' ').map(function (p) { return p[0]; }).join('');
+      linha.querySelector('button').textContent = nome;
+      linha.querySelector('.sh-list__sub').textContent = vezes === 0 ? 'Ainda sem turno nesta semana' : vezes === 1 ? 'Serve 1 vez nesta semana' : 'Serve ' + vezes + ' vezes nesta semana';
+      linha.querySelector('button').addEventListener('click', function () {
+        if (!aberta) return;
+        var escolhida = aberta; aberta = null;
+        mudar(escolhida, nome, 'Entrou ' + nome + ', ' + escolhida.quando + '.');
+        ShalomSurface.close('#escolher', { focus: escolhida.botao });
+      });
+      lista.appendChild(linha);
+    });
+    ShalomSurface.open('#escolher', vaga.botao);
+    id('escolher').querySelector('.sh-sheet__body').scrollTop = 0;
+  }
+
+  id('desfazer').addEventListener('click', desfazer);
+  mostrar();
+});
+</script>
+</body>
+</html>

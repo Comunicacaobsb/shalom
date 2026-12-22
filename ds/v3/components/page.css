@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Shalom DS — página
+   sh-page: margem, ritmo e topo de toda tela. Entra depois de admin.css porque
+   ajusta o miolo de sh-app-shell.
+   ========================================================================== */
+
+@layer sh.components {
+
+  /* A composição de toda tela: margem, ritmo entre blocos, topo com título e
+     ações, seção com título e link, faixa de filtros. Quem usa não escreve
+     CSS de página.
+
+     <header class="sh-app-shell__topbar sh-page__head">
+       <div class="sh-page__intro"><h1 class="sh-heading-2">…</h1><p class="sh-caption">…</p></div>
+       <div class="sh-page__actions">…</div>
+     </header>
+     <main class="sh-app-shell__main sh-page" id="conteudo">
+       <section class="sh-page__section">
+         <div class="sh-page__section-head"><h2 class="sh-heading-3">…</h2><a class="sh-page__more" href="…">Ver todos</a></div>
+         …
+       </section>
+     </main>
+
+     Dentro da casca ela só cuida do miolo. Com --public vira a página inteira
+     de um site, com largura de leitura e mais ar entre os blocos. */
+  .sh-page,
+  .sh-page__head {
+    --sh-page-edge-now: var(--sh-page-edge, var(--sh-space-4));
+  }
+  .sh-page {
+    --sh-rail-bleed: var(--sh-page-edge-now);
+    padding: var(--sh-space-2) var(--sh-page-edge-now) calc(var(--sh-page-end, var(--sh-space-10)) + var(--sh-toast-room, 0px));
+  }
+  /* Na casca do celular a barra de baixo flutua por cima do conteúdo. */
+  .sh-app-shell .sh-page { padding: var(--sh-space-2) var(--sh-page-edge-now) calc(var(--sh-page-end, 7.5rem) + var(--sh-toast-room, 0px)); }
+  /* A página que dá aviso passageiro rola um pouco mais: a última linha nunca fica presa
+     atrás dele. Vale com ou sem aviso, para nada saltar quando ele some. */
+  body:has(.sh-toast-region:not(.sh-toast-region--top)) { --sh-toast-room: var(--sh-space-8); }
+  .sh-app-shell:has(> .sh-page__head) { --sh-header-height: 4.75rem; }
+  .sh-page > * { margin-block: 0; }
+  .sh-page > * + :not(dialog) { margin-block-start: var(--sh-page-gap, var(--sh-space-5)); }
+  /* Seções dentro de uma <div> sem classe (a que o script preenche) guardam o mesmo respiro. */
+  .sh-page > div:not([class]) > .sh-page__section { margin-block: 0; }
+  .sh-page > div:not([class]) > * + .sh-page__section { margin-block-start: var(--sh-page-gap, var(--sh-space-5)); }
+
+  .sh-page--public,
+  .sh-page__head--public {
+    --sh-page-edge: var(--sh-gutter);
+    inline-size: min(100%, var(--sh-page-width, 74rem));
+    margin-inline: auto;
+  }
+  /* Cabeçalho e rodapé do site seguem a mesma largura do miolo. Para mudar a
+     página toda de uma vez, ponha --sh-page-width no <body>. */
+  :is(body, div):has(> .sh-page--narrow) { --sh-page-width: 44rem; }
+  :is(body, div):has(> .sh-page--public) { --sh-container-wide: calc(var(--sh-page-width, 74rem) - var(--sh-gutter) * 2); }
+  .sh-page--public { --sh-page-gap: var(--sh-space-12); --sh-page-end: var(--sh-space-12); }
+  .sh-page--narrow {
+    --sh-page-width: 44rem;
+    inline-size: min(100%, var(--sh-page-width));
+    margin-inline: auto;
+  }
+  /* Sem casca, o cabeçalho acompanha a coluna estreita. Na casca, ela começa
+     embaixo do título. */
+  :is(body, div):not(.sh-app-shell):has(> .sh-page--narrow) > .sh-page__head { inline-size: min(100%, 44rem); margin-inline: auto; }
+  .sh-app-shell .sh-page--narrow { margin-inline: 0; }
+  /* O lugar do topo é fora do miolo. Se ele cair dentro, a margem não dobra. */
+  .sh-page > .sh-page__head { padding-inline: 0; }
+
+  .sh-page__head {
+    display: flex;
+    gap: var(--sh-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sh-space-4) var(--sh-page-edge-now);
+  }
+  /* No celular a marca divide a linha com a ação: um tema que a aumenta não
+     pode empurrá-la para cima do botão. */
+  @media (width < 40rem) {
+    .sh-page__head--public { --sh-logo-size: 2rem; }
+  }
+  /* Em 320 a marca cede um pouco e a ação continua ao lado dela. */
+  @media (width < 23.5rem) {
+    .sh-page__head--public { --sh-logo-size: 1.625rem; column-gap: var(--sh-space-2); }
+  }
+  /* O título nunca quebra no meio da palavra: sem espaço, as ações descem. */
+  .sh-page__head { flex-wrap: wrap; row-gap: var(--sh-space-2); }
+  .sh-page__intro { min-inline-size: 0; }
+  /* Só no topo, que é deitado: numa pilha em pé, o mínimo de largura viraria altura. */
+  .sh-page__head > .sh-page__intro { flex: 1 1 var(--sh-page-intro-min, 8.5rem); }
+  .sh-page__intro > * { margin: 0; }
+  .sh-page__actions { display: flex; flex: none; gap: var(--sh-space-1); align-items: center; }
+
+  .sh-page__section > * { margin-block: 0; }
+  .sh-page__section > * + * { margin-block-start: var(--sh-page-section-gap, var(--sh-space-3)); }
+  /* O trilho traz um respiro para o anel de foco; aqui ele é descontado. */
+  .sh-page__section > .sh-rail,
+  .sh-page__section > .sh-stories { margin-block-start: calc(var(--sh-page-section-gap, var(--sh-space-3)) - var(--_anel, 0px)); }
+  .sh-page__section-head { display: flex; gap: var(--sh-space-4); align-items: center; justify-content: space-between; }
+  .sh-page__section-head > * { margin: 0; }
+  .sh-page__more {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-block-size: var(--sh-touch-target);
+    color: var(--sh-text-link);
+    font-weight: var(--sh-weight-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .sh-page__tools { display: flex; flex-wrap: wrap; gap: var(--sh-space-3); align-items: center; justify-content: space-between; }
+  .sh-page__search { flex: 1 1 15rem; max-inline-size: 22rem; }
+  @media (max-width: 47.99rem) {
+    .sh-page__search { max-inline-size: none; }
+    .sh-page__tools > .sh-segmented { flex: 1 1 100%; }
+  }
+
+  /* Duas colunas no computador, uma no celular. A primeira é a que importa. */
+  .sh-page__split { display: grid; gap: var(--sh-page-gap, var(--sh-space-5)); }
+  .sh-page__split > * { min-inline-size: 0; margin: 0; }
+
+  @media (min-width: 48rem) {
+    .sh-page__split { grid-template-columns: minmax(0, 1fr) minmax(0, var(--sh-page-aside, 1fr)); align-items: start; }
+  }
+  @media (min-width: 64rem) {
+    .sh-page,
+    .sh-page__head { --sh-page-edge-now: var(--sh-page-edge, var(--sh-space-6)); }
+    .sh-page { --sh-rail-bleed: 0rem; }
+    .sh-app-shell .sh-page { --sh-page-end: var(--sh-space-10); }
+    .sh-page__head { padding-block-start: var(--sh-space-6); }
+  }
+}

@@ -1,0 +1,422 @@
+{
+ "inicio": {
+  "nome": "Início",
+  "grupo": "Lugares do Portal",
+  "movimento": "acende"
+ },
+ "avisos": {
+  "nome": "Avisos",
+  "grupo": "Lugares do Portal",
+  "movimento": "soa"
+ },
+ "formacoes": {
+  "nome": "Formações",
+  "grupo": "Lugares do Portal",
+  "movimento": "cresce"
+ },
+ "eventos": {
+  "nome": "Eventos",
+  "grupo": "Lugares do Portal",
+  "movimento": "acende"
+ },
+ "inscricoes": {
+  "nome": "Inscrições",
+  "grupo": "Lugares do Portal",
+  "movimento": "escreve"
+ },
+ "adoracao": {
+  "nome": "Adoração",
+  "grupo": "Lugares do Portal",
+  "movimento": "acende"
+ },
+ "vigilia": {
+  "nome": "Vigília",
+  "grupo": "Lugares do Portal",
+  "movimento": "chama"
+ },
+ "celulas": {
+  "nome": "Células",
+  "grupo": "Lugares do Portal",
+  "movimento": "chama"
+ },
+ "providencia": {
+  "nome": "Providência",
+  "grupo": "Lugares do Portal",
+  "movimento": "sobe"
+ },
+ "lanchonete": {
+  "nome": "Lanchonete",
+  "grupo": "Lugares do Portal",
+  "movimento": "vapor"
+ },
+ "livraria": {
+  "nome": "Livraria",
+  "grupo": "Lugares do Portal",
+  "movimento": "inclina"
+ },
+ "site": {
+  "nome": "Site",
+  "grupo": "Lugares do Portal",
+  "movimento": "gira"
+ },
+ "administracao": {
+  "nome": "Administração",
+  "grupo": "Lugares do Portal",
+  "movimento": "desenha"
+ },
+ "pessoas": {
+  "nome": "Pessoas",
+  "grupo": "Lugares do Portal",
+  "movimento": "chega"
+ },
+ "perfil": {
+  "nome": "Perfil",
+  "grupo": "Lugares do Portal",
+  "movimento": "pulsa"
+ },
+ "ajuda": {
+  "nome": "Ajuda",
+  "grupo": "Lugares do Portal",
+  "movimento": "acende"
+ },
+ "oracao": {
+  "nome": "Oração",
+  "grupo": "Vida da missão",
+  "movimento": "chama"
+ },
+ "palavra": {
+  "nome": "Palavra",
+  "grupo": "Vida da missão",
+  "movimento": "acende"
+ },
+ "trecho": {
+  "nome": "Trecho do dia",
+  "grupo": "Vida da missão",
+  "movimento": "escreve"
+ },
+ "eucaristia": {
+  "nome": "Eucaristia",
+  "grupo": "Vida da missão",
+  "movimento": "sobe"
+ },
+ "cruz": {
+  "nome": "Cruz",
+  "grupo": "Vida da missão",
+  "movimento": "acende"
+ },
+ "terco": {
+  "nome": "Terço",
+  "grupo": "Vida da missão",
+  "movimento": "balanca"
+ },
+ "capela": {
+  "nome": "Capela",
+  "grupo": "Vida da missão",
+  "movimento": "acende"
+ },
+ "catedral": {
+  "nome": "Brasília",
+  "grupo": "Vida da missão",
+  "movimento": "acende"
+ },
+ "ipe": {
+  "nome": "Ipê",
+  "grupo": "Vida da missão",
+  "movimento": "cresce"
+ },
+ "musica": {
+  "nome": "Louvor",
+  "grupo": "Vida da missão",
+  "movimento": "balanca"
+ },
+ "familia": {
+  "nome": "Família",
+  "grupo": "Vida da missão",
+  "movimento": "chega"
+ },
+ "acolhida": {
+  "nome": "Acolhida",
+  "grupo": "Vida da missão",
+  "movimento": "pulsa"
+ },
+ "partilha": {
+  "nome": "Partilha",
+  "grupo": "Vida da missão",
+  "movimento": "acende"
+ },
+ "semente": {
+  "nome": "Semente",
+  "grupo": "Vida da missão",
+  "movimento": "cresce"
+ },
+ "caminho": {
+  "nome": "Caminho",
+  "grupo": "Vida da missão",
+  "movimento": "desenha"
+ },
+ "retiro": {
+  "nome": "Retiro",
+  "grupo": "Vida da missão",
+  "movimento": "sobe"
+ },
+ "notificacao": {
+  "nome": "Notificação",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "balanca"
+ },
+ "agenda": {
+  "nome": "Agenda",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "desenha"
+ },
+ "relogio": {
+  "nome": "Horário",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "gira"
+ },
+ "local": {
+  "nome": "Endereço",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "sobe"
+ },
+ "mensagem": {
+  "nome": "Conversa",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "chega"
+ },
+ "email": {
+  "nome": "E-mail",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "acende"
+ },
+ "telefone": {
+  "nome": "Telefone",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "soa"
+ },
+ "celular": {
+  "nome": "Celular",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "desenha"
+ },
+ "documento": {
+  "nome": "Documento",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "desenha"
+ },
+ "comprovante": {
+  "nome": "Comprovante",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "desenha"
+ },
+ "ingresso": {
+  "nome": "Ingresso",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "inclina"
+ },
+ "imagem": {
+  "nome": "Imagem",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "sobe"
+ },
+ "relatorio": {
+  "nome": "Relatório",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "cresce"
+ },
+ "cadeado": {
+  "nome": "Sigilo",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "acende"
+ },
+ "qr": {
+  "nome": "Código",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "acende"
+ },
+ "estrela": {
+  "nome": "Destaque",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "acende"
+ },
+ "ajustes": {
+  "nome": "Ajustes",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "chega"
+ },
+ "sol": {
+  "nome": "Tema claro",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "gira"
+ },
+ "lua": {
+  "nome": "Tema escuro",
+  "grupo": "Coisas do dia a dia",
+  "movimento": "acende"
+ },
+ "pronto": {
+  "nome": "Pronto",
+  "grupo": "Estados",
+  "movimento": "desenha"
+ },
+ "informacao": {
+  "nome": "Informação",
+  "grupo": "Estados",
+  "movimento": "acende"
+ },
+ "alerta": {
+  "nome": "Atenção",
+  "grupo": "Estados",
+  "movimento": "acende"
+ },
+ "erro": {
+  "nome": "Erro",
+  "grupo": "Estados",
+  "movimento": "balanca"
+ },
+ "buscar": {
+  "nome": "Buscar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "filtrar": {
+  "nome": "Filtrar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "mais": {
+  "nome": "Adicionar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "menos": {
+  "nome": "Tirar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "fechar": {
+  "nome": "Fechar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "confirmar": {
+  "nome": "Confirmar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "editar": {
+  "nome": "Editar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "excluir": {
+  "nome": "Excluir",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "baixar": {
+  "nome": "Baixar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "enviar": {
+  "nome": "Enviar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "compartilhar": {
+  "nome": "Compartilhar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "link": {
+  "nome": "Copiar link",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "copiar": {
+  "nome": "Copiar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "anexo": {
+  "nome": "Anexar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "sair": {
+  "nome": "Sair",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "ver": {
+  "nome": "Mostrar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "ocultar": {
+  "nome": "Ocultar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "desfazer": {
+  "nome": "Desfazer",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "atualizar": {
+  "nome": "Atualizar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "menu": {
+  "nome": "Menu",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "opcoes": {
+  "nome": "Mais opções",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "lista": {
+  "nome": "Lista",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "mosaico": {
+  "nome": "Mosaico",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "voltar": {
+  "nome": "Voltar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "avancar": {
+  "nome": "Avançar",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "descer": {
+  "nome": "Abrir",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "subir": {
+  "nome": "Recolher",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "seta": {
+  "nome": "Ir",
+  "grupo": "Ações",
+  "movimento": ""
+ },
+ "externo": {
+  "nome": "Abrir fora",
+  "grupo": "Ações",
+  "movimento": ""
+ }
+}

@@ -88,7 +88,7 @@ const template = fs.readFileSync(path.join(ROOT, "evento.html"), "utf8");
 let count = 0;
 for (const ev of events) {
   if (!ev.slug) continue;
-  const title = esc(ev.title + " — " + SITE_NAME);
+  const title = esc(ev.title + " · " + SITE_NAME);
   const desc = esc(ev.summary || ev.title);
   const img = ev.image_url ? String(ev.image_url) : DEFAULT_IMAGE;
   const canonical = BASE + "/e/" + ev.slug + "/";

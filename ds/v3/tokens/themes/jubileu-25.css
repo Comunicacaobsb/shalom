@@ -1,0 +1,415 @@
+/* ARQUIVO GERADO por scripts/gerar-tokens.mjs a partir de tokens/tokens.json — NÃO EDITE À MÃO; edite o JSON e regenere */
+
+/* ===========================================================================
+   Shalom DS — tema de evento: Jubileu de 25 anos da Missão Brasília
+   Mote: "Fecundos pelo Coração do Kyrios"
+
+   Ouro, azul da marca e pergaminho. Caveat na frase de destaque.
+
+   Tema por semente (3.0): as cores de "$semente" em tokens.json passam pelo
+   motor js/shalom-ds-theme.js, que escreve o mapa inteiro, claro e escuro, com
+   o contraste corrigido. Para mudar o tema, mude a semente.
+
+   Uso:  <html data-sh-theme="jubileu-25">
+         <main data-sh-theme="jubileu-25">   (só um trecho da página também vale)
+   =========================================================================== */
+
+@layer sh.theme {
+  [data-sh-theme="jubileu-25"],
+  :where([data-sh-theme="jubileu-25"]) [data-theme="light"]:where(:not([data-sh-theme])) {
+    /* -------------------------------------------------- gerado da semente */
+    --sh-tone-rgb:      24 78 127;
+    --sh-shadow-rgb:    21 55 88;
+    --sh-shadow-float:  0 2px 6px rgb(21 55 88 / 0.06), 0 18px 44px -12px rgb(21 55 88 / 0.2);
+
+    --sh-surface-page:           #fdfaf0;
+    --sh-surface-default:        #f6f0df;
+    --sh-surface-sunken:         #ece4cd;
+    --sh-surface-raised:         #fffefb;
+    --sh-surface-subtle:         #f0f4f4;
+    --sh-surface-field:          #fffefb;
+    --sh-surface-marked:         #fffefb;
+    --sh-surface-selected:       #dbe0df;
+    --sh-surface-hover:          rgb(24 78 127 / 0.07);
+    --sh-surface-active:         rgb(24 78 127 / 0.13);
+    --sh-surface-tone:           rgb(24 78 127 / 0.09);
+    --sh-surface-disabled:       #ece4cd;
+    --sh-surface-inverse:        #142f53;
+    --sh-surface-brand:          #184e7f;
+    --sh-surface-brand-subtle:   #dbe0df;
+    --sh-surface-accent:         #c3a236;
+    --sh-surface-accent-subtle:  #faeeb9;
+    --sh-surface-accent-border:  #755f0d;
+    --sh-surface-sheen:          linear-gradient(100deg, transparent 0%, rgb(195 162 54 / 0.16) 50%, transparent 100%);
+    --sh-surface-scrim:          rgb(21 55 88 / 0.7);
+
+    --sh-glass-veil:         rgb(21 55 88 / 0.74);
+    --sh-glass-veil-hover:   rgb(21 55 88 / 0.81);
+    --sh-glass-veil-active:  rgb(21 55 88 / 0.88);
+    --sh-glass-solid:        rgb(21 55 88 / 1);
+
+    --sh-tile-cool:   #e8f0f6;
+    --sh-tile-warm:   #faeeb9;
+    --sh-tile-quiet:  #f6f0df;
+    --sh-tile-blush:  #f8e1d5;
+    --sh-tile-deep:   #142f53;
+
+    --sh-icon-ink:    #0a345a;
+    --sh-icon-light:  #c3a236;
+
+    --sh-glow-rgb:       255 255 255;
+    --sh-glow-strength:  0.5;
+
+    --sh-text-strong:               #04203a;
+    --sh-text-default:              #2f3f4f;
+    --sh-text-muted:                #546271;
+    --sh-text-placeholder:          #546271;
+    --sh-text-disabled:             #546271;
+    --sh-text-link:                 #184e7f;
+    --sh-text-link-hover:           #013d6d;
+    --sh-text-link-visited:         #013d6d;
+    --sh-text-brand:                #184e7f;
+    --sh-text-accent:               #755f0d;
+    --sh-text-on-brand:             #ffffff;
+    --sh-text-on-brand-muted:       #ffffff;
+    --sh-text-on-brand-link:        #ffffff;
+    --sh-text-on-brand-link-hover:  #ffffff;
+    --sh-text-on-accent:            #071727;
+
+    --sh-border-hair:             rgb(24 78 127 / 0.14);
+    --sh-border-control:          #738292;
+    --sh-border-strong:           #546271;
+    --sh-border-indicator:        #546271;
+    --sh-border-brand:            #184e7f;
+    --sh-border-accent:           #755f0d;
+    --sh-border-on-brand-strong:  #ffffff;
+    --sh-border-inverse:          #546271;
+    --sh-border-disabled:         #ece4cd;
+
+    --sh-action-primary-bg:         #184e7f;
+    --sh-action-primary-bg-hover:   #033f6e;
+    --sh-action-primary-bg-active:  #023259;
+    --sh-action-primary-fg:         #ffffff;
+
+    --sh-action-secondary-bg:         rgb(24 78 127 / 0.1);
+    --sh-action-secondary-bg-hover:   rgb(24 78 127 / 0.16);
+    --sh-action-secondary-bg-active:  rgb(24 78 127 / 0.22);
+    --sh-action-secondary-fg:         #184e7f;
+
+    --sh-action-ghost-fg:         #184e7f;
+    --sh-action-ghost-bg-hover:   rgb(24 78 127 / 0.08);
+    --sh-action-ghost-bg-active:  rgb(24 78 127 / 0.14);
+
+    --sh-action-accent-bg:         #c3a236;
+    --sh-action-accent-bg-hover:   #cdab41;
+    --sh-action-accent-bg-active:  #d6b54c;
+    --sh-action-accent-fg:         #071727;
+
+    --sh-action-disabled-bg:  #ece4cd;
+    --sh-action-disabled-fg:  #546271;
+
+    --sh-focus-halo:      #fdfaf0;
+    --sh-focus-color:     #184e7f;
+    --sh-focus-on-brand:  #ffffff;
+
+    --sh-dove-ink:        #755f0d;
+    --sh-dove-watermark:  #738292;
+    --sh-text-inverse:    #e0ecfc;
+
+    --sh-tile-on-deep:        #e0ecfc;
+    --sh-tile-on-deep-muted:  #b9c9de;
+
+    /* ------------------------------------------------------ só do Jubileu */
+    --sh-font-accent: 'Caveat', 'Fraunces', 'Fraunces Fallback', cursive;
+
+    /* 600 e não 500. O jubileu sempre quis um display mais leve que o da base,
+       e com a Newsreader 500 dava conta. A Montserrat 500 é uma fonte de
+       texto: em corpo de display ela perde a presença de título e o cartaz
+       fica sem hierarquia. 600 mantém a intenção — um passo abaixo dos 700 da
+       base — sem virar parágrafo grande. DEC-029. */
+    --sh-font-display-weight: 600;
+
+    /* O tema NÃO troca o desenho da marca — quem injeta o SVG é a página
+       (ver docs-site/componentes/logo.html § "A marca por tema"). O que o
+       tema pode fazer é o que faz aqui: acertar a MEDIDA para o desenho que
+       aquela página vai injetar.
+
+       Motivo do 3rem: o lockup do jubileu (assets/brand/jubileu-25/
+       logo-completa.svg) é horizontal de proporção ~3:1, com traço
+       manuscrito fino e o emblema "25 com ramo de oliveira" cheio de
+       detalhe. No padrão de 2rem do sh-logo ele fecha em ~96×32px e vira
+       mancha. A 3rem fecha em ~144×48px, que é onde o ramo ainda se lê.
+       --mark segue o mesmo salto, pelo mesmo motivo (o emblema sozinho tem
+       270 comandos de curva).
+
+       Quem usar a marca-mãe dentro de uma página do jubileu (é o caso do
+       rodapé institucional) sobrescreve --sh-logo-size no próprio elemento:
+       o token de camada 3 continua aceitando ajuste local. */
+    --sh-logo-size:       3rem;
+    --sh-logo-full-size:  3rem;
+    --sh-logo-mark-size:  3rem;
+  }
+
+  /* Dentro do bloco noturno: a mesma tinta clara nos dois esquemas. */
+  [data-sh-theme="jubileu-25"] [data-sh-surface="inverse"],
+  [data-sh-theme="jubileu-25"] :is([data-sh-surface="deep"], .sh-tile--deep) {
+    --sh-tone-rgb:        221 233 249;
+    --sh-surface-hover:   rgb(221 233 249 / 0.1);
+    --sh-surface-active:  rgb(221 233 249 / 0.18);
+    --sh-surface-tone:    rgb(221 233 249 / 0.14);
+
+    --sh-text-strong:        #ffffff;
+    --sh-text-default:       #e0ecfc;
+    --sh-text-muted:         #b9c9de;
+    --sh-text-link:          #e3c159;
+    --sh-text-link-hover:    #f4d16a;
+    --sh-text-link-visited:  #e3c159;
+    --sh-text-brand:         #b9c9de;
+    --sh-text-accent:        #e3c159;
+
+    --sh-border-hair:       rgb(221 233 249 / 0.16);
+    --sh-border-subtle:     transparent;
+    --sh-border-default:    transparent;
+    --sh-border-control:    #b9c9de;
+    --sh-border-strong:     #b9c9de;
+    --sh-border-indicator:  #b9c9de;
+    --sh-border-brand:      #b9c9de;
+    --sh-border-accent:     #e3c159;
+    --sh-focus-color:       #e3c159;
+
+    --sh-action-primary-bg:         #eaf3ff;
+    --sh-action-primary-bg-hover:   #ffffff;
+    --sh-action-primary-bg-active:  #dde9f9;
+    --sh-action-primary-fg:         #142f53;
+    --sh-action-primary-border:     transparent;
+
+    --sh-action-secondary-bg:         rgb(221 233 249 / 0.14);
+    --sh-action-secondary-bg-hover:   rgb(221 233 249 / 0.22);
+    --sh-action-secondary-bg-active:  rgb(221 233 249 / 0.3);
+    --sh-action-secondary-fg:         #ffffff;
+    --sh-action-secondary-border:     transparent;
+
+    --sh-action-ghost-fg:         #dde9f9;
+    --sh-action-ghost-bg-hover:   rgb(221 233 249 / 0.1);
+    --sh-action-ghost-bg-active:  rgb(221 233 249 / 0.18);
+
+    --sh-icon-ink:    #dde9f9;
+    --sh-icon-light:  #e3c159;
+    --sh-dove-ink:    #e3c159;
+  }
+
+  /* ----------- 1. segue o aparelho (a página pediu com data-theme="auto") */
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] [data-sh-theme="jubileu-25"]:where(:not([data-theme="light"])),
+    :root[data-theme="auto"][data-sh-theme="jubileu-25"] {
+      /* ------------------------------------------------ gerado da semente */
+      --sh-tone-rgb:      233 222 189;
+      --sh-shadow-rgb:    8 7 4;
+      --sh-shadow-float:  0 2px 6px rgb(8 7 4 / 0.3), 0 18px 44px -12px rgb(8 7 4 / 0.6);
+
+      --sh-surface-page:           #17140b;
+      --sh-surface-default:        #231f16;
+      --sh-surface-sunken:         #2f2c21;
+      --sh-surface-raised:         #2e2a20;
+      --sh-surface-subtle:         #1d1a11;
+      --sh-surface-field:          #1c1910;
+      --sh-surface-marked:         #545043;
+      --sh-surface-selected:       #3a3628;
+      --sh-surface-hover:          rgb(233 222 189 / 0.09);
+      --sh-surface-active:         rgb(233 222 189 / 0.16);
+      --sh-surface-tone:           rgb(233 222 189 / 0.13);
+      --sh-surface-disabled:       #2f2c21;
+      --sh-surface-inverse:        #152a45;
+      --sh-surface-brand:          #e0bd4a;
+      --sh-surface-brand-subtle:   #3a3628;
+      --sh-surface-accent:         #c3a236;
+      --sh-surface-accent-subtle:  #312b1a;
+      --sh-surface-accent-border:  #c3a236;
+      --sh-surface-sheen:          linear-gradient(100deg, transparent 0%, rgb(195 162 54 / 0.16) 50%, transparent 100%);
+      --sh-surface-scrim:          rgb(8 7 4 / 0.74);
+
+      --sh-glass-veil:         rgb(8 7 4 / 0.78);
+      --sh-glass-veil-hover:   rgb(8 7 4 / 0.84);
+      --sh-glass-veil-active:  rgb(8 7 4 / 0.9);
+      --sh-glass-solid:        rgb(8 7 4 / 1);
+
+      --sh-tile-cool:   #2c281b;
+      --sh-tile-warm:   #312b1a;
+      --sh-tile-quiet:  #231f16;
+      --sh-tile-blush:  #282f1b;
+      --sh-tile-deep:   #152a45;
+
+      --sh-icon-ink:    #ede6d0;
+      --sh-icon-light:  #c3a236;
+
+      --sh-glow-rgb:       224 189 74;
+      --sh-glow-strength:  0.1;
+
+      --sh-text-strong:               #f9f7f1;
+      --sh-text-default:              #e7e3d6;
+      --sh-text-muted:                #bdb6a1;
+      --sh-text-placeholder:          #bdb6a1;
+      --sh-text-disabled:             #bdb6a1;
+      --sh-text-link:                 #e0bd4a;
+      --sh-text-link-hover:           #f1cd5c;
+      --sh-text-link-visited:         #f1cd5c;
+      --sh-text-brand:                #e0bd4a;
+      --sh-text-accent:               #c3a236;
+      --sh-text-on-brand:             #17140b;
+      --sh-text-on-brand-muted:       #17140b;
+      --sh-text-on-brand-link:        #17140b;
+      --sh-text-on-brand-link-hover:  #17140b;
+      --sh-text-on-accent:            #17140b;
+
+      --sh-border-hair:             rgb(233 222 189 / 0.13);
+      --sh-border-control:          #888069;
+      --sh-border-strong:           #bdb6a1;
+      --sh-border-indicator:        #bdb6a1;
+      --sh-border-brand:            #e0bd4a;
+      --sh-border-accent:           #c3a236;
+      --sh-border-on-brand-strong:  #17140b;
+      --sh-border-inverse:          #bdb6a1;
+      --sh-border-disabled:         #2f2c21;
+
+      --sh-action-primary-bg:         #e0bd4a;
+      --sh-action-primary-bg-hover:   #edca58;
+      --sh-action-primary-bg-active:  #f9d565;
+      --sh-action-primary-fg:         #17140b;
+
+      --sh-action-secondary-bg:         rgb(233 222 189 / 0.13);
+      --sh-action-secondary-bg-hover:   rgb(233 222 189 / 0.2);
+      --sh-action-secondary-bg-active:  rgb(233 222 189 / 0.28);
+      --sh-action-secondary-fg:         #f0e5c3;
+
+      --sh-action-ghost-fg:         #f0e5c3;
+      --sh-action-ghost-bg-hover:   rgb(233 222 189 / 0.1);
+      --sh-action-ghost-bg-active:  rgb(233 222 189 / 0.18);
+
+      --sh-action-accent-bg:         #c3a236;
+      --sh-action-accent-bg-hover:   #cdab41;
+      --sh-action-accent-bg-active:  #d6b54c;
+      --sh-action-accent-fg:         #17140b;
+
+      --sh-action-disabled-bg:  #2f2c21;
+      --sh-action-disabled-fg:  #bdb6a1;
+
+      --sh-focus-halo:      #17140b;
+      --sh-focus-color:     #e0bd4a;
+      --sh-focus-on-brand:  #17140b;
+
+      --sh-dove-ink:        #c3a236;
+      --sh-dove-watermark:  #888069;
+      --sh-text-inverse:    #e0ecfc;
+
+      --sh-tile-on-deep:        #e0ecfc;
+      --sh-tile-on-deep-muted:  #b9c9de;
+    }
+  }
+
+  /* ---------------------------------------- 2. escolhido (a pessoa pediu) */
+  [data-theme="dark"] [data-sh-theme="jubileu-25"]:where(:not([data-theme="light"])),
+  [data-theme="dark"][data-sh-theme="jubileu-25"],
+  :where([data-sh-theme="jubileu-25"]) [data-theme="dark"]:where(:not([data-sh-theme])) {
+    /* -------------------------------------------------- gerado da semente */
+    --sh-tone-rgb:      233 222 189;
+    --sh-shadow-rgb:    8 7 4;
+    --sh-shadow-float:  0 2px 6px rgb(8 7 4 / 0.3), 0 18px 44px -12px rgb(8 7 4 / 0.6);
+
+    --sh-surface-page:           #17140b;
+    --sh-surface-default:        #231f16;
+    --sh-surface-sunken:         #2f2c21;
+    --sh-surface-raised:         #2e2a20;
+    --sh-surface-subtle:         #1d1a11;
+    --sh-surface-field:          #1c1910;
+    --sh-surface-marked:         #545043;
+    --sh-surface-selected:       #3a3628;
+    --sh-surface-hover:          rgb(233 222 189 / 0.09);
+    --sh-surface-active:         rgb(233 222 189 / 0.16);
+    --sh-surface-tone:           rgb(233 222 189 / 0.13);
+    --sh-surface-disabled:       #2f2c21;
+    --sh-surface-inverse:        #152a45;
+    --sh-surface-brand:          #e0bd4a;
+    --sh-surface-brand-subtle:   #3a3628;
+    --sh-surface-accent:         #c3a236;
+    --sh-surface-accent-subtle:  #312b1a;
+    --sh-surface-accent-border:  #c3a236;
+    --sh-surface-sheen:          linear-gradient(100deg, transparent 0%, rgb(195 162 54 / 0.16) 50%, transparent 100%);
+    --sh-surface-scrim:          rgb(8 7 4 / 0.74);
+
+    --sh-glass-veil:         rgb(8 7 4 / 0.78);
+    --sh-glass-veil-hover:   rgb(8 7 4 / 0.84);
+    --sh-glass-veil-active:  rgb(8 7 4 / 0.9);
+    --sh-glass-solid:        rgb(8 7 4 / 1);
+
+    --sh-tile-cool:   #2c281b;
+    --sh-tile-warm:   #312b1a;
+    --sh-tile-quiet:  #231f16;
+    --sh-tile-blush:  #282f1b;
+    --sh-tile-deep:   #152a45;
+
+    --sh-icon-ink:    #ede6d0;
+    --sh-icon-light:  #c3a236;
+
+    --sh-glow-rgb:       224 189 74;
+    --sh-glow-strength:  0.1;
+
+    --sh-text-strong:               #f9f7f1;
+    --sh-text-default:              #e7e3d6;
+    --sh-text-muted:                #bdb6a1;
+    --sh-text-placeholder:          #bdb6a1;
+    --sh-text-disabled:             #bdb6a1;
+    --sh-text-link:                 #e0bd4a;
+    --sh-text-link-hover:           #f1cd5c;
+    --sh-text-link-visited:         #f1cd5c;
+    --sh-text-brand:                #e0bd4a;
+    --sh-text-accent:               #c3a236;
+    --sh-text-on-brand:             #17140b;
+    --sh-text-on-brand-muted:       #17140b;
+    --sh-text-on-brand-link:        #17140b;
+    --sh-text-on-brand-link-hover:  #17140b;
+    --sh-text-on-accent:            #17140b;
+
+    --sh-border-hair:             rgb(233 222 189 / 0.13);
+    --sh-border-control:          #888069;
+    --sh-border-strong:           #bdb6a1;
+    --sh-border-indicator:        #bdb6a1;
+    --sh-border-brand:            #e0bd4a;
+    --sh-border-accent:           #c3a236;
+    --sh-border-on-brand-strong:  #17140b;
+    --sh-border-inverse:          #bdb6a1;
+    --sh-border-disabled:         #2f2c21;
+
+    --sh-action-primary-bg:         #e0bd4a;
+    --sh-action-primary-bg-hover:   #edca58;
+    --sh-action-primary-bg-active:  #f9d565;
+    --sh-action-primary-fg:         #17140b;
+
+    --sh-action-secondary-bg:         rgb(233 222 189 / 0.13);
+    --sh-action-secondary-bg-hover:   rgb(233 222 189 / 0.2);
+    --sh-action-secondary-bg-active:  rgb(233 222 189 / 0.28);
+    --sh-action-secondary-fg:         #f0e5c3;
+
+    --sh-action-ghost-fg:         #f0e5c3;
+    --sh-action-ghost-bg-hover:   rgb(233 222 189 / 0.1);
+    --sh-action-ghost-bg-active:  rgb(233 222 189 / 0.18);
+
+    --sh-action-accent-bg:         #c3a236;
+    --sh-action-accent-bg-hover:   #cdab41;
+    --sh-action-accent-bg-active:  #d6b54c;
+    --sh-action-accent-fg:         #17140b;
+
+    --sh-action-disabled-bg:  #2f2c21;
+    --sh-action-disabled-fg:  #bdb6a1;
+
+    --sh-focus-halo:      #17140b;
+    --sh-focus-color:     #e0bd4a;
+    --sh-focus-on-brand:  #17140b;
+
+    --sh-dove-ink:        #c3a236;
+    --sh-dove-watermark:  #888069;
+    --sh-text-inverse:    #e0ecfc;
+
+    --sh-tile-on-deep:        #e0ecfc;
+    --sh-tile-on-deep-muted:  #b9c9de;
+  }
+}

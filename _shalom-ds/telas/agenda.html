@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Agenda do dia". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salas hoje · Shalom Brasília</title>
+<meta name="description" content="Agenda do dia: o que está livre agora, o que vem depois e cancelar com confirmação.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="sh-app-shell sh-app-shell--mobile sh-app-shell--inset">
+  <aside class="sh-app-shell__sidebar" id="menu-lateral">
+    <div class="sh-app-shell__brand">
+      <a class="sh-app-shell__brand-mark" href="inicio.html" aria-label="Shalom Brasília, início"><i data-sh-brand="pomba"></i></a>
+      <span class="sh-app-shell__brand-word">Shalom Brasília</span>
+    </div>
+    <div class="sh-app-shell__body">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Portal">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="inicio.html"><i data-sh-icon="inicio" class="sh-nav__icon"></i><span class="sh-nav__label">Início</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="avisos" class="sh-nav__icon"></i><span class="sh-nav__label">Avisos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="detalhe.html"><i data-sh-icon="formacoes" class="sh-nav__icon"></i><span class="sh-nav__label">Formações</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="evento.html" aria-current="page"><i data-sh-icon="eventos" class="sh-nav__icon"></i><span class="sh-nav__label">Eventos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="lista.html"><i data-sh-icon="inscricoes" class="sh-nav__icon"></i><span class="sh-nav__label">Inscrições</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="adoracao" class="sh-nav__icon"></i><span class="sh-nav__label">Adoração</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="vigilia" class="sh-nav__icon"></i><span class="sh-nav__label">Vigília</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="celulas" class="sh-nav__icon"></i><span class="sh-nav__label">Células</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="providencia" class="sh-nav__icon"></i><span class="sh-nav__label">Providência</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="sh-app-shell__foot">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Sua conta">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Meu perfil</span></a></li>
+          <li class="sh-nav__item"><button type="button" class="sh-nav__link"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label">Sair</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <header class="sh-app-shell__topbar sh-page__head">
+    <div class="sh-page__intro">
+      <h1 class="sh-heading-2">Salas</h1>
+      <p class="sh-caption" id="hoje"></p>
+    </div>
+    <div class="sh-page__actions">
+      <a class="sh-btn sh-btn--primary sh-btn--sm" href="reserva.html"><span class="sh-btn__label">Reservar sala</span></a>
+      <button class="sh-btn sh-btn--ghost sh-btn--icon" type="button" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+    </div>
+  </header>
+
+  <main class="sh-app-shell__main sh-page" id="conteudo">
+    <nav aria-label="Trilha">
+      <ol class="sh-breadcrumb">
+        <li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="inicio.html">Início</a></li>
+        <li class="sh-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="evento.html">Eventos</a></li>
+        <li class="sh-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="sh-breadcrumb__item" aria-current="page">Salas</li>
+      </ol>
+    </nav>
+
+    <!-- Primeiro o que a pessoa veio saber: tem sala livre agora? Depois, o dia inteiro. -->
+    <div class="sh-page__split">
+      <section class="sh-panel" data-sh-surface="panel" aria-labelledby="agora-t">
+        <div class="sh-panel__head"><h2 class="sh-panel__title" id="agora-t"></h2></div>
+        <div class="sh-panel__body"><ul class="sh-list" id="salas" aria-labelledby="agora-t"></ul></div>
+      </section>
+
+      <section class="sh-panel" data-sh-surface="panel" aria-labelledby="reservas-t">
+        <div class="sh-panel__head"><h2 class="sh-panel__title" id="reservas-t" tabindex="-1">Reservas de hoje</h2></div>
+        <div class="sh-panel__body">
+          <ul class="sh-list" id="reservas" aria-labelledby="reservas-t" style="--sh-list-main-min: 7rem"></ul>
+          <div class="sh-empty" id="vazio" hidden>
+            <i data-sh-brand="pomba" class="sh-dove sh-dove--empty sh-empty__illustration" aria-hidden="true"></i>
+            <p class="sh-empty__title">Nenhuma reserva hoje</p>
+            <p class="sh-empty__text">Quando alguém reservar uma sala, ela aparece aqui.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="sh-nav sh-nav--bottom sh-nav--floating sh-app-shell__mobile-nav" aria-label="Portal, no celular">
+    <ul class="sh-nav__list">
+      <li class="sh-nav__item"><a class="sh-nav__link" href="inicio.html"><i data-sh-icon="inicio" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Início</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="avisos" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Avisos</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="detalhe.html"><i data-sh-icon="formacoes" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Formações</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="lista.html"><i data-sh-icon="inscricoes" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Inscrições</span></a></li>
+      <li class="sh-nav__item"><button type="button" class="sh-nav__link" aria-haspopup="dialog" data-sh-open="#mais"><i data-sh-icon="mosaico" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Mais</span></button></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- O que não coube na barra do celular, mais a conta. Nada do menu do computador fica de fora. -->
+<dialog class="sh-sheet" id="mais" aria-labelledby="mais-t">
+  <div class="sh-sheet__box">
+    <span class="sh-sheet__grip" aria-hidden="true"></span>
+    <header class="sh-sheet__head">
+      <h2 class="sh-sheet__title" id="mais-t">Mais lugares</h2>
+      <button type="button" class="sh-sheet__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+    </header>
+    <div class="sh-sheet__body">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Mais lugares">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="evento.html" aria-current="page"><i data-sh-icon="eventos" class="sh-nav__icon"></i><span class="sh-nav__label">Eventos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="adoracao" class="sh-nav__icon"></i><span class="sh-nav__label">Adoração</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="vigilia" class="sh-nav__icon"></i><span class="sh-nav__label">Vigília</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="celulas" class="sh-nav__icon"></i><span class="sh-nav__label">Células</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="providencia" class="sh-nav__icon"></i><span class="sh-nav__label">Providência</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Meu perfil</span></a></li>
+          <li class="sh-nav__item"><button type="button" class="sh-nav__link"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label">Sair</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<!-- Uma linha de cada tipo. O script copia e escreve o conteúdo. -->
+<template id="modelo-sala">
+  <li class="sh-list__row">
+    <div class="sh-list__main"><span class="sh-list__title"></span><p class="sh-list__sub"></p></div>
+    <div class="sh-list__meta"><span class="sh-badge sh-badge--sm"></span></div>
+  </li>
+</template>
+<!-- O nome é um botão: tocar na linha abre os detalhes. O Cancelar fica por cima, com o toque dele. -->
+<template id="modelo-reserva">
+  <li class="sh-list__row">
+    <div class="sh-list__main"><button class="sh-list__title" type="button" aria-haspopup="dialog">Nome da reserva</button><p class="sh-list__sub"></p></div>
+    <div class="sh-list__meta"><span class="sh-badge sh-badge--sm"></span></div>
+    <div class="sh-list__actions"><button class="sh-btn sh-btn--ghost sh-btn--sm" type="button"><span class="sh-btn__label">Cancelar</span></button></div>
+  </li>
+</template>
+
+<!-- Os detalhes: a linha diz só hora e sala. Quem reservou e o telefone, que já liga, ficam aqui. -->
+<dialog class="sh-sheet" id="reserva" aria-labelledby="reserva-t">
+  <div class="sh-sheet__box">
+    <span class="sh-sheet__grip" aria-hidden="true"></span>
+    <header class="sh-sheet__head">
+      <h2 class="sh-sheet__title" id="reserva-t"></h2>
+      <button type="button" class="sh-sheet__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+    </header>
+    <div class="sh-sheet__body">
+      <dl class="sh-definition">
+        <div class="sh-definition__item"><dt>Sala</dt><dd id="reserva-sala"></dd></div>
+        <div class="sh-definition__item"><dt>Horário</dt><dd id="reserva-horario"></dd></div>
+        <div class="sh-definition__item"><dt>Quem reservou</dt><dd id="reserva-quem"></dd></div>
+        <div class="sh-definition__item"><dt>Telefone</dt><dd><a id="reserva-fone" href="tel:"></a></dd></div>
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<!-- Cancelar mexe com outras pessoas, então pergunta antes. Quem desiste toca em "Manter", nunca em outro "Cancelar". -->
+<dialog class="sh-modal sh-modal--sm" id="cancelar" aria-labelledby="cancelar-t" aria-describedby="cancelar-texto">
+  <div class="sh-modal__box">
+    <header class="sh-modal__head">
+      <h2 class="sh-modal__title" id="cancelar-t">Cancelar esta reserva?</h2>
+      <button type="button" class="sh-modal__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+    </header>
+    <div class="sh-modal__body"><p id="cancelar-texto"></p></div>
+    <footer class="sh-modal__foot">
+      <button type="button" class="sh-btn sh-btn--ghost sh-modal__foot-start" data-sh-close autofocus>Manter reserva</button>
+      <button type="button" class="sh-btn sh-btn--danger" id="confirmar">Cancelar reserva</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- A região existe desde o começo, vazia e fora de qualquer janela. -->
+<div class="sh-toast-region" aria-live="polite" id="avisos"></div>
+<template id="modelo-aviso">
+  <div class="sh-toast sh-toast--success" data-sh-dismissible>
+    <i data-sh-icon="pronto" class="sh-toast__icon"></i>
+    <p class="sh-toast__message"></p>
+    <button type="button" class="sh-toast__dismiss" data-sh-dismiss aria-label="Fechar aviso"><i data-sh-icon="fechar"></i></button>
+  </div>
+</template>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-surface.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-feedback.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = function (nome) { return document.getElementById(nome); };
+  var modelo = function (nome) { return id(nome).content.firstElementChild.cloneNode(true); };
+
+  /* O relógio da tela. Na sua, só isto: function agora() { return new Date(); }
+     Aqui o dia é inventado: abre às 15h10 e anda como um relógio de verdade. */
+  var abriu = Date.now();
+  function agora() { return new Date(new Date(2027, 0, 12, 15, 10).getTime() + Date.now() - abriu); }
+
+  /* Os dados do dia. Na sua tela eles vêm do servidor. */
+  var SALAS = ['Sala São José', 'Sala Santa Teresinha', 'Salão', 'Sala das crianças'].map(function (nome) { return { nome: nome }; });
+  var RESERVAS = [
+    { nome: 'Reunião da acolhida', sala: 'Sala São José', comeca: '09:00', termina: '11:00', quem: 'Rute Campos', telefone: '(61) 90000-0001' },
+    { nome: 'Encontro de casais', sala: 'Salão', comeca: '14:00', termina: '16:30', quem: 'Davi Prado', telefone: '(61) 90000-0002' },
+    { nome: 'Formação de servos', sala: 'Sala São José', comeca: '17:00', termina: '18:30', quem: 'Marcos Vieira', telefone: '(61) 90000-0003' },
+    { nome: 'Ensaio do coral', sala: 'Sala Santa Teresinha', comeca: '19:00', termina: '21:00', quem: 'Elisa Moura', telefone: '(61) 90000-0004' },
+    { nome: 'Grupo de oração', sala: 'Salão', comeca: '19:30', termina: '21:30', quem: 'Jonas Teles', telefone: '(61) 90000-0005' }
+  ];
+  var aberta = null, dia = agora().toDateString();
+
+  function hora(h) { var p = h.split(':'); return Number(p[0]) + 'h' + (p[1] === '00' ? '' : p[1]); }
+  function horario(r) { return hora(r.comeca) + ' às ' + hora(r.termina); }
+  function selo(linha, texto, tom) { var s = linha.querySelector('.sh-badge'); s.textContent = texto; s.className = 'sh-badge sh-badge--sm sh-badge--' + tom; }
+
+  /* As linhas nascem uma vez só. Depois muda o que está escrito nelas, e por isso o relógio anda sem tirar o foco de ninguém. */
+  SALAS.forEach(function (sala) {
+    sala.linha = modelo('modelo-sala');
+    sala.linha.querySelector('.sh-list__title').textContent = sala.nome;
+    id('salas').appendChild(sala.linha);
+  });
+  RESERVAS.forEach(function (r) {
+    r.linha = modelo('modelo-reserva');
+    r.titulo = r.linha.querySelector('.sh-list__title'); r.botao = r.linha.querySelector('.sh-list__actions button');
+    r.titulo.textContent = r.nome;
+    r.linha.querySelector('.sh-list__sub').textContent = horario(r) + ', ' + r.sala;
+    r.botao.setAttribute('aria-label', 'Cancelar ' + r.nome + ', às ' + hora(r.comeca));
+    r.titulo.addEventListener('click', function () { detalhar(r); });
+    r.botao.addEventListener('click', function () { perguntar(r); });
+    id('reservas').appendChild(r.linha);
+  });
+
+  /* Tudo o que a tela diz sai daqui: do relógio e das reservas. Cancelou uma, a sala fica livre no outro painel. */
+  function mostrar() {
+    var data = agora(), relogio = String(data.getHours()).padStart(2, '0') + ':' + String(data.getMinutes()).padStart(2, '0');
+    var titulo = data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).replace('-feira', '');
+    id('hoje').textContent = titulo[0].toUpperCase() + titulo.slice(1);
+    id('agora-t').textContent = 'Agora, às ' + hora(relogio);
+
+    /* Virou o dia: as reservas eram de ontem. Na sua tela, peça aqui as do novo dia ao servidor. */
+    if (data.toDateString() !== dia) {
+      dia = data.toDateString();
+      RESERVAS.splice(0).forEach(function (r) { r.momento = 'Terminou'; r.linha.remove(); });
+    }
+
+    RESERVAS.forEach(function (r) {
+      r.momento = r.termina <= relogio ? 'Terminou' : r.comeca <= relogio ? 'Agora' : '';
+      selo(r.linha, r.momento, r.momento === 'Agora' ? 'warning' : 'neutral');
+      r.linha.querySelector('.sh-list__meta').hidden = !r.momento;
+      /* Só dá para cancelar o que ainda não começou. */
+      if (r.momento && document.activeElement === r.botao) r.titulo.focus();
+      r.botao.parentNode.hidden = !!r.momento;
+    });
+    SALAS.forEach(function (sala) {
+      var dela = RESERVAS.filter(function (r) { return r.sala === sala.nome; });
+      var uso = dela.find(function (r) { return r.momento === 'Agora'; }), depois = dela.find(function (r) { return !r.momento; });
+      sala.linha.querySelector('.sh-list__sub').textContent = uso ? uso.nome + ', até as ' + hora(uso.termina) : depois ? 'Livre até as ' + hora(depois.comeca) : 'Livre até o fim do dia';
+      selo(sala.linha, uso ? 'Em uso' : 'Livre', uso ? 'warning' : 'success');
+    });
+    id('reservas').hidden = !RESERVAS.length; id('vazio').hidden = !!RESERVAS.length;
+  }
+
+  function detalhar(r) {
+    id('reserva-t').textContent = r.nome;
+    id('reserva-sala').textContent = r.sala; id('reserva-horario').textContent = horario(r); id('reserva-quem').textContent = r.quem;
+    var fone = id('reserva-fone');
+    fone.textContent = r.telefone; fone.href = 'tel:+55' + r.telefone.replace(/\D/g, '');
+    ShalomSurface.open('#reserva', r.titulo);
+  }
+
+  function perguntar(r) {
+    aberta = r;
+    id('cancelar-texto').textContent = r.nome + ', ' + r.sala + ', das ' + horario(r) + ', com ' + r.quem + '. A sala volta a ficar livre e não dá para desfazer.';
+    ShalomSurface.open('#cancelar', r.botao);
+  }
+
+  id('confirmar').addEventListener('click', function () {
+    if (!aberta) return;
+    var r = aberta, lugar = RESERVAS.indexOf(r); aberta = null;
+    /* A janela ficou aberta e a hora chegou: já não se cancela. */
+    mostrar();
+    if (r.momento) {
+      ShalomSurface.close('#cancelar', { focus: lugar < 0 ? id('reservas-t') : r.titulo });
+      avisar(r.nome + ', ' + horario(r) + ': já começou, e não dá mais para cancelar.', true);
+      return;
+    }
+    /* Aqui entra o pedido ao servidor. Só tire a linha quando ele responder que deu certo. */
+    RESERVAS.splice(lugar, 1); r.linha.remove();
+    mostrar();
+    /* O botão tocado sumiu com a linha: o foco vai para o próximo Cancelar ou, se não há, para o título da lista. */
+    var vizinha = RESERVAS.slice(lugar).concat(RESERVAS.slice(0, lugar).reverse()).find(function (v) { return !v.momento; });
+    ShalomSurface.close('#cancelar', { focus: vizinha ? vizinha.botao : id('reservas-t') });
+    avisar('Reserva cancelada: ' + r.nome + ', ' + horario(r) + '.');
+  });
+
+  function avisar(frase, atencao) {
+    var aviso = modelo('modelo-aviso');
+    if (atencao) { aviso.classList.replace('sh-toast--success', 'sh-toast--info'); aviso.querySelector('i').dataset.shIcon = 'informacao'; }
+    aviso.querySelector('.sh-toast__message').textContent = frase;
+    id('avisos').replaceChildren(aviso);
+  }
+
+  /* A tela fica aberta o dia todo: confere a cada meio minuto e quando a pessoa volta para ela. */
+  mostrar();
+  setInterval(mostrar, 30000);
+  document.addEventListener('visibilitychange', mostrar);
+});
+</script>
+</body>
+</html>

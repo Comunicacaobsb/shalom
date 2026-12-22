@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Lista de trabalho". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inscrições do Retiro de Carnaval · Shalom Brasília</title>
+<meta name="description" content="Lista de trabalho: números, filtros, busca, tabela e páginas.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="sh-app-shell sh-app-shell--mobile sh-app-shell--inset">
+  <aside class="sh-app-shell__sidebar" id="menu-lateral">
+    <div class="sh-app-shell__brand">
+      <a class="sh-app-shell__brand-mark" href="inicio.html" aria-label="Shalom Brasília, início"><i data-sh-brand="pomba"></i></a>
+      <span class="sh-app-shell__brand-word">Shalom Brasília</span>
+    </div>
+    <div class="sh-app-shell__body">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Portal">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="inicio.html"><i data-sh-icon="inicio" class="sh-nav__icon"></i><span class="sh-nav__label">Início</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="avisos" class="sh-nav__icon"></i><span class="sh-nav__label">Avisos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="detalhe.html"><i data-sh-icon="formacoes" class="sh-nav__icon"></i><span class="sh-nav__label">Formações</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="evento.html"><i data-sh-icon="eventos" class="sh-nav__icon"></i><span class="sh-nav__label">Eventos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="lista.html" aria-current="page"><i data-sh-icon="inscricoes" class="sh-nav__icon"></i><span class="sh-nav__label">Inscrições</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="adoracao" class="sh-nav__icon"></i><span class="sh-nav__label">Adoração</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="vigilia" class="sh-nav__icon"></i><span class="sh-nav__label">Vigília</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="celulas" class="sh-nav__icon"></i><span class="sh-nav__label">Células</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="providencia" class="sh-nav__icon"></i><span class="sh-nav__label">Providência</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="sh-app-shell__foot">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Sua conta">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Meu perfil</span></a></li>
+          <li class="sh-nav__item"><button type="button" class="sh-nav__link"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label">Sair</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <header class="sh-app-shell__topbar sh-page__head">
+    <div class="sh-page__intro">
+      <h1 class="sh-heading-2">Retiro de Carnaval</h1>
+      <p class="sh-caption">6 a 9 de fevereiro, 120 vagas</p>
+    </div>
+    <div class="sh-page__actions">
+      <a class="sh-btn sh-btn--primary sh-btn--sm" href="formulario.html"><span class="sh-btn__label">Inscrever pessoa</span></a>
+      <button class="sh-btn sh-btn--ghost sh-btn--icon" type="button" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+    </div>
+  </header>
+
+  <main class="sh-app-shell__main sh-page" id="conteudo">
+    <div class="sh-bento" style="--sh-bento-cols-lg: 4; --sh-bento-row: 5.75rem">
+      <div class="sh-tile"><p class="sh-tile__value">86</p><p class="sh-tile__meta">Inscritos</p></div>
+      <div class="sh-tile sh-tile--cool"><p class="sh-tile__value">61</p><p class="sh-tile__meta">Pagas</p></div>
+      <div class="sh-tile sh-tile--warm"><p class="sh-tile__value">25</p><p class="sh-tile__meta">Esperando pagamento</p></div>
+      <div class="sh-tile"><p class="sh-tile__value">34</p><p class="sh-tile__meta">Vagas livres, de 120</p></div>
+    </div>
+
+    <form class="sh-page__tools" role="search" data-filtros>
+      <fieldset class="sh-segmented">
+        <legend class="sh-visually-hidden">Situação</legend>
+        <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="situacao" value="" checked><span class="sh-segmented__label">Todas</span></label>
+        <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="situacao" value="paga"><span class="sh-segmented__label">Pagas</span></label>
+        <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="situacao" value="esperando"><span class="sh-segmented__label">Esperando</span></label>
+      </fieldset>
+      <div class="sh-search sh-page__search">
+        <label class="sh-visually-hidden" for="busca">Buscar pessoa</label>
+        <i data-sh-icon="buscar" class="sh-icon sh-search__icon"></i>
+        <input class="sh-input sh-search__input" id="busca" name="busca" type="search" placeholder="Buscar pessoa" autocomplete="off" aria-describedby="busca-status">
+        <button class="sh-search__clear" type="button" data-sh-search-clear aria-label="Limpar busca"><i data-sh-icon="fechar" class="sh-icon"></i></button>
+        <p class="sh-search__status" id="busca-status" role="status" data-achados></p>
+      </div>
+    </form>
+
+    <div class="sh-table-wrap">
+      <table class="sh-table sh-table--stack" role="table">
+        <caption class="sh-visually-hidden">Pessoas inscritas no Retiro de Carnaval</caption>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">Pessoa</th><th role="columnheader" scope="col">Célula</th><th role="columnheader" scope="col">Situação</th><th role="columnheader" scope="col">Inscrição</th><th role="columnheader" scope="col" class="sh-table__cell--numeric">Valor</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row" data-situacao="paga">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">AM</span></span><a href="#">Ana Beatriz Moura</a></span></th>
+            <td role="cell" data-label="Célula">Emaús</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--success">Paga</span></td>
+            <td role="cell" data-label="Inscrição">10 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;380</td>
+          </tr>
+          <tr role="row" data-situacao="paga">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">BT</span></span><a href="#">Bruno Tavares</a></span></th>
+            <td role="cell" data-label="Célula">Nazaré</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--success">Paga</span></td>
+            <td role="cell" data-label="Inscrição">10 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;380</td>
+          </tr>
+          <tr role="row" data-situacao="esperando">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">CN</span></span><a href="#">Clara Nunes</a></span></th>
+            <td role="cell" data-label="Célula">Emaús</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--warning">Esperando</span></td>
+            <td role="cell" data-label="Inscrição">11 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;380</td>
+          </tr>
+          <tr role="row" data-situacao="paga">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">DL</span></span><a href="#">Davi Lopes</a></span></th>
+            <td role="cell" data-label="Célula">Betânia</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--success">Paga</span></td>
+            <td role="cell" data-label="Inscrição">11 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;190</td>
+          </tr>
+          <tr role="row" data-situacao="esperando">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">EP</span></span><a href="#">Elisa Prado</a></span></th>
+            <td role="cell" data-label="Célula">Nazaré</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--warning">Esperando</span></td>
+            <td role="cell" data-label="Inscrição">12 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;380</td>
+          </tr>
+          <tr role="row" data-situacao="paga">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">FR</span></span><a href="#">Felipe Rocha</a></span></th>
+            <td role="cell" data-label="Célula">Betânia</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--success">Paga</span></td>
+            <td role="cell" data-label="Inscrição">13 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;380</td>
+          </tr>
+          <tr role="row" data-situacao="paga">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">GR</span></span><a href="#">Gabriela Reis</a></span></th>
+            <td role="cell" data-label="Célula">Emaús</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--success">Paga</span></td>
+            <td role="cell" data-label="Inscrição">13 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;380</td>
+          </tr>
+          <tr role="row" data-situacao="esperando">
+            <th role="rowheader" scope="row"><span class="sh-cluster"><span class="sh-avatar sh-avatar--sm" aria-hidden="true"><span class="sh-avatar__initials">HC</span></span><a href="#">Heitor Campos</a></span></th>
+            <td role="cell" data-label="Célula">Nazaré</td>
+            <td role="cell" data-label="Situação"><span class="sh-badge sh-badge--sm sh-badge--warning">Esperando</span></td>
+            <td role="cell" data-label="Inscrição">14 dez</td>
+            <td role="cell" class="sh-table__cell--numeric" data-label="Valor">R$&nbsp;190</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sh-page__tools">
+      <p class="sh-caption">8 de 86 pessoas</p>
+      <nav aria-label="Páginas dos inscritos">
+        <ul class="sh-pagination">
+          <li><a class="sh-pagination__link" href="?pagina=1" aria-current="page" aria-label="Página 1">1</a></li>
+          <li><a class="sh-pagination__link" href="?pagina=2" aria-label="Página 2">2</a></li>
+          <li><a class="sh-pagination__link" href="?pagina=3" aria-label="Página 3">3</a></li>
+          <li><span class="sh-pagination__ellipsis" aria-hidden="true">…</span></li>
+          <li><a class="sh-pagination__link" href="?pagina=11" aria-label="Página 11">11</a></li>
+          <li><a class="sh-pagination__link" href="?pagina=2" aria-label="Próxima página"><i data-sh-icon="avancar" data-sh-icon-size="20"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+
+  <nav class="sh-nav sh-nav--bottom sh-nav--floating sh-app-shell__mobile-nav" aria-label="Portal, no celular">
+    <ul class="sh-nav__list">
+      <li class="sh-nav__item"><a class="sh-nav__link" href="inicio.html"><i data-sh-icon="inicio" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Início</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="avisos" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Avisos</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="detalhe.html"><i data-sh-icon="formacoes" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Formações</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="lista.html" aria-current="page"><i data-sh-icon="inscricoes" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Inscrições</span></a></li>
+      <li class="sh-nav__item"><button type="button" class="sh-nav__link" aria-haspopup="dialog" data-sh-open="#mais"><i data-sh-icon="mosaico" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Mais</span></button></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- O que não coube na barra do celular, mais a conta. Nada do menu do computador fica de fora. -->
+<dialog class="sh-sheet" id="mais" aria-labelledby="mais-t">
+  <div class="sh-sheet__box">
+    <span class="sh-sheet__grip" aria-hidden="true"></span>
+    <header class="sh-sheet__head">
+      <h2 class="sh-sheet__title" id="mais-t">Mais lugares</h2>
+      <button type="button" class="sh-sheet__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+    </header>
+    <div class="sh-sheet__body">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Mais lugares">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="evento.html"><i data-sh-icon="eventos" class="sh-nav__icon"></i><span class="sh-nav__label">Eventos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="adoracao" class="sh-nav__icon"></i><span class="sh-nav__label">Adoração</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="vigilia" class="sh-nav__icon"></i><span class="sh-nav__label">Vigília</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="celulas" class="sh-nav__icon"></i><span class="sh-nav__label">Células</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="providencia" class="sh-nav__icon"></i><span class="sh-nav__label">Providência</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Meu perfil</span></a></li>
+          <li class="sh-nav__item"><button type="button" class="sh-nav__link"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label">Sair</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-surface.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-form.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script>
+  /* Filtro no próprio navegador, para o exemplo responder. No sistema, quem filtra é o servidor. */
+  (function () {
+    var filtros = document.querySelector('[data-filtros]'), linhas = Array.from(document.querySelectorAll('tbody tr')), achados = document.querySelector('[data-achados]');
+    function limpo(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function filtra() {
+      var situacao = filtros.elements.situacao.value, busca = limpo(filtros.elements.busca.value), n = 0;
+      linhas.forEach(function (l) { l.hidden = (situacao && l.dataset.situacao !== situacao) || limpo(l.querySelector('th').textContent).indexOf(busca) < 0; if (!l.hidden) n += 1; });
+      achados.textContent = !situacao && !busca ? '' : n ? n + (n === 1 ? ' pessoa' : ' pessoas') + ' nesta página' : busca ? 'Ninguém com esse nome. Confira a grafia ou limpe a busca.' : 'Ninguém nessa situação. Escolha outra.';
+    }
+    filtros.addEventListener('input', filtra); filtros.addEventListener('change', filtra);
+    filtros.addEventListener('submit', function (e) { e.preventDefault(); });
+  })();
+</script>
+</body>
+</html>

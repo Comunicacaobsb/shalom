@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Inscrição em etapas". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inscrição no Retiro de Carnaval · Shalom Brasília</title>
+<meta name="description" content="Inscrição em etapas, com opções, contato e resumo sempre à vista.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body style="--sh-page-width: 62rem">
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="sh-page__head sh-page__head--public">
+  <a class="sh-back-link" href="publica.html" aria-label="Comunidade Católica Shalom, Brasília"><i data-sh-brand="completo"></i></a>
+  <div class="sh-page__actions">
+    <button class="sh-btn sh-btn--ghost sh-btn--icon" type="button" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+  </div>
+</header>
+
+<main class="sh-page sh-page--public" id="conteudo" style="--sh-page-gap: var(--sh-space-8)">
+  <div class="sh-stack" style="--sh-stack-gap: var(--sh-space-1)">
+    <h1 class="sh-heading-1">Inscrição no Retiro de Carnaval</h1>
+    <p class="sh-body-lg sh-text-muted">6 a 9 de fevereiro, em Brazlândia.</p>
+  </div>
+
+  <nav class="sh-stepper" aria-label="Etapas da inscrição">
+    <ol class="sh-stepper__list">
+      <li class="sh-stepper__step" data-state="done">
+        <a class="sh-stepper__link" href="#">
+          <span class="sh-stepper__index" aria-hidden="true"><i data-sh-icon="confirmar" class="sh-icon"></i></span>
+          <span class="sh-stepper__label">Dados</span>
+          <span class="sh-stepper__state">Concluída</span>
+        </a>
+      </li>
+      <li class="sh-stepper__step" aria-current="step">
+        <span class="sh-stepper__index" aria-hidden="true">2</span>
+        <span class="sh-stepper__label">Participação</span>
+        <span class="sh-stepper__state">Em andamento</span>
+      </li>
+      <li class="sh-stepper__step" data-state="todo">
+        <span class="sh-stepper__index" aria-hidden="true">3</span>
+        <span class="sh-stepper__label">Pagamento</span>
+        <span class="sh-stepper__state">A seguir</span>
+      </li>
+    </ol>
+    <p class="sh-stepper__progress"><span class="sh-stepper__status">Passo 2 de 3 <span aria-hidden="true">·</span> Participação</span></p>
+  </nav>
+
+  <div class="sh-page__split" style="--sh-page-aside: 20rem">
+    <form class="sh-stack" style="--sh-stack-gap: var(--sh-space-8)" action="#" method="post" data-sh-form>
+      <fieldset class="sh-fieldset">
+        <legend class="sh-fieldset__legend">Como você vai participar</legend>
+        <div class="sh-option-list sh-fieldset__body">
+          <label class="sh-option-card">
+            <input class="sh-option-card__input" type="radio" name="modalidade" value="completo" checked>
+            <span class="sh-option-card__indicator"></span>
+            <span class="sh-option-card__body">
+              <span class="sh-option-card__title">Retiro completo</span>
+              <span class="sh-option-card__text">Quatro dias, com hospedagem e refeições.</span>
+            </span>
+            <span class="sh-option-card__price">R$&nbsp;380</span>
+          </label>
+          <label class="sh-option-card">
+            <input class="sh-option-card__input" type="radio" name="modalidade" value="dia">
+            <span class="sh-option-card__indicator"></span>
+            <span class="sh-option-card__body">
+              <span class="sh-option-card__title">Sem hospedagem</span>
+              <span class="sh-option-card__text">Quatro dias, com refeições. Você volta para casa à noite.</span>
+            </span>
+            <span class="sh-option-card__price">R$&nbsp;190</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="sh-fieldset">
+        <legend class="sh-fieldset__legend">Quem avisar, se você precisar de ajuda</legend>
+        <div class="sh-fieldset__body">
+          <div class="sh-field sh-field--required">
+            <label class="sh-field__label" for="contato-nome">Nome do contato</label>
+            <input class="sh-input" id="contato-nome" name="contato-nome" type="text" autocomplete="off" required data-sh-error="Escreva o nome de quem avisar." aria-describedby="contato-nome-erro">
+            <p class="sh-field__error" id="contato-nome-erro" aria-live="polite"></p>
+          </div>
+          <div class="sh-field sh-field--required">
+            <label class="sh-field__label" for="contato-fone">WhatsApp do contato</label>
+            <input class="sh-input" id="contato-fone" name="contato-fone" type="tel" autocomplete="off" required data-sh-error="Escreva o WhatsApp com DDD." aria-describedby="contato-fone-dica contato-fone-erro">
+            <p class="sh-field__hint" id="contato-fone-dica">Com DDD. Exemplo: 61 90000-0000.</p>
+            <p class="sh-field__error" id="contato-fone-erro" aria-live="polite"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="sh-form-actions">
+        <p class="sh-form-actions__note" aria-live="polite">Total: <span data-total>R$&nbsp;380</span></p>
+        <div class="sh-form-actions__group">
+          <a class="sh-btn sh-btn--ghost" href="evento.html"><span class="sh-btn__label">Voltar</span></a>
+          <button class="sh-btn sh-btn--primary" type="submit"><span class="sh-btn__label">Continuar para o pagamento</span></button>
+        </div>
+      </div>
+    </form>
+
+    <details class="sh-summary" open>
+      <summary class="sh-summary__head">
+        <span class="sh-summary__head-label">Resumo</span>
+        <span class="sh-summary__total"><span class="sh-summary__total-label">Total</span><span class="sh-summary__total-value" data-total>R$&nbsp;380</span></span>
+        <i data-sh-icon="descer" class="sh-icon sh-summary__caret"></i>
+      </summary>
+      <div class="sh-summary__body">
+        <div class="sh-summary__row"><p class="sh-summary__row-label">Dora Lins, <span data-escolha>retiro completo</span></p><p class="sh-summary__row-value" data-total>R$&nbsp;380</p></div>
+        <p class="sh-summary__installments">Em até 3 vezes no cartão, ou por Pix.</p>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">
+  <div class="sh-footer__bar">
+    <a class="sh-footer__logo" href="publica.html" aria-label="Comunidade Católica Shalom, página inicial"><i data-sh-brand="completo"></i></a>
+    <nav class="sh-footer__links" aria-label="Rodapé"><a class="sh-footer__link" href="#">Falar com a missão</a><a class="sh-footer__link" href="#">Privacidade</a></nav>
+    <p class="sh-footer__copy">© 2026 Comunidade Católica Shalom</p>
+  </div>
+</footer>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-form.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script>
+/* O resumo e o total acompanham a escolha. No celular o resumo fica depois do botão, por isso o total também aparece ao lado dele. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[name="modalidade"]').forEach(function (opcao) {
+    opcao.addEventListener('change', function () {
+      var cartao = opcao.closest('.sh-option-card');
+      document.querySelector('[data-escolha]').textContent = cartao.querySelector('.sh-option-card__title').textContent.toLowerCase();
+      document.querySelectorAll('[data-total]').forEach(function (el) { el.textContent = cartao.querySelector('.sh-option-card__price').textContent.trim(); });
+    });
+  });
+});
+</script>
+</body>
+</html>

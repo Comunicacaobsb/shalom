@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Entrada no sistema". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar no Portal · Shalom Brasília</title>
+<meta name="description" content="Entrada com e-mail e senha.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<main class="sh-auth sh-auth--scene" id="conteudo">
+  <div class="sh-scene sh-auth__scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/acolhida.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/acolhida-noite.webp" alt=""></div>
+  <div class="sh-auth__card">
+    <div class="sh-auth__brand">
+      <i data-sh-brand="pomba"></i>
+      <h1 class="sh-heading-3 sh-auth__title">Entrar no Portal</h1>
+      <p class="sh-body-sm sh-text-muted sh-auth__lede">Shalom Brasília</p>
+    </div>
+    <div class="sh-auth__notice"></div>
+    <form class="sh-stack" style="--sh-stack-gap: var(--sh-space-4)" action="inicio.html" method="post" data-sh-form>
+      <div class="sh-field sh-field--required">
+        <label class="sh-field__label" for="email">E-mail</label>
+        <input class="sh-input" id="email" name="email" type="email" autocomplete="username" required data-sh-error="Escreva o seu e-mail." aria-describedby="email-erro">
+        <p class="sh-field__error" id="email-erro" aria-live="polite"></p>
+      </div>
+      <div class="sh-field sh-field--required">
+        <label class="sh-field__label" for="senha">Senha</label>
+        <input class="sh-input" id="senha" name="senha" type="password" autocomplete="current-password" required data-sh-error="Escreva a sua senha." aria-describedby="senha-erro">
+        <p class="sh-field__error" id="senha-erro" aria-live="polite"></p>
+      </div>
+      <button class="sh-btn sh-btn--primary sh-auth__submit" type="submit"><span class="sh-btn__label">Entrar</span></button>
+    </form>
+    <div class="sh-auth__links">
+      <a href="#">Esqueci minha senha</a>
+      <a href="#">Pedir acesso</a>
+    </div>
+  </div>
+</main>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-form.js" defer></script>
+</body>
+</html>

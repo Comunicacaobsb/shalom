@@ -1,0 +1,447 @@
+/* ARQUIVO GERADO por scripts/gerar-tokens.mjs a partir de tokens/tokens.json — NÃO EDITE À MÃO; edite o JSON e regenere */
+
+/* ===========================================================================
+   Shalom DS — esquema escuro do tema base
+   Remapeia SOMENTE a camada semântica. Nenhum primitivo muda.
+
+   O escuro é a mesma cena, à noite: azul do emblema, sem preto puro. Toda
+   página abre no CLARO (decisão de 22/12/2026). O escuro entra de dois jeitos:
+     1. [data-theme="dark"]  a pessoa escolheu, em qualquer subárvore;
+     2. [data-theme="auto"]  a página pediu, por escrito, para seguir o aparelho.
+   Sem o atributo, claro. Dois blocos iguais de propósito: CSS não permite
+   reaproveitar um bloco de declarações, e o gerador emite os dois.
+
+   A profundidade vem da cor da superfície. Sombra é só de quem flutua.
+   =========================================================================== */
+
+@layer sh.tokens {
+  /* ----------- 1. segue o aparelho (a página pediu com data-theme="auto") */
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] {
+      color-scheme: dark;
+
+      /* ------------------------------------------------------ superfícies */
+      --sh-tone-rgb:               195 222 251;
+      --sh-surface-page:           var(--sh-night-1000);
+      --sh-surface-sunken:         var(--sh-night-700);
+      --sh-surface-default:        var(--sh-night-850);
+      --sh-surface-raised:         var(--sh-night-750);
+      --sh-surface-subtle:         var(--sh-night-900);
+      --sh-surface-inverse:        var(--sh-night-600);
+      --sh-surface-brand:          var(--sh-navy-400);
+      --sh-surface-brand-subtle:   var(--sh-night-800);
+      --sh-surface-accent:         var(--sh-ember-400);
+      --sh-surface-accent-subtle:  var(--sh-ember-950);
+      --sh-surface-accent-border:  var(--sh-ember-300);
+      --sh-surface-disabled:       var(--sh-night-700);
+      --sh-surface-hover:          rgb(var(--sh-tone-rgb) / 0.09);
+      --sh-surface-active:         rgb(var(--sh-tone-rgb) / 0.16);
+      --sh-surface-selected:       var(--sh-night-600);
+      --sh-surface-scrim:          rgb(2 9 24 / 0.72);
+      --sh-surface-field:          var(--sh-night-950);
+      --sh-surface-marked:         var(--sh-night-500);
+      --sh-surface-tone:           rgb(var(--sh-tone-rgb) / 0.13);
+
+      /* ---------------------------------------------------- blocos de cor */
+      --sh-tile-cool:   var(--sh-night-800);
+      --sh-tile-warm:   var(--sh-night-honey);
+      --sh-tile-quiet:  var(--sh-night-850);
+      --sh-tile-blush:  var(--sh-night-apricot);
+      --sh-tile-deep:   var(--sh-night-deep-night);
+
+      /* ------------------------------------------------------ ícone e luz */
+      --sh-icon-ink:    #dbeafb;
+      --sh-icon-light:  var(--sh-ember-400);
+
+      --sh-glow-rgb:       155 198 243;
+      --sh-glow-strength:  0.1;
+
+      --sh-scheme-day:    none;
+      --sh-scheme-night:  block;
+      --sh-scheme-dim:    brightness(0.88) saturate(0.95);
+
+      --sh-vitral-1:  #1b4fc4;
+      --sh-vitral-2:  #1f74e6;
+      --sh-vitral-3:  #34a7e8;
+      --sh-vitral-4:  #22abb9;
+      --sh-vitral-5:  #1f9d90;
+      --sh-vitral-6:  #f0b62c;
+      --sh-vitral-7:  #f7d168;
+      --sh-vitral-8:  #ea812f;
+      --sh-vitral-9:  #d14028;
+
+      /* ------------------------------------------------------------ texto */
+      --sh-text-strong:       var(--sh-ink-snow);
+      --sh-text-default:      var(--sh-ink-mist);
+      --sh-text-muted:        var(--sh-ink-haze);
+      --sh-text-placeholder:  var(--sh-ink-haze);
+      --sh-text-disabled:     var(--sh-neutral-500);
+      --sh-text-on-brand:     var(--sh-navy-1000);
+      --sh-text-on-accent:    var(--sh-ember-950);
+
+      /* No escuro --sh-surface-brand vira navy-400, uma superfície CLARA:
+         o conjunto on-brand inverte junto. */
+      --sh-text-on-brand-muted:       var(--sh-navy-800);
+      --sh-text-on-brand-link:        var(--sh-ember-950);
+      --sh-text-on-brand-link-hover:  var(--sh-navy-1000);
+      --sh-text-brand:                var(--sh-navy-300);
+      --sh-text-accent:               var(--sh-ember-300);
+      --sh-text-link:                 var(--sh-navy-300);
+      --sh-text-link-hover:           var(--sh-navy-200);
+      --sh-text-link-visited:         var(--sh-navy-200);
+      --sh-text-success:              var(--sh-success-300);
+      --sh-text-warning:              var(--sh-warning-300);
+      --sh-text-danger:               var(--sh-danger-300);
+      --sh-text-info:                 var(--sh-info-300);
+
+      /* ----------------------------------------------------------- bordas */
+      --sh-border-subtle:           transparent;
+      --sh-border-default:          transparent;
+      --sh-border-control:          var(--sh-ink-line-night);
+      --sh-border-strong:           var(--sh-neutral-500);
+      --sh-border-brand:            var(--sh-navy-400);
+      --sh-border-accent:           var(--sh-ember-300);
+      --sh-border-inverse:          var(--sh-neutral-300);
+      --sh-border-on-brand:         transparent;
+      --sh-border-on-brand-strong:  var(--sh-navy-800);
+      --sh-border-disabled:         var(--sh-neutral-700);
+      --sh-border-success:          var(--sh-success-400);
+      --sh-border-warning:          var(--sh-warning-400);
+      --sh-border-danger:           var(--sh-danger-400);
+      --sh-border-info:             var(--sh-info-400);
+      --sh-border-hair:             rgb(var(--sh-tone-rgb) / 0.13);
+
+      /* ------------------------------------------------------------ ações */
+      --sh-action-primary-bg:         var(--sh-navy-300);
+      --sh-action-primary-bg-hover:   #b4d5f7;
+      --sh-action-primary-bg-active:  var(--sh-navy-200);
+      --sh-action-primary-fg:         var(--sh-night-1000);
+      --sh-action-primary-border:     transparent;
+
+      --sh-action-secondary-bg:         rgb(var(--sh-tone-rgb) / 0.13);
+      --sh-action-secondary-bg-hover:   rgb(var(--sh-tone-rgb) / 0.20);
+      --sh-action-secondary-bg-active:  rgb(var(--sh-tone-rgb) / 0.28);
+      --sh-action-secondary-fg:         #d3e6fb;
+      --sh-action-secondary-border:     transparent;
+
+      --sh-action-ghost-bg-hover:   rgb(var(--sh-tone-rgb) / 0.10);
+      --sh-action-ghost-bg-active:  rgb(var(--sh-tone-rgb) / 0.18);
+      --sh-action-ghost-fg:         var(--sh-navy-300);
+
+      --sh-action-accent-bg:         var(--sh-ember-400);
+      --sh-action-accent-bg-hover:   var(--sh-ember-300);
+      --sh-action-accent-bg-active:  var(--sh-ember-200);
+      --sh-action-accent-fg:         var(--sh-ember-950);
+      --sh-action-accent-border:     transparent;
+
+      --sh-action-danger-bg:         var(--sh-danger-300);
+      --sh-action-danger-bg-hover:   var(--sh-danger-200);
+      --sh-action-danger-bg-active:  var(--sh-danger-100);
+      --sh-action-danger-fg:         var(--sh-danger-950);
+      --sh-action-danger-border:     transparent;
+
+      --sh-action-disabled-bg:      var(--sh-neutral-800);
+      --sh-action-disabled-fg:      var(--sh-neutral-400);
+      --sh-action-disabled-border:  transparent;
+
+      /* ------------------------------------------------------------ vidro */
+      /* Vidro. O véu de foto acompanha --sh-surface-scrim: mesma tinta
+         rgb(2 9 24), quatro pontos de alfa acima do scrim (0.72 → 0.76).
+         --sh-glass-ink NÃO entra aqui, de propósito: ele aponta para
+         --sh-text-on-scrim, que não é remapeado por esquema (DEC-020). */
+      --sh-glass-veil:         rgb(2 9 24 / 0.76);
+      --sh-glass-veil-hover:   rgb(2 9 24 / 0.83);
+      --sh-glass-veil-active:  rgb(2 9 24 / 0.90);
+      --sh-glass-solid:        rgb(2 9 24 / 1);
+
+      /* O vidro de superfície INVERTE, porque a superfície dele é a página:
+         no escuro passa conteúdo claro sob uma barra escura. --sh-surface-default
+         já é navy-900 aqui, então o color-mix do :root resolve sozinho; a linha
+         existe para subir o alfa — sobre conteúdo 100% branco, 0.86 deixava o
+         --sh-text-default em 4,1:1. A 0.92 sobe para 8,3:1. */
+      --sh-glass-surface: color-mix(in srgb, var(--sh-surface-default) 92%, transparent);
+
+      /* -------------------------------------------------- vidro SOBRE VÉU */
+      /* Vidro. O véu de foto acompanha --sh-surface-scrim: mesma tinta
+         rgb(2 9 24), quatro pontos de alfa acima do scrim (0.72 → 0.76).
+         --sh-glass-ink NÃO entra aqui, de propósito: ele aponta para
+         --sh-text-on-scrim, que não é remapeado por esquema (DEC-020). */
+      --sh-glass-veil:         rgb(2 9 24 / 0.76);
+      --sh-glass-veil-hover:   rgb(2 9 24 / 0.83);
+      --sh-glass-veil-active:  rgb(2 9 24 / 0.90);
+      --sh-glass-solid:        rgb(2 9 24 / 1);
+
+      /* O vidro de superfície INVERTE, porque a superfície dele é a página:
+         no escuro passa conteúdo claro sob uma barra escura. --sh-surface-default
+         já é navy-900 aqui, então o color-mix do :root resolve sozinho; a linha
+         existe para subir o alfa — sobre conteúdo 100% branco, 0.86 deixava o
+         --sh-text-default em 4,1:1. A 0.92 sobe para 8,3:1. */
+      --sh-glass-surface: color-mix(in srgb, var(--sh-surface-default) 92%, transparent);
+
+      /* --------------------------------------------------------- feedback */
+      --sh-feedback-success-surface:   var(--sh-success-900);
+      --sh-feedback-success-border:    var(--sh-success-400);
+      --sh-feedback-success-text:      var(--sh-success-300);
+      --sh-feedback-success-solid:     var(--sh-success-300);
+      --sh-feedback-success-on-solid:  var(--sh-success-950);
+
+      --sh-feedback-warning-surface:   var(--sh-warning-900);
+      --sh-feedback-warning-border:    var(--sh-warning-400);
+      --sh-feedback-warning-text:      var(--sh-warning-300);
+      --sh-feedback-warning-solid:     var(--sh-warning-300);
+      --sh-feedback-warning-on-solid:  var(--sh-warning-950);
+
+      --sh-feedback-danger-surface:   var(--sh-danger-900);
+      --sh-feedback-danger-border:    var(--sh-danger-400);
+      --sh-feedback-danger-text:      var(--sh-danger-300);
+      --sh-feedback-danger-solid:     var(--sh-danger-300);
+      --sh-feedback-danger-on-solid:  var(--sh-danger-950);
+
+      --sh-feedback-info-surface:   var(--sh-info-900);
+      --sh-feedback-info-border:    var(--sh-info-400);
+      --sh-feedback-info-text:      var(--sh-info-300);
+      --sh-feedback-info-solid:     var(--sh-info-300);
+      --sh-feedback-info-on-solid:  var(--sh-info-950);
+
+      /* ------------------------------------------------------------- foco */
+      --sh-focus-halo:      var(--sh-surface-page);
+      --sh-focus-color:     var(--sh-navy-300);
+      --sh-focus-on-brand:  var(--sh-navy-1000);  /* 8.16 sobre brand */
+
+      /* --------------------------------------------------------- elevação */
+      --sh-shadow-rgb:     2 9 24;
+      --sh-shadow-sm:      0 1px 2px rgb(var(--sh-shadow-rgb) / 0.40);
+      --sh-shadow-md:      0 2px 4px rgb(var(--sh-shadow-rgb) / 0.36),
+                           0 8px 20px rgb(var(--sh-shadow-rgb) / 0.44);
+      --sh-shadow-lg:      0 4px 8px rgb(var(--sh-shadow-rgb) / 0.40),
+                           0 16px 40px rgb(var(--sh-shadow-rgb) / 0.52);
+      --sh-shadow-xl:      0 8px 16px rgb(var(--sh-shadow-rgb) / 0.44),
+                           0 28px 72px rgb(var(--sh-shadow-rgb) / 0.60);
+      --sh-shadow-raised:  none;
+      --sh-shadow-float:   0 2px 6px rgb(var(--sh-shadow-rgb) / 0.30),
+                           0 22px 50px -12px rgb(var(--sh-shadow-rgb) / 0.60);
+
+      /* ------------------------------------------------------------ pomba */
+      /* navy-700 e não navy-800, mesma lógica do claro: navy-800 a 0.14 sobre
+         navy-950 compõe #071730 e marca 1.036 — abaixo do 1.087 do claro e do
+         1.05 dos temas, ou seja, a marca d'água mais fraca dos seis cenários.
+         navy-700 na mesma opacidade dá 1.077 e entra na faixa da família. */
+      --sh-dove-watermark:  var(--sh-navy-700);
+      --sh-dove-opacity:    0.14;
+    }
+  }
+
+  /* ---------------------------------------- 2. escolhido (a pessoa pediu) */
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    /* -------------------------------------------------------- superfícies */
+    --sh-tone-rgb:               195 222 251;
+    --sh-surface-page:           var(--sh-night-1000);
+    --sh-surface-sunken:         var(--sh-night-700);
+    --sh-surface-default:        var(--sh-night-850);
+    --sh-surface-raised:         var(--sh-night-750);
+    --sh-surface-subtle:         var(--sh-night-900);
+    --sh-surface-inverse:        var(--sh-night-600);
+    --sh-surface-brand:          var(--sh-navy-400);
+    --sh-surface-brand-subtle:   var(--sh-night-800);
+    --sh-surface-accent:         var(--sh-ember-400);
+    --sh-surface-accent-subtle:  var(--sh-ember-950);
+    --sh-surface-accent-border:  var(--sh-ember-300);
+    --sh-surface-disabled:       var(--sh-night-700);
+    --sh-surface-hover:          rgb(var(--sh-tone-rgb) / 0.09);
+    --sh-surface-active:         rgb(var(--sh-tone-rgb) / 0.16);
+    --sh-surface-selected:       var(--sh-night-600);
+    --sh-surface-scrim:          rgb(2 9 24 / 0.72);
+    --sh-surface-field:          var(--sh-night-950);
+    --sh-surface-marked:         var(--sh-night-500);
+    --sh-surface-tone:           rgb(var(--sh-tone-rgb) / 0.13);
+
+    /* ------------------------------------------------------ blocos de cor */
+    --sh-tile-cool:   var(--sh-night-800);
+    --sh-tile-warm:   var(--sh-night-honey);
+    --sh-tile-quiet:  var(--sh-night-850);
+    --sh-tile-blush:  var(--sh-night-apricot);
+    --sh-tile-deep:   var(--sh-night-deep-night);
+
+    /* -------------------------------------------------------- ícone e luz */
+    --sh-icon-ink:    #dbeafb;
+    --sh-icon-light:  var(--sh-ember-400);
+
+    --sh-glow-rgb:       155 198 243;
+    --sh-glow-strength:  0.1;
+
+    --sh-scheme-day:    none;
+    --sh-scheme-night:  block;
+    --sh-scheme-dim:    brightness(0.88) saturate(0.95);
+
+    --sh-vitral-1:  #1b4fc4;
+    --sh-vitral-2:  #1f74e6;
+    --sh-vitral-3:  #34a7e8;
+    --sh-vitral-4:  #22abb9;
+    --sh-vitral-5:  #1f9d90;
+    --sh-vitral-6:  #f0b62c;
+    --sh-vitral-7:  #f7d168;
+    --sh-vitral-8:  #ea812f;
+    --sh-vitral-9:  #d14028;
+
+    /* -------------------------------------------------------------- texto */
+    --sh-text-strong:       var(--sh-ink-snow);
+    --sh-text-default:      var(--sh-ink-mist);
+    --sh-text-muted:        var(--sh-ink-haze);
+    --sh-text-placeholder:  var(--sh-ink-haze);
+    --sh-text-disabled:     var(--sh-neutral-500);
+    --sh-text-on-brand:     var(--sh-navy-1000);
+    --sh-text-on-accent:    var(--sh-ember-950);
+
+    /* No escuro --sh-surface-brand vira navy-400, uma superfície CLARA:
+       o conjunto on-brand inverte junto. */
+    --sh-text-on-brand-muted:       var(--sh-navy-800);
+    --sh-text-on-brand-link:        var(--sh-ember-950);
+    --sh-text-on-brand-link-hover:  var(--sh-navy-1000);
+    --sh-text-brand:                var(--sh-navy-300);
+    --sh-text-accent:               var(--sh-ember-300);
+    --sh-text-link:                 var(--sh-navy-300);
+    --sh-text-link-hover:           var(--sh-navy-200);
+    --sh-text-link-visited:         var(--sh-navy-200);
+    --sh-text-success:              var(--sh-success-300);
+    --sh-text-warning:              var(--sh-warning-300);
+    --sh-text-danger:               var(--sh-danger-300);
+    --sh-text-info:                 var(--sh-info-300);
+
+    /* ------------------------------------------------------------- bordas */
+    --sh-border-subtle:           transparent;
+    --sh-border-default:          transparent;
+    --sh-border-control:          var(--sh-ink-line-night);
+    --sh-border-strong:           var(--sh-neutral-500);
+    --sh-border-brand:            var(--sh-navy-400);
+    --sh-border-accent:           var(--sh-ember-300);
+    --sh-border-inverse:          var(--sh-neutral-300);
+    --sh-border-on-brand:         transparent;
+    --sh-border-on-brand-strong:  var(--sh-navy-800);
+    --sh-border-disabled:         var(--sh-neutral-700);
+    --sh-border-success:          var(--sh-success-400);
+    --sh-border-warning:          var(--sh-warning-400);
+    --sh-border-danger:           var(--sh-danger-400);
+    --sh-border-info:             var(--sh-info-400);
+    --sh-border-hair:             rgb(var(--sh-tone-rgb) / 0.13);
+
+    /* -------------------------------------------------------------- ações */
+    --sh-action-primary-bg:         var(--sh-navy-300);
+    --sh-action-primary-bg-hover:   #b4d5f7;
+    --sh-action-primary-bg-active:  var(--sh-navy-200);
+    --sh-action-primary-fg:         var(--sh-night-1000);
+    --sh-action-primary-border:     transparent;
+
+    --sh-action-secondary-bg:         rgb(var(--sh-tone-rgb) / 0.13);
+    --sh-action-secondary-bg-hover:   rgb(var(--sh-tone-rgb) / 0.20);
+    --sh-action-secondary-bg-active:  rgb(var(--sh-tone-rgb) / 0.28);
+    --sh-action-secondary-fg:         #d3e6fb;
+    --sh-action-secondary-border:     transparent;
+
+    --sh-action-ghost-bg-hover:   rgb(var(--sh-tone-rgb) / 0.10);
+    --sh-action-ghost-bg-active:  rgb(var(--sh-tone-rgb) / 0.18);
+    --sh-action-ghost-fg:         var(--sh-navy-300);
+
+    --sh-action-accent-bg:         var(--sh-ember-400);
+    --sh-action-accent-bg-hover:   var(--sh-ember-300);
+    --sh-action-accent-bg-active:  var(--sh-ember-200);
+    --sh-action-accent-fg:         var(--sh-ember-950);
+    --sh-action-accent-border:     transparent;
+
+    --sh-action-danger-bg:         var(--sh-danger-300);
+    --sh-action-danger-bg-hover:   var(--sh-danger-200);
+    --sh-action-danger-bg-active:  var(--sh-danger-100);
+    --sh-action-danger-fg:         var(--sh-danger-950);
+    --sh-action-danger-border:     transparent;
+
+    --sh-action-disabled-bg:      var(--sh-neutral-800);
+    --sh-action-disabled-fg:      var(--sh-neutral-400);
+    --sh-action-disabled-border:  transparent;
+
+    /* -------------------------------------------------------------- vidro */
+    /* Vidro. O véu de foto acompanha --sh-surface-scrim: mesma tinta
+       rgb(2 9 24), quatro pontos de alfa acima do scrim (0.72 → 0.76).
+       --sh-glass-ink NÃO entra aqui, de propósito: ele aponta para
+       --sh-text-on-scrim, que não é remapeado por esquema (DEC-020). */
+    --sh-glass-veil:         rgb(2 9 24 / 0.76);
+    --sh-glass-veil-hover:   rgb(2 9 24 / 0.83);
+    --sh-glass-veil-active:  rgb(2 9 24 / 0.90);
+    --sh-glass-solid:        rgb(2 9 24 / 1);
+
+    /* O vidro de superfície INVERTE, porque a superfície dele é a página:
+       no escuro passa conteúdo claro sob uma barra escura. --sh-surface-default
+       já é navy-900 aqui, então o color-mix do :root resolve sozinho; a linha
+       existe para subir o alfa — sobre conteúdo 100% branco, 0.86 deixava o
+       --sh-text-default em 4,1:1. A 0.92 sobe para 8,3:1. */
+    --sh-glass-surface: color-mix(in srgb, var(--sh-surface-default) 92%, transparent);
+
+    /* ---------------------------------------------------- vidro SOBRE VÉU */
+    /* Vidro. O véu de foto acompanha --sh-surface-scrim: mesma tinta
+       rgb(2 9 24), quatro pontos de alfa acima do scrim (0.72 → 0.76).
+       --sh-glass-ink NÃO entra aqui, de propósito: ele aponta para
+       --sh-text-on-scrim, que não é remapeado por esquema (DEC-020). */
+    --sh-glass-veil:         rgb(2 9 24 / 0.76);
+    --sh-glass-veil-hover:   rgb(2 9 24 / 0.83);
+    --sh-glass-veil-active:  rgb(2 9 24 / 0.90);
+    --sh-glass-solid:        rgb(2 9 24 / 1);
+
+    /* O vidro de superfície INVERTE, porque a superfície dele é a página:
+       no escuro passa conteúdo claro sob uma barra escura. --sh-surface-default
+       já é navy-900 aqui, então o color-mix do :root resolve sozinho; a linha
+       existe para subir o alfa — sobre conteúdo 100% branco, 0.86 deixava o
+       --sh-text-default em 4,1:1. A 0.92 sobe para 8,3:1. */
+    --sh-glass-surface: color-mix(in srgb, var(--sh-surface-default) 92%, transparent);
+
+    /* ----------------------------------------------------------- feedback */
+    --sh-feedback-success-surface:   var(--sh-success-900);
+    --sh-feedback-success-border:    var(--sh-success-400);
+    --sh-feedback-success-text:      var(--sh-success-300);
+    --sh-feedback-success-solid:     var(--sh-success-300);
+    --sh-feedback-success-on-solid:  var(--sh-success-950);
+
+    --sh-feedback-warning-surface:   var(--sh-warning-900);
+    --sh-feedback-warning-border:    var(--sh-warning-400);
+    --sh-feedback-warning-text:      var(--sh-warning-300);
+    --sh-feedback-warning-solid:     var(--sh-warning-300);
+    --sh-feedback-warning-on-solid:  var(--sh-warning-950);
+
+    --sh-feedback-danger-surface:   var(--sh-danger-900);
+    --sh-feedback-danger-border:    var(--sh-danger-400);
+    --sh-feedback-danger-text:      var(--sh-danger-300);
+    --sh-feedback-danger-solid:     var(--sh-danger-300);
+    --sh-feedback-danger-on-solid:  var(--sh-danger-950);
+
+    --sh-feedback-info-surface:   var(--sh-info-900);
+    --sh-feedback-info-border:    var(--sh-info-400);
+    --sh-feedback-info-text:      var(--sh-info-300);
+    --sh-feedback-info-solid:     var(--sh-info-300);
+    --sh-feedback-info-on-solid:  var(--sh-info-950);
+
+    /* --------------------------------------------------------------- foco */
+    --sh-focus-halo:      var(--sh-surface-page);
+    --sh-focus-color:     var(--sh-navy-300);
+    --sh-focus-on-brand:  var(--sh-navy-1000);  /* 8.16 sobre brand */
+
+    /* ----------------------------------------------------------- elevação */
+    --sh-shadow-rgb:     2 9 24;
+    --sh-shadow-sm:      0 1px 2px rgb(var(--sh-shadow-rgb) / 0.40);
+    --sh-shadow-md:      0 2px 4px rgb(var(--sh-shadow-rgb) / 0.36),
+                         0 8px 20px rgb(var(--sh-shadow-rgb) / 0.44);
+    --sh-shadow-lg:      0 4px 8px rgb(var(--sh-shadow-rgb) / 0.40),
+                         0 16px 40px rgb(var(--sh-shadow-rgb) / 0.52);
+    --sh-shadow-xl:      0 8px 16px rgb(var(--sh-shadow-rgb) / 0.44),
+                         0 28px 72px rgb(var(--sh-shadow-rgb) / 0.60);
+    --sh-shadow-raised:  none;
+    --sh-shadow-float:   0 2px 6px rgb(var(--sh-shadow-rgb) / 0.30),
+                         0 22px 50px -12px rgb(var(--sh-shadow-rgb) / 0.60);
+
+    /* -------------------------------------------------------------- pomba */
+    /* navy-700 e não navy-800, mesma lógica do claro: navy-800 a 0.14 sobre
+       navy-950 compõe #071730 e marca 1.036 — abaixo do 1.087 do claro e do
+       1.05 dos temas, ou seja, a marca d'água mais fraca dos seis cenários.
+       navy-700 na mesma opacidade dá 1.077 e entra na faixa da família. */
+    --sh-dove-watermark:  var(--sh-navy-700);
+    --sh-dove-opacity:    0.14;
+  }
+}

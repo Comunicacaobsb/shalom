@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Formulário do sistema". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reservar sala · Shalom Brasília</title>
+<meta name="description" content="Formulário de dentro do sistema: escolha, dia, hora, campo que só aparece quando precisa, regra própria e confirmação.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="sh-app-shell sh-app-shell--mobile sh-app-shell--inset">
+  <aside class="sh-app-shell__sidebar" id="menu-lateral">
+    <div class="sh-app-shell__brand">
+      <a class="sh-app-shell__brand-mark" href="inicio.html" aria-label="Shalom Brasília, início"><i data-sh-brand="pomba"></i></a>
+      <span class="sh-app-shell__brand-word">Shalom Brasília</span>
+    </div>
+    <div class="sh-app-shell__body">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Portal">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="inicio.html"><i data-sh-icon="inicio" class="sh-nav__icon"></i><span class="sh-nav__label">Início</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="avisos" class="sh-nav__icon"></i><span class="sh-nav__label">Avisos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="detalhe.html"><i data-sh-icon="formacoes" class="sh-nav__icon"></i><span class="sh-nav__label">Formações</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="evento.html" aria-current="page"><i data-sh-icon="eventos" class="sh-nav__icon"></i><span class="sh-nav__label">Eventos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="lista.html"><i data-sh-icon="inscricoes" class="sh-nav__icon"></i><span class="sh-nav__label">Inscrições</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="adoracao" class="sh-nav__icon"></i><span class="sh-nav__label">Adoração</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="vigilia" class="sh-nav__icon"></i><span class="sh-nav__label">Vigília</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="celulas" class="sh-nav__icon"></i><span class="sh-nav__label">Células</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="providencia" class="sh-nav__icon"></i><span class="sh-nav__label">Providência</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="sh-app-shell__foot">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Sua conta">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Meu perfil</span></a></li>
+          <li class="sh-nav__item"><button type="button" class="sh-nav__link"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label">Sair</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <header class="sh-app-shell__topbar sh-page__head">
+    <div class="sh-page__intro">
+      <h1 class="sh-heading-2">Reservar sala</h1>
+      <p class="sh-caption">Para encontros, ensaios e reuniões</p>
+    </div>
+    <div class="sh-page__actions">
+      <button class="sh-btn sh-btn--ghost sh-btn--icon" type="button" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+    </div>
+  </header>
+
+  <main class="sh-app-shell__main sh-page sh-page--narrow" id="conteudo">
+    <nav aria-label="Trilha">
+      <ol class="sh-breadcrumb">
+        <li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="inicio.html">Início</a></li>
+        <li class="sh-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="evento.html">Eventos</a></li>
+        <li class="sh-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="agenda.html">Salas</a></li>
+        <li class="sh-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="sh-breadcrumb__item" aria-current="page">Reservar sala</li>
+      </ol>
+    </nav>
+
+    <!-- data-sh-form confere tudo ao enviar, junta os erros no topo e leva a pessoa ao campo. O script da tela só tem o que é dela. -->
+    <form class="sh-stack" style="--sh-stack-gap: var(--sh-space-6)" action="#" method="post" data-sh-form data-sh-summary="A sala ainda não foi reservada">
+      <div class="sh-field sh-field--required">
+        <label class="sh-field__label" for="sala">Sala</label>
+        <div class="sh-select" data-sh-select data-sh-placeholder="Escolha a sala">
+          <input type="hidden" id="sala" name="sala" value="" required data-sh-error="Escolha a sala." aria-describedby="sala-erro">
+          <div data-sh-option data-sh-value="sao-jose">Sala São José, até 20 pessoas</div>
+          <div data-sh-option data-sh-value="santa-teresinha">Sala Santa Teresinha, até 30 pessoas</div>
+          <div data-sh-option data-sh-value="salao">Salão, até 150 pessoas</div>
+          <div data-sh-option data-sh-value="criancas">Sala das crianças, até 15 pessoas</div>
+        </div>
+        <p class="sh-field__error" id="sala-erro" aria-live="polite"></p>
+      </div>
+
+      <div class="sh-field sh-field--required">
+        <label class="sh-field__label" for="dia">Dia</label>
+        <div class="sh-date" data-sh-date data-sh-min="hoje" data-sh-placeholder="Escolha o dia">
+          <input type="hidden" id="dia" name="dia" value="" required data-sh-error="Escolha o dia." aria-describedby="dia-erro">
+        </div>
+        <p class="sh-field__error" id="dia-erro" aria-live="polite"></p>
+      </div>
+
+      <div class="sh-grid sh-grid--auto" style="--sh-grid-min: 11rem">
+          <div class="sh-field sh-field--required">
+            <label class="sh-field__label" for="comeca">Começa às</label>
+            <div class="sh-select" data-sh-select data-sh-hours="07:00 22:00" data-sh-day="#dia" data-sh-placeholder="Escolha a hora">
+              <input type="hidden" id="comeca" name="comeca" value="" required data-sh-error="Escolha a hora em que a reserva começa." aria-describedby="comeca-erro">
+            </div>
+            <p class="sh-field__error" id="comeca-erro" aria-live="polite"></p>
+          </div>
+          <div class="sh-field sh-field--required">
+            <label class="sh-field__label" for="termina">Termina às</label>
+            <div class="sh-select" data-sh-select data-sh-hours="07:00 22:00" data-sh-day="#dia" data-sh-min="#comeca" data-sh-placeholder="Escolha a hora">
+              <input type="hidden" id="termina" name="termina" value="" required data-sh-error="Escolha a hora em que a reserva termina." aria-describedby="termina-erro">
+            </div>
+            <p class="sh-field__error" id="termina-erro" aria-live="polite"></p>
+          </div>
+      </div>
+
+      <div class="sh-field sh-field--required">
+        <label class="sh-field__label" for="motivo">Para quê</label>
+        <input class="sh-input" id="motivo" name="motivo" type="text" maxlength="60" autocomplete="off" required data-sh-error="Escreva para que é a reserva." aria-describedby="motivo-dica motivo-erro">
+        <p class="sh-field__hint" id="motivo-dica">É o nome que aparece na agenda. Exemplo: Ensaio do coral.</p>
+        <p class="sh-field__error" id="motivo-erro" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="sh-fieldset" data-sh-error="Diga se vem gente de fora da comunidade.">
+        <legend class="sh-fieldset__legend">Vem gente de fora da comunidade?</legend>
+        <div class="sh-fieldset__body sh-fieldset__body--options">
+            <label class="sh-radio">
+              <input class="sh-radio__input" type="radio" id="fora" name="fora" value="sim" required aria-describedby="fora-erro">
+              <span class="sh-radio__box"></span>
+              <span class="sh-radio__label">Sim, é aberto</span>
+            </label>
+            <label class="sh-radio">
+              <input class="sh-radio__input" type="radio" name="fora" value="nao" required aria-describedby="fora-erro">
+              <span class="sh-radio__box"></span>
+              <span class="sh-radio__label">Não, só quem já participa</span>
+            </label>
+        </div>
+        <p class="sh-field__error" id="fora-erro" aria-live="polite"></p>
+      </fieldset>
+
+      <!-- data-sh-when: só aparece com o Sim. Escondido, não é cobrado nem enviado. -->
+      <div class="sh-field sh-field--required" data-sh-when="fora=sim" hidden>
+        <label class="sh-field__label" for="pessoas">Quantas pessoas você espera?</label>
+        <input class="sh-input" id="pessoas" name="pessoas" type="text" inputmode="numeric" pattern="[1-9][0-9]*" autocomplete="off" required data-sh-error="Escreva quantas pessoas você espera." data-sh-error-format="Escreva só o número, como 40." aria-describedby="pessoas-dica pessoas-erro">
+        <p class="sh-field__hint" id="pessoas-dica">A acolhida usa esse número para se preparar.</p>
+        <p class="sh-field__error" id="pessoas-erro" aria-live="polite"></p>
+      </div>
+
+      <div class="sh-form-actions">
+        <div class="sh-form-actions__group">
+          <a class="sh-btn sh-btn--ghost" href="agenda.html"><span class="sh-btn__label">Voltar</span></a>
+          <button class="sh-btn sh-btn--primary" type="submit"><span class="sh-btn__label">Reservar sala</span></button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Confirmação: entra no lugar do formulário inteiro, e o foco vai para o título. -->
+    <section class="sh-panel" data-sh-surface="panel" id="pronto" aria-labelledby="pronto-t" hidden>
+      <div class="sh-panel__head"><h2 class="sh-panel__title" id="pronto-t" tabindex="-1">Sala reservada</h2></div>
+      <div class="sh-panel__body">
+        <dl class="sh-definition">
+          <div class="sh-definition__item"><dt>Sala</dt><dd data-mostra="sala"></dd></div>
+          <div class="sh-definition__item"><dt>Dia</dt><dd data-mostra="dia"></dd></div>
+          <div class="sh-definition__item"><dt>Horário</dt><dd data-mostra="horario"></dd></div>
+          <div class="sh-definition__item"><dt>Para quê</dt><dd data-mostra="motivo"></dd></div>
+        </dl>
+      </div>
+      <div class="sh-panel__foot">
+        <button class="sh-btn" type="button" id="outra"><span class="sh-btn__label">Fazer outra reserva</span></button>
+        <a class="sh-btn sh-btn--primary" href="agenda.html"><span class="sh-btn__label">Ver as salas</span></a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="sh-nav sh-nav--bottom sh-nav--floating sh-app-shell__mobile-nav" aria-label="Portal, no celular">
+    <ul class="sh-nav__list">
+      <li class="sh-nav__item"><a class="sh-nav__link" href="inicio.html"><i data-sh-icon="inicio" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Início</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="avisos" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Avisos</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="detalhe.html"><i data-sh-icon="formacoes" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Formações</span></a></li>
+      <li class="sh-nav__item"><a class="sh-nav__link" href="lista.html"><i data-sh-icon="inscricoes" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Inscrições</span></a></li>
+      <li class="sh-nav__item"><button type="button" class="sh-nav__link" aria-haspopup="dialog" data-sh-open="#mais"><i data-sh-icon="mosaico" data-sh-icon-size="24" class="sh-nav__icon"></i><span class="sh-nav__label">Mais</span></button></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- O que não coube na barra do celular, mais a conta. Nada do menu do computador fica de fora. -->
+<dialog class="sh-sheet" id="mais" aria-labelledby="mais-t">
+  <div class="sh-sheet__box">
+    <span class="sh-sheet__grip" aria-hidden="true"></span>
+    <header class="sh-sheet__head">
+      <h2 class="sh-sheet__title" id="mais-t">Mais lugares</h2>
+      <button type="button" class="sh-sheet__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+    </header>
+    <div class="sh-sheet__body">
+      <nav class="sh-nav sh-nav--sidebar" aria-label="Mais lugares">
+        <ul class="sh-nav__list">
+          <li class="sh-nav__item"><a class="sh-nav__link" href="evento.html" aria-current="page"><i data-sh-icon="eventos" class="sh-nav__icon"></i><span class="sh-nav__label">Eventos</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="adoracao" class="sh-nav__icon"></i><span class="sh-nav__label">Adoração</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="adoracao.html"><i data-sh-icon="vigilia" class="sh-nav__icon"></i><span class="sh-nav__label">Vigília</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="celulas" class="sh-nav__icon"></i><span class="sh-nav__label">Células</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="providencia" class="sh-nav__icon"></i><span class="sh-nav__label">Providência</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Meu perfil</span></a></li>
+          <li class="sh-nav__item"><button type="button" class="sh-nav__link"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label">Sair</span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-surface.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-form.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.querySelector('form'), pronto = document.getElementById('pronto');
+
+  /* O que já está reservado. Na sua tela, peça ao servidor as reservas do dia escolhido.
+     Ele confere de novo ao gravar: outra pessoa pode reservar enquanto esta escreve. */
+  var RESERVAS = [
+    { sala: 'santa-teresinha', comeca: '19:00', termina: '21:00', nome: 'Ensaio do coral' },
+    { sala: 'salao', comeca: '19:30', termina: '21:30', nome: 'Grupo de oração' }
+  ];
+
+  /* Só a regra desta tela. Obrigatório, dia que passou e hora fora de ordem o sistema já confere. */
+  ShalomDSForm.rule(form, 'comeca', function (v) {
+    var outra = v.termina && RESERVAS.find(function (r) { return r.sala === v.sala && v.comeca < r.termina && v.termina > r.comeca; });
+    return outra ? 'Nesse horário a sala tem ' + outra.nome + ', das ' + ShalomDSForm.text(outra.comeca) + ' às ' + ShalomDSForm.text(outra.termina) + '. Escolha outra hora ou outra sala.' : '';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    /* O submit só chega aqui quando está tudo certo. Mostre a confirmação depois que o servidor responder. */
+    /* values(form) traz o que se envia: '19:30'. text(form) traz o que se lê: '19h30'. */
+    var lido = ShalomDSForm.text(form);
+    lido.sala = lido.sala.split(',')[0]; lido.horario = lido.comeca + ' às ' + lido.termina;
+    ['sala', 'dia', 'horario', 'motivo'].forEach(function (nome) { pronto.querySelector('[data-mostra="' + nome + '"]').textContent = lido[nome]; });
+    form.hidden = true; pronto.hidden = false; document.getElementById('pronto-t').focus();
+  });
+
+  document.getElementById('outra').addEventListener('click', function () {
+    form.reset(); pronto.hidden = true; form.hidden = false;
+    form.querySelector('.sh-select__trigger').focus();
+  });
+});
+</script>
+</body>
+</html>

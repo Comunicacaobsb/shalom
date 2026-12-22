@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Modelo de tela "Formulário simples". Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. Copie e troque o conteúdo. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido de oração · Comunidade Católica Shalom</title>
+<meta name="description" content="Formulário curto e aberto a qualquer pessoa, com erro, resumo de erros e confirmação.">
+<link rel="stylesheet" href="/ds/v3/shalom-ds.css">
+</head>
+<body style="--sh-page-width: 44rem">
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="sh-page__head sh-page__head--public">
+  <a class="sh-back-link" href="publica.html" aria-label="Comunidade Católica Shalom, Brasília"><i data-sh-brand="completo"></i></a>
+  <div class="sh-page__actions">
+    <button class="sh-btn sh-btn--ghost sh-btn--icon" type="button" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+  </div>
+</header>
+
+<main class="sh-page sh-page--public" id="conteudo" style="--sh-page-gap: var(--sh-space-8)">
+  <div class="sh-stack" style="--sh-stack-gap: var(--sh-space-8)" data-etapa="pedido">
+    <div class="sh-stack" style="--sh-stack-gap: var(--sh-space-1)">
+      <h1 class="sh-heading-1">Pedido de oração</h1>
+      <p class="sh-body-lg sh-text-muted">Escreva o que você quer entregar a Deus. A comunidade reza com você.</p>
+    </div>
+
+    <!-- data-sh-form confere tudo ao enviar, junta os erros no topo e leva a pessoa ao campo. -->
+    <form class="sh-stack" style="--sh-stack-gap: var(--sh-space-6)" action="#" method="post" data-sh-form data-sh-summary="O pedido ainda não foi enviado">
+      <div class="sh-field sh-field--optional">
+        <label class="sh-field__label" for="nome">Seu nome</label>
+        <input class="sh-input" id="nome" name="nome" type="text" autocomplete="name" aria-describedby="nome-dica">
+        <p class="sh-field__hint" id="nome-dica">Pode deixar em branco.</p>
+      </div>
+
+      <div class="sh-field sh-field--required" data-sh-counter>
+        <label class="sh-field__label" for="pedido">Seu pedido</label>
+        <textarea class="sh-input" id="pedido" name="pedido" maxlength="600" required data-sh-error="Escreva o seu pedido." aria-describedby="pedido-dica pedido-erro"></textarea>
+        <p class="sh-field__hint" id="pedido-dica">Do seu jeito, com as suas palavras.</p>
+        <p class="sh-field__counter" aria-hidden="true"></p>
+        <p class="sh-field__error" id="pedido-erro" aria-live="polite"></p>
+      </div>
+
+      <!-- Sim ou não que pede resposta: Escolha única, sem nada marcado. -->
+      <fieldset class="sh-fieldset" data-sh-error="Diga se quer que alguém procure você.">
+        <legend class="sh-fieldset__legend">Quer que alguém da comunidade procure você?</legend>
+        <div class="sh-fieldset__body sh-fieldset__body--options">
+          <label class="sh-radio">
+            <input class="sh-radio__input" type="radio" id="contato" name="contato" value="sim" required aria-describedby="contato-erro">
+            <span class="sh-radio__box"></span>
+            <span class="sh-radio__label">Sim, pode me procurar</span>
+          </label>
+          <label class="sh-radio">
+            <input class="sh-radio__input" type="radio" name="contato" value="nao" required aria-describedby="contato-erro">
+            <span class="sh-radio__box"></span>
+            <span class="sh-radio__label">Não, só a oração</span>
+          </label>
+        </div>
+        <p class="sh-field__error" id="contato-erro" aria-live="polite"></p>
+      </fieldset>
+
+      <!-- data-sh-when: só aparece com o Sim. Quando aparece, é obrigatório: nunca "(opcional)" num campo que pode virar obrigatório. -->
+      <div class="sh-field sh-field--required" data-sh-when="contato=sim" hidden>
+        <label class="sh-field__label" for="whatsapp">Seu WhatsApp</label>
+        <input class="sh-input" id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required data-sh-error="Escreva o número com DDD." aria-describedby="whatsapp-dica whatsapp-erro">
+        <p class="sh-field__hint" id="whatsapp-dica">Com DDD. Exemplo: 61 90000-0000.</p>
+        <p class="sh-field__error" id="whatsapp-erro" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="sh-fieldset" data-sh-error="Diga se o pedido pode ser lido na missa.">
+        <legend class="sh-fieldset__legend">O pedido pode ser lido na missa?</legend>
+        <div class="sh-fieldset__body sh-fieldset__body--options">
+          <label class="sh-radio">
+            <input class="sh-radio__input" type="radio" id="missa" name="missa" value="sim" required aria-describedby="missa-erro">
+            <span class="sh-radio__box"></span>
+            <span class="sh-radio__label">Sim, sem dizer o meu nome</span>
+          </label>
+          <label class="sh-radio">
+            <input class="sh-radio__input" type="radio" name="missa" value="nao" required aria-describedby="missa-erro">
+            <span class="sh-radio__box"></span>
+            <span class="sh-radio__label">Não</span>
+          </label>
+        </div>
+        <p class="sh-field__error" id="missa-erro" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="sh-form-actions">
+        <!-- Quem lê e por quanto tempo o pedido fica guardado: confirme com a área responsável antes de publicar. -->
+        <p class="sh-form-actions__note">Só a equipe de oração lê o seu pedido. <a href="#">Como cuidamos dos seus dados</a></p>
+        <div class="sh-form-actions__group">
+          <button class="sh-btn sh-btn--primary" type="submit"><span class="sh-btn__label">Enviar pedido</span></button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirmação: entra no lugar do formulário inteiro, e o foco vai para o título. -->
+  <section class="sh-tile sh-tile--cool sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 24rem" aria-labelledby="enviado-t" data-etapa="enviado" hidden>
+    <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/oracao.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/oracao-noite.webp" alt=""></div>
+    <h1 class="sh-heading-1" id="enviado-t" tabindex="-1">Recebemos o seu pedido</h1>
+    <p class="sh-body-lg" data-enviado-texto>A comunidade vai rezar com você.</p>
+    <div class="sh-tile__actions">
+      <button class="sh-btn" type="button" data-outro><span class="sh-btn__label">Fazer outro pedido</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">
+  <div class="sh-footer__bar">
+    <a class="sh-footer__logo" href="publica.html" aria-label="Comunidade Católica Shalom, página inicial"><i data-sh-brand="completo"></i></a>
+    <nav class="sh-footer__links" aria-label="Rodapé"><a class="sh-footer__link" href="#">Falar com a missão</a><a class="sh-footer__link" href="#">Privacidade</a></nav>
+    <p class="sh-footer__copy">© 2026 Comunidade Católica Shalom</p>
+  </div>
+</footer>
+
+<script src="/ds/v3/js/shalom-ds.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-form.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script>
+  /* O submit só chega aqui quando está tudo certo. No sistema, o envio vai para o servidor antes da confirmação. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.querySelector('form'), titulo = document.getElementById('enviado-t');
+    function troca(etapa) { document.querySelectorAll('[data-etapa]').forEach(function (e) { e.hidden = e.dataset.etapa !== etapa; }); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.querySelector('[data-enviado-texto]').textContent = form.elements.contato.value === 'sim' ? 'A comunidade vai rezar com você, e alguém vai procurar você pelo WhatsApp.' : 'A comunidade vai rezar com você.';
+      troca('enviado'); titulo.focus();
+    });
+    document.querySelector('[data-outro]').addEventListener('click', function () { form.reset(); troca('pedido'); form.elements.nome.focus(); });
+  });
+</script>
+</body>
+</html>
