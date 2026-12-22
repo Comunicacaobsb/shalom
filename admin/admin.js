@@ -92,9 +92,16 @@
     return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
       .replace(/[^a-z0-9\s-]/g,"").trim().replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,60);
   }
-  function toast(m){ var t=$("#toast"); if(!t)return; t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("show");},2200); }
+  // Aviso passageiro do Shalom DS: um por vez, some em 2,2 s.
+  function toast(m){ var t=$("#toast"); if(!t)return; t.innerHTML='<div class="sh-toast sh-toast--info" data-sh-toast-duration="2200"><i data-sh-icon="informacao" class="sh-toast__icon"></i><p class="sh-toast__message">'+esc(m)+'</p></div>'; }
   // ok: true = sucesso, false = erro, "info" = recado neutro (estado vazio).
-  function setMsg(el,text,ok){ el.textContent=text||""; el.className="msg "+(ok==="info"?"msg--info":ok?"msg--ok":"msg--err"); }
+  function alertHtml(tone, text){
+    var icon = { success:"pronto", danger:"erro", info:"informacao", warning:"alerta" }[tone];
+    return '<div class="sh-alert sh-alert--inline sh-alert--'+tone+'" role="'+(tone==="danger"?"alert":"status")+'"><i data-sh-icon="'+icon+'" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">'+esc(text)+'</p></div></div>';
+  }
+  function setMsg(el,text,ok){ el.innerHTML = text ? alertHtml(ok==="info"?"info":ok?"success":"danger", text) : ""; }
+  function muted(text){ return '<p class="sh-body-sm sh-text-muted">'+esc(text)+'</p>'; }
+  function emptyHtml(title, text){ return '<div class="sh-empty sh-empty--compact"><p class="sh-empty__title">'+esc(title)+'</p>'+(text?'<p class="sh-empty__text">'+esc(text)+'</p>':'')+'</div>'; }
 
   var BRL = new Intl.NumberFormat("pt-BR", { style:"currency", currency:"BRL" });
   function fmtBRL(n){ return BRL.format(Number(n)||0); }
@@ -195,9 +202,9 @@
   /* ---------- "onde isto aparece na página" ---------- */
   // Miniatura esquemática de uma página (90x120), com o trecho do módulo em azul.
   function pageThumb(module, decorative){
-    var quiet = "#DCE6F2", live = "var(--blue)";
-    var out = '<rect x=".9" y=".9" width="88.2" height="118.2" rx="7" fill="#FFF" stroke="#C9D5E4" stroke-width="1.6"/>';
-    function block(x,y,w,h,fill,rx){ out += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx==null?2:rx)+'" fill="'+fill+'"/>'; }
+    var quiet = "var(--sh-surface-default)", live = "var(--sh-action-primary-bg)";
+    var out = '<rect x="0" y="0" width="90" height="120" rx="7" style="fill:var(--sh-surface-sunken)"/>';
+    function block(x,y,w,h,fill,rx){ out += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx==null?2:rx)+'" style="fill:'+fill+'"/>'; }
     block(10,8,42,5,quiet,2.5);                                     // barra do topo
     block(10,17,70,33, module === "home" ? live : quiet, 3);      // capa
     var s = module === "schedules" ? live : quiet;
@@ -221,12 +228,14 @@
     if (!item){ host.innerHTML = ""; return; }
     var meta = MODULE_META[module] || {};
     host.innerHTML =
+      '<div class="sh-panel sh-panel--sunken sh-panel--compact" data-sh-surface="sunken"><div class="sh-panel__body"><div class="editing-context__row">' +
       pageThumb(module) +
       '<div class="editing-context__body">' +
-        '<p class="editing-context__what">Você está editando <strong>' + esc(MODULE_LABELS[module] || "") + '</strong> da página <strong>' + esc(item.name) + '</strong>.</p>' +
-        (meta.onde ? '<p class="editing-context__where">Onde aparece: ' + esc(meta.onde) + '.</p>' : '') +
+        '<p class="sh-body">Você está editando <strong>' + esc(MODULE_LABELS[module] || "") + '</strong> da página <strong>' + esc(item.name) + '</strong>.</p>' +
+        (meta.onde ? '<p class="sh-body-sm sh-text-muted">Onde aparece: ' + esc(meta.onde) + '.</p>' : '') +
       '</div>' +
-      '<a class="btn btn--sm" href="' + esc(moduleHref(item, module)) + '" target="_blank" rel="noopener">Ver no site<span class="sr-only"> (abre em outra aba)</span></a>';
+      '<a class="sh-btn sh-btn--sm" href="' + esc(moduleHref(item, module)) + '" target="_blank" rel="noopener">Ver no site<span class="sh-visually-hidden"> (abre em outra aba)</span></a>' +
+      '</div></div></div>';
   }
 
   /* ---------- views ---------- */
@@ -282,12 +291,19 @@
     });
   }
 
+  // O "#conteudo" do atalho mudaria a rota: leva o foco sem mexer no endereço.
+  $(".sh-skip-link").addEventListener("click", function(e){
+    e.preventDefault();
+    var alvo = !appView.classList.contains("hidden") ? $("#conteudo") : !loginView.classList.contains("hidden") ? $("#email") : $("#noAccessLogout");
+    alvo.focus();
+  });
+
   /* ---------- auth ---------- */
   if (sb) {
     sb.auth.getSession().then(function(res){
-      if (res.error) { var w=$("#cfgWarn"); w.classList.remove("hidden"); w.textContent="Não foi possível conectar ao Supabase. Confirme a URL e a chave pública em js/config.js."; return; }
+      if (res.error) { var w=$("#cfgWarn"); w.classList.remove("hidden"); w.querySelector(".sh-alert__text").textContent="Não foi possível conectar ao Supabase. Confirme a URL e a chave pública em js/config.js."; return; }
       onSession(res.data && res.data.session);
-    }).catch(function(){ var w=$("#cfgWarn"); w.classList.remove("hidden"); w.textContent="Não foi possível conectar ao Supabase. Confirme a configuração em js/config.js."; });
+    }).catch(function(){ var w=$("#cfgWarn"); w.classList.remove("hidden"); w.querySelector(".sh-alert__text").textContent="Não foi possível conectar ao Supabase. Confirme a configuração em js/config.js."; });
     sb.auth.onAuthStateChange(function(_e, session){ onSession(session); });
   }
 
@@ -296,14 +312,14 @@
     if (!sb) return;
     var btn=$("#loginBtn"); var msg=$("#loginMsg");
     setMsg(msg,"");
-    btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Entrando…';
+    btn.disabled=true; btn.setAttribute("data-loading","true"); btn.innerHTML='<span class="sh-spinner sh-btn__spinner" aria-hidden="true"></span><span class="sh-btn__label">Entrando…</span>';
     var email=$("#email").value.trim(), password=$("#password").value;
     var operation = authMode === "signup"
       ? sb.auth.signUp({ email:email, password:password, options:{ data:{ full_name:$("#name").value.trim() }, emailRedirectTo:new URL("./", location.href).href } })
       : sb.auth.signInWithPassword({ email:email, password:password });
     operation
       .then(function(res){
-        btn.disabled=false; btn.textContent=authMode === "signup" ? "Criar conta" : "Entrar";
+        btn.disabled=false; btn.removeAttribute("data-loading"); btn.textContent=authMode === "signup" ? "Criar conta" : "Entrar";
         if (res.error) {
           // Do not reveal whether an e-mail exists in the system.
           setMsg(msg, authMode === "signup" ? "Não foi possível criar a conta. Confira os dados e tente novamente." : "E-mail ou senha inválidos.");
@@ -314,7 +330,7 @@
           $("#loginForm").reset();
         }
       })
-      .catch(function(){ btn.disabled=false; btn.textContent=authMode === "signup" ? "Criar conta" : "Entrar"; setMsg(msg,authMode === "signup" ? "Não foi possível criar a conta agora." : "Não foi possível entrar agora."); });
+      .catch(function(){ btn.disabled=false; btn.removeAttribute("data-loading"); btn.textContent=authMode === "signup" ? "Criar conta" : "Entrar"; setMsg(msg,authMode === "signup" ? "Não foi possível criar a conta agora." : "Não foi possível entrar agora."); });
   });
 
   function setAuthMode(mode){
@@ -326,8 +342,7 @@
     $("#forgotBtn").hidden=signup;
     $("#nameField").hidden=!signup; $("#confirmPasswordField").hidden=!signup; $("#signupNote").hidden=!signup;
     $("#name").required=signup; $("#confirmPassword").required=signup; $("#password").autocomplete=signup ? "new-password" : "current-password";
-    $("#loginModeBtn").classList.toggle("is-selected",!signup); $("#signupModeBtn").classList.toggle("is-selected",signup);
-    $("#loginModeBtn").setAttribute("aria-pressed",String(!signup)); $("#signupModeBtn").setAttribute("aria-pressed",String(signup));
+    $("#loginModeBtn").checked=!signup; $("#signupModeBtn").checked=signup;
     setMsg($("#loginMsg"),"");
   }
   $("#loginModeBtn").addEventListener("click",function(){setAuthMode("login");});
@@ -367,11 +382,12 @@
     if(!map || !pages) return;
     map.innerHTML=SITE_CATALOG.filter(function(i){return !i.parent;}).map(function(item){
       var children=(item.children||[]).map(function(c){return '<li><a href="'+esc(c.path)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a></li>';}).join("");
-      return '<article class="site-map-row"><div class="site-map-main"><div><h2>'+esc(item.name)+'</h2><p>'+esc(statusLabel(item.status))+' · '+esc(typeLabel(item.type))+'</p></div></div><div class="site-map-actions"><span class="module-summary">'+(item.modules.length ? item.modules.map(function(m){return esc(MODULE_LABELS[m]);}).join(" · ") : esc(item.nota || "Sem módulo conectado"))+'</span><a class="btn btn--sm" href="'+esc(publicHref(item))+'" target="_blank" rel="noopener">Ver página</a>'+(canEditCatalogItem(item)?'<a class="btn btn--sm btn--primary" href="#page/'+esc(item.id)+'">Abrir edição</a>':'')+'</div>'+(children?'<ul class="site-map-children">'+children+'</ul>':'')+'</article>';
+      return '<article class="sh-panel" data-sh-surface="panel"><div class="sh-panel__head"><h2 class="sh-panel__title">'+esc(item.name)+'</h2><span class="sh-caption">'+esc(statusLabel(item.status))+' · '+esc(typeLabel(item.type))+'</span></div><div class="sh-panel__body"><div class="sh-cluster site-map-actions"><span class="sh-body-sm sh-text-muted module-summary">'+(item.modules.length ? item.modules.map(function(m){return esc(MODULE_LABELS[m]);}).join(" · ") : esc(item.nota || "Sem módulo conectado"))+'</span><a class="sh-btn sh-btn--sm" href="'+esc(publicHref(item))+'" target="_blank" rel="noopener">Ver página</a>'+(canEditCatalogItem(item)?'<a class="sh-btn sh-btn--sm sh-btn--primary" href="#page/'+esc(item.id)+'">Abrir edição</a>':'')+'</div>'+(children?'<ul class="site-map-children sh-body-sm">'+children+'</ul>':'')+'</div></article>';
     }).join("");
     var editable=SITE_CATALOG.filter(function(i){return canEditCatalogItem(i);});
-    pages.innerHTML=editable.length ? editable.map(function(item){return '<a class="editable-page-row" href="#page/'+esc(item.id)+'"><div><h2>'+esc(item.name)+'</h2><p>'+esc(statusLabel(item.status))+' · '+item.modules.length+' módulo'+(item.modules.length===1?'':'s')+'</p></div><div class="module-chips">'+item.modules.map(function(m){return '<span class="module-chip">'+esc(MODULE_LABELS[m])+'</span>';}).join("")+'</div><span class="row-action">Abrir</span></a>';}).join(""):'<div class="empty-state"><h2>Nenhuma página editável disponível</h2><p>Quando uma página for autorizada para sua conta, ela aparecerá aqui.</p></div>';
-    if(overview){ overview.innerHTML=editable.length ? '<div class="editorial-list"><h2>Páginas autorizadas para você</h2>'+editable.map(function(item){return '<a href="#page/'+esc(item.id)+'"><span><strong>'+esc(item.name)+'</strong><small>'+item.modules.map(function(m){return esc(MODULE_LABELS[m]);}).join(" · ")+'</small></span><span class="row-action">Abrir</span></a>';}).join("")+'</div>' : '<div class="empty-state"><h2>Nenhuma página autorizada</h2><p>Um administrador precisa conceder acesso a uma página antes da edição.</p></div>'; }
+    pages.innerHTML=editable.length ? editable.map(function(item){return '<article class="sh-card sh-card--interactive editable-page-row"><div class="sh-card__body"><h2 class="sh-card__title"><a class="sh-card__link" href="#page/'+esc(item.id)+'">'+esc(item.name)+'</a></h2><p class="sh-card__meta">'+esc(statusLabel(item.status))+' · '+item.modules.length+' módulo'+(item.modules.length===1?'':'s')+'</p><div class="sh-cluster">'+item.modules.map(function(m){return '<span class="sh-badge sh-badge--brand module-chip">'+esc(MODULE_LABELS[m])+'</span>';}).join("")+'</div><p class="sh-card__text">Abrir</p></div></article>';}).join(""):emptyHtml("Nenhuma página editável disponível","Quando uma página for autorizada para sua conta, ela aparecerá aqui.");
+    applyPageFilter();
+    if(overview){ overview.innerHTML=editable.length ? '<section class="sh-panel" data-sh-surface="panel"><div class="sh-panel__head"><h2 class="sh-panel__title">Páginas autorizadas para você</h2></div><div class="sh-panel__body"><ul class="sh-list">'+editable.map(function(item){return '<li class="sh-list__row"><div class="sh-list__main"><a class="sh-list__title" href="#page/'+esc(item.id)+'">'+esc(item.name)+'</a><p class="sh-list__sub">'+item.modules.map(function(m){return esc(MODULE_LABELS[m]);}).join(" · ")+'</p></div><div class="sh-list__actions"><a class="sh-btn sh-btn--sm sh-btn--ghost" href="#page/'+esc(item.id)+'" aria-label="Abrir '+esc(item.name)+'">Abrir</a></div></li>';}).join("")+'</ul></div></section>' : emptyHtml("Nenhuma página autorizada","Um administrador precisa conceder acesso a uma página antes da edição."); }
   }
   function renderPageWorkspace(id, module){
     var item=catalogFor(id); if(!item || !canEditCatalogItem(item)){ route("pages"); return; }
@@ -380,8 +396,8 @@
     $("#workspaceTitle").textContent=item.name; $("#workspaceDescription").textContent="Escolha somente um módulo suportado por esta página.";
     $("#workspacePublicLink").href=publicHref(item);
     var switcher=$("#workspaceSwitcher"), modules=$("#workspaceModules");
-    switcher.innerHTML=item.modules.map(function(m){var meta=MODULE_META[m]||{};return '<a id="workspace-'+m+'-link" class="workspace-module-link '+(routeModule===m?'is-selected':'')+'" href="#page/'+esc(item.id)+'/'+esc(m)+'" title="'+esc(meta.descricao||"")+'">'+pageThumb(m,true)+esc(MODULE_LABELS[m])+'</a>';}).join("");
-    modules.innerHTML=item.modules.map(function(m){var meta=MODULE_META[m]||{};return '<div class="workspace-module '+(routeModule===m?'is-current':'')+'" data-workspace-module="'+esc(m)+'"><div class="workspace-module__head"><div class="workspace-module__thumb">'+pageThumb(m)+'</div><div class="workspace-module__body"><h2>'+esc(MODULE_LABELS[m])+'</h2><p>'+esc(meta.descricao||"Edite os dados publicados nesta página.")+'</p></div></div><a class="btn btn--primary" href="#page/'+esc(item.id)+'/'+esc(m)+'">Abrir editor</a></div>';}).join("");
+    switcher.innerHTML='<ul class="sh-nav__list">'+item.modules.map(function(m){var meta=MODULE_META[m]||{};return '<li class="sh-nav__item"><a id="workspace-'+m+'-link" class="sh-nav__link"'+(routeModule===m?' aria-current="page"':'')+' href="#page/'+esc(item.id)+'/'+esc(m)+'" title="'+esc(meta.descricao||"")+'">'+pageThumb(m,true)+'<span class="sh-nav__label">'+esc(MODULE_LABELS[m])+'</span></a></li>';}).join("")+'</ul>';
+    modules.innerHTML=item.modules.map(function(m){var meta=MODULE_META[m]||{};return '<div class="sh-panel workspace-module" data-sh-surface="panel" data-workspace-module="'+esc(m)+'"><div class="sh-panel__body"><div class="workspace-module__row"><div class="workspace-module__thumb">'+pageThumb(m)+'</div><div class="workspace-module__body"><h2 class="sh-title">'+esc(MODULE_LABELS[m])+'</h2><p class="sh-body-sm sh-text-muted">'+esc(meta.descricao||"Edite os dados publicados nesta página.")+'</p></div><a class="sh-btn" href="#page/'+esc(item.id)+'/'+esc(m)+'">Abrir editor</a></div></div></div>';}).join("");
     $("#legacyWorkspaceLabel").textContent=item.name;
     $$(".legacy-panel").forEach(function(p){p.classList.remove("is-editor-visible");p.classList.add("hidden");});
     if(routeModule){
@@ -390,7 +406,7 @@
       if(routeModule === "home"){ renderEditingContext("#capaContext","home"); loadCapa(); }
       if(routeModule === "schedules"){ renderEditingContext("#horariosContext","schedules"); loadSchedules(); }
       if(routeModule === "events"){ renderEditingContext("#eventosContext","events"); loadEvents(); }
-      modules.innerHTML='<div class="active-editor-note"><a href="#page/'+esc(item.id)+'">Voltar para '+esc(item.name)+'</a><p>Editor de '+esc(MODULE_LABELS[routeModule])+'.</p></div>';
+      modules.innerHTML='<div><a class="sh-btn sh-btn--ghost sh-btn--sm" href="#page/'+esc(item.id)+'">Voltar para '+esc(item.name)+'</a><p class="sh-body-sm sh-text-muted">Editor de '+esc(MODULE_LABELS[routeModule])+'.</p></div>';
     }
   }
   function route(next){ location.hash=next.charAt(0)==="#"?next:"#"+next; }
@@ -401,7 +417,7 @@
     if(routeName==="page"){
       $$(".admin-view").forEach(function(v){v.classList.toggle("hidden",v.dataset.view!=="page");});
       renderPageWorkspace(routeSite,routeModule); updateBreadcrumbs("Páginas editáveis / "+(catalogFor(routeSite)||{name:"Página"}).name);
-      $$('[data-route]').forEach(function(a){var active=a.dataset.route==="pages";a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+      $$('[data-route]').forEach(function(a){var active=a.dataset.route==="pages";if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
       return;
     }
     $$(".legacy-panel").forEach(function(p){p.classList.remove("is-editor-visible");p.classList.add("hidden");});
@@ -411,18 +427,18 @@
     if(allowed==="sitemap"||allowed==="pages"||allowed==="overview") renderCatalog();
     if(allowed==="users") loadUsers();
     updateBreadcrumbs({overview:"Visão geral",sitemap:"Mapa do site",pages:"Páginas editáveis",users:"Usuários e acessos",account:"Minha conta"}[allowed]);
-    $$("[data-route]").forEach(function(a){var active=a.dataset.route===allowed;a.classList.toggle("is-active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+    $$("[data-route]").forEach(function(a){var active=a.dataset.route===allowed;if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   }
-  function updateBreadcrumbs(label){ var b=$("#breadcrumbs"); if(b) b.innerHTML='<a href="#overview">Administração</a><span aria-hidden="true">/</span><span>'+esc(label||"Visão geral")+'</span>'; }
+  function updateBreadcrumbs(label){ var b=$("#breadcrumbs"); if(b) b.innerHTML='<li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="#overview">Administração</a></li><li class="sh-breadcrumb__sep" aria-hidden="true">/</li><li class="sh-breadcrumb__item" aria-current="page">'+esc(label||"Visão geral")+'</li>'; }
   window.addEventListener("hashchange",renderRoute);
-  $$("[data-route]").forEach(function(a){a.addEventListener("click",function(){if($("#adminRail")) $("#adminRail").classList.remove("is-open");$("#mobileNavBtn").setAttribute("aria-expanded","false");});});
-  $("#mobileNavBtn").addEventListener("click",function(){var rail=$("#adminRail"), open=rail.classList.toggle("is-open");this.setAttribute("aria-expanded",String(open));});
+  // Abrir e fechar o menu no celular é da casca do Shalom DS (data-sh-shell-menu).
   $("#mobileLogoutBtn").addEventListener("click",function(){if(sb) sb.auth.signOut();});
   $("#accountLogoutBtn").addEventListener("click",function(){if(sb) sb.auth.signOut();});
-  $$('[data-page-filter]').forEach(function(btn){ btn.addEventListener("click",function(){
-    $$('[data-page-filter]').forEach(function(other){other.classList.toggle("is-selected",other===btn);});
-    var rows=$$(".editable-page-row"); rows.forEach(function(row){row.hidden=btn.dataset.pageFilter==="editable" ? !row.querySelector(".module-chip") : false;});
-  }); });
+  function applyPageFilter(){
+    var chosen=$('[data-page-filter]:checked'), only=!!chosen && chosen.dataset.pageFilter==="editable";
+    $$(".editable-page-row").forEach(function(row){row.hidden=only ? !row.querySelector(".module-chip") : false;});
+  }
+  $$('[data-page-filter]').forEach(function(input){ input.addEventListener("change", applyPageFilter); });
 
   /* ---------- seletor de página (site) ---------- */
   var siteSelect = $("#siteSelect"), siteOptions = $("#siteOptions"), siteRows = [];
@@ -436,7 +452,7 @@
       if (!me.isMaster) rows = rows.filter(function(r){ return me.allowedSites.indexOf(r.id) !== -1; });
       if (!rows.length) rows = [{ id:"asasul", name:"Asa Sul" }];
       siteRows = rows;
-      siteOptions.innerHTML = rows.map(function(r){ return '<button type="button" class="choice-menu__option" role="option" data-site="'+esc(r.id)+'" aria-selected="false">'+esc(r.name)+'</button>'; }).join("");
+      siteOptions.innerHTML = rows.map(function(r){ return '<button type="button" role="option" data-site="'+esc(r.id)+'" aria-selected="false">'+esc(r.name)+'</button>'; }).join("");
       // mantém asasul como padrão se existir (e permitido)
       var hashParts = (location.hash || "").replace(/^#/, "").split("/");
       var requestedId = hashParts[0] === "page" ? hashParts[1] : routeSite;
@@ -499,7 +515,7 @@
     $("#capaPreviewSub").textContent = sub;
     var el=capaPreview.querySelector(".capa-preview__img");
     if (img){
-      if (!el){ el=document.createElement("img"); el.className="capa-preview__img"; el.alt=""; capaPreview.insertBefore(el, capaPreview.firstChild); }
+      if (!el){ el=document.createElement("img"); el.className="capa-preview__img"; el.alt=""; capaPreview.querySelector(".sh-hero__media").appendChild(el); }
       if (el.getAttribute("src") !== img) el.setAttribute("src", img);
       capaPreview.classList.remove("capa-preview--nophoto");
     } else {
@@ -604,8 +620,8 @@
   var schedGrid=$("#schedGrid");
   function buildSchedGrid(){
     schedGrid.innerHTML = CATS.map(function(c){
-      return '<div class="field"><label for="sch-'+c.key+'">'+esc(c.label)+'</label>'+
-        '<textarea id="sch-'+c.key+'" rows="4" placeholder="Um item por linha"></textarea></div>';
+      return '<div class="sh-field"><label class="sh-field__label" for="sch-'+c.key+'">'+esc(c.label)+'</label>'+
+        '<textarea class="sh-input" id="sch-'+c.key+'" rows="4" placeholder="Um item por linha"></textarea></div>';
     }).join("");
   }
   function fillSched(val){
@@ -661,43 +677,46 @@
   function loadEvents(){
     if (!sb) return;
     var target=site;
-    listEl.innerHTML='<p class="center" style="color:var(--ink-faint)">Carregando…</p>';
+    listEl.innerHTML=muted("Carregando…");
     sb.from("events").select("*").eq("site",site).order("position",{ascending:true}).then(function(res){
       if (target !== site) return;
-      if (res.error){ listEl.innerHTML='<p class="notice notice--err">Erro ao carregar: '+esc(res.error.message)+'</p>'; return; }
+      if (res.error){ listEl.innerHTML=alertHtml("danger", "Erro ao carregar: "+res.error.message); return; }
       currentEvents = res.data||[];
       renderList();
     }).catch(function(){
       if (target !== site) return;
-      listEl.innerHTML='<p class="notice notice--err">Não foi possível carregar os eventos. Verifique a conexão e tente novamente.</p>';
+      listEl.innerHTML=alertHtml("danger", "Não foi possível carregar os eventos. Verifique a conexão e tente novamente.");
     });
   }
 
   function renderList(){
     if (!currentEvents.length){
-      listEl.innerHTML = '<p class="center" style="color:var(--ink-faint)">Nenhum evento nesta página ainda. Clique em "Novo evento".</p>';
+      listEl.innerHTML = muted('Nenhum evento nesta página ainda. Clique em "Novo evento".');
       return;
     }
-    listEl.innerHTML = currentEvents.map(function(ev,i){
-      var thumb = ev.image_url ? '<img class="ev-row__thumb" src="'+esc(ev.image_url)+'" alt="">'
-        : '<div class="ev-row__thumb">'+esc((ev.badge||"Evento"))+'</div>';
+    function action(attr, icon, label, title, disabled){
+      return '<button type="button" class="sh-btn sh-btn--ghost sh-btn--icon sh-btn--sm" '+attr+' title="'+title+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'><i data-sh-icon="'+icon+'" class="sh-btn__icon"></i></button>';
+    }
+    listEl.innerHTML = '<ul class="sh-list" aria-label="Eventos e encontros">' + currentEvents.map(function(ev,i){
+      var thumb = ev.image_url ? '<img class="sh-list__thumb ev-thumb" src="'+esc(ev.image_url)+'" alt="">'
+        : '<span class="sh-badge sh-badge--neutral sh-badge--sm">'+esc((ev.badge||"Evento"))+'</span>';
       var now = Date.now(), starts = ev.publish_at ? Date.parse(ev.publish_at) : NaN, ends = ev.unpublish_at ? Date.parse(ev.unpublish_at) : NaN;
       var active = ev.published && (!isFinite(starts) || starts <= now) && (!isFinite(ends) || ends > now);
       var status = !ev.published ? "Rascunho" : active ? "Publicado agora" : starts > now ? "Agendado" : "Encerrado";
-      var pub = '<span class="badge-pill '+(active?'badge-on':'badge-off')+'">'+status+'</span>';
+      var pub = '<span class="sh-badge sh-badge--sm '+(active?'sh-badge--success':'sh-badge--warning')+'">'+status+'</span>';
       var timing = (ev.publish_at ? " · publica "+fmtSP(ev.publish_at) : "") + (ev.unpublish_at ? " · retira "+fmtSP(ev.unpublish_at) : "");
-      return '<div class="ev-row">'+thumb+
-        '<div class="ev-row__main"><h3>'+esc(ev.title)+'</h3>'+
-          '<div class="ev-row__meta">'+esc(ev.date_text||"")+(ev.date_text&&ev.location?" · ":"")+esc(ev.location||"")+' &nbsp; '+pub+esc(timing)+'</div></div>'+
-        '<div class="ev-row__actions">'+
-          '<button class="icon-btn" data-up="'+i+'" title="Subir" aria-label="Subir evento" '+(i===0?"disabled":"")+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>'+
-          '<button class="icon-btn" data-down="'+i+'" title="Descer" aria-label="Descer evento" '+(i===currentEvents.length-1?"disabled":"")+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>'+
-          '<button class="icon-btn" data-edit="'+ev.id+'" title="Editar" aria-label="Editar evento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>'+
-          '<button class="icon-btn" data-del="'+ev.id+'" title="Excluir" aria-label="Excluir evento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>'+
-        '</div></div>';
-    }).join("");
+      return '<li class="sh-list__row ev-row">'+thumb+
+        '<div class="sh-list__main"><h3 class="sh-list__title">'+esc(ev.title)+'</h3>'+
+          '<p class="sh-list__sub">'+esc(ev.date_text||"")+(ev.date_text&&ev.location?" · ":"")+esc(ev.location||"")+' &nbsp; '+pub+esc(timing)+'</p></div>'+
+        '<div class="sh-list__actions">'+
+          action('data-up="'+i+'"', "subir", "Subir evento "+esc(ev.title||""), "Subir", i===0)+
+          action('data-down="'+i+'"', "descer", "Descer evento "+esc(ev.title||""), "Descer", i===currentEvents.length-1)+
+          action('data-edit="'+esc(ev.id)+'"', "editar", "Editar evento "+esc(ev.title||""), "Editar")+
+          action('data-del="'+esc(ev.id)+'"', "excluir", "Excluir evento "+esc(ev.title||""), "Excluir")+
+        '</div></li>';
+    }).join("") + '</ul>';
 
-    $$("[data-edit]",listEl).forEach(function(b){ b.addEventListener("click",function(){ openModal(currentEvents.filter(function(e){return e.id===b.dataset.edit;})[0]); }); });
+    $$("[data-edit]",listEl).forEach(function(b){ b.addEventListener("click",function(){ openModal(currentEvents.filter(function(e){return e.id===b.dataset.edit;})[0], b); }); });
     $$("[data-del]",listEl).forEach(function(b){ b.addEventListener("click",function(){ delEvent(b.dataset.del); }); });
     $$("[data-up]",listEl).forEach(function(b){ b.addEventListener("click",function(){ move(+b.dataset.up,-1); }); });
     $$("[data-down]",listEl).forEach(function(b){ b.addEventListener("click",function(){ move(+b.dataset.down,1); }); });
@@ -730,7 +749,7 @@
     quill = new Quill("#ev-editor", {
       theme:"snow",
       placeholder:"Escreva os detalhes do evento…",
-      modules:{ toolbar:[[{header:2},{header:3}],["bold","italic"],[{list:"ordered"},{list:"bullet"}],["link"],["clean"]] }
+      modules:{ toolbar:"#ev-toolbar" }
     });
   }
 
@@ -740,16 +759,35 @@
     $("#ev-image-url").value=url||"";
   }
 
-  var lastModalFocus=null;
-  function focusModal(el){
-    lastModalFocus=document.activeElement; el.classList.remove("hidden"); var first=el.querySelector("input:not([type=hidden]), textarea, button:not([disabled])"); if(first) setTimeout(function(){first.focus();},0);
+  /* ---------- publicar em / retirar em: dia e hora do Shalom DS ----------
+     #<prefixo>-at guarda o mesmo "AAAA-MM-DDTHH:mm" de antes; o dia e a hora
+     só o recompõem quando a pessoa mexe neles. */
+  var WHEN = ["ev-publish", "ev-unpublish"];
+  function setWhen(prefix, value){
+    var parts=(value||"").split("T"), day=parts[0]||"", hour=(parts[1]||"").slice(0,5);
+    var dayEl=$("#"+prefix+"-day"), hourEl=$("#"+prefix+"-hour");
+    $("#"+prefix+"-at").value=value||"";
+    dayEl.value=day; hourEl.value=hour;
+    // Hora fora do passo de 15 minutos, já gravada: entra como opção para não se perder.
+    var host=hourEl.parentNode;
+    if (hour && host.querySelector('[data-sh-option]') && !host.querySelector('[data-sh-option][data-sh-value="'+hour+'"]')){
+      var opt=document.createElement("div");
+      opt.setAttribute("data-sh-option",""); opt.setAttribute("data-sh-value",hour);
+      opt.textContent=hour.replace(":","h");
+      host.appendChild(opt);
+    }
   }
-  function trapModalFocus(el,e){
-    if(e.key!=="Tab" || el.classList.contains("hidden")) return;
-    var nodes=$$("input:not([type=hidden]), textarea, button:not([disabled]), a[href]",el).filter(function(n){return n.offsetParent!==null;}); if(!nodes.length)return;
-    var first=nodes[0], last=nodes[nodes.length-1]; if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();} else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  function composeWhen(prefix){
+    var day=$("#"+prefix+"-day").value, hour=$("#"+prefix+"-hour").value;
+    $("#"+prefix+"-at").value = day && hour ? day+"T"+hour : "";
   }
-  function openModal(ev){
+  function halfWhen(prefix){ return !$("#"+prefix+"-day").value !== !$("#"+prefix+"-hour").value; }
+  WHEN.forEach(function(prefix){
+    ["-day","-hour"].forEach(function(part){ $("#"+prefix+part).addEventListener("change", function(){ composeWhen(prefix); }); });
+    $('[data-clear-when="'+prefix+'"]').addEventListener("click", function(){ setWhen(prefix, ""); });
+  });
+
+  function openModal(ev, trigger){
     ensureQuill();
     setMsg($("#modalMsg"),"");
     $("#modalTitle").textContent = ev ? "Editar evento" : "Novo evento";
@@ -765,25 +803,24 @@
     $("#ev-link-url").value = ev ? (ev.link_url||"") : "";
     $("#ev-position").value = ev ? (ev.position||0) : currentEvents.length;
     $("#ev-published").value= ev ? String(ev.published!==false) : "true";
-    $("#ev-publish-at").value = ev && ev.publish_at ? toLocalInput(ev.publish_at) : "";
-    $("#ev-unpublish-at").value = ev && ev.unpublish_at ? toLocalInput(ev.unpublish_at) : "";
+    setWhen("ev-publish", ev && ev.publish_at ? toLocalInput(ev.publish_at) : "");
+    setWhen("ev-unpublish", ev && ev.unpublish_at ? toLocalInput(ev.unpublish_at) : "");
     setPublishedChoice($("#ev-published").value);
     setPreview(ev ? ev.image_url : "");
     $("#ev-upload-status").textContent = EV_HINT;
     // Pelo conversor do Quill (documento inerte), não por innerHTML: uma descrição gravada com script não roda no painel.
     if (quill) quill.setContents(quill.clipboard.convert({ html: ev ? (ev.description||"") : "" }), "silent");
-    focusModal(modal);
+    ShalomSurface.open(modal, trigger);
   }
   function toLocalInput(value){ var d=new Date(value); if(!isFinite(d.getTime())) return ""; var a=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d), o={}; a.forEach(function(x){o[x.type]=x.value;}); return o.year+"-"+o.month+"-"+o.day+"T"+o.hour+":"+o.minute; }
   function toIsoOrNull(value){ return spDateTimeToIso(value); }
-  function setPublishedChoice(value){ $("#ev-published").value=String(value)==="true" ? "true" : "false"; $$("[data-published]").forEach(function(b){ b.classList.toggle("is-selected",b.dataset.published===$("#ev-published").value); b.setAttribute("aria-pressed",String(b.dataset.published===$("#ev-published").value)); }); }
-  function closeModal(){ modal.classList.add("hidden"); if(lastModalFocus&&lastModalFocus.focus) lastModalFocus.focus(); }
+  function setPublishedChoice(value){ $("#ev-published").value=String(value)==="true" ? "true" : "false"; $$("[data-published]").forEach(function(b){ b.checked = b.dataset.published===$("#ev-published").value; }); }
+  // Foco preso, Esc, clique no fundo e volta do foco são da Janela do Shalom DS.
+  function closeModal(){ ShalomSurface.close(modal); }
 
-  $("#newEventBtn").addEventListener("click", function(){ openModal(null); });
+  $("#newEventBtn").addEventListener("click", function(){ openModal(null, this); });
   $("#modalClose").addEventListener("click", closeModal);
   $("#modalCancel").addEventListener("click", closeModal);
-  modal.addEventListener("click", function(e){ if (e.target===modal) closeModal(); });
-  modal.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); else trapModalFocus(modal,e); });
 
   $("#ev-title").addEventListener("input", function(){
     var slugEl=$("#ev-slug");
@@ -823,6 +860,8 @@
     var slug = slugify($("#ev-slug").value || title);
     if (!title){ setMsg(msg,"Informe o título."); return; }
     if (!slug){ setMsg(msg,"Informe um slug válido."); return; }
+
+    if (WHEN.some(halfWhen)) { setMsg(msg,"Escolha o dia e a hora."); return; }
 
     var row={
       site:site, slug:slug, title:title,
@@ -864,39 +903,39 @@
   function loadUsers(){
     if (!sb || !me.isMaster) return;
     var host=$("#userList");
-    host.innerHTML='<p class="center" style="color:var(--ink-faint)">Carregando…</p>';
+    host.innerHTML=muted("Carregando…");
     Promise.all([
       sb.from("profiles").select("*").order("created_at",{ascending:true}),
       sb.from("page_permissions").select("*"),
       sb.from("sites").select("id,name").order("name")
     ]).then(function(r){
-      if (r[0].error){ host.innerHTML='<p class="notice notice--err">Erro ao carregar usuários: '+esc(r[0].error.message)+'</p>'; return; }
+      if (r[0].error){ host.innerHTML=alertHtml("danger", "Erro ao carregar usuários: "+r[0].error.message); return; }
       allSites = r[2].data||[];
       renderUsers(r[0].data||[], r[1].data||[]);
-    }).catch(function(){ host.innerHTML='<p class="notice notice--err">Erro ao carregar usuários.</p>'; });
+    }).catch(function(){ host.innerHTML=alertHtml("danger", "Erro ao carregar usuários."); });
   }
   function renderUsers(profiles, perms){
     var host=$("#userList");
-    if (!profiles.length){ host.innerHTML='<p class="hint">Nenhum usuário ainda.</p>'; return; }
+    if (!profiles.length){ host.innerHTML=muted("Nenhum usuário ainda."); return; }
     var permSet={}; perms.forEach(function(p){ permSet[p.user_id+"|"+p.site]=true; });
-    host.innerHTML = profiles.map(function(u){
+    host.innerHTML = '<ul class="sh-list" aria-label="Usuários e acessos">' + profiles.map(function(u){
       var initials=(u.display_name||u.email||"?").trim().charAt(0).toUpperCase();
-      var avatar = u.avatar_url ? '<img class="user-row__avatar" src="'+esc(u.avatar_url)+'" alt="">'
-        : '<div class="user-row__avatar user-row__avatar--ph">'+esc(initials)+'</div>';
+      var avatar = u.avatar_url ? '<span class="sh-avatar" aria-hidden="true"><img class="sh-avatar__img" src="'+esc(u.avatar_url)+'" alt=""></span>'
+        : '<span class="sh-avatar" aria-hidden="true"><span class="sh-avatar__initials">'+esc(initials)+'</span></span>';
       var isSelf = u.id===me.id;
       var sites = allSites.map(function(s){
         var checked = u.is_master || permSet[u.id+"|"+s.id];
-        return '<label class="chk"><input type="checkbox" data-uid="'+esc(u.id)+'" data-site="'+esc(s.id)+'" '+(checked?'checked':'')+(u.is_master?' disabled':'')+'> '+esc(s.name)+'</label>';
+        return '<label class="sh-checkbox sh-checkbox--inline"><input class="sh-checkbox__input" type="checkbox" data-uid="'+esc(u.id)+'" data-site="'+esc(s.id)+'" '+(checked?'checked':'')+(u.is_master?' disabled':'')+'><span class="sh-checkbox__box"></span><span class="sh-checkbox__label">'+esc(s.name)+'</span></label>';
       }).join("");
-      return '<div class="user-row" data-id="'+esc(u.id)+'">'+avatar+
-        '<div class="user-row__main">'+
-          '<div class="user-row__name">'+esc(u.display_name||"(sem nome)")+(isSelf?' <span class="badge-pill badge-info">você</span>':'')+'</div>'+
-          '<div class="user-row__email">'+esc(u.email||"")+'</div>'+
-          '<div class="user-row__sites">'+(u.is_master?'<span class="hint">Master tem acesso a todas as páginas.</span>':sites)+'</div>'+
+      return '<li class="sh-list__row user-row" data-id="'+esc(u.id)+'">'+avatar+
+        '<div class="sh-list__main">'+
+          '<p class="sh-list__title">'+esc(u.display_name||"(sem nome)")+(isSelf?' <span class="sh-badge sh-badge--sm sh-badge--info">você</span>':'')+'</p>'+
+          '<p class="sh-list__sub">'+esc(u.email||"")+'</p>'+
+          '<div class="sh-cluster user-row__sites">'+(u.is_master?'<span class="sh-caption">Master tem acesso a todas as páginas.</span>':sites)+'</div>'+
         '</div>'+
-        '<label class="master-toggle"><input type="checkbox" class="uMaster" data-uid="'+esc(u.id)+'" '+(u.is_master?'checked':'')+(isSelf?' disabled':'')+'> Master</label>'+
-        '</div>';
-    }).join("");
+        '<div class="sh-list__actions"><label class="sh-switch sh-switch--inline"><input type="checkbox" role="switch" class="sh-switch__input uMaster" data-uid="'+esc(u.id)+'" '+(u.is_master?'checked':'')+(isSelf?' disabled':'')+'><span class="sh-switch__track"><span class="sh-switch__thumb"></span></span><span class="sh-switch__label">Master</span></label></div>'+
+        '</li>';
+    }).join("") + '</ul>';
     $$(".uMaster",host).forEach(function(cb){ cb.addEventListener("change",function(){ setMaster(cb.dataset.uid, cb.checked, cb); }); });
     $$(".user-row__sites input[type=checkbox]",host).forEach(function(cb){ cb.addEventListener("change",function(){ togglePermission(cb.dataset.uid, cb.dataset.site, cb.checked, cb); }); });
   }

@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="color-scheme" content="light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow" />
-  <title>Painel — Comunidade Shalom Brasília</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" rel="stylesheet" />
+  <title>Painel · Comunidade Shalom Brasília</title>
+  <link rel="icon" type="image/svg+xml" href="/ds/v3/assets/brand/favicons/favicon-publico.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <!-- O CSS do Quill entra numa camada própria, declarada antes: o visual do editor é o do Shalom DS. -->
+  <style>@import url("https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css") layer(quill);</style>
+  <link rel="stylesheet" href="/ds/v3/shalom-ds.css">
   <link rel="stylesheet" href="admin.css" />
+  <script>window.SHALOM_SEM_GA = true;</script>
+  <script src="/js/header.js"></script>
 </head>
 <body>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
   <!--
     THESIS: O painel torna visível a estrutura do site e conduz cada pessoa do mapa geral à área de trabalho específica de uma página, sem misturar conteúdo local com administração global.
-    OWN-WORLD: Mesa editorial serena da Comunidade Shalom Brasília — rail azul profundo, superfícies brancas/azul-claro planas, Manrope, ícones SVG lineares consistentes, hierarquia por escala/ritmo/contraste, sem decoração gratuita.
+    OWN-WORLD: Mesa editorial serena da Comunidade Shalom Brasília — casca do Shalom DS 3 (sh-app-shell), campos de cor sem contorno, ícones do sistema, hierarquia por escala/ritmo/contraste, sem decoração gratuita.
     STORY: Entrar ou criar identidade → compreender o mapa do site → localizar páginas editáveis → abrir uma página → escolher somente um módulo suportado → editar; Usuários e acessos vive fora desse fluxo.
     FIRST VIEWPORT: Navegação global claramente separada, breadcrumb e título contextual, mapa/resumo real das páginas e próximos caminhos reconhecíveis em segundos; não usar hero de métricas nem grade de cards genéricos.
     FORM: Hub-and-spoke com rotas hash, sidebar desktop e navegação compacta mobile, listas estruturais densas e workspaces de largura útil; seed key 21fbb4b9.
@@ -24,312 +26,463 @@
   -->
 
   <!-- ===================== LOGIN ===================== -->
-  <main class="login" id="loginView">
-    <form class="login-card" id="loginForm" aria-describedby="loginIntro">
-      <span class="brand-logo" role="img" aria-label="Comunidade Católica Shalom"></span>
-      <h1 id="loginHeading">Entrar no painel</h1>
-      <p id="loginIntro">Acesse para cuidar do conteúdo das páginas da comunidade.</p>
-      <div id="cfgWarn" class="notice notice--warn hidden">
-        O Supabase ainda não foi configurado. Preencha <code>js/config.js</code> para ativar o login.
+  <div class="sh-auth sh-auth--scene" id="loginView" role="main">
+    <div class="sh-scene sh-auth__scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/acolhida.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/acolhida-noite.webp" alt=""></div>
+    <div class="sh-auth__card">
+      <div class="sh-auth__brand">
+        <span class="sh-logo" role="img" aria-label="Comunidade Católica Shalom"><i data-sh-brand="completo"></i></span>
+        <h1 class="sh-heading-3 sh-auth__title" id="loginHeading">Entrar no painel</h1>
+        <p class="sh-body-sm sh-text-muted sh-auth__lede" id="loginIntro">Acesse para cuidar do conteúdo das páginas da comunidade.</p>
       </div>
-      <div class="auth-switch" role="group" aria-label="Acesso ao painel">
-        <button type="button" class="auth-switch__button is-selected" id="loginModeBtn" aria-pressed="true">Entrar</button>
-        <button type="button" class="auth-switch__button" id="signupModeBtn" aria-pressed="false">Criar conta</button>
+      <div class="sh-auth__notice"><div id="cfgWarn" class="sh-alert sh-alert--warning sh-alert--inline hidden" role="status"><i data-sh-icon="alerta" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">O Supabase ainda não foi configurado. Preencha <code>js/config.js</code> para ativar o login.</p></div></div></div>
+      <div class="sh-segmented" role="radiogroup" aria-label="Acesso ao painel">
+            <label class="sh-segmented__option">
+              <input class="sh-segmented__input" type="radio" name="modo-acesso" value="login" id="loginModeBtn" checked>
+              <span class="sh-segmented__label">Entrar</span>
+            </label>
+            <label class="sh-segmented__option">
+              <input class="sh-segmented__input" type="radio" name="modo-acesso" value="signup" id="signupModeBtn">
+              <span class="sh-segmented__label">Criar conta</span>
+            </label>
+          </div>
+      <form class="sh-stack campos-form" id="loginForm" aria-describedby="loginIntro">
+        <div class="sh-field" id="nameField" hidden>
+            <label class="sh-field__label" for="name">Nome completo</label>
+            <input class="sh-input" type="text" id="name" placeholder="Como devemos chamar você?" autocomplete="name" />
+          </div>
+        <div class="sh-field">
+            <label class="sh-field__label" for="email">E-mail</label>
+            <input class="sh-input" type="email" id="email" placeholder="voce@exemplo.com" autocomplete="username" required />
+          </div>
+        <div class="sh-field">
+            <label class="sh-field__label" for="password">Senha</label>
+            <input class="sh-input" type="password" id="password" placeholder="Mínimo de 8 caracteres" autocomplete="current-password" required minlength="8" />
+          </div>
+        <div class="sh-field" id="confirmPasswordField" hidden>
+            <label class="sh-field__label" for="confirmPassword">Confirmar senha</label>
+            <input class="sh-input" type="password" id="confirmPassword" placeholder="Digite a senha novamente" autocomplete="new-password" minlength="8" />
+          </div>
+        <div id="loginMsg"></div>
+        <button class="sh-btn sh-btn--primary sh-auth__submit" id="loginBtn" type="submit">Entrar</button>
+      </form>
+      <div class="sh-auth__links">
+        <button type="button" class="sh-btn sh-btn--link" id="forgotBtn">Esqueci minha senha</button>
       </div>
-      <div class="field" id="nameField" hidden>
-        <label for="name">Nome completo</label>
-        <input type="text" id="name" autocomplete="name" placeholder="Como devemos chamar você?" />
-      </div>
-      <div class="field">
-        <label for="email">E-mail</label>
-        <input type="email" id="email" autocomplete="username" required placeholder="voce@exemplo.com" />
-      </div>
-      <div class="field">
-        <label for="password">Senha</label>
-        <input type="password" id="password" autocomplete="current-password" required minlength="8" placeholder="Mínimo de 8 caracteres" />
-      </div>
-      <div class="field" id="confirmPasswordField" hidden>
-        <label for="confirmPassword">Confirmar senha</label>
-        <input type="password" id="confirmPassword" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente" />
-      </div>
-      <div id="loginMsg" class="msg msg--err" style="margin-bottom:.8rem"></div>
-      <button class="btn btn--primary" id="loginBtn" type="submit" style="width:100%;justify-content:center">Entrar</button>
-      <button type="button" class="link-sm" id="forgotBtn">Esqueci minha senha</button>
-      <p class="portal-hint" id="portalHintLogin"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O painel também está no Portal. <a href="https://brasilia.comshalom.workers.dev/admin/site">Abrir o painel no Portal</a></span></p>
-      <p class="auth-note" id="signupNote" hidden>Criar uma conta não libera edição automaticamente. Após confirmar seu e-mail, um administrador aprovará as páginas que você poderá gerenciar.</p>
-    </form>
-  </main>
+      <div class="sh-alert sh-alert--info sh-alert--inline portal-hint" id="portalHintLogin" role="status"><i data-sh-icon="informacao" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">O painel também está no Portal. <a href="https://brasilia.comshalom.workers.dev/admin/site">Abrir o painel no Portal</a></p></div></div>
+      <p class="sh-caption" id="signupNote" hidden>Criar uma conta não libera edição automaticamente. Após confirmar seu e-mail, um administrador aprovará as páginas que você poderá gerenciar.</p>
+    </div>
+  </div>
 
   <!-- ===================== APP ===================== -->
-  <div id="appView" class="hidden">
-    <aside class="admin-rail" id="adminRail" aria-label="Navegação principal">
-      <div class="rail-brand"><span class="brand-logo" role="img" aria-label="Comunidade Católica Shalom"></span><span>Administração</span></div>
-      <nav class="rail-nav">
-        <a href="#overview" data-route="overview"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>Visão geral</a>
-        <a href="#sitemap" data-route="sitemap"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12H6v5M12 12h6v5"/></svg></span>Mapa do site</a>
-        <a href="#pages" data-route="pages"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Páginas editáveis</a>
-        <a href="#users" data-route="users" id="usersNav" class="hidden"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21c.7-3.5 3-5 7-5s6.3 1.5 7 5"/></svg></span>Usuários e acessos</a>
-      </nav>
-      <div class="rail-footer">
-        <a href="#account" data-route="account"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21c.7-3.5 3-5 7-5s6.3 1.5 7 5"/></svg></span>Minha conta</a>
-        <button class="rail-logout" id="logoutBtn">Sair <span id="userEmail"></span></button>
+  <div id="appView" class="sh-app-shell sh-app-shell--inset hidden">
+    <aside class="sh-app-shell__sidebar" id="adminRail" aria-label="Navegação principal">
+      <div class="sh-app-shell__brand">
+        <span class="sh-app-shell__brand-mark" role="img" aria-label="Comunidade Católica Shalom"><i data-sh-brand="pomba"></i></span>
+        <span class="sh-app-shell__brand-word">Administração</span>
+      </div>
+      <div class="sh-app-shell__body rail-body">
+        <nav class="sh-nav sh-nav--sidebar" aria-label="Painel">
+          <ul class="sh-nav__list">
+            <li class="sh-nav__item"><a class="sh-nav__link" href="#overview" data-route="overview" title="Visão geral" aria-current="page"><i data-sh-icon="inicio" class="sh-nav__icon"></i><span class="sh-nav__label">Visão geral</span></a></li>
+            <li class="sh-nav__item"><a class="sh-nav__link" href="#sitemap" data-route="sitemap" title="Mapa do site"><i data-sh-icon="site" class="sh-nav__icon"></i><span class="sh-nav__label">Mapa do site</span></a></li>
+            <li class="sh-nav__item"><a class="sh-nav__link" href="#pages" data-route="pages" title="Páginas editáveis"><i data-sh-icon="documento" class="sh-nav__icon"></i><span class="sh-nav__label">Páginas editáveis</span></a></li>
+            <li class="sh-nav__item"><a class="sh-nav__link hidden" href="#users" data-route="users" title="Usuários e acessos" id="usersNav"><i data-sh-icon="pessoas" class="sh-nav__icon"></i><span class="sh-nav__label">Usuários e acessos</span></a></li>
+          </ul>
+        </nav>
+        <nav class="sh-nav sh-nav--sidebar rail-footer" aria-label="Sua sessão">
+          <ul class="sh-nav__list">
+            <li class="sh-nav__item"><a class="sh-nav__link" href="#account" data-route="account" title="Minha conta"><i data-sh-icon="perfil" class="sh-nav__icon"></i><span class="sh-nav__label">Minha conta</span></a></li>
+            <li class="sh-nav__item"><button type="button" class="sh-nav__link" id="logoutBtn"><i data-sh-icon="sair" class="sh-nav__icon"></i><span class="sh-nav__label rail-sair">Sair <span class="sh-caption rail-email" id="userEmail"></span></span></button></li>
+          </ul>
+        </nav>
       </div>
     </aside>
-    <header class="mobile-topbar">
-      <button class="btn btn--sm" id="mobileNavBtn" aria-label="Abrir navegação" aria-expanded="false">Menu</button>
-      <span class="brand-logo" role="img" aria-label="Comunidade Católica Shalom"></span>
-      <button class="btn btn--sm" id="mobileLogoutBtn">Sair</button>
+    <button type="button" class="sh-app-shell__scrim" tabindex="-1" aria-hidden="true" aria-label="Fechar menu" data-sh-shell-menu></button>
+
+    <header class="sh-app-shell__topbar sh-page__head">
+      <button type="button" class="sh-btn sh-btn--ghost sh-btn--icon sh-app-shell__menu-btn" id="mobileNavBtn" data-sh-shell-menu aria-label="Abrir navegação" aria-expanded="false" aria-controls="adminRail"><i data-sh-icon="menu" class="sh-btn__icon"></i></button>
+      <div class="sh-page__intro">
+        <nav aria-label="Trilha"><ol class="sh-breadcrumb" id="breadcrumbs">
+          <li class="sh-breadcrumb__item"><a class="sh-breadcrumb__link" href="#overview">Administração</a></li>
+          <li class="sh-breadcrumb__sep" aria-hidden="true">/</li>
+          <li class="sh-breadcrumb__item" aria-current="page">Visão geral</li>
+        </ol></nav>
+      </div>
+      <div class="sh-page__actions">
+        <button type="button" class="sh-btn sh-btn--ghost sh-btn--icon" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
+        <button type="button" class="sh-btn sh-btn--ghost sh-btn--sm so-celular" id="mobileLogoutBtn">Sair</button>
+      </div>
     </header>
 
-    <main class="admin-main">
-      <div class="admin-context">
-        <div class="breadcrumbs" id="breadcrumbs"><a href="#overview">Administração</a><span aria-hidden="true">/</span><span>Visão geral</span></div>
-        <div class="context-actions" aria-hidden="true"></div>
-      </div>
+    <main class="sh-app-shell__main sh-page" id="conteudo" tabindex="-1">
       <section class="admin-view" id="route-overview" data-view="overview">
-        <div class="view-heading"><div><h1>Visão geral</h1><p class="lead">Encontre rapidamente uma página e continue de onde parou.</p></div></div>
-        <p class="portal-hint" id="portalHintApp"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O painel também está no Portal. <a href="https://brasilia.comshalom.workers.dev/admin/site">Abrir o painel no Portal</a></span></p>
-        <div class="overview-editorial" id="overviewGrid"></div>
-        <div class="section-heading"><div><h2>Próximos caminhos</h2><p>O mapa mostra o que existe; as páginas editáveis mostram onde você pode atuar.</p></div></div>
-        <div class="structural-links"><a href="#sitemap">Explorar o mapa do site</a><a href="#pages">Abrir páginas editáveis</a></div>
+        <div class="view-heading">
+          <div class="view-heading__text">
+            <h2 class="sh-heading-2" aria-level="1">Visão geral</h2>
+            <p class="sh-body sh-text-muted">Encontre rapidamente uma página e continue de onde parou.</p>
+          </div>
+        </div>
+        <div class="sh-alert sh-alert--info sh-alert--inline portal-hint" id="portalHintApp" role="status"><i data-sh-icon="informacao" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">O painel também está no Portal. <a href="https://brasilia.comshalom.workers.dev/admin/site">Abrir o painel no Portal</a></p></div></div>
+        <div id="overviewGrid"></div>
+        <div>
+          <h2 class="sh-heading-3">Próximos caminhos</h2>
+          <p class="sh-body-sm sh-text-muted">O mapa mostra o que existe; as páginas editáveis mostram onde você pode atuar.</p>
+        </div>
+        <div class="sh-cluster"><a class="sh-btn" href="#sitemap">Explorar o mapa do site</a><a class="sh-btn" href="#pages">Abrir páginas editáveis</a></div>
       </section>
       <section class="admin-view hidden" id="route-sitemap" data-view="sitemap">
-        <div class="view-heading"><div><h1>Mapa do site</h1><p class="lead">A estrutura conhecida da Comunidade Shalom Brasília, com o limite de cada integração.</p></div></div>
-        <div class="site-map" id="siteMap"></div>
+        <div class="view-heading">
+          <div class="view-heading__text">
+            <h2 class="sh-heading-2" aria-level="1">Mapa do site</h2>
+            <p class="sh-body sh-text-muted">A estrutura conhecida da Comunidade Shalom Brasília, com o limite de cada integração.</p>
+          </div>
+        </div>
+        <div class="sh-stack" id="siteMap"></div>
       </section>
       <section class="admin-view hidden" id="route-pages" data-view="pages">
-        <div class="view-heading"><div><h1>Páginas editáveis</h1><p class="lead">Abra uma página para ver somente os módulos que ela suporta.</p></div><div class="page-filter" role="group" aria-label="Filtrar páginas"><button class="segmented__button is-selected" data-page-filter="all">Todas</button><button class="segmented__button" data-page-filter="editable">Com edição</button></div></div>
-        <div class="editable-pages" id="editablePages"></div>
-        <p class="portal-hint"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>O cardápio da Lanchonete agora é editado no Portal, no módulo Lanchonete.</span></p>
+        <div class="view-heading">
+          <div class="view-heading__text">
+            <h2 class="sh-heading-2" aria-level="1">Páginas editáveis</h2>
+            <p class="sh-body sh-text-muted">Abra uma página para ver somente os módulos que ela suporta.</p>
+          </div>
+          <div class="sh-segmented" role="radiogroup" aria-label="Filtrar páginas">
+            <label class="sh-segmented__option">
+              <input class="sh-segmented__input" type="radio" name="filtro-paginas" value="all" data-page-filter="all" checked>
+              <span class="sh-segmented__label">Todas</span>
+            </label>
+            <label class="sh-segmented__option">
+              <input class="sh-segmented__input" type="radio" name="filtro-paginas" value="editable" data-page-filter="editable">
+              <span class="sh-segmented__label">Com edição</span>
+            </label>
+          </div>
+        </div>
+        <div class="sh-grid sh-grid--auto" id="editablePages"></div>
+        <div class="sh-alert sh-alert--info sh-alert--inline portal-hint" role="status"><i data-sh-icon="informacao" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">O cardápio da Lanchonete agora é editado no Portal, no módulo Lanchonete.</p></div></div>
       </section>
       <section class="admin-view hidden" id="route-page" data-view="page">
-        <div class="view-heading page-workspace-heading"><div><h1 id="workspaceTitle">Página</h1><p class="lead" id="workspaceDescription"></p></div><a class="btn btn--sm" id="workspacePublicLink" target="_blank" rel="noopener">Ver página pública</a></div>
-        <div class="workspace-switcher" id="workspaceSwitcher" role="navigation" aria-label="Módulos da página"></div>
-        <div class="workspace-modules" id="workspaceModules"></div>
+        <div class="view-heading">
+          <div class="view-heading__text">
+            <h2 class="sh-heading-2" aria-level="1" id="workspaceTitle">Página</h2>
+            <p class="sh-body sh-text-muted" id="workspaceDescription"></p>
+          </div>
+          <a class="sh-btn sh-btn--sm" id="workspacePublicLink" href="../" target="_blank" rel="noopener">Ver página pública</a>
+        </div>
+        <nav class="sh-nav sh-nav--horizontal" id="workspaceSwitcher" aria-label="Módulos da página"></nav>
+        <div class="sh-stack" id="workspaceModules"></div>
       </section>
       <section class="admin-view hidden" id="route-users" data-view="users">
-        <div class="view-heading"><div><h1>Usuários e acessos</h1><p class="lead">Identidade e autorização são coisas diferentes: criar conta não concede edição.</p></div></div>
-        <div class="access-notice notice notice--info">Atribua páginas somente depois que a pessoa confirmar a conta. O RLS do Supabase continua sendo a proteção real.</div>
-        <div id="userList" class="user-list"></div>
+        <div class="view-heading">
+          <div class="view-heading__text">
+            <h2 class="sh-heading-2" aria-level="1">Usuários e acessos</h2>
+            <p class="sh-body sh-text-muted">Identidade e autorização são coisas diferentes: criar conta não concede edição.</p>
+          </div>
+        </div>
+        <div class="sh-alert sh-alert--info sh-alert--inline" role="status"><i data-sh-icon="informacao" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">Atribua páginas somente depois que a pessoa confirmar a conta. O RLS do Supabase continua sendo a proteção real.</p></div></div>
+        <div id="userList"></div>
       </section>
       <section class="admin-view hidden" id="route-account" data-view="account">
-        <div class="view-heading"><div><h1>Minha conta</h1><p class="lead">Dados da sessão atual e acesso ao painel.</p></div></div>
-        <div class="account-panel panel-card"><dl><div><dt>E-mail</dt><dd id="accountEmail"></dd></div><div><dt>Nível</dt><dd id="accountRole"></dd></div></dl><button class="btn btn--danger" id="accountLogoutBtn">Sair do painel</button></div>
+        <div class="view-heading">
+          <div class="view-heading__text">
+            <h2 class="sh-heading-2" aria-level="1">Minha conta</h2>
+            <p class="sh-body sh-text-muted">Dados da sessão atual e acesso ao painel.</p>
+          </div>
+        </div>
+        <div class="sh-panel account-panel" data-sh-surface="panel">
+          <div class="sh-panel__body">
+            <dl class="sh-definition">
+              <div class="sh-definition__item"><dt>E-mail</dt><dd id="accountEmail"></dd></div>
+              <div class="sh-definition__item"><dt>Nível</dt><dd id="accountRole"></dd></div>
+            </dl>
+          </div>
+          <div class="sh-panel__foot"><button type="button" class="sh-btn sh-btn--danger" id="accountLogoutBtn">Sair do painel</button></div>
+        </div>
       </section>
 
-      <div class="page-selector-legacy" aria-hidden="true">
-        <div class="site-picker"><span id="sitePickerLabel">Página</span><div class="choice-menu" id="siteMenu"><button class="choice-menu__trigger" id="siteSelect" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteOptions" aria-labelledby="sitePickerLabel">Selecionar página</button><div class="choice-menu__options" id="siteOptions" role="listbox" tabindex="-1" hidden></div></div></div>
+      <div class="page-selector-legacy hidden" aria-hidden="true">
+        <div><span id="sitePickerLabel">Página</span><div id="siteMenu"><button id="siteSelect" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="siteOptions" aria-labelledby="sitePickerLabel">Selecionar página</button><div id="siteOptions" role="listbox" tabindex="-1" hidden></div></div></div>
       </div>
 
-      <div class="legacy-editor-workspace hidden" id="legacyEditorWorkspace">
-        <div class="breadcrumbs"><a href="#pages">Páginas editáveis</a><span aria-hidden="true">/</span><span id="legacyWorkspaceLabel">Página</span></div>
+      <div class="hidden" id="legacyEditorWorkspace">
+        <span id="legacyWorkspaceLabel">Página</span>
       </div>
 
       <!-- ---- CAPA (topo da página) ---- -->
-      <section id="tab-capa" class="panel-card hidden legacy-panel" role="tabpanel" aria-labelledby="workspace-home-link">
+      <section id="tab-capa" class="sh-panel hidden legacy-panel" data-sh-surface="panel" role="tabpanel" aria-labelledby="workspace-home-link">
+        <div class="sh-panel__body">
         <div class="editing-context" id="capaContext"></div>
         <div class="section-title">
-          <h2>Capa da página <span class="site-chip" id="siteChip4"></span></h2>
+          <h2 class="sh-heading-3">Capa da página <span class="sh-badge sh-badge--brand" id="siteChip4"></span></h2>
         </div>
         <div class="capa-grid">
           <div class="capa-side">
-            <h3 class="capa-side__title">Prévia da capa</h3>
-            <div class="capa-preview capa-preview--nophoto" id="capaPreview" aria-hidden="true">
-              <div class="capa-preview__scrim"></div>
-              <div class="capa-preview__text">
-                <p class="capa-preview__h1" id="capaPreviewTitle"></p>
-                <p class="capa-preview__sub" id="capaPreviewSub"></p>
+            <h3 class="sh-label">Prévia da capa</h3>
+            <div class="sh-hero sh-hero--cover sh-hero--compact sh-hero--rounded capa-preview capa-preview--nophoto" id="capaPreview" data-sh-surface="inverse" aria-hidden="true">
+              <div class="sh-hero__media"></div>
+              <div class="sh-hero__scrim" aria-hidden="true"></div>
+              <div class="sh-hero__inner">
+                <p class="sh-hero__title" id="capaPreviewTitle"></p>
+                <p class="sh-hero__sub" id="capaPreviewSub"></p>
               </div>
             </div>
-            <p class="hint">Prévia aproximada — o site usa a fonte Montserrat e ocupa a tela inteira.</p>
+            <p class="sh-caption">Prévia aproximada: no site a capa ocupa a tela inteira.</p>
           </div>
-          <div class="capa-fields">
-            <div class="field">
-              <label for="capa-titulo">Título</label>
-              <textarea id="capa-titulo" rows="3" placeholder="Um lugar para&#10;encontrar Deus&#10;em Taguatinga" aria-describedby="capa-titulo-hint"></textarea>
-              <p class="hint" id="capa-titulo-hint">Cada linha do campo vira uma linha do título na página.</p>
-            </div>
-            <div class="field">
-              <label for="capa-subtitulo">Frase de apoio</label>
-              <input type="text" id="capa-subtitulo" placeholder="Uma frase curta, logo abaixo do título." aria-describedby="capa-subtitulo-hint" />
-              <p class="hint" id="capa-subtitulo-hint">Aparece menor, embaixo do título.</p>
-            </div>
-            <div class="field">
-              <span class="field__label" id="capa-imagem-label">Imagem de fundo</span>
-              <div class="uploader uploader--stack" role="group" aria-labelledby="capa-imagem-label">
-                <input type="file" id="capa-image-file" accept="image/*" style="display:none" />
-                <button type="button" class="btn btn--sm" id="capa-upload-btn">Enviar imagem</button>
-                <button type="button" class="btn btn--sm btn--danger" id="capa-image-clear">Remover imagem</button>
+          <div class="capa-fields sh-stack">
+            <div class="sh-field">
+            <label class="sh-field__label" for="capa-titulo">Título</label>
+            <textarea class="sh-input" id="capa-titulo" rows="3" placeholder="Um lugar para&#10;encontrar Deus&#10;em Taguatinga" aria-describedby="capa-titulo-hint"></textarea>
+            <p class="sh-field__hint" id="capa-titulo-hint">Cada linha do campo vira uma linha do título na página.</p>
+          </div>
+            <div class="sh-field">
+            <label class="sh-field__label" for="capa-subtitulo">Frase de apoio</label>
+            <input class="sh-input" type="text" id="capa-subtitulo" placeholder="Uma frase curta, logo abaixo do título." aria-describedby="capa-subtitulo-hint" />
+            <p class="sh-field__hint" id="capa-subtitulo-hint">Aparece menor, embaixo do título.</p>
+          </div>
+            <div class="sh-field">
+              <span class="sh-field__label" id="capa-imagem-label">Imagem de fundo</span>
+              <div class="sh-cluster" role="group" aria-labelledby="capa-imagem-label">
+                <input type="file" id="capa-image-file" accept="image/*" hidden />
+                <button type="button" class="sh-btn sh-btn--sm" id="capa-upload-btn">Enviar imagem</button>
+                <button type="button" class="sh-btn sh-btn--sm sh-btn--ghost" id="capa-image-clear">Remover imagem</button>
               </div>
-              <p class="hint" id="capa-upload-status" role="status" aria-live="polite">Foto na horizontal, de preferência com 1600 px de largura ou mais. JPG, PNG ou WebP. A imagem é ajustada e comprimida automaticamente (até 300 KB).</p>
+              <p class="sh-field__hint" id="capa-upload-status" role="status" aria-live="polite">Foto na horizontal, de preferência com 1600 px de largura ou mais. JPG, PNG ou WebP. A imagem é ajustada e comprimida automaticamente (até 300 KB).</p>
               <input type="hidden" id="capa-image-url" />
               <input type="hidden" id="capa-image-alt" />
             </div>
           </div>
         </div>
         <div class="capa-foot">
-          <span id="capaMsg" class="msg"></span>
-          <button class="btn btn--primary" id="saveCapaBtn">Salvar capa</button>
+          <div id="capaMsg"></div>
+          <button type="button" class="sh-btn sh-btn--primary" id="saveCapaBtn">Salvar capa</button>
+        </div>
         </div>
       </section>
 
       <!-- ---- EVENTOS ---- -->
-      <section id="tab-eventos" class="panel-card legacy-panel" role="tabpanel" aria-labelledby="workspace-events-link">
+      <section id="tab-eventos" class="sh-panel legacy-panel" data-sh-surface="panel" role="tabpanel" aria-labelledby="workspace-events-link">
+        <div class="sh-panel__body">
         <div class="editing-context" id="eventosContext"></div>
         <div class="section-title">
-          <h2>Eventos &amp; encontros <span class="site-chip" id="siteChip"></span></h2>
-          <button class="btn btn--primary" id="newEventBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            Novo evento
+          <h2 class="sh-heading-3">Eventos e encontros <span class="sh-badge sh-badge--brand" id="siteChip"></span></h2>
+          <button type="button" class="sh-btn sh-btn--primary" id="newEventBtn">
+            <i data-sh-icon="mais" class="sh-btn__icon"></i>
+            <span class="sh-btn__label">Novo evento</span>
           </button>
         </div>
-        <div class="ev-list" id="eventList"><p class="center" style="color:var(--ink-faint)">Carregando…</p></div>
+        <div id="eventList"><p class="sh-body-sm sh-text-muted">Carregando…</p></div>
+        </div>
       </section>
 
       <!-- ---- HORÁRIOS ---- -->
-      <section id="tab-horarios" class="panel-card hidden legacy-panel" role="tabpanel" aria-labelledby="workspace-schedules-link">
+      <section id="tab-horarios" class="sh-panel hidden legacy-panel" data-sh-surface="panel" role="tabpanel" aria-labelledby="workspace-schedules-link">
+        <div class="sh-panel__body">
         <div class="editing-context" id="horariosContext"></div>
         <div class="section-title">
-          <h2>Horários &amp; serviços <span class="site-chip" id="siteChip2"></span></h2>
-          <button class="btn btn--primary" id="saveSchedBtn">Salvar horários</button>
+          <h2 class="sh-heading-3">Horários &amp; serviços <span class="sh-badge sh-badge--brand" id="siteChip2"></span></h2>
+          <button type="button" class="sh-btn sh-btn--primary" id="saveSchedBtn">Salvar horários</button>
         </div>
-        <p style="color:var(--ink-soft);font-size:.9rem;margin-top:-.6rem">Uma linha = um item. Deixe em branco para "A confirmar".</p>
-        <div class="sched-grid" id="schedGrid"></div>
-        <div class="center" style="margin-top:1.2rem"><span id="schedMsg" class="msg"></span></div>
+        <p class="sh-body-sm sh-text-muted">Uma linha = um item. Deixe em branco para "A confirmar".</p>
+        <div class="sh-grid sh-grid--auto campos" id="schedGrid"></div>
+        <div id="schedMsg"></div>
+        </div>
       </section>
-
     </main>
   </div>
 
   <!-- ===================== SEM ACESSO ===================== -->
   <div id="noAccessView" class="hidden">
-    <main class="login">
-      <div class="login-card center">
-        <span class="brand-logo" role="img" aria-label="Comunidade Católica Shalom" style="margin-inline:auto"></span>
-        <h1>Sem acesso de edição</h1>
-        <p>Sua conta ainda não tem acesso de edição. Peça a um administrador.</p>
-        <p class="no-access-email">Conectado como <b id="noAccessEmail"></b></p>
-        <button class="btn" id="noAccessLogout" style="width:100%;justify-content:center">Sair</button>
-      </div>
-    </main>
-  </div>
-
-  <!-- ===================== MODAL DE EVENTO ===================== -->
-  <div class="modal hidden" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal__card">
-      <div class="modal__head">
-        <h2 id="modalTitle">Novo evento</h2>
-        <button class="icon-btn" id="modalClose" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <div class="modal__body">
-        <input type="hidden" id="ev-id" />
-        <div class="field">
-          <label for="ev-title">Título</label>
-          <input type="text" id="ev-title" placeholder="Ex.: Encontro Vida Plena" />
+    <div class="sh-auth" role="main">
+      <div class="sh-auth__card">
+        <div class="sh-auth__brand">
+          <span class="sh-logo" role="img" aria-label="Comunidade Católica Shalom"><i data-sh-brand="completo"></i></span>
+          <h2 class="sh-heading-3 sh-auth__title" aria-level="1">Sem acesso de edição</h2>
+          <p class="sh-body-sm sh-text-muted sh-auth__lede">Sua conta ainda não tem acesso de edição. Peça a um administrador.</p>
         </div>
-          <div class="row2">
-          <div class="field">
-            <label for="ev-badge">Etiqueta (badge)</label>
-            <input type="text" id="ev-badge" placeholder="Ex.: Encontro, Missa especial" />
-          </div>
-          <div class="field">
-            <label for="ev-slug">Endereço (slug)</label>
-            <input type="text" id="ev-slug" placeholder="ex.: vida-plena" />
-            <p class="hint">Usado no link: evento.html?id=<b>slug</b>. Gerado do título.</p>
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="ev-date">Data / frequência</label>
-            <input type="text" id="ev-date" placeholder="Ex.: 29 e 30 de agosto" />
-          </div>
-          <div class="field">
-            <label for="ev-location">Local</label>
-            <input type="text" id="ev-location" placeholder="Ex.: Shalom Asa Sul, 507 Sul" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Imagem / arte do evento</label>
-          <div class="uploader">
-            <div class="uploader__preview" id="ev-preview">sem imagem</div>
-            <div>
-              <input type="file" id="ev-image-file" accept="image/*" style="display:none" />
-              <button type="button" class="btn btn--sm" id="ev-upload-btn">Enviar imagem</button>
-              <button type="button" class="btn btn--sm btn--danger" id="ev-image-clear" style="margin-top:.4rem">Remover</button>
-              <p class="hint" id="ev-upload-status" role="status" aria-live="polite">Recomendado retrato (4:5). JPG, PNG ou WebP. A imagem é ajustada e comprimida automaticamente (até 300 KB).</p>
-              <input type="hidden" id="ev-image-url" />
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="ev-summary">Texto curto (aparece no card)</label>
-          <textarea id="ev-summary" placeholder="1–2 linhas que resumem o evento."></textarea>
-        </div>
-
-        <div class="field">
-          <label>Descrição completa (página do evento)</label>
-          <div id="ev-editor"></div>
-          <p class="hint">Use títulos, listas e negrito. Aparece ao clicar em "Saiba mais".</p>
-        </div>
-
-        <div class="row2">
-          <div class="field">
-            <label for="ev-link-text">Botão de inscrição — texto</label>
-            <input type="text" id="ev-link-text" placeholder="Ex.: Quero me inscrever" />
-          </div>
-          <div class="field">
-            <label for="ev-link-url">Botão de inscrição — link</label>
-            <input type="text" id="ev-link-url" placeholder="https://… (deixe vazio se não houver)" />
-          </div>
-        </div>
-
-        <div class="row2">
-          <div class="field">
-            <label for="ev-position">Ordem no carrossel</label>
-            <input type="number" id="ev-position" value="0" />
-          </div>
-          <div class="field">
-            <label>Situação</label>
-            <input type="hidden" id="ev-published" value="true" />
-            <div class="segmented" role="group" aria-label="Situação do evento">
-              <button type="button" class="segmented__button" data-published="true">Publicado</button>
-              <button type="button" class="segmented__button" data-published="false">Rascunho</button>
-            </div>
-            <p class="hint">Publicado aparece na página, respeitando as datas agendadas.</p>
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="ev-publish-at">Publicar em — horário de Brasília (opcional)</label>
-            <input type="datetime-local" id="ev-publish-at" />
-            <p class="hint">Antes deste horário, o evento permanece oculto.</p>
-          </div>
-          <div class="field">
-            <label for="ev-unpublish-at">Retirar em — horário de Brasília (opcional)</label>
-            <input type="datetime-local" id="ev-unpublish-at" />
-            <p class="hint">A partir deste horário, o evento deixa de aparecer.</p>
-          </div>
-        </div>
-      </div>
-      <div class="modal__foot">
-        <span id="modalMsg" class="msg"></span>
-        <div style="display:flex;gap:.6rem;margin-left:auto">
-          <button class="btn" id="modalCancel">Cancelar</button>
-          <button class="btn btn--primary" id="modalSave">Salvar evento</button>
-        </div>
+        <p class="sh-caption">Conectado como <b id="noAccessEmail"></b></p>
+        <button type="button" class="sh-btn sh-btn--block" id="noAccessLogout">Sair</button>
       </div>
     </div>
   </div>
 
-  <div class="toast-mini" id="toast" role="status" aria-live="polite"></div>
+  <!-- ===================== MODAL DE EVENTO ===================== -->
+  <dialog class="sh-modal sh-modal--lg" id="eventModal" aria-labelledby="modalTitle">
+    <div class="sh-modal__box">
+      <header class="sh-modal__head">
+        <h2 class="sh-modal__title" id="modalTitle">Novo evento</h2>
+        <button type="button" class="sh-modal__close" id="modalClose" aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+      </header>
+      <div class="sh-modal__body">
+        <div class="sh-stack">
+          <input type="hidden" id="ev-id" />
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-title">Título</label>
+            <input class="sh-input" type="text" id="ev-title" placeholder="Ex.: Encontro Vida Plena" autofocus />
+          </div>
+          <div class="sh-grid sh-grid--auto campos">
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-badge">Etiqueta (badge)</label>
+            <input class="sh-input" type="text" id="ev-badge" placeholder="Ex.: Encontro, Missa especial" />
+          </div>
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-slug">Endereço (slug)</label>
+            <input class="sh-input" type="text" id="ev-slug" placeholder="ex.: vida-plena" aria-describedby="ev-slug-dica" />
+            <p class="sh-field__hint" id="ev-slug-dica">Usado no link: evento.html?id=<b>slug</b>. Gerado do título.</p>
+          </div>
+          </div>
+          <div class="sh-grid sh-grid--auto campos">
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-date">Data / frequência</label>
+            <input class="sh-input" type="text" id="ev-date" placeholder="Ex.: 29 e 30 de agosto" />
+          </div>
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-location">Local</label>
+            <input class="sh-input" type="text" id="ev-location" placeholder="Ex.: Shalom Asa Sul, 507 Sul" />
+          </div>
+          </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="admin.js"></script>
+          <div class="sh-field">
+            <span class="sh-field__label" id="ev-imagem-label">Imagem / arte do evento</span>
+            <div class="ev-image" role="group" aria-labelledby="ev-imagem-label">
+              <div class="sh-media ev-preview"><div class="sh-media__frame sh-caption" id="ev-preview">sem imagem</div></div>
+              <div class="sh-stack ev-image__actions">
+                <input type="file" id="ev-image-file" accept="image/*" hidden />
+                <button type="button" class="sh-btn sh-btn--sm" id="ev-upload-btn">Enviar imagem</button>
+                <button type="button" class="sh-btn sh-btn--sm sh-btn--ghost" id="ev-image-clear">Remover</button>
+                <p class="sh-field__hint" id="ev-upload-status" role="status" aria-live="polite">Recomendado retrato (4:5). JPG, PNG ou WebP. A imagem é ajustada e comprimida automaticamente (até 300 KB).</p>
+                <input type="hidden" id="ev-image-url" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-summary">Texto curto (aparece no card)</label>
+            <textarea class="sh-input" id="ev-summary" placeholder="1–2 linhas que resumem o evento."></textarea>
+          </div>
+
+          <div class="sh-field">
+            <span class="sh-field__label" id="ev-editor-label">Descrição completa (página do evento)</span>
+            <div class="sh-editor" style="--sh-editor-min-height: 10rem">
+              <div class="sh-editor__toolbar ql-toolbar" id="ev-toolbar" role="group" aria-label="Formatação">
+                <span class="ql-formats">
+                  <button type="button" class="ql-header" value="2" aria-label="Título" aria-pressed="false"></button>
+                  <button type="button" class="ql-header" value="3" aria-label="Subtítulo" aria-pressed="false"></button>
+                </span>
+                <span class="ql-formats">
+                  <button type="button" class="ql-bold" aria-label="Negrito" aria-pressed="false"></button>
+                  <button type="button" class="ql-italic" aria-label="Itálico" aria-pressed="false"></button>
+                </span>
+                <span class="ql-formats">
+                  <button type="button" class="ql-list" value="ordered" aria-label="Lista numerada" aria-pressed="false"></button>
+                  <button type="button" class="ql-list" value="bullet" aria-label="Lista com marcadores" aria-pressed="false"></button>
+                </span>
+                <span class="ql-formats">
+                  <button type="button" class="ql-link" aria-label="Link" aria-pressed="false"></button>
+                  <button type="button" class="ql-clean" aria-label="Limpar formatação"></button>
+                </span>
+              </div>
+              <div class="sh-editor__surface ql-container" id="ev-editor" aria-labelledby="ev-editor-label"></div>
+            </div>
+            <p class="sh-field__hint">Use títulos, listas e negrito. Aparece ao clicar em "Saiba mais".</p>
+          </div>
+
+          <div class="sh-grid sh-grid--auto campos">
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-link-text">Botão de inscrição: texto</label>
+            <input class="sh-input" type="text" id="ev-link-text" placeholder="Ex.: Quero me inscrever" />
+          </div>
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-link-url">Botão de inscrição: link</label>
+            <input class="sh-input" type="text" id="ev-link-url" placeholder="https://… (deixe vazio se não houver)" />
+          </div>
+          </div>
+
+          <div class="sh-grid sh-grid--auto campos">
+          <div class="sh-field">
+            <label class="sh-field__label" for="ev-position">Ordem no carrossel</label>
+            <input class="sh-input" type="number" id="ev-position" value="0" />
+          </div>
+          <div class="sh-field">
+            <span class="sh-field__label">Situação</span>
+            <input type="hidden" id="ev-published" value="true" />
+            <div class="sh-segmented" role="radiogroup" aria-label="Situação do evento">
+            <label class="sh-segmented__option">
+              <input class="sh-segmented__input" type="radio" name="situacao-evento" value="true" data-published="true" checked>
+              <span class="sh-segmented__label">Publicado</span>
+            </label>
+            <label class="sh-segmented__option">
+              <input class="sh-segmented__input" type="radio" name="situacao-evento" value="false" data-published="false">
+              <span class="sh-segmented__label">Rascunho</span>
+            </label>
+          </div>
+            <p class="sh-field__hint">Publicado aparece na página, respeitando as datas agendadas.</p>
+          </div>
+          </div>
+          <fieldset class="sh-fieldset sh-fieldset--flush" data-when="ev-publish">
+            <legend class="sh-fieldset__legend">Publicar em (horário de Brasília, opcional)</legend>
+            <div class="sh-fieldset__body">
+              <div class="sh-grid sh-grid--auto campos">
+                <div class="sh-field">
+                  <label class="sh-field__label" for="ev-publish-day">Dia</label>
+                  <div class="sh-date" data-sh-date data-sh-placeholder="Escolha o dia">
+                    <input type="hidden" id="ev-publish-day" name="ev-publish-day" value="">
+                  </div>
+                </div>
+                <div class="sh-field">
+                  <label class="sh-field__label" for="ev-publish-hour">Hora</label>
+                  <div class="sh-select" data-sh-select data-sh-hours="00:00 23:45" data-sh-step="15" data-sh-placeholder="Escolha a hora">
+                    <input type="hidden" id="ev-publish-hour" name="ev-publish-hour" value="">
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="ev-publish-at">
+              <button type="button" class="sh-btn sh-btn--ghost sh-btn--sm" data-clear-when="ev-publish">Limpar data e hora</button>
+              <p class="sh-fieldset__hint">Antes deste horário, o evento permanece oculto.</p>
+            </div>
+          </fieldset>
+          <fieldset class="sh-fieldset sh-fieldset--flush" data-when="ev-unpublish">
+            <legend class="sh-fieldset__legend">Retirar em (horário de Brasília, opcional)</legend>
+            <div class="sh-fieldset__body">
+              <div class="sh-grid sh-grid--auto campos">
+                <div class="sh-field">
+                  <label class="sh-field__label" for="ev-unpublish-day">Dia</label>
+                  <div class="sh-date" data-sh-date data-sh-placeholder="Escolha o dia">
+                    <input type="hidden" id="ev-unpublish-day" name="ev-unpublish-day" value="">
+                  </div>
+                </div>
+                <div class="sh-field">
+                  <label class="sh-field__label" for="ev-unpublish-hour">Hora</label>
+                  <div class="sh-select" data-sh-select data-sh-hours="00:00 23:45" data-sh-step="15" data-sh-placeholder="Escolha a hora">
+                    <input type="hidden" id="ev-unpublish-hour" name="ev-unpublish-hour" value="">
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="ev-unpublish-at">
+              <button type="button" class="sh-btn sh-btn--ghost sh-btn--sm" data-clear-when="ev-unpublish">Limpar data e hora</button>
+              <p class="sh-fieldset__hint">A partir deste horário, o evento deixa de aparecer.</p>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <footer class="sh-modal__foot">
+        <div class="sh-modal__foot-start" id="modalMsg"></div>
+        <button type="button" class="sh-btn sh-btn--ghost" id="modalCancel">Cancelar</button>
+        <button type="button" class="sh-btn sh-btn--primary" id="modalSave">Salvar evento</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="sh-toast-region" id="toast" aria-live="polite"></div>
+
+  <script defer src="/ds/v3/js/shalom-ds.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-icons.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-form.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-surface.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-feedback.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-admin.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-navigation.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-expressive.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+  <script defer src="../js/config.js"></script>
+  <script defer src="admin.js"></script>
 </body>
 </html>

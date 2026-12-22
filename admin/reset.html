@@ -1,61 +1,64 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="color-scheme" content="light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow" />
-  <title>Redefinir senha — Comunidade Shalom Brasília</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <title>Redefinir senha · Comunidade Shalom Brasília</title>
+  <link rel="icon" type="image/svg+xml" href="/ds/v3/assets/brand/favicons/favicon-publico.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="/ds/v3/shalom-ds.css">
   <link rel="stylesheet" href="admin.css" />
+  <script>window.SHALOM_SEM_GA = true;</script>
+  <script src="/js/header.js"></script>
 </head>
 <body>
-
-  <div class="login" id="resetView">
-    <form class="login-card" id="resetForm">
-      <span class="brand-logo" role="img" aria-label="Comunidade Católica Shalom"></span>
-      <h1>Redefinir senha</h1>
-
-      <!-- Estado: sem token de recuperação válido -->
-      <div id="stateInvalid" class="hidden">
-        <p>Este link de redefinição é inválido ou já expirou. Peça um novo na
-          tela de login.</p>
-        <a class="btn btn--primary" href="./" style="width:100%;justify-content:center;text-decoration:none">Voltar ao login</a>
+<a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <main class="sh-auth" id="conteudo">
+    <div class="sh-auth__card" id="resetView">
+      <div class="sh-auth__brand">
+        <span class="sh-logo" role="img" aria-label="Comunidade Católica Shalom"><i data-sh-brand="completo"></i></span>
+        <h1 class="sh-heading-3 sh-auth__title">Redefinir senha</h1>
       </div>
-
-      <!-- Estado: Supabase não configurado -->
-      <div id="stateCfg" class="hidden">
-        <div class="notice notice--warn">
-          O Supabase ainda não foi configurado. Preencha <code>js/config.js</code>.
+      <form class="sh-stack campos-form" id="resetForm">
+        <!-- Estado: sem token de recuperação válido -->
+        <div id="stateInvalid" class="sh-stack hidden">
+          <p class="sh-body">Este link de redefinição é inválido ou já expirou. Peça um novo na
+            tela de login.</p>
+          <a class="sh-btn sh-btn--primary sh-btn--block" href="./">Voltar ao login</a>
         </div>
-      </div>
 
-      <!-- Estado: pronto para definir nova senha -->
-      <div id="stateForm" class="hidden">
-        <p>Defina uma nova senha para <strong id="resetEmail">sua conta</strong>.</p>
-        <div class="field">
-          <label for="pass1">Nova senha</label>
-        <input type="password" id="pass1" autocomplete="new-password" required minlength="8" placeholder="mínimo 8 caracteres" />
+        <!-- Estado: Supabase não configurado -->
+        <div id="stateCfg" class="hidden">
+          <div class="sh-alert sh-alert--warning sh-alert--inline" role="status"><i data-sh-icon="alerta" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">O Supabase ainda não foi configurado. Preencha <code>js/config.js</code>.</p></div></div>
         </div>
-        <div class="field">
-          <label for="pass2">Confirmar nova senha</label>
-        <input type="password" id="pass2" autocomplete="new-password" required minlength="8" placeholder="repita a senha" />
+
+        <!-- Estado: pronto para definir nova senha -->
+        <div id="stateForm" class="sh-stack hidden">
+          <p class="sh-body">Defina uma nova senha para <strong id="resetEmail">sua conta</strong>.</p>
+          <div class="sh-field">
+            <label class="sh-field__label" for="pass1">Nova senha</label>
+            <input class="sh-input" type="password" id="pass1" autocomplete="new-password" required minlength="8" placeholder="mínimo 8 caracteres" />
+          </div>
+          <div class="sh-field">
+            <label class="sh-field__label" for="pass2">Confirmar nova senha</label>
+            <input class="sh-input" type="password" id="pass2" autocomplete="new-password" required minlength="8" placeholder="repita a senha" />
+          </div>
+          <div id="resetMsg"></div>
+          <button class="sh-btn sh-btn--primary sh-auth__submit" id="resetBtn" type="submit">Salvar nova senha</button>
         </div>
-        <div id="resetMsg" class="msg msg--err" style="margin-bottom:.8rem"></div>
-        <button class="btn btn--primary" id="resetBtn" type="submit" style="width:100%;justify-content:center">Salvar nova senha</button>
-      </div>
 
-      <!-- Estado: sucesso -->
-      <div id="stateDone" class="hidden">
-        <div class="notice notice--ok">Senha atualizada com sucesso.</div>
-        <a class="btn btn--primary" href="./" style="width:100%;justify-content:center;text-decoration:none;margin-top:.8rem">Ir para o login</a>
-      </div>
-    </form>
-  </div>
+        <!-- Estado: sucesso -->
+        <div id="stateDone" class="sh-stack hidden">
+          <div class="sh-alert sh-alert--success sh-alert--inline" role="status"><i data-sh-icon="pronto" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text">Senha atualizada com sucesso.</p></div></div>
+          <a class="sh-btn sh-btn--primary sh-btn--block" href="./">Ir para o login</a>
+        </div>
+      </form>
+    </div>
+  </main>
 
+  <script defer src="/ds/v3/js/shalom-ds.js"></script>
+  <script defer src="/ds/v3/js/shalom-ds-icons.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/config.js"></script>
   <script>
@@ -69,8 +72,10 @@
     }
     function setMsg(t, ok) {
       var el = $("#resetMsg");
-      el.textContent = t || "";
-      el.className = "msg " + (ok ? "msg--ok" : "msg--err");
+      el.textContent = "";
+      if (!t) return;
+      el.innerHTML = '<div class="sh-alert sh-alert--inline sh-alert--' + (ok ? "success" : "danger") + '" role="' + (ok ? "status" : "alert") + '"><i data-sh-icon="' + (ok ? "pronto" : "erro") + '" class="sh-alert__icon"></i><div class="sh-alert__content"><p class="sh-alert__text"></p></div></div>';
+      el.querySelector(".sh-alert__text").textContent = t;
     }
 
     /* ----- Configuração do Supabase (mesmo teste do resto do painel) ----- */
@@ -124,15 +129,16 @@
 
       var btn = $("#resetBtn");
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> Salvando…';
+      btn.innerHTML = '<span class="sh-spinner sh-btn__spinner" aria-hidden="true"></span><span class="sh-btn__label">Salvando…</span>';
+      btn.setAttribute("data-loading", "true");
       sb.auth.updateUser({ password: p1 })
         .then(function (res) {
-          btn.disabled = false; btn.textContent = "Salvar nova senha";
+          btn.disabled = false; btn.removeAttribute("data-loading"); btn.textContent = "Salvar nova senha";
           if (res.error) { setMsg(res.error.message || "Não foi possível salvar a senha."); return; }
           show("stateDone");
         })
         .catch(function () {
-          btn.disabled = false; btn.textContent = "Salvar nova senha";
+          btn.disabled = false; btn.removeAttribute("data-loading"); btn.textContent = "Salvar nova senha";
           setMsg("Não foi possível salvar a senha agora.");
         });
     });
