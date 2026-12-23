@@ -1,24 +1,134 @@
-/* 25 Anos Shalom Brasília · só arrumação. Cor, letra e raio são do Shalom DS. */
-.abertura { --sh-page-aside: 22rem; align-items: center; }
-.marca { margin: 0; line-height: 0; color: var(--sh-text-brand); }
-.marca svg { display: block; inline-size: min(100%, 36rem); block-size: auto; }
-.arte { display: block; justify-self: center; inline-size: min(100%, 22rem); block-size: auto; }
+/* 25 Anos Shalom Brasília
+   Arrumação da página e o desenho do ramo de ipê. Cor, letra, raio e tempo são do Shalom DS. */
 
-ul.pilares { list-style: none; padding: 0; }
+@media (min-width: 64rem) { .jubileu { --sh-page-gap: var(--sh-space-16); } }
 
-.destaque { --sh-page-aside: 26rem; align-items: center; }
-.foto { inline-size: min(100%, 26rem); justify-self: center; margin: 0; }
-/* No computador o cartaz troca de lado; no celular o texto vem primeiro. */
-@media (min-width: 64rem) { .destaque--cartaz > .foto { order: -1; } }
+/* ---------- Abertura ---------- */
+.abertura { --sh-tile-hero-size: 31rem; --sh-scene-size: 59%; --sh-tile-hero-text: 29rem; }
+.marca { margin: 0 0 var(--sh-space-2); line-height: 0; color: var(--sh-text-brand); }
+.marca svg { display: block; inline-size: 100%; block-size: auto; }
+
+/* ---------- A profecia e a resposta ---------- */
+.responsorio { display: grid; gap: var(--sh-space-6); align-items: center; }
+.voz { display: grid; gap: var(--sh-space-3); }
+.voz p, .voz blockquote { margin: 0; text-wrap: balance; }
+.voz__fala { display: grid; gap: var(--sh-space-2); font-size: var(--sh-font-size-display-sm); }
+.coracao { --ipe-escondido: inset(105% -5% -20% -10%); position: relative; justify-self: center; inline-size: min(100%, 24rem); aspect-ratio: 1; }
+.coracao__quadro { position: absolute; inset-block-start: 13.3%; inset-inline-start: 12.5%; inline-size: 75%; block-size: auto; clip-path: circle(43.3% at 50% 48.9%); }
+.coracao__coroa { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+@media (min-width: 64rem) {
+  .responsorio { grid-template-columns: minmax(0, 1fr) 28rem minmax(0, 1fr); gap: var(--sh-space-5); }
+  .coracao { inline-size: 100%; }
+}
+
+/* ---------- O ramo de ipê ---------- */
+.ipe { display: block; overflow: visible; }
+.ipe__galho { fill: var(--sh-icon-ink); }
+.ipe__tinta { fill: none; stroke: var(--sh-icon-ink); stroke-width: 2; stroke-linecap: round; }
+.ipe__flor { fill: color-mix(in srgb, var(--sh-vitral-7) 72%, var(--sh-text-on-scrim)); }
+.ipe__flor--quente { fill: var(--sh-vitral-8); }
+/* A chegada: o galho cresce e as floradas abrem em sequência. Sem script ou com menos movimento, já nasce inteiro. */
+.ipe__cresce { clip-path: inset(-20% -5% -20% -10%); }
+.ipe__abre { transform-box: fill-box; transform-origin: 50% 100%; }
+[data-chegada="espera"] .ipe__cresce { clip-path: var(--ipe-escondido, inset(-20% 105% -20% -10%)); }
+[data-chegada="espera"] .ipe__abre { opacity: 0; scale: 0.4; }
+[data-chegada="abre"] .ipe__cresce { transition: clip-path calc(var(--sh-motion-expressive) * 3) var(--sh-motion-ease-move); }
+[data-chegada="abre"] .ipe__abre {
+  transition: scale var(--sh-motion-expressive) var(--sh-motion-ease-spring), opacity var(--sh-motion-state) var(--sh-motion-ease-enter);
+  transition-delay: calc(var(--sh-motion-expressive) * 0.5 + var(--i) * var(--sh-motion-stagger) * 4);
+}
+
+/* ---------- Os quatro verbos ---------- */
+/* No tablet em pé, a folha fechada não tinha largura para "esponsalidade" (medido em 768, 22/12/2026):
+   a aberta cede um pouco. Quando a peça Folhas do DS cuidar disso, apague este trecho. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .verbos { --sh-fan-height: 19rem; }
+  .verbo[aria-expanded="true"] { flex-grow: 2.6; }
+  .verbo[aria-expanded="false"] .verbo__nome { inset-inline: var(--sh-space-2); }
+}
+
+/* Em celular bem estreito, o nome e a cena da folha aberta cedem um pouco para entrarem inteiros. */
+@media (max-width: 23.99rem) {
+  .verbo__nome { font-size: var(--sh-font-size-sm); }
+  .verbo img { block-size: 11rem; }
+}
+
+/* ---------- A revelação ---------- */
+.revelacao { display: grid; gap: var(--sh-space-6); padding-block-start: var(--sh-space-6); }
+.revelacao p { margin: 0; }
+.olhar { display: grid; gap: var(--sh-space-1); }
+.olhar__par { color: var(--sh-text-strong); font-size: var(--sh-font-size-h2); line-height: var(--sh-leading-snug); }
+@media (min-width: 64rem) { .revelacao { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sh-space-12); } }
+
+/* ---------- O ano do jubileu ---------- */
+.ano h2, .ano > p { margin: 0; }
+.ano__trilho {
+  margin-inline: calc(var(--sh-tile-padding) * -1);
+  padding-inline: var(--sh-tile-padding);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ano__trilho::-webkit-scrollbar { display: none; }
+.ano__fio { min-inline-size: calc(var(--ano-encontros, 7) * 9.25rem); }
+/* No computador os encontros do ano cabem todos na mesma linha. */
+@media (min-width: 64rem) { .ano__fio { min-inline-size: calc(var(--ano-encontros, 7) * 8.25rem); } }
+.ano__ramo { inline-size: 100%; block-size: auto; }
+.ano__lista { display: grid; grid-template-columns: repeat(var(--ano-encontros, 7), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.ano__encontro { display: grid; gap: var(--sh-space-1); align-content: start; justify-items: start; padding-inline-end: var(--sh-space-3); }
+.ano__encontro > * { margin: 0; }
+.ano__data { display: grid; color: var(--sh-text-strong); }
+.ano__mes { font-size: var(--sh-font-size-h3); font-weight: var(--sh-weight-strong); line-height: var(--sh-leading-snug); }
+@media (min-width: 64rem) and (max-width: 79.99rem) { .ano__mes { font-size: var(--sh-font-size-h4); } }
+.ano__dias { color: var(--sh-text-muted); }
+.ano__nome { color: var(--sh-text-strong); font-size: var(--sh-font-size-md); font-weight: var(--sh-weight-strong); line-height: var(--sh-leading-snug); }
+.ano__link { display: inline-block; margin-block: calc(var(--sh-space-3) * -1); padding-block: var(--sh-space-3); color: var(--sh-text-link); }
+.ano__nota { color: var(--sh-text-muted); font-size: var(--sh-font-size-sm); }
 
 .calendario, .instagram { aspect-ratio: auto; block-size: 34rem; }
 .calendario iframe, .instagram iframe { border: 0; }
 .instagram { inline-size: min(100%, 34rem); }
 
+/* ---------- Adoração e Vigília ---------- */
+.oracao { --sh-bento-row: auto; }
+.capela, .vigilia { --sh-tile-title-size: var(--sh-font-size-h4); }
+.capela { --sh-tile-padding: var(--sh-space-4); }
+.vigilia { --sh-scene-size: 100%; --sh-scene-min: 12rem; }
+.vitral {
+  --sh-vitral-height: 14rem;
+  --sh-vitral-lead: var(--sh-tile-quiet);
+  margin: calc(var(--sh-tile-padding) * -1) calc(var(--sh-tile-padding) * -1) var(--sh-space-3);
+}
+.vitral[data-chegada="espera"] { opacity: 0.25; filter: saturate(0.2); }
+.vitral[data-chegada="abre"] { transition: opacity calc(var(--sh-motion-expressive) * 2) var(--sh-motion-ease-enter), filter calc(var(--sh-motion-expressive) * 2) var(--sh-motion-ease-enter); }
+
+/* ---------- Providência ---------- */
+.partilha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sh-space-3); align-items: center; }
+.partilha__texto { grid-column: 1 / -1; order: -1; }
+.partilha__cena, .partilha__foto { block-size: 13rem; }
+@media (min-width: 48rem) { .partilha__cena, .partilha__foto { block-size: 20rem; } }
+@media (min-width: 64rem) {
+  .partilha { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sh-space-10); }
+  .partilha__texto { grid-column: auto; order: 0; }
+  .partilha__cena, .partilha__foto { block-size: 25rem; }
+}
+
+/* ---------- Reciclagem ---------- */
+.reciclagem { display: grid; gap: var(--sh-space-6); align-items: center; }
+.reciclagem > * { margin: 0; }
+.reciclagem__cartaz { justify-self: center; inline-size: min(100%, 17rem); }
+@media (min-width: 48rem) { .reciclagem { grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--sh-space-12); } }
+
+/* ---------- Centros ---------- */
+.centros { --sh-bento-row: 15rem; }
+@media (min-width: 72rem) { .centros { --sh-bento-row: 17.5rem; } }
+@media (max-width: 47.99rem) { .centros { --sh-bento-cols: 1; } }
+.centro__nome { display: flex; justify-content: space-between; align-items: center; }
+.centro { --sh-tile-title-size: var(--sh-font-size-h4); --sh-scene-size: 78%; }
+
+/* ---------- Instagram ---------- */
+@media (max-width: 47.99rem) { .siga { display: grid; justify-items: start; } }
+
 /* Em tela estreita o claro/escuro sai da barra e passa para o menu. */
 .tema-gaveta { align-self: start; }
 @media (min-width: 24rem) { .tema-gaveta { display: none; } }
 @media (max-width: 23.99rem) { .tema-barra { display: none; } }
-
-/* Nome de evento com link: área de toque de dedo. */
-.evento-link { display: inline-block; padding-block: var(--sh-space-3); }
