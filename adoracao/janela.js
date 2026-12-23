@@ -8,8 +8,9 @@
      Janela.montar(el, { dias, horas, celula, agora, aoEscolher })
        dias      [{ ds, nome, curto }]          na ordem em que aparecem
        horas     [6, 7, … 21]
-       celula    (ds, hora) => { luz, tipo, fala }
-                 luz 0 ninguém, 1 uma pessoa, 2 completa; tipo 'normal', 'missa' ou 'recolhido'
+       celula    (ds, hora) => { luz, tipo, espera, fala }
+                 luz 0 ninguém, 1 uma pessoa, 2 acesa; tipo 'normal', 'missa' ou 'recolhido';
+                 espera: a hora ainda precisa de alguém, e aparece escrita no vidro
        agora     { ds, hora }                   marca o dia e a hora de agora
        aoEscolher(ds, hora)                     toque, Enter ou espaço num vidro
      Janela.trecho(dia, hora)                   um pedaço da janela, com o vidro escolhido marcado, para a folha
@@ -65,7 +66,7 @@
     const nomeHora = (h) => `<span class="janela__nome janela__nome--hora" role="${dePe ? 'rowheader' : 'columnheader'}"${naHora(h) ? ' data-agora' : ''}>${h}h</span>`;
     const celulaHTML = (D, h, c, r) => {
       const x = celula(D.ds, h);
-      const dentro = x.tipo !== 'normal' ? `<i data-sh-icon="${ICONE[x.tipo]}" data-sh-icon-size="20"></i>` : x.luz ? '' : `<b>${h}h</b>`;
+      const dentro = x.tipo !== 'normal' ? `<i data-sh-icon="${ICONE[x.tipo]}" data-sh-icon-size="20"></i>` : x.espera ? `<b>${h}h</b>` : '';
       return `<div class="janela__casa" role="gridcell"><button type="button" class="janela__hora" tabindex="-1" data-ds="${D.ds}" data-hora="${h}" data-luz="${x.tipo === 'normal' ? x.luz : x.tipo}" style="--ordem:${c + r}" aria-label="${x.fala}">${vidro(c, r, C, R, L)}${dentro}</button></div>`;
     };
     const topo = dePe ? dias.map(nomeDia) : horas.map(nomeHora);

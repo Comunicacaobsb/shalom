@@ -32,7 +32,6 @@
 .janela__hora[data-luz="recolhido"] .janela__vidro path:not(.janela__chumbo) { fill: var(--sh-tile-quiet); }
 .janela[data-apagada] .janela__hora { --luz: 7%; }
 .janela[aria-busy="true"] { pointer-events: none; }
-.janela[aria-busy="true"] .janela__hora > b { visibility: hidden; }
 
 /* Os quatro cantos da janela: arredonda só o de fora, para o chumbo seguir passando para o vizinho. */
 .janela__linha:nth-child(2) .janela__casa:nth-child(2) { clip-path: inset(0 -1rem -1rem 0 round var(--sh-radius-surface) 0 0 0); }

@@ -66,10 +66,11 @@ function rpc(nome) {
 }
 
 /* ---------- a semana ---------- */
-let semana = {}; // "ds-hora" → { ds, hora, tipo, luz }
+let semana = {}; // "ds-hora" → { ds, hora, tipo, luz, espera }
 const chave = (ds, h) => `${ds}-${h}`;
 
-// O banco diz se há adorador. Se um dia disser quantos (`pessoas`), o vidro acende aos poucos: uma pessoa, meia-luz.
+// tem_adorador é verdadeiro quando todas as semanas do mês têm alguém. Se um dia o banco
+// disser quantos são (`pessoas`), o vidro acende aos poucos: uma pessoa, meia-luz.
 function luz(x) {
   if (Number.isFinite(x.pessoas)) return Math.max(0, Math.min(2, x.pessoas));
   return x.tem_adorador ? 2 : 0;
@@ -78,11 +79,11 @@ function guardar(horas) {
   semana = {};
   horas.forEach((x) => {
     const ds = Number(x.dia_semana), hora = Number(x.hora), tipo = ESPECIAL[x.tipo] ? x.tipo : 'normal';
-    semana[chave(ds, hora)] = { ds, hora, tipo, luz: tipo === 'normal' ? luz(x) : 0 };
+    semana[chave(ds, hora)] = { ds, hora, tipo, luz: tipo === 'normal' ? luz(x) : 0, espera: tipo === 'normal' && !x.tem_adorador };
   });
 }
-const livre = (x) => x && x.tipo === 'normal' && !x.luz;
-const situacao = (x) => (x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.luz ? 'com adorador' : 'espera alguém');
+const livre = (x) => x && x.espera;
+const situacao = (x) => (x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.espera ? 'espera alguém' : 'com adorador');
 
 // O dia e a hora de Brasília, onde quer que a pessoa esteja.
 function agora() {
@@ -105,7 +106,7 @@ function janela(carregada) {
     dias: DIAS, horas: HORAS, agora: agora(), aoEscolher: abrirHora,
     celula: (ds, h) => {
       const x = semana[chave(ds, h)] || { tipo: 'normal', luz: 0 };
-      return { tipo: x.tipo, luz: x.luz, fala: `${DIAS.find((D) => D.ds === ds).nome}, ${faixa(h)}, ${carregada ? situacao(x) : 'carregando'}` };
+      return { tipo: x.tipo, luz: x.luz, espera: carregada && x.espera, fala: `${DIAS.find((D) => D.ds === ds).nome}, ${faixa(h)}, ${carregada ? situacao(x) : 'carregando'}` };
     },
   });
 }
@@ -134,7 +135,7 @@ function desenhar() {
   $('#lista').hidden = false;
 }
 function linhaHora(D, x) {
-  const selo = x.tipo !== 'normal' ? ['neutral', ESPECIAL[x.tipo]] : x.luz ? ['neutral', 'Com adorador'] : ['warning', 'Espera alguém'];
+  const selo = x.tipo !== 'normal' ? ['neutral', ESPECIAL[x.tipo]] : x.espera ? ['warning', 'Espera alguém'] : ['neutral', 'Com adorador'];
   const nome = `<span class="sh-visually-hidden">${D.nome}, das </span>${faixa(x.hora)}`;
   return `<li class="sh-list__row"><div class="sh-list__main">${x.tipo === 'normal' ? `<a class="sh-list__title" href="${linkHora(D, x.hora)}" target="_blank" rel="noopener">${nome}</a>` : `<span class="sh-list__title">${nome}</span>`}</div>
     <div class="sh-list__meta"><span class="sh-badge sh-badge--${selo[0]} sh-badge--sm">${selo[1]}</span></div></li>`;
@@ -146,9 +147,9 @@ function abrirHora(ds, h) {
   const x = semana[chave(ds, h)]; if (!x) return;
   const D = DIAS.find((d) => d.ds === ds), normal = x.tipo === 'normal';
   $('#hora-t').textContent = `${D.nome}, ${faixa(h)}`;
-  $('#hora-quando').textContent = normal ? (x.luz ? 'Esta hora tem adorador' : 'Esta hora espera alguém') : ESPECIAL[x.tipo];
+  $('#hora-quando').textContent = normal ? (x.espera ? 'Esta hora espera alguém' : 'Esta hora tem adorador') : ESPECIAL[x.tipo];
   $('#hora-texto').textContent = !normal ? (x.tipo === 'missa' ? 'Nesta hora há Missa. Escolha outro vidro para a sua adoração.' : 'Nesta hora o Santíssimo fica recolhido. Escolha outro vidro para a sua adoração.')
-    : x.luz ? SOMAR : 'Com você, este vidro acende.';
+    : x.espera ? 'Com você, este vidro acende.' : SOMAR;
   $('#hora-aviso').hidden = $('#hora-assumir').hidden = !normal;
   $('#hora-assumir').href = linkHora(D, h);
   const v = $('#hora-vidro');
@@ -156,7 +157,7 @@ function abrirHora(ds, h) {
   v.innerHTML = Janela.trecho(DIAS.indexOf(D), h - 6);
   v.dataset.luz = x.luz;
   ShalomSurface.open('#hora');
-  if (normal && !x.luz) setTimeout(() => { v.dataset.luz = 2; }, 450);
+  if (x.espera) setTimeout(() => { v.dataset.luz = 2; }, 450);
 }
 
 function estado(e) {
