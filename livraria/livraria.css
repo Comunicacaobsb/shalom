@@ -11,7 +11,13 @@
 }
 
 /* ---------------------------------------------------------------- abertura */
-.abertura { --sh-tile-hero-size: 26rem; --sh-scene-size: 44%; --sh-tile-hero-text: 32rem; --sh-scene-size-sm: 13rem; --sh-scene-size-md: 18rem; }
+.abertura { --sh-tile-hero-size: 26rem; --sh-scene-size: 44%; --sh-tile-hero-text: 32rem; --sh-scene-size-sm: 13rem; }
+/* Tablet: texto de um lado e cena do outro, como no computador, num bloco mais baixo. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .abertura { min-block-size: 21rem; justify-content: center; }
+  .abertura__cena { position: absolute; inset: 0 0 0 auto; inline-size: 44%; block-size: auto; margin: 0; }
+  .abertura > :not(.abertura__cena) { max-inline-size: 52%; }
+}
 .abertura__sit { display: grid; gap: var(--sh-space-2); margin-block-start: var(--sh-space-3); min-block-size: 4rem; align-content: start; }
 .abertura__linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sh-space-2) var(--sh-space-3); margin: 0; }
 .abertura__quando { font-weight: var(--sh-weight-strong); color: var(--sh-text-strong); }

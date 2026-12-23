@@ -269,7 +269,17 @@ var Ipe = (function () {
   if (eventos.length) mostrar(eventos); else falhou();
 })();
 
-/* ---------- 3. A chegada, uma vez só ---------- */
+/* ---------- 3. As próximas turmas da Reciclagem (/js/reciclagens.js) ---------- */
+(function () {
+  var lista = document.getElementById('turmas');
+  lista.innerHTML = (window.SHALOM_RECICLAGENS || []).map(function (t) {
+    return '<li class="sh-list__row"><div class="sh-list__main"><span class="sh-list__title">' + t.ini.getDate() + ' a ' + t.fim.getDate() + ' de ' + t.mes + ' de ' + t.ano + '</span></div>' +
+      '<div class="sh-list__meta"><span class="sh-badge sh-badge--sm sh-badge--' + t.selo[0] + '">' + t.selo[1] + '</span></div></li>';
+  }).join('');
+  lista.hidden = !lista.children.length;
+})();
+
+/* ---------- 4. A chegada, uma vez só ---------- */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var olho = new IntersectionObserver(function (vistos) {

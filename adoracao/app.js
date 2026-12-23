@@ -69,21 +69,30 @@ function rpc(nome) {
 let semana = {}; // "ds-hora" → { ds, hora, tipo, luz, espera }
 const chave = (ds, h) => `${ds}-${h}`;
 
-// tem_adorador é verdadeiro quando todas as semanas do mês têm alguém. Se um dia o banco
-// disser quantos são (`pessoas`), o vidro acende aos poucos: uma pessoa, meia-luz.
+// O banco pode responder de dois jeitos, e a página se ajusta sozinha:
+//   hoje  { tem_adorador }           o vidro está aceso ou apagado;
+//   novo  { tem_adorador, pessoas }  pessoas é quantos estão nesta hora na semana mais vazia do mês:
+//                                    0 apagado, 1 meia-luz, 2 ou mais aceso.
+// tem_adorador é verdadeiro quando todas as semanas do mês têm alguém. Ele manda: sem ele a hora
+// espera alguém e nunca acende por inteiro; com ele, nunca fica apagada.
+let gradua = false;
+const conta = (x) => Number.isInteger(x.pessoas);
 function luz(x) {
-  if (Number.isFinite(x.pessoas)) return Math.max(0, Math.min(2, x.pessoas));
-  return x.tem_adorador ? 2 : 0;
+  if (!conta(x)) return x.tem_adorador ? 2 : 0;
+  return x.tem_adorador ? Math.max(1, Math.min(2, x.pessoas)) : Math.max(0, Math.min(1, x.pessoas));
 }
 function guardar(horas) {
   semana = {};
+  gradua = horas.some(conta);
   horas.forEach((x) => {
     const ds = Number(x.dia_semana), hora = Number(x.hora), tipo = ESPECIAL[x.tipo] ? x.tipo : 'normal';
     semana[chave(ds, hora)] = { ds, hora, tipo, luz: tipo === 'normal' ? luz(x) : 0, espera: tipo === 'normal' && !x.tem_adorador };
   });
 }
 const livre = (x) => x && x.espera;
-const situacao = (x) => (x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.espera ? 'espera alguém' : 'com adorador');
+const presentes = (x) => (!gradua ? 'com adorador' : x.luz === 1 ? 'uma pessoa' : 'duas ou mais pessoas');
+const situacao = (x) => (x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.espera ? 'espera alguém' : presentes(x));
+const inicial = (t) => t[0].toUpperCase() + t.slice(1);
 
 // O dia e a hora de Brasília, onde quer que a pessoa esteja.
 function agora() {
@@ -118,6 +127,8 @@ function desenhar() {
     ? `${plural(todas.length - vagas, 'vidro aceso', 'vidros acesos')} nesta semana. ${vagas === 1 ? '1 hora ainda espera' : `${vagas} horas ainda esperam`} alguém. Toque num vidro para escolher.`
     : `Todas as horas da semana têm adorador. ${SOMAR}`;
   janela(true);
+  $('#legenda-meia').hidden = !gradua;
+  $('#legenda-acesa').textContent = gradua ? 'Duas ou mais pessoas' : 'Com adorador';
 
   const p = proximaLivre();
   $('#proxima').hidden = !p;
@@ -136,20 +147,20 @@ function desenhar() {
 }
 function linhaHora(D, x) {
   const nome = `<span class="sh-visually-hidden">${D.nome}, das </span>${faixa(x.hora)}`;
-  const meta = x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.espera ? '<span class="sh-badge sh-badge--warning sh-badge--sm">Espera alguém</span>' : 'Com adorador';
+  const meta = x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.espera ? '<span class="sh-badge sh-badge--warning sh-badge--sm">Espera alguém</span>' : inicial(presentes(x));
   return `<li class="sh-list__row"><div class="sh-list__main">${x.tipo === 'normal' ? `<button type="button" class="sh-list__title" data-ds="${x.ds}" data-hora="${x.hora}">${nome}</button>` : `<span class="sh-list__title">${nome}</span>`}</div>
     <div class="sh-list__meta">${meta}</div></li>`;
 }
 const linkHora = (D, h) => whatsappURL(`${D.em} ${D.nome.toLowerCase()}`, faixa(h));
 
-/* A folha: um pedaço da janela com o vidro escolhido. Vazio, ele acende para mostrar o que a hora vira com a pessoa. */
+/* A folha: um pedaço da janela com o vidro escolhido. Se ainda cabe luz, ela sobe para mostrar o que a hora vira com a pessoa. */
 function abrirHora(ds, h) {
   const x = semana[chave(ds, h)]; if (!x) return;
-  const D = DIAS.find((d) => d.ds === ds), normal = x.tipo === 'normal';
+  const D = DIAS.find((d) => d.ds === ds), normal = x.tipo === 'normal', depois = gradua ? Math.min(2, x.luz + 1) : 2;
   $('#hora-t').textContent = `${D.nome}, ${faixa(h)}`;
-  $('#hora-quando').textContent = normal ? (x.espera ? 'Esta hora espera alguém' : 'Esta hora tem adorador') : ESPECIAL[x.tipo];
+  $('#hora-quando').textContent = normal ? (x.espera ? 'Esta hora espera alguém' : gradua ? `${inicial(presentes(x))} nesta hora` : 'Esta hora tem adorador') : ESPECIAL[x.tipo];
   $('#hora-texto').textContent = !normal ? (x.tipo === 'missa' ? 'Nesta hora há Missa. Escolha outro vidro para a sua adoração.' : 'Nesta hora o Santíssimo fica recolhido. Escolha outro vidro para a sua adoração.')
-    : x.espera ? 'Com você, este vidro acende.' : SOMAR;
+    : x.espera ? 'Com você, este vidro acende.' : x.luz < depois ? 'Com você, este vidro acende por inteiro.' : SOMAR;
   $('#hora-aviso').hidden = $('#hora-assumir').hidden = !normal;
   $('#hora-assumir').href = linkHora(D, h);
   const v = $('#hora-vidro');
@@ -157,7 +168,7 @@ function abrirHora(ds, h) {
   v.innerHTML = Janela.trecho(DIAS.indexOf(D), h - 6);
   v.dataset.luz = x.luz;
   ShalomSurface.open('#hora');
-  if (x.espera) setTimeout(() => { v.dataset.luz = 2; }, 450);
+  if (normal && x.luz < depois) setTimeout(() => { v.dataset.luz = depois; }, 450);
 }
 
 function estado(e) {

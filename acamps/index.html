@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Acamp's 2026.2: 22 a 26 de julho | Shalom Brasília</title>
-<meta name="description" content="Cinco dias de amizade, shows e um encontro real com Deus. De 22 a 26 de julho, na Chácara Shalom. Garanta sua vaga no Acamp's 2026.2.">
+<meta name="description" content="Cinco dias de amizade, shows e um encontro real com Deus. O Acamp's 2026.2 foi de 22 a 26 de julho, na Chácara Shalom.">
 <meta property="og:title" content="Acamp's 2026.2: 22 a 26 de julho">
-<meta property="og:description" content="Cinco dias de amizade, shows e um encontro real com Deus. Garanta sua vaga no Acamp's 2026.2.">
+<meta property="og:description" content="Cinco dias de amizade, shows e um encontro real com Deus. O Acamp's 2026.2 já aconteceu. Até a próxima!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brasilia.comshalom.org/acamps/">
 <meta property="og:site_name" content="Shalom Brasília">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Acamp's 2026.2: impossível descrever">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Acamp's 2026.2: 22 a 26 de julho">
-<meta name="twitter:description" content="Cinco dias de amizade, shows e um encontro real com Deus. Garanta sua vaga no Acamp's 2026.2.">
+<meta name="twitter:description" content="Cinco dias de amizade, shows e um encontro real com Deus. O Acamp's 2026.2 já aconteceu. Até a próxima!">
 <meta name="twitter:image" content="https://brasilia.comshalom.org/acamps/images/og-acamps.png">
 <meta name="twitter:image:alt" content="Acamp's 2026.2: impossível descrever">
 <meta name="theme-color" content="#fff8f0">
@@ -28,7 +28,6 @@
 <link rel="stylesheet" href="/ds/v3/shalom-ds.css">
 <link rel="stylesheet" href="/ds/v3/tokens/themes/acamps.css">
 <link rel="stylesheet" href="css/styles.css">
-<script>window.SHALOM_SEM_GA = true; /* o Acamps nunca teve Analytics */</script>
 <script src="/js/header.js"></script>
 </head>
 <body>
@@ -38,7 +37,7 @@
     <a class="sh-header__brand logo-topo" href="/" aria-label="Comunidade Católica Shalom, página inicial"><i data-sh-brand="completo"></i></a>
     <div class="sh-header__actions">
       <button type="button" class="sh-btn sh-btn--ghost sh-btn--icon" data-sh-theme-toggle aria-pressed="false" aria-label="Modo escuro"><i data-sh-icon="lua" data-sh-icon-size="22"></i></button>
-      <a class="sh-btn sh-btn--primary sh-btn--sm" href="#inscricao"><span class="sh-btn__label" data-depois="Inscrição">Garantir vaga</span></a>
+      <a class="sh-btn sh-btn--primary sh-btn--sm" href="#inscricao" data-convite hidden><span class="sh-btn__label">Garantir vaga</span></a>
     </div>
   </div>
 </header>
@@ -58,7 +57,7 @@
       <h1 id="acamps-t"><img class="marca" src="images/logo-acamps.png" alt="Acamp's 2026.2" width="1011" height="304"></h1>
       <p class="a-mao a-mao--grande">impossível descrever</p>
       <p class="sh-body-lg">5 dias de acampamento, amigos novos, shows e um encontro real com Deus. O resto, só vivendo pra entender.</p>
-      <div class="sh-cluster"><a class="sh-btn sh-btn--primary" href="#inscricao"><span class="sh-btn__label" data-depois="Ver a inscrição">Garantir minha vaga</span></a><a class="sh-btn sh-btn--secondary" href="#programa"><span class="sh-btn__label">Ver o que rola</span></a></div>
+      <div class="sh-cluster"><a class="sh-btn sh-btn--primary" href="#inscricao" data-convite hidden><span class="sh-btn__label">Garantir minha vaga</span></a><a class="sh-btn sh-btn--primary" href="https://instagram.com/juventudebrasilia" target="_blank" rel="noopener" data-depois><span class="sh-btn__label">Seguir a Juventude<span class="sh-visually-hidden"> no Instagram (abre em nova aba)</span></span></a><a class="sh-btn sh-btn--secondary" href="#programa"><span class="sh-btn__label">Ver o que rola</span></a></div>
     </div>
     <figure class="foto">
       <img src="images/fotos-bandeira.png" alt="Jovens do Acamp's em um momento de amizade" width="975" height="610">
@@ -68,8 +67,8 @@
 
   <section class="fatos" aria-labelledby="contagem-titulo">
     <div class="fatos__quando">
-      <h2 class="a-mao a-mao--grande" id="contagem-titulo">falta pouco!</h2>
-      <div class="sh-countdown" id="contagem-grade">
+      <h2 class="a-mao a-mao--grande" id="contagem-titulo">o Acamp's 2026.2 já aconteceu. <span class="fatos__ate">até a próxima!</span></h2>
+      <div class="sh-countdown" id="contagem-grade" data-convite hidden>
         <p class="sh-countdown__summary">O Acamp's 2026.2 começa em <time datetime="2026-07-22T00:00:00-03:00">22 de julho de 2026</time></p>
         <div class="sh-countdown__clock" id="contagem-relogio" aria-hidden="true">
           <div class="sh-countdown__block"><span class="sh-countdown__value" id="cd-dias">--</span><span class="sh-countdown__label">dias</span></div>
@@ -115,9 +114,10 @@
     </article>
   </section>
 
-  <section class="sh-page__section" id="inscricao" aria-labelledby="inscricao-t">
+  <!-- Inscrição, Pix e grupos: escondidos até a próxima edição. Para reabrir, troque aqui preços e links e, em js/main.js, as datas. -->
+  <section class="sh-page__section" id="inscricao" aria-labelledby="inscricao-t" data-convite hidden>
     <div class="cabeca">
-      <h2 class="sh-heading-1" id="inscricao-t" data-depois="Como foi a inscrição">Garanta sua vaga</h2>
+      <h2 class="sh-heading-1" id="inscricao-t">Garanta sua vaga</h2>
       <p class="sh-body-lg">Escolha seu caminho: pelo PIX não tem taxa; no cartão ou boleto a plataforma cobra taxa e dá pra parcelar em até 4x.</p>
     </div>
     <div class="bilhetes">
@@ -185,7 +185,7 @@
         <summary class="sh-accordion__trigger"><span>O que é o Acamp's?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
         <div class="sh-accordion__panel"><p>O acampamento de jovens da Comunidade Católica Shalom, realizado desde 1989. São dias de programação intensa: lazer, formação, Seminário de Vida no Espírito Santo, Missa, shows e teatro. Milhares de jovens já tiveram a vida transformada por essa experiência de Deus, e é por isso que a gente insiste: impossível descrever.</p></div>
       </details>
-      <details class="sh-accordion__item">
+      <details class="sh-accordion__item" data-convite hidden>
         <summary class="sh-accordion__trigger"><span>Quanto custa e como pago?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
         <div class="sh-accordion__panel"><p>Participante: 1º lote R$ 260 e 2º lote R$ 300. Servo: 1º lote R$ 210 e 2º lote R$ 220. Dá pra pagar por PIX ou transferência (sem taxa) e por cartão em até 4x ou boleto (com taxa da plataforma). Todas as refeições principais estão inclusas.</p></div>
       </details>
@@ -197,7 +197,7 @@
         <summary class="sh-accordion__trigger"><span>Não tenho barraca, lona ou colchão. E agora?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
         <div class="sh-accordion__panel"><p>Tenta providenciar o que conseguir; qualquer um dos itens já ajuda. Como somos muitos, não conseguimos garantir para todos, mas fala com a gente no <a href="https://wa.me/5561992151257?text=Oi!%20Preciso%20de%20ajuda%20com%20barraca%20para%20o%20Acamp's" target="_blank" rel="noopener">WhatsApp</a> uns 20 dias antes que tentamos te ajudar. A lona protege a barraca da chuva e do frio: o ideal é uma embaixo e outra por cima.</p></div>
       </details>
-      <details class="sh-accordion__item">
+      <details class="sh-accordion__item" data-convite hidden>
         <summary class="sh-accordion__trigger"><span>Como funciona o transporte?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
         <div class="sh-accordion__panel"><p>O local e o horário de saída dos ônibus são avisados no grupo do WhatsApp que você entra ao concluir a inscrição. Mora perto? Pode ir direto pra Chácara, é só marcar essa opção no formulário.</p></div>
       </details>
@@ -209,7 +209,7 @@
         <summary class="sh-accordion__trigger"><span>Tomo remédio com horário. Como faço?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
         <div class="sh-accordion__panel"><p>O acampamento tem ambulatório. É só entregar sua medicação com as orientações de uso anotadas e os servos responsáveis levam os remédios até você.</p></div>
       </details>
-      <details class="sh-accordion__item">
+      <details class="sh-accordion__item" data-convite hidden>
         <summary class="sh-accordion__trigger"><span>E se eu desistir? Tem reembolso?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
         <div class="sh-accordion__panel"><p>Avisando até 7 dias antes do evento, você recebe 80% do valor de volta (20% cobrem custos administrativos). A menos de 7 dias do início, não há devolução. Inscrições pela e-inscricao seguem a política de reembolso da própria plataforma. Os detalhes estão no Termo de Adesão do formulário.</p></div>
       </details>
@@ -217,7 +217,7 @@
       <p class="sh-body">Ficou com mais alguma dúvida? Veja o <a href="https://sites.google.com/comshalom.org/acamps252/in%C3%ADcio" target="_blank" rel="noopener">FAQ completo</a> ou <a href="https://wa.me/5561992151257?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20Acamp's" target="_blank" rel="noopener">chama no WhatsApp</a>.</p>
     </section>
     <section class="sh-tile sh-tile--quiet local" id="local" aria-labelledby="local-t">
-      <h2 class="sh-heading-3" id="local-t" data-depois="Onde foi">Onde vai ser</h2>
+      <h2 class="sh-heading-3" id="local-t">Onde é</h2>
       <address class="sh-body">
         <strong>Chácara Shalom</strong><br>
         Rua Ângelo Gonçalves dos Santos, Quadra 11, lotes&nbsp;1,&nbsp;2&nbsp;e&nbsp;20<br>
@@ -234,9 +234,10 @@
     <div class="fim__texto">
       <p class="a-mao a-mao--grande">impossível descrever.</p>
       <h2 class="sh-display-xl" id="fim-t">SÓ VIVENDO.</h2>
-      <p class="sh-body-lg" data-depois="O Acamp's 2026.2 já aconteceu. Até a próxima!">As vagas são limitadas e a contagem já começou. Garanta a sua e vem viver o Acamp's 2026.2.</p>
+      <p class="sh-body-lg" data-convite hidden>As vagas são limitadas e a contagem já começou. Garanta a sua e vem viver o Acamp's 2026.2.</p>
+      <p class="sh-body-lg" data-depois>O Acamp's 2026.2 já aconteceu. Até a próxima!</p>
       <div class="sh-cluster">
-        <a class="sh-btn sh-btn--primary" href="#inscricao"><span class="sh-btn__label" data-depois="Ver a inscrição">Garantir minha vaga</span></a>
+        <a class="sh-btn sh-btn--primary" href="#inscricao" data-convite hidden><span class="sh-btn__label">Garantir minha vaga</span></a>
         <a class="sh-btn sh-btn--secondary" href="https://wa.me/5561992151257?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20Acamp's" target="_blank" rel="noopener"><span class="sh-btn__label">Tirar dúvidas no WhatsApp</span></a>
       </div>
     </div>

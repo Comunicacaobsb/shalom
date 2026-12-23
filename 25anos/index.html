@@ -56,7 +56,7 @@
           <li class="sh-nav__item"><a class="sh-nav__link" href="#eventos"><span class="sh-nav__label">Eventos</span></a></li>
           <li class="sh-nav__item"><a class="sh-nav__link" href="#adoracao"><span class="sh-nav__label">Adoração e Vigília</span></a></li>
           <li class="sh-nav__item"><a class="sh-nav__link" href="#providencia"><span class="sh-nav__label">Providência</span></a></li>
-          <li class="sh-nav__item"><a class="sh-nav__link" href="#reciclagem"><span class="sh-nav__label">Reciclagem 2026</span></a></li>
+          <li class="sh-nav__item"><a class="sh-nav__link" href="#reciclagem"><span class="sh-nav__label">Reciclagem</span></a></li>
           <li class="sh-nav__item"><a class="sh-nav__link" href="#cevs"><span class="sh-nav__label">Centros de Evangelização</span></a></li>
         </ul>
       </nav>
@@ -74,8 +74,8 @@
     </h1>
     <p class="sh-body-lg">Somos convidados a experimentar a fecundidade que vem do Coração de Cristo, sendo curados e transformados pela Sua oferta.</p>
     <div class="sh-tile__actions">
-      <a class="sh-btn sh-btn--primary" href="#eventos"><span class="sh-btn__label">Ver os eventos</span></a>
-      <a class="sh-btn sh-btn--secondary" href="#cevs"><span class="sh-btn__label">Encontrar um centro</span></a>
+      <a class="sh-btn sh-btn--primary" href="#cevs"><span class="sh-btn__label">Encontrar um centro</span></a>
+      <a class="sh-btn sh-btn--secondary" href="#eventos"><span class="sh-btn__label">Ver os eventos</span></a>
     </div>
   </section>
 
@@ -199,12 +199,13 @@
     </div>
   </section>
 
-  <!-- Reciclagem 2026 -->
+  <!-- Reciclagem: as próximas turmas vêm de /js/reciclagens.js, a mesma lista da página dela -->
   <section class="sh-page__section reciclagem" id="reciclagem" aria-labelledby="h-reciclagem">
     <div class="sh-stack">
-      <h2 class="sh-heading-2" id="h-reciclagem">Reciclagem 2026</h2>
+      <h2 class="sh-heading-2" id="h-reciclagem">Reciclagem</h2>
       <p class="sh-display-sm">“O novo que Deus realmente quer realizar em nós é um novo baseado na pobreza”</p>
       <p class="sh-body-lg">Aprofundaremos no Escrito Pobreza nas manhãs, e nas tardes mergulharemos na pessoa da Virgem Maria.</p>
+      <ul class="sh-list turmas" id="turmas" aria-label="Próximas turmas da Reciclagem" hidden></ul>
       <div class="sh-cluster"><a class="sh-btn sh-btn--primary" href="../reciclagem/"><span class="sh-btn__label">Conhecer a Reciclagem</span><i data-sh-icon="seta" class="sh-btn__icon"></i></a></div>
     </div>
     <figure class="sh-media reciclagem__cartaz" style="--sh-media-ratio: 1280 / 1658">
@@ -269,6 +270,7 @@
 <script src="/ds/v3/js/shalom-ds-navigation.js" defer></script>
 <script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
 <script src="/ds/v3/js/shalom-ds-chapel.js" defer></script>
+<script src="/js/reciclagens.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

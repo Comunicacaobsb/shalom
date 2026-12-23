@@ -65,7 +65,11 @@
   .capa { --porta-largura: 12rem; --porta-altura: 15.5rem; }
   .porta { position: absolute; inset: auto 5rem 3.25rem auto; margin: 0; }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem) { .capa__frase { max-inline-size: 20rem; } }
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .capa__frase { max-inline-size: 20rem; }
+  /* Tablet: sem foto, a cena fica ao lado do texto, no lugar da porta. */
+  .capa__cena { position: absolute; inset: 0 0 0 auto; inline-size: 50%; block-size: auto; margin: 0; }
+}
 @media (min-width: 64rem) {
   .capa { --porta-largura: 20rem; --porta-altura: 20.5rem; }
   .porta { inset-inline-end: 7rem; }
@@ -199,7 +203,17 @@ body { overflow-x: clip; }
 @media (min-width: 24rem) { .tema-gaveta { display: none; } }
 @media (max-width: 23.99rem) { .tema-barra { display: none; } }
 
-/* Fim da página: respiro para o botão do WhatsApp não ficar sobre o rodapé. */
+/* WhatsApp do centro. Só flutua onde sobra margem ao lado do texto; nas outras telas fica na
+   barra do topo, sempre à mão e sem cobrir nada. No celular, ele toma o lugar do claro/escuro. */
+.zap-barra { color: var(--sh-feedback-success-text); }
+@media (min-width: 81rem) { .zap-barra { display: none; } }
+@media (max-width: 80.99rem) { .zap-canto { display: none; } }
+@media (max-width: 47.99rem) {
+  .com-zap .tema-barra { display: none; }
+  .com-zap + dialog .tema-gaveta { display: inline-flex; }
+}
+/* Em tela estreita não cabem o nome e o WhatsApp: fica a pombinha, e o nome está no título logo abaixo. */
+@media (max-width: 23.99rem) { .com-zap .marca-nome { display: none; } }
+
 /* No celular o contato ocupa a linha inteira: endereço e telefone não quebram no meio. */
 @media (max-width: 47.99rem) { .rodape-contato { grid-column: 1 / -1; } }
-@media (max-width: 79.99rem) { .rodape-fab { padding-block-end: calc(env(safe-area-inset-bottom, 0px) + var(--sh-space-24)); } }

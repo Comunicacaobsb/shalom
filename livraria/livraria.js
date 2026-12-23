@@ -207,7 +207,7 @@
   // Campo de quantidade do DS. O script do DS avisa o toque (sh:quantity:change) e a página decide.
   function quantidade(o) {
     var dv = o.sabor ? ' data-v="' + esc(o.sabor) + '"' : "";
-    return '<div class="sh-quantity" data-sh-quantity data-id="' + esc(o.id) + '"' + dv + ">" +
+    return '<div class="sh-quantity" data-sh-quantity data-sh-double-tap="allow" data-id="' + esc(o.id) + '"' + dv + ">" +
       '<button type="button" class="sh-quantity__minus" data-k="' + esc(o.km) + '" aria-label="Tirar um de ' + o.nome + '">' + ic(o.lixo ? "excluir" : "menos") + "</button>" +
       '<input class="sh-quantity__value" type="number" inputmode="numeric" min="0" max="' + o.max + '" step="1" value="' + o.q + '" readonly aria-label="Quantidade de ' + o.nome + '">' +
       '<button type="button" class="sh-quantity__plus" data-k="' + esc(o.kp) + '" aria-label="Mais um de ' + o.nome + '">' + ic("mais") + "</button></div>";

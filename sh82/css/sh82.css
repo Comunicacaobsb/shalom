@@ -5,7 +5,7 @@
    "O balcão aceso": duas luminárias descem do teto do bloco. O script escreve
    data-balcao="aceso" quando a lanchonete está aberta e elas acendem, uma vez.
    A situação está sempre escrita ao lado. */
-.abertura { isolation: isolate; --altura: 27rem; --sh-tile-hero-size: var(--altura); --sh-scene-size: 44%; --sh-tile-hero-text: 32rem; --sh-scene-size-sm: 14rem; --sh-scene-size-md: 19rem; }
+.abertura { isolation: isolate; --altura: 27rem; --sh-tile-hero-size: var(--altura); --sh-scene-size: 44%; --sh-tile-hero-text: 32rem; --sh-scene-size-sm: 14rem; }
 .abertura--curta { --altura: 23rem; }
 .abertura__marca { font-weight: var(--sh-weight-strong); }
 .abertura__sit { display: grid; gap: var(--sh-space-2); margin-block-start: var(--sh-space-4); min-block-size: 5rem; align-content: start; }
@@ -29,13 +29,19 @@
 [data-balcao="aceso"] .luzes__facho { opacity: calc(var(--sh-glow-strength) * 1.3); }
 [data-balcao="aceso"] .luzes__raio { opacity: 1; }
 
-/* Celular e tablet: a cena vem no alto, embaixo das luminárias, e o texto depois. */
-@media (max-width: 63.99rem) {
+/* Celular: a cena vem no alto, embaixo das luminárias, e o texto depois. */
+@media (max-width: 47.99rem) {
   .abertura__cena { order: -1; margin-block: calc(var(--sh-tile-padding) * -1) calc(var(--sh-space-4) * -1); }
   .luzes { inset-block-start: 0; inset-inline-start: 50%; inline-size: var(--sh-scene-size-sm); block-size: var(--sh-scene-size-sm); translate: -50% 0; }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem) { .luzes { inline-size: var(--sh-scene-size-md); block-size: var(--sh-scene-size-md); } }
-@media (min-width: 64rem) { .luzes { inset: 0 0 auto auto; inline-size: var(--altura); max-inline-size: 44%; block-size: var(--altura); } }
+/* Tablet: texto de um lado e cena do outro, como no computador, num bloco mais baixo. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .abertura { --altura: 22rem; min-block-size: var(--altura); justify-content: center; }
+  .abertura--curta { --altura: 17rem; }
+  .abertura__cena { position: absolute; inset: 0 0 0 auto; inline-size: 44%; block-size: auto; margin: 0; }
+  .abertura > :not(.abertura__cena, .luzes) { max-inline-size: 52%; }
+}
+@media (min-width: 48rem) { .luzes { inset: 0 0 auto auto; inline-size: var(--altura); max-inline-size: 44%; block-size: var(--altura); } }
 
 /* ------------------------------------------------------ cardápio, lado a lado */
 #pub { --sh-stack-gap: var(--sh-space-12); }

@@ -320,7 +320,7 @@
   function nota(t) { return '<p class="sh-caption">' + esc(t) + "</p>"; }
   // Campo de quantidade do DS. O script do DS avisa o toque (sh:quantity:change) e a página decide.
   function quantidade(o) {
-    return '<div class="sh-quantity" data-sh-quantity data-qtd="' + o.tipo + '"' + (o.id != null ? ' data-id="' + esc(o.id) + '"' : "") + (o.i != null ? ' data-i="' + o.i + '"' : "") + ">" +
+    return '<div class="sh-quantity" data-sh-quantity data-sh-double-tap="allow" data-qtd="' + o.tipo + '"' + (o.id != null ? ' data-id="' + esc(o.id) + '"' : "") + (o.i != null ? ' data-i="' + o.i + '"' : "") + ">" +
       '<button type="button" class="sh-quantity__minus" data-k="' + esc(o.km) + '" aria-label="' + o.tirar + '">' + ic(o.lixo ? "excluir" : "menos") + "</button>" +
       '<input class="sh-quantity__value" type="number" inputmode="numeric" min="0" max="' + o.max + '" step="1" value="' + o.q + '" readonly aria-label="Quantidade de ' + o.nome + '">' +
       '<button type="button" class="sh-quantity__plus" data-k="' + esc(o.kp) + '" aria-label="' + o.mais + '">' + ic("mais") + "</button></div>";

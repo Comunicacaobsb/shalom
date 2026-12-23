@@ -3,54 +3,31 @@
 
 /* ---------- Datas abertas ---------- */
 (function () {
-  // Para mudar uma data, edite aqui. situacao: 'aberta', 'espera' (lista de espera, mesmo formulário) ou 'em-breve'.
-  // saldo: até quando pagar o restante. A que já terminou sai da lista sozinha.
-  var FORMULARIO = 'https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform';
-  var RECICLAGENS = [
-    { inicio: '2027-01-08', fim: '2027-01-17', situacao: 'espera', saldo: '18/12/2026', link: FORMULARIO },
-    { inicio: '2027-03-14', fim: '2027-03-23', situacao: 'aberta', saldo: '22/02/2027', link: FORMULARIO }
-  ];
-  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-
-  function data(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-
-  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  // Datas, situação e saldo moram em /js/reciclagens.js, que a página dos 25 anos também lê.
+  var turmas = window.SHALOM_RECICLAGENS || [];
   var lista = document.getElementById('turmas-lista');
   var proximaEl = document.getElementById('proxima');
-  var proxima = null;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 
-  RECICLAGENS.forEach(function (t) {
-    var ini = data(t.inicio), fim = data(t.fim);
-    if (fim < hoje) return;
-    var mes = MESES[ini.getMonth()];
-    var acontecendo = ini <= hoje;
-    var espera = t.situacao === 'espera';
-    var aberta = (t.situacao === 'aberta' || espera) && !acontecendo && t.link;
-    if (!proxima) proxima = { mes: mes, ini: ini, acontecendo: acontecendo };
-
-    var selo = acontecendo ? ['info', 'Acontecendo agora']
-      : aberta && espera ? ['warning', 'Lista de espera']
-      : aberta ? ['success', 'Inscrições abertas']
-      : ['neutral', 'Inscrições em breve'];
-    var info = acontecendo ? 'Rezem por quem está lá.'
-      : espera ? 'Vagas esgotadas. Entre na lista sem pagar o sinal: se abrir vaga, a equipe chama você.'
-      : aberta ? 'Sinal de R$ 150 na inscrição. Saldo até ' + esc(t.saldo) + '.'
+  turmas.forEach(function (t) {
+    var info = t.acontecendo ? 'Rezem por quem está lá.'
+      : t.espera ? 'Vagas esgotadas. Entre na lista sem pagar o sinal: se abrir vaga, a equipe chama você.'
+      : t.aberta ? 'Sinal de R$ 150 na inscrição.' + (t.saldo ? ' Saldo até ' + esc(t.saldo) + '.' : '')
       : 'O link de inscrição aparece aqui assim que abrir.';
     // o ícone entra por data-sh-icon: shalom-ds-icons.js já observa o que é criado depois
-    var botao = aberta
-      ? '<div class="sh-tile__actions sh-tile__push"><a class="sh-btn sh-btn--' + (espera ? 'secondary' : 'primary') + '" href="' + esc(t.link) + '" target="_blank" rel="noopener"><span class="sh-btn__label">' +
-        (espera ? 'Entrar na lista de espera' : 'Quero me inscrever') +
-        '<span class="sh-visually-hidden"> em ' + mes + ' (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>'
+    var botao = t.aberta || t.espera
+      ? '<div class="sh-tile__actions sh-tile__push"><a class="sh-btn sh-btn--' + (t.espera ? 'secondary' : 'primary') + '" href="' + esc(t.link) + '" target="_blank" rel="noopener"><span class="sh-btn__label">' +
+        (t.espera ? 'Entrar na lista de espera' : 'Quero me inscrever') +
+        '<span class="sh-visually-hidden"> em ' + t.mes + ' (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>'
       : '';
 
     var li = document.createElement('li');
-    li.className = 'turma' + (aberta && !espera ? ' turma--aberta' : '');
+    li.className = 'turma' + (t.aberta ? ' turma--aberta' : '');
     li.innerHTML =
-      '<article class="sh-tile turma__convite sh-tile--' + (aberta && !espera ? 'warm' : 'quiet') + '">' +
-      '<div class="turma__topo"><h3 class="sh-heading-3">' + mes.charAt(0).toUpperCase() + mes.slice(1) + ' de ' + ini.getFullYear() + '</h3>' +
-      '<span class="sh-badge selo-turma sh-badge--' + selo[0] + '">' + selo[1] + '</span></div>' +
-      '<p class="sh-display-xl turma__dias">' + ini.getDate() + ' <small>a</small> ' + fim.getDate() + '</p>' +
+      '<article class="sh-tile turma__convite sh-tile--' + (t.aberta ? 'warm' : 'quiet') + '">' +
+      '<div class="turma__topo"><h3 class="sh-heading-3">' + t.mes.charAt(0).toUpperCase() + t.mes.slice(1) + ' de ' + t.ano + '</h3>' +
+      '<span class="sh-badge selo-turma sh-badge--' + t.selo[0] + '">' + t.selo[1] + '</span></div>' +
+      '<p class="sh-display-xl turma__dias">' + t.ini.getDate() + ' <small>a</small> ' + t.fim.getDate() + '</p>' +
       '<p class="sh-body turma__info">' + info + '</p>' + botao + '</article>';
     lista.appendChild(li);
   });
@@ -59,7 +36,10 @@
     lista.outerHTML = '<p class="sh-body">As Reciclagens deste ano formativo já aconteceram. As próximas datas aparecem aqui assim que forem definidas.</p>';
   }
 
+  // A contagem fala da turma em que ainda dá para entrar; sem nenhuma aberta, da primeira da lista.
+  var proxima = turmas.filter(function (t) { return t.aberta; })[0] || turmas[0];
   if (proxima) {
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     var faltam = Math.round((proxima.ini - hoje) / 864e5);
     var quando = proxima.acontecendo ? 'está acontecendo'
       : faltam === 1 ? 'começa amanhã' : 'começa em <strong>' + faltam + ' dias</strong>';

@@ -10,9 +10,12 @@
 .legenda li { display: inline-flex; align-items: center; gap: var(--sh-space-2); }
 .amostra { --l: 15%; inline-size: 3rem; block-size: var(--sh-space-5); border-radius: var(--sh-radius-indicator); corner-shape: var(--sh-corner-indicator); background: linear-gradient(90deg, color-mix(in srgb, var(--sh-vitral-3) var(--l), var(--sh-surface-raised)) 33%, color-mix(in srgb, var(--sh-vitral-7) var(--l), var(--sh-surface-raised)) 33% 67%, color-mix(in srgb, var(--sh-vitral-9) var(--l), var(--sh-surface-raised)) 67%); }
 .amostra--acesa { --l: 100%; }
+.amostra--meia { --l: 46%; }
 /* Guarda o lugar da frase para a janela não descer quando os horários chegam. */
 #intro { min-block-size: 3lh; }
 @media (min-width: 72rem) { #intro { min-block-size: 2lh; } .placar { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+/* Com a meia-luz, a legenda tem cinco itens e desce para uma linha só dela. */
+.placar:has(#legenda-meia:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- a janela ---------- */
 .janela { --rotulo: 5.5rem; --casa: 3.75rem; display: grid; }

@@ -1,33 +1,25 @@
-/* Acamp's 2026.2. Duas coisas: a página sabe se o evento está por vir, acontecendo ou já passou;
-   e as lâmpadas do varal acendem uma a uma quando aparecem. */
+/* Acamp's. Duas coisas: a página sabe se o evento está por vir, acontecendo ou já passou;
+   e as lâmpadas do varal acendem uma a uma quando aparecem.
+   O HTML já nasce no "já aconteceu", com a inscrição escondida: [data-convite] só aparece antes do FIM,
+   e [data-depois], só depois. Próxima edição: mude as duas datas aqui e preços, links e textos no index.html. */
 (function () {
   var INICIO = new Date('2026-07-22T00:00:00-03:00');
   var FIM = new Date('2026-07-27T00:00:00-03:00'); /* fim do dia 26 */
+  if (new Date() >= FIM) return;
+
+  document.querySelectorAll('[data-convite]').forEach(function (el) { el.hidden = false; });
+  document.querySelectorAll('[data-depois]').forEach(function (el) { el.hidden = true; });
   var titulo = document.getElementById('contagem-titulo');
-  var grade = document.getElementById('contagem-grade');
-  var vivo = document.getElementById('contagem-vivo');
-  var relogio = document.getElementById('contagem-relogio');
+  titulo.textContent = 'falta pouco!';
 
-  function pad(n) { return String(n).padStart(2, '0'); }
-  function escreve(id, n) { document.getElementById(id).textContent = pad(n); }
-
+  function escreve(id, n) { document.getElementById(id).textContent = String(n).padStart(2, '0'); }
   function tique() {
     var agora = new Date();
-    if (agora >= FIM) {
-      titulo.textContent = "o Acamp's 2026.2 já aconteceu. ";
-      var ate = document.createElement('span');
-      ate.className = 'fatos__ate';
-      ate.textContent = 'até a próxima!';
-      titulo.appendChild(ate);
-      grade.hidden = true;
-      /* Convite que venceu: cada texto traz a versão de depois em data-depois. */
-      document.querySelectorAll('[data-depois]').forEach(function (el) { el.textContent = el.getAttribute('data-depois'); });
-      return;
-    }
+    if (agora >= FIM) { location.reload(); return; }
     if (agora >= INICIO) {
       titulo.textContent = 'é agora!';
-      relogio.hidden = true;
-      vivo.hidden = false;
+      document.getElementById('contagem-relogio').hidden = true;
+      document.getElementById('contagem-vivo').hidden = false;
     } else {
       var seg = Math.floor((INICIO - agora) / 1000);
       escreve('cd-dias', Math.floor(seg / 86400));
