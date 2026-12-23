@@ -14,6 +14,7 @@
   var atalho = $(".sh-skip-link");
   if (atalho) atalho.href = location.pathname + location.search + "#conteudo";
 
+  var COR = window.SHALOM_COR || "cool"; // o campo de cor do centro, dito pela página
   var id = new URLSearchParams(location.search).get("id") || window.__EVENT_ID__ || null;
   var root = $("#evRoot");
 
@@ -34,15 +35,19 @@
     if (img) { setMeta("og:image", img); setMeta("twitter:image", img, "name"); }
   }
 
+  function cena(nome) {
+    var c = "/ds/v3/assets/cenas/" + nome;
+    return '<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt=""></div>';
+  }
+
   function missing() {
     document.title = "Evento não encontrado · " + NOME;
     root.innerHTML =
-      '<div class="sh-empty">' +
-        '<i data-sh-brand="pomba" class="sh-dove sh-dove--empty sh-empty__illustration" aria-hidden="true"></i>' +
-        '<h1 class="sh-empty__title">Evento não encontrado</h1>' +
-        '<p class="sh-empty__text">Este evento pode ter sido removido ou o link está incorreto.</p>' +
-        '<div class="sh-empty__action"><a class="sh-btn sh-btn--primary" href="index.html#eventos"><span class="sh-btn__label">Ver todos os eventos</span></a></div>' +
-      "</div>";
+      '<section class="sh-tile sh-tile--' + COR + ' sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 26rem">' + cena("vazio") +
+        '<h1 class="sh-display-sm">Evento não encontrado</h1>' +
+        '<p class="sh-body-lg">Este evento pode ter sido removido ou o link está incorreto.</p>' +
+        '<div class="sh-tile__actions"><a class="sh-btn sh-btn--primary" href="index.html#eventos"><span class="sh-btn__label">Ver todos os eventos</span></a></div>' +
+      "</section>";
   }
 
   // Telefone escrito no texto do evento vira link de ligação.
@@ -70,11 +75,6 @@
     document.title = ev.titulo + " · " + NOME;
     setOG(ev);
 
-    var vazio = '<span class="cartaz-vazio"><span class="sh-heading-3">' + esc(ev.titulo) + "</span></span>";
-    var poster = ev.imagem
-      ? '<img src="' + esc(ev.imagem) + '" alt="' + esc(ev.titulo) + '" onerror="this.parentElement.innerHTML=this.dataset.vazio" data-vazio="' + esc(vazio) + '">'
-      : vazio;
-
     // descrição: HTML (editor rico do painel) ou texto simples
     var descHTML;
     if (ev.descricaoHtml) {
@@ -88,31 +88,50 @@
     }
 
     var externo = ev.link && ev.link.url ? '<a class="sh-btn sh-btn--primary" href="' + esc(ev.link.url) + '" target="_blank" rel="noopener" aria-label="' + esc(ev.link.texto + " (abre em nova aba)") + '"><span class="sh-btn__label">' + esc(ev.link.texto) + "</span></a>" : "";
-    var dados = [["Data", ev.data], ["Local", ev.local]].filter(function (d) { return d[1]; });
+    if (!String(descHTML).replace(/<[^>]*>|&nbsp;|\s/g, "")) descHTML = "";
 
-    root.innerHTML =
-      '<div class="sh-page__split evento">' +
-        '<figure class="sh-media sh-media--portrait sh-media--contain evento__cartaz"><div class="sh-media__frame">' + poster + "</div></figure>" +
-        '<div class="sh-stack">' +
-          (ev.badge ? '<p><span class="sh-badge sh-badge--brand">' + esc(ev.badge) + "</span></p>" : "") +
-          '<h1 class="sh-heading-1">' + esc(ev.titulo) + "</h1>" +
-          (dados.length ? '<dl class="sh-definition">' + dados.map(function (d) { return '<div class="sh-definition__item"><dt>' + d[0] + "</dt><dd>" + esc(d[1]) + "</dd></div>"; }).join("") + "</dl>" : "") +
-          '<div class="sh-prose evento__texto">' + descHTML + "</div>" +
-          '<div class="sh-cluster">' + externo +
-            '<button type="button" class="sh-btn" id="evShare"><i data-sh-icon="compartilhar" class="sh-btn__icon"></i><span class="sh-btn__label">Compartilhar</span></button>' +
-            '<a class="sh-btn sh-btn--ghost" href="index.html#eventos"><span class="sh-btn__label">Outros eventos</span></a>' +
-          "</div>" +
-        "</div>" +
+    var dados = [["agenda", "Data", ev.data], ["local", "Local", ev.local]].filter(function (d) { return d[2]; });
+    var texto =
+      (ev.badge ? '<p class="sh-tile__meta">' + esc(ev.badge) + "</p>" : "") +
+      '<h1 class="sh-display-md">' + esc(ev.titulo) + "</h1>" +
+      (dados.length ? '<ul class="dados">' + dados.map(function (d) { return '<li><i data-sh-icon="' + d[0] + '" data-sh-icon-size="24"></i><span><span class="sh-visually-hidden">' + d[1] + ": </span>" + esc(d[2]) + "</span></li>"; }).join("") + "</ul>" : "") +
+      '<div class="sh-tile__actions">' + externo +
+        '<button type="button" class="sh-btn sh-btn--secondary" id="evShare"><i data-sh-icon="compartilhar" class="sh-btn__icon"></i><span class="sh-btn__label">Compartilhar</span></button>' +
+      "</div>";
+    var classes = "sh-tile sh-tile--" + COR + " sh-tile--full ";
+    // Sem arte (ou se ela não carregar), entra a cena que combina com o assunto.
+    var semArte = '<section class="' + classes + 'sh-tile--hero" style="--sh-tile-hero-size: 27rem">' + cena(SHALOM.cenaDoEvento(ev)) + texto + "</section>";
+    var comArte = '<section class="' + classes + 'palco"><div class="palco__texto">' + texto + '</div><img class="palco__arte" src="' + esc(ev.imagem) + '" alt="Cartaz: ' + esc(ev.titulo) + '"></section>';
+
+    root.innerHTML = (ev.imagem ? comArte : semArte) +
+      // Sem descrição, os outros eventos ocupam a linha: meia página vazia pareceria erro.
+      '<div class="' + (descHTML ? "sh-page__split evento" : "evento") + '">' +
+        (descHTML ? '<section class="sh-prose evento__texto" aria-label="Sobre o evento">' + descHTML + "</section>" : "") +
+        '<section class="sh-page__section" aria-labelledby="outros-t" id="evOutros" hidden>' +
+          '<div class="sh-page__section-head"><h2 class="sh-heading-3" id="outros-t">Outros eventos</h2><a class="sh-page__more" href="index.html#eventos" aria-label="Ver todos os eventos">Ver todos</a></div>' +
+          '<ul class="sh-list"></ul>' +
+        "</section>" +
       "</div>";
 
-    ligarTelefones(root.querySelector(".evento__texto"));
+    var arte = root.querySelector(".palco__arte");
+    if (arte) arte.onerror = function () { root.firstElementChild.outerHTML = semArte; ligarCompartilhar(ev); };
+    ligarCompartilhar(ev);
+    if (descHTML) ligarTelefones(root.querySelector(".evento__texto"));
+    if (SHALOM.loadEvents) SHALOM.loadEvents().then(function (todos) { outros(todos.filter(function (o) { return o.id !== ev.id; }).slice(0, 4)); });
+  }
 
-    var topo = document.getElementById("evShareTop");
-    [document.getElementById("evShare"), topo].forEach(function (b) {
-      if (!b) return;
-      b.hidden = false;
-      b.onclick = function () { window.shareEvent(ev.id, ev.titulo); };
-    });
+  function ligarCompartilhar(ev) {
+    root.querySelector("#evShare").onclick = function () { window.shareEvent(ev.id, ev.titulo); };
+  }
+
+  function outros(lista) {
+    var bloco = root.querySelector("#evOutros");
+    if (!lista.length || !bloco) return;
+    bloco.querySelector(".sh-list").innerHTML = lista.map(function (o) {
+      return '<li class="sh-list__row"><div class="sh-list__main"><a class="sh-list__title" href="evento.html?id=' + encodeURIComponent(o.id) + '">' + esc(o.titulo) + "</a>" +
+        (o.data ? '<p class="sh-list__sub">' + esc(o.data) + "</p>" : "") + "</div></li>";
+    }).join("");
+    bloco.hidden = false;
   }
 
   if (window.SHALOM && SHALOM.loadEvent) {

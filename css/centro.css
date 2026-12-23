@@ -1,26 +1,187 @@
-/* Centros de evangelização · só arrumação. Cor, letra e raio são do Shalom DS. */
-/* Abertura sem foto: o texto fica no centro, os botões vão junto. */
-.capa-sem-foto .capa-acoes { justify-content: center; }
+/* Centros de evangelização: Asa Sul, Taguatinga, Santa Maria e as páginas de evento.
+   Só arrumação e os desenhos próprios (a porta). Cor, letra, raio e tempo são do Shalom DS. */
 
-ul.horarios, ul.noticias { list-style: none; padding: 0; }
-.horarios { --sh-stack-gap: var(--sh-space-2); overflow-wrap: anywhere; }
-.noticias > li > * { block-size: 100%; }
+/* ------------------------------------------------------------------ abertura
+   A porta aberta: a foto que vem do painel aparece no vão, entre duas folhas que se
+   abrem uma vez. Sem foto, a porta sai e entra a cena do centro (js/centro-capa.js). */
+.capa { --porta-largura: 13rem; --porta-altura: 14rem; }
+.capa__frase { text-wrap: pretty; }
+.porta {
+  --porta-tinta: var(--sh-icon-ink);
+  --porta-cor: color-mix(in srgb, var(--sh-border-on-brand-strong) 62%, var(--sh-tile-cool));
+  order: 1;
+  align-self: center;
+  position: relative;
+  inline-size: var(--porta-largura);
+  max-inline-size: none;
+  block-size: var(--porta-altura);
+  margin-block: var(--sh-space-8) var(--sh-space-4);
+  perspective: 62rem;
+  perspective-origin: 50% 88%;
+}
+.porta__luz {
+  position: absolute;
+  inset: 100% -22% auto;
+  inline-size: 144%;
+  max-inline-size: none;
+  block-size: 4rem;
+  fill: var(--sh-tile-warm);
+}
+/* A luz é forte na soleira e some no chão: aparece no claro, no escuro e sobre qualquer campo. */
+.porta__brilho { stop-color: var(--sh-icon-light); stop-opacity: 0.32; }
+.porta__brilho--fim { stop-opacity: 0; }
+/* Três camadas, uma dentro da outra: a linha, o batente e a foto. */
+.porta__linha, .porta__batente, .porta__foto { border-radius: var(--sh-radius-media) var(--sh-radius-media) 0 0; corner-shape: var(--sh-corner-media); }
+.porta__linha { block-size: 100%; padding: 0.15rem 0.15rem 0; background: var(--porta-tinta); }
+.porta__batente { block-size: 100%; padding: var(--sh-space-2) var(--sh-space-2) 0; background: var(--porta-cor); }
+.porta__foto { block-size: 100%; overflow: clip; background: var(--sh-surface-sunken); }
+.porta__foto > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.porta__folha {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 50%;
+  block-size: 100%;
+  overflow: visible;
+  fill: var(--porta-cor);
+  stroke: var(--porta-tinta);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.porta__folha .porta__puxador { fill: var(--sh-icon-light); }
+.porta__folha--esquerda { inset-inline-start: 0; transform-origin: 0 50%; transform: rotateY(-108deg); }
+.porta__folha--direita { inset-inline-end: 0; transform-origin: 100% 50%; transform: rotateY(108deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .porta__folha { animation: calc(var(--sh-motion-expressive) * 1.8) var(--sh-motion-ease-move) backwards; }
+  .porta__folha--esquerda { animation-name: abre-esquerda; }
+  .porta__folha--direita { animation-name: abre-direita; }
+  .porta__luz { animation: acende calc(var(--sh-motion-expressive) * 1.8) var(--sh-motion-ease-enter) backwards; }
+}
+@keyframes abre-esquerda { from { transform: rotateY(-12deg); } }
+@keyframes abre-direita { from { transform: rotateY(12deg); } }
+@keyframes acende { from { opacity: 0; } }
 
-#eventsCarousel { --sh-reel-item: min(18rem, 82%); }
-.cartaz { --sh-card-media-ratio: 4 / 5; display: grid; }
-.cartaz > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-.cartaz-vazio { aspect-ratio: 4 / 5; display: grid; place-content: center; gap: var(--sh-space-2); padding: var(--sh-space-4); text-align: center; }
+@media (max-width: 22.49rem) { .capa { --porta-largura: 11rem; --porta-altura: 12.5rem; } }
+@media (min-width: 48rem) {
+  .capa { --porta-largura: 12rem; --porta-altura: 15.5rem; }
+  .porta { position: absolute; inset: auto 5rem 3.25rem auto; margin: 0; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .capa__frase { max-inline-size: 20rem; } }
+@media (min-width: 64rem) {
+  .capa { --porta-largura: 20rem; --porta-altura: 20.5rem; }
+  .porta { inset-inline-end: 7rem; }
+}
+@media (min-width: 80rem) {
+  .capa { --porta-largura: 23rem; --porta-altura: 21.5rem; }
+  .porta { inset-inline-end: 9rem; }
+}
 
+/* -------------------------------------------------------------------- semana */
+.horas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sh-space-1); overflow-wrap: anywhere; }
+.hora { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--sh-space-3); padding-block: var(--sh-space-1); font-size: var(--sh-font-size-sm); }
+/* Em tela muito estreita, meio bloco parte palavra: cada bloco ocupa a linha. */
+@media (max-width: 22.49rem) { [data-bloco] { grid-column: 1 / -1; } }
+.hora__nome { color: var(--sh-text-strong); }
+.hora__dia { color: var(--sh-text-muted); }
+.hora__valor { font-weight: var(--sh-weight-strong); color: var(--sh-text-strong); font-variant-numeric: lining-nums; }
+
+.hora__hoje { margin-block: calc(var(--sh-space-1) * -1); }
+
+/* Missas: a hora é o que a pessoa procura, então ela é o maior texto do bloco. */
+.horas--grandes { grid-template-columns: auto minmax(0, 1fr); gap: var(--sh-space-3) var(--sh-space-4); margin-block-start: auto; padding-block-start: var(--sh-space-4); }
+.horas--grandes .hora { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 0; }
+.horas--grandes .hora__valor { order: -1; font-size: var(--sh-font-size-display-md); line-height: var(--sh-leading-none); }
+.horas--grandes .hora__valor--texto { font-size: var(--sh-font-size-h2); }
+@media (min-width: 48rem) {
+  .horas--grandes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--sh-space-6); }
+  .horas--grandes .hora { grid-column: auto; grid-template-columns: none; gap: var(--sh-space-1); align-content: start; justify-items: start; }
+  .horas--grandes .hora__valor { display: flex; align-items: flex-end; min-block-size: var(--sh-font-size-display-md); }
+}
+
+/* A cena é metade do bloco, não um selo no pé dele. */
+.cena-alta { --sh-scene-size: 74%; --sh-scene-min: 13rem; }
+
+/* Sem missa marcada (Santa Maria hoje), os grupos ganham a largura e a cena fica ao lado. */
+@media (min-width: 72rem) {
+  .grupos-largo > .horas { max-inline-size: 38%; }
+  .grupos-largo > .cena { position: absolute; inset: 0 0 0 auto; inline-size: 58%; max-block-size: none; margin: 0; }
+}
+
+/* ------------------------------------------------------------------- eventos */
+.agenda { display: grid; gap: var(--sh-space-6); }
+.agenda > * { min-inline-size: 0; }
+/* Os cartazes correm até a beira da tela: quem chega vê que há mais. O respiro entre eles
+   mora no começo de cada item, e não na faixa: a seta do carrossel conta a partir da beira. */
+.cartazes { --cartaz-altura: min(23rem, 100vw); --cartaz-beira: calc(50vw - 50%); --sh-reel-item: auto; gap: 0; margin-inline: calc(var(--sh-space-4) * -1) calc(var(--cartaz-beira) * -1); padding-inline: 0 var(--cartaz-beira); scroll-padding-inline: 0; }
+.cartazes > * { padding-inline-start: var(--sh-space-4); }
+@media (min-width: 64rem) { .cartazes { --cartaz-altura: 30rem; --cartaz-beira: calc(50vw - 50% - 1rem); } }
+.cartaz { position: relative; block-size: 100%; display: flex; flex-direction: column; gap: var(--sh-space-3); }
+.cartaz__arte {
+  display: block;
+  inline-size: auto;
+  block-size: var(--cartaz-altura);
+  max-inline-size: 82vw;
+  aspect-ratio: auto 4 / 5;
+  object-fit: contain;
+  border-radius: var(--sh-radius-media);
+  corner-shape: var(--sh-corner-media);
+}
+/* O texto acompanha a largura do cartaz, sem alargar o item. */
+.cartaz__texto { inline-size: 0; min-inline-size: 100%; }
+.cartaz__texto > * { margin: 0; }
+.cartaz__link { color: inherit; text-decoration: none; }
+.cartaz__link::after { content: ""; position: absolute; inset: 0; }
+.cartaz__acoes { position: relative; margin-block-start: auto; justify-content: space-between; }
+/* Evento sem arte: a casa desenha o cartaz, com campo de cor e cena. */
+.cartaz__desenho { flex: 1; inline-size: calc(var(--cartaz-altura) * 0.8); min-block-size: var(--cartaz-altura); --sh-tile-padding: var(--sh-space-6); --sh-tile-title-size: var(--sh-font-size-h2); --sh-tile-gap: var(--sh-space-2); }
+
+/* Um ou dois eventos: os cartazes dividem a largura e não há o que passar. */
+.controles:not(:has([data-sh-carousel-prev]:enabled)):not(:has([data-sh-carousel-next]:enabled)) { display: none; }
+@media (min-width: 48rem) {
+  .cartazes--poucos { --cartaz-beira: 0px; }
+  .cartazes--poucos > * { flex: 1 1 0; }
+  .cartazes--poucos .cartaz__desenho { inline-size: auto; min-block-size: 27rem; }
+}
+
+/* ------------------------------------------------- mapa, calendário e Instagram */
 .mapa { --sh-frame-ratio: 4 / 3; }
+/* Ao lado do endereço, o mapa segue a altura do bloco vizinho. */
+@media (min-width: 48rem) { .mapa { aspect-ratio: auto; min-block-size: 20rem; } }
 .mapa iframe, .calendario iframe, .instagram iframe { border: 0; }
-.calendario, .instagram { aspect-ratio: auto; block-size: 34rem; }
-@media (min-width: 48rem) { .mapa { --sh-frame-ratio: 21 / 9; } }
+.calendario, .instagram { aspect-ratio: auto; block-size: 32rem; }
+.chegar { align-items: stretch; gap: var(--sh-space-3); }
+.endereco { font-style: normal; text-wrap: balance; }
 
-.sh-media__frame > img { inline-size: 100%; }
+/* Bloco com texto corrido: mais respiro que o bloco de um dado só. */
+.folgado { --sh-tile-padding: var(--sh-space-5); --sh-tile-gap: var(--sh-space-2); --sh-tile-title-size: var(--sh-font-size-h4); }
+@media (min-width: 48rem) { .folgado { --sh-tile-padding: var(--sh-space-6); } }
+@media (min-width: 64rem) { .folgado { --sh-tile-padding: var(--sh-space-8); } }
 
-/* Página de um evento: cartaz numa coluna, texto na outra; no celular, um abaixo do outro. */
-.evento { --sh-page-aside: 1.25fr; }
-.evento__cartaz { inline-size: min(100%, 26rem); justify-self: center; }
+/* ---------------------------------------------------------- comunhão de bens
+   A cena das mãos só entra inteira com esta altura para cada largura de bloco. */
+.partilha { --sh-scene-min: 16rem; --sh-scene-size: 100%; }
+@media (min-width: 64rem) { .partilha { --sh-scene-min: 19rem; } .contribuir { --sh-pix-qr-size: 13rem; justify-content: center; } }
+
+/* ------------------------------------------------------------------ notícias */
+.noticias { --sh-list-thumb-size: 4.5rem; }
+
+/* ------------------------------------------------------------- página de evento
+   O cartaz fica no palco do centro, inteiro; o texto corrido desce para a página. */
+.voltar { margin-inline-start: calc(var(--sh-space-3) * -1); }
+.evento__miolo { display: grid; gap: var(--sh-space-12); }
+.evento { --sh-page-aside: 0.6fr; }
+.palco { align-items: center; min-block-size: 24rem; justify-content: center; gap: var(--sh-space-6); }
+.palco__texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sh-space-3); min-inline-size: 0; inline-size: 100%; }
+.palco__texto > * { margin: 0; }
+.palco__arte { display: block; inline-size: auto; max-inline-size: 100%; block-size: auto; max-block-size: 30rem; border-radius: var(--sh-radius-media); corner-shape: var(--sh-corner-media); }
+.dados { display: grid; gap: var(--sh-space-2); padding: 0; list-style: none; }
+.dados > li { display: flex; align-items: flex-start; gap: var(--sh-space-2); }
+.dados i { flex: none; }
+@media (min-width: 48rem) {
+  .palco { flex-direction: row; justify-content: space-between; --sh-tile-padding: var(--sh-space-8); }
+  .palco__texto { flex: 1; }
+  .palco__arte { max-inline-size: 44%; }
+}
+@media (min-width: 64rem) { .palco { --sh-tile-padding: var(--sh-space-10); gap: var(--sh-space-10); } }
 
 /* Em tela estreita o claro/escuro sai da barra e passa para o menu. */
 .tema-gaveta { align-self: start; }
@@ -28,4 +189,6 @@ ul.horarios, ul.noticias { list-style: none; padding: 0; }
 @media (max-width: 23.99rem) { .tema-barra { display: none; } }
 
 /* Fim da página: respiro para o botão do WhatsApp não ficar sobre o rodapé. */
+/* No celular o contato ocupa a linha inteira: endereço e telefone não quebram no meio. */
+@media (max-width: 47.99rem) { .rodape-contato { grid-column: 1 / -1; } }
 @media (max-width: 79.99rem) { .rodape-fab { padding-block-end: calc(env(safe-area-inset-bottom, 0px) + var(--sh-space-24)); } }

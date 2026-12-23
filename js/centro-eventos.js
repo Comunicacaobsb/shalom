@@ -27,22 +27,41 @@
       (!Number.isFinite(untilTime) || now < untilTime);
   }
 
+  // Travessão digitado no painel vira a pontuação da casa, só na tela.
+  function semTravessao(t, por) { return String(t || "").replace(/\s+[—–]\s+/g, por); }
+
   function map(row) {
     return {
       id: row.slug,
-      titulo: row.title || "",
+      titulo: semTravessao(row.title, ": "),
       badge: row.badge || "",
       data: row.date_text || "",
-      local: row.location || "",
+      local: semTravessao(row.location, ", "),
       imagem: row.image_url || "",
       resumo: row.summary || "",
       descricao: row.description || "",
       descricaoHtml: true,
       link: api.eventLink ? api.eventLink(row)
         : (row.link_url ? { texto: row.link_text || "Saiba mais", url: row.link_url } : null),
-      acao: "Saiba mais"
+      acao: "Ver detalhes"
     };
   }
+
+  /* Evento sem arte: a casa desenha o cartaz, com um campo de cor e a cena que combina com
+     o assunto. Usado no carrossel e na página do evento. `titulo` já vem pronto em HTML. */
+  var CENAS = [[/casa(l|is)/i, "formacao"], [/jove(m|ns)/i, "evangelizacao"], [/missa/i, "manha"], [/adult/i, "celula"], [/adora/i, "adoracao"], [/ora[cç][aã]o/i, "oracao"]];
+  var CORES = ["warm", "cool", "blush"];
+  function escapa(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  api.cenaDoEvento = function (ev) {
+    var achou = CENAS.filter(function (c) { return c[0].test(ev.titulo + " " + ev.badge); })[0];
+    return achou ? achou[1] : "evento";
+  };
+  api.cartazDesenhado = function (ev, i, titulo, classe) {
+    var cena = "/ds/v3/assets/cenas/" + api.cenaDoEvento(ev);
+    return '<div class="sh-tile sh-tile--' + CORES[i % CORES.length] + " " + classe + '">' +
+      '<div class="sh-scene sh-scene--bottom" aria-hidden="true"><img class="sh-scene__day" src="' + cena + '.webp" alt=""><img class="sh-scene__night" src="' + cena + '-noite.webp" alt=""></div>' +
+      titulo + (ev.data ? '<p class="sh-tile__text">' + escapa(ev.data) + "</p>" : "") + "</div>";
+  };
 
   function db() {
     try { return api.client && api.client(); } catch (e) { return null; }

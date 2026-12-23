@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="/ds/v3/shalom-ds.css">
   <link rel="stylesheet" href="/css/centro.css">
-  <script>window.SHALOM_SITE = "taguatinga"; window.SHALOM_NOME = "Shalom Taguatinga"; window.SHALOM_SEM_GA = true; /* página de evento nunca teve Analytics */</script>
+  <script>window.SHALOM_SITE = "taguatinga"; window.SHALOM_NOME = "Shalom Taguatinga"; window.SHALOM_COR = "warm"; window.SHALOM_SEM_GA = true; /* página de evento nunca teve Analytics */</script>
   <script src="/js/header.js"></script>
 </head>
 <body>
@@ -66,14 +66,10 @@
 
 <main class="sh-page sh-page--public" id="conteudo">
   <div class="sh-page__section">
-    <div class="sh-cluster">
-      <a class="sh-btn sh-btn--ghost sh-btn--sm" href="index.html#eventos"><i data-sh-icon="voltar" class="sh-btn__icon"></i><span class="sh-btn__label">Voltar aos eventos</span></a>
-      <button type="button" class="sh-btn sh-btn--ghost sh-btn--sm" id="evShareTop" hidden><i data-sh-icon="compartilhar" class="sh-btn__icon"></i><span class="sh-btn__label">Compartilhar</span></button>
-    </div>
-    <div id="evRoot" aria-live="polite">
-      <div class="sh-page__split evento">
-        <div class="sh-skeleton sh-skeleton--media evento__cartaz" aria-hidden="true"></div>
-        <div class="sh-stack"><h1 class="sh-visually-hidden">Carregando o evento</h1><div class="sh-skeleton sh-skeleton--title" aria-hidden="true"></div><div class="sh-skeleton sh-skeleton--text" aria-hidden="true"></div><div class="sh-skeleton sh-skeleton--text" aria-hidden="true"></div></div>
+    <a class="sh-btn sh-btn--ghost sh-btn--sm voltar" href="index.html#eventos"><i data-sh-icon="voltar" class="sh-btn__icon"></i><span class="sh-btn__label">Voltar aos eventos</span></a>
+    <div class="evento__miolo" id="evRoot" aria-live="polite">
+      <div class="sh-tile sh-tile--warm sh-tile--full palco" aria-busy="true">
+        <div class="palco__texto"><h1 class="sh-visually-hidden">Carregando o evento</h1><div class="sh-skeleton sh-skeleton--title" aria-hidden="true"></div><div class="sh-skeleton sh-skeleton--text" aria-hidden="true"></div><div class="sh-skeleton sh-skeleton--text" aria-hidden="true"></div></div>
       </div>
     </div>
   </div>
