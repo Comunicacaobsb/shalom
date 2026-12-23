@@ -12,7 +12,7 @@
   function hora(h) { var p = String(h).split(":"); return Number(p[0]) + "h" + (p[1] && p[1] !== "00" ? p[1] : ""); }
   function situacao(s) {
     if (!s) return "";
-    if (s.aberto) return "Aberta agora" + (s.fecha_as ? " · até " + hora(s.fecha_as) : "");
+    if (s.aberto) return "Aberta agora" + (s.fecha_as ? "\u00a0· até " + hora(s.fecha_as) : "");
     var p = s.proxima_abertura;
     if (!p) return "Fechada agora";
     var quando = p.em_dias === 0 ? "hoje" : p.em_dias === 1 ? "amanhã" : p.em_dias < 7 ? (p.dia === 0 || p.dia === 6 ? "no " : "na ") + DIAS[p.dia] : "em " + ddmm(p.data);
@@ -32,10 +32,10 @@
       : '<p class="sh-caption">' + esc(texto) + "</p>";
     var href = esc(String(u.id) + "/");
     if (u.tipo !== "evento")
-      return '<li><article class="sh-card sh-card--interactive"><div class="sh-card__body"><h3 class="sh-card__title"><a class="sh-card__link" href="' + href + '">' + esc(u.marca) + " · " + esc(u.local) + "</a></h3>" + sit + "</div></article></li>";
+      return '<li><article class="sh-card sh-card--interactive"><div class="sh-card__body"><h3 class="sh-card__title"><a class="sh-card__link" href="' + href + '">' + esc(u.marca) + "\u00a0· " + esc(u.local) + "</a></h3>" + sit + "</div></article></li>";
     var tema = (window.sh82Tema && window.sh82Tema(u.id, u.cor, u.cor_fundo)) || "sh82";
     return '<li data-sh-theme="' + esc(tema) + '"><article class="sh-tile sh-tile--deep"><h3 class="sh-tile__title"><a class="sh-tile__link" href="' + href + '">' + esc(u.marca) + "</a></h3>" +
-      '<p class="sh-tile__meta">' + esc(ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? " · " + u.local : "")) + "</p>" + sit + "</article></li>";
+      '<p class="sh-tile__meta">' + esc(ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? "\u00a0· " + u.local : "")) + "</p>" + sit + "</article></li>";
   }
   function secao(id, titulo, lista) {
     return '<section class="sh-page__section" aria-labelledby="' + id + '"><h2 class="sh-heading-3" id="' + id + '">' + titulo + '</h2><ul class="sh-stack cartoes" role="list">' + lista.map(cartao).join("") + "</ul></section>";

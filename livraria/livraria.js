@@ -215,11 +215,11 @@
 
   function textoSituacao() {
     var s = sit();
-    if (s.aberto) return "Aberta agora" + (s.fecha_as ? " · até " + hora(s.fecha_as) : "");
+    if (s.aberto) return "Aberta agora" + (s.fecha_as ? "\u00a0· até " + hora(s.fecha_as) : "");
     var p = s.proxima_abertura;
     if (!p) return "Fechada agora";
     var q = p.em_dias === 0 ? "hoje" : p.em_dias === 1 ? "amanhã" : p.em_dias < 7 ? (p.dia === 0 || p.dia === 6 ? "no " : "na ") + DIAS[p.dia] : "em " + ddmm(p.data);
-    return "Fechada agora · abre " + q + " às " + hora(p.abre);
+    return "Fechada agora\u00a0· abre " + q + " às " + hora(p.abre);
   }
   function renderTopo() {
     if (!S.C) return;
@@ -233,7 +233,7 @@
     if (!pode()) return "";
     if (it.sabores && it.sabores.length) {
       var attrs = 'data-act="opcoes" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '" aria-haspopup="dialog" aria-label="' + (q ? q + " na reserva. Mudar opções de " + nome : "Escolher opção de " + nome) + '"';
-      return botaoTexto(q ? q + " na reserva · mudar" : "Escolher", attrs, "sh-btn--sm");
+      return botaoTexto(q ? q + " na reserva\u00a0· mudar" : "Escolher", attrs, "sh-btn--sm");
     }
     if (q) return quantidade({ id: it.id, q: q, max: Math.max(q, Math.min(d, MAX_LINHA)), nome: nome, km: "m-" + it.id, kp: "a-" + it.id });
     return botaoIcone("mais", 'data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '" aria-label="Reservar ' + nome + '"');
@@ -249,7 +249,7 @@
     var d = disp(it), esg = d <= 0;
     var sub = [it.autor ? esc(it.autor) : "",
       it.sabores && it.sabores.length ? esc(it.sabores.filter(function (s) { return disp(it, s.nome) > 0; }).map(function (s) { return s.nome; }).join(", ") || "Sem opções disponíveis") : "",
-      !esg && d <= 2 ? "Restam " + d : ""].filter(Boolean).join(" · ");
+      !esg && d <= 2 ? "Restam " + d : ""].filter(Boolean).join("\u00a0· ");
     return '<article class="sh-dish"' + (esg ? ' data-state="indisponivel"' : "") + '><div class="sh-dish__body"><h3 class="sh-dish__name">' + esc(it.nome) + "</h3>" +
       (sub ? '<p class="sh-dish__desc">' + sub + "</p>" : "") + '<div class="sh-dish__footer"><span class="sh-dish__price">' + precoHtml(it) + "</span>" + botao(it) + "</div></div></article>";
   }
@@ -266,10 +266,10 @@
     if (u.aviso) h += alerta("warning", "avisos", textoAlerta(esc(u.aviso)), "note");
     if (!pode()) h += alerta("warning", "informacao", textoAlerta("As reservas pelo celular estão pausadas agora. Fale com a livraria pelo WhatsApp ou passe lá."), "note");
     var promos = S.C.promocoes || [];
-    if (promos.length) h += alerta("info", "estrela", textoAlerta(promos.slice(0, 2).map(function (p) { return "<strong>" + esc(p.nome) + "</strong> até " + ddmm(p.ate); }).join(" · ") + (promos.length > 2 ? " · e mais " + (promos.length - 2) : "") + ". Enquanto durar o estoque."), "note");
+    if (promos.length) h += alerta("info", "estrela", textoAlerta(promos.slice(0, 2).map(function (p) { return "<strong>" + esc(p.nome) + "</strong> até " + ddmm(p.ate); }).join("\u00a0· ") + (promos.length > 2 ? "\u00a0· e mais " + (promos.length - 2) : "") + ". Enquanto durar o estoque."), "note");
     var minhas = ativas();
     if (minhas.length) h += '<ul class="sh-list" aria-label="Suas reservas">' + minhas.map(function (p) {
-      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">Reserva ' + esc(p.numero) + '</p><p class="sh-list__sub">' + esc(textoEtapa(p) + (p.retirar_ate ? " · até " + quando(p.retirar_ate) : "")) + "</p></div>" +
+      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">Reserva ' + esc(p.numero) + '</p><p class="sh-list__sub">' + esc(textoEtapa(p) + (p.retirar_ate ? "\u00a0· até " + quando(p.retirar_ate) : "")) + "</p></div>" +
         '<div class="sh-list__actions">' + botaoTexto("Acompanhar", 'data-act="status" data-token="' + esc(p.token) + '" data-k="meu-' + esc(p.numero) + '" aria-haspopup="dialog" aria-label="Acompanhar a reserva ' + esc(p.numero) + '"', "sh-btn--sm") + "</div></li>";
     }).join("") + "</ul>";
     var cats = S.C.categorias || [];
@@ -294,7 +294,7 @@
     var pag = (u.pagamento || []).join(", ").replace(/, ([^,]*)$/, " e $1");
     var hs = (S.C.horarios || []).filter(function (x) { return x.aberto; });
     $("#rodape").innerHTML = '<p class="sh-body">Reserve aqui, pague e retire na livraria até o dia escolhido.' + (pag ? " Pagamento na livraria: " + esc(pag) + "." : "") + "</p>" +
-      (hs.length ? '<p class="sh-body">Horário: ' + hs.map(function (x) { return DIAS_C[x.dia] + " " + hora(x.abre) + " às " + hora(x.fecha); }).join(" · ") + "</p>" : "") +
+      (hs.length ? '<p class="sh-body">Horário: ' + hs.map(function (x) { return DIAS_C[x.dia] + " " + hora(x.abre) + " às " + hora(x.fecha); }).join("\u00a0· ") + "</p>" : "") +
       (w ? '<p class="sh-body">Dúvidas: <a href="' + w + '" target="_blank" rel="noopener">WhatsApp da livraria ' + esc(u.whatsapp) + "</a></p>" : "") +
       '<p class="sh-body"><a href="https://livrariashalom.org" target="_blank" rel="noopener">Loja online da Livraria Shalom</a></p>';
   }
@@ -327,7 +327,7 @@
     if (!it) return "";
     var corpo = '<ul class="sh-list" aria-label="Opções">' + it.sabores.map(function (s, i) {
       var d = disp(it, s.nome), q = noCarrinho(it.id, s.nome);
-      return linhaLista(esc(s.nome), BRL(preco(it, s.nome)) + " · " + (d <= 0 ? "Esgotado" : d <= 2 ? "Restam " + d : "Disponível"), passos(it.id, s.nome, q, Math.min(d, MAX_LINHA), "o" + i, esc(s.nome), false));
+      return linhaLista(esc(s.nome), BRL(preco(it, s.nome)) + "\u00a0· " + (d <= 0 ? "Esgotado" : d <= 2 ? "Restam " + d : "Disponível"), passos(it.id, s.nome, q, Math.min(d, MAX_LINHA), "o" + i, esc(s.nome), false));
     }).join("") + "</ul>";
     return folha(esc(it.nome), "Escolha quantos de cada.", corpo, botaoFechar("Pronto", "pronto", "sh-btn--primary"));
   }
@@ -337,7 +337,7 @@
       '<ul class="sh-list" aria-label="Itens da reserva">' + S.carrinho.map(function (l, i) {
         var it = porId(l.id); if (!it) return "";
         var cheio = precoCheio(it, l.sabor), p = preco(it, l.sabor);
-        return linhaLista(esc(it.nome) + (l.sabor ? " · " + esc(l.sabor) : ""), l.qtd + " × " + (p < cheio ? "<s>" + BRL(cheio) + "</s> " : "") + BRL(p), passos(l.id, l.sabor, l.qtd, Math.min(disp(it, l.sabor), MAX_LINHA), "r" + i, esc(it.nome), true));
+        return linhaLista(esc(it.nome) + (l.sabor ? "\u00a0· " + esc(l.sabor) : ""), l.qtd + " × " + (p < cheio ? "<s>" + BRL(cheio) + "</s> " : "") + BRL(p), passos(l.id, l.sabor, l.qtd, Math.min(disp(it, l.sabor), MAX_LINHA), "r" + i, esc(it.nome), true));
       }).join("") + "</ul>" +
       total("Total na livraria", totalCarrinho()) +
       (dias.length ? '<fieldset class="sh-fieldset"><legend class="sh-fieldset__legend">Vou buscar até</legend><div class="sh-fieldset__body sh-fieldset__body--options dias">' + dias.map(function (s) {
@@ -350,7 +350,7 @@
       nota("Usamos nome e telefone só para esta reserva.") +
       (ler(CHAVE.cliente, null) ? '<div class="sh-cluster">' + botaoTexto("Apagar deste aparelho", 'data-act="esquecer" data-k="esquecer"', "sh-btn--ghost sh-btn--sm") + "</div>" : "");
     var pe = !S.carrinho.length ? botaoFechar("Voltar ao catálogo", "ok", "sh-btn--primary")
-      : botaoTexto(E.enviando ? "Enviando…" : "Reservar · " + BRL(totalCarrinho()), 'data-act="enviar" data-k="enviar"' + (E.enviando || !dias.length ? " disabled" : ""), "sh-btn--primary sh-btn--block");
+      : botaoTexto(E.enviando ? "Enviando…" : "Reservar\u00a0· " + BRL(totalCarrinho()), 'data-act="enviar" data-k="enviar"' + (E.enviando || !dias.length ? " disabled" : ""), "sh-btn--primary sh-btn--block");
     return folha("Sua reserva", "Pague e retire na livraria até o dia que escolher.", corpo, pe);
   }
   function campo(c, id, rot, auto, tipo, ph) {
@@ -367,10 +367,10 @@
     var corpo = (f.aviso ? alerta("info", "informacao", textoAlerta(esc(f.aviso)), "status") : "") +
       '<p class="codigo"><span class="sh-display-sm">' + esc(p.numero) + '</span><span class="sh-caption">Diga seu nome e este número no balcão.</span></p>' +
       (!cancelada && p.status !== "entregue" ? alerta("info", "informacao", '<p class="sh-alert__title">' + (p.pago ? "Pagamento recebido" : "Pagamento na livraria") + "</p>" + (p.pago ? textoAlerta("É só buscar.") : ""), "note") : "") +
-      (cancelada ? "" : '<ol class="sh-timeline" aria-label="Situação da reserva">' + ["Recebida pela livraria", "Separada · é só buscar", "Retirada"].map(function (t, i) {
+      (cancelada ? "" : '<ol class="sh-timeline" aria-label="Situação da reserva">' + ["Recebida pela livraria", "Separada\u00a0· é só buscar", "Retirada"].map(function (t, i) {
         return '<li class="sh-timeline__item"' + (i < k ? ' data-state="done"' : i === k ? ' aria-current="step"' : "") + '><span class="sh-timeline__marker" aria-hidden="true"></span><h3 class="sh-timeline__title">' + t + (i === k ? '<span class="sh-visually-hidden"> (agora)</span>' : "") + "</h3></li>";
       }).join("") + "</ol>") +
-      '<ul class="sh-list" aria-label="Itens">' + (p.itens || []).map(function (x) { return linhaLista(x.quantidade + " × " + esc(x.nome) + (x.sabor ? " · " + esc(x.sabor) : ""), BRL(x.preco_centavos * x.quantidade)); }).join("") + "</ul>" +
+      '<ul class="sh-list" aria-label="Itens">' + (p.itens || []).map(function (x) { return linhaLista(x.quantidade + " × " + esc(x.nome) + (x.sabor ? "\u00a0· " + esc(x.sabor) : ""), BRL(x.preco_centavos * x.quantidade)); }).join("") + "</ul>" +
       total("Total", p.total_centavos);
     var pe = (w ? '<a class="sh-btn sh-btn--block" href="' + w + '" target="_blank" rel="noopener">' + ic("mensagem", "sh-btn__icon") + '<span class="sh-btn__label">WhatsApp da livraria</span></a>' : "") +
       botaoFechar("Voltar ao catálogo", "ok", "sh-btn--primary");

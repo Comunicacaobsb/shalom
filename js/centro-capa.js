@@ -13,7 +13,7 @@
     if (m) m.hidden = true;
     if (v) v.hidden = true;
     capa.classList.remove("sh-hero--cover");
-    capa.classList.add("sh-hero--event");
+    capa.classList.add("sh-hero--event", "capa-sem-foto");
     capa.removeAttribute("data-sh-surface");
     Array.prototype.forEach.call(capa.querySelectorAll(".sh-hero__actions .sh-btn--glass"), function (b) { b.classList.remove("sh-btn--glass"); });
   }
@@ -22,7 +22,7 @@
     if (m) m.hidden = false;
     if (v) v.hidden = false;
     capa.classList.add("sh-hero--cover");
-    capa.classList.remove("sh-hero--event");
+    capa.classList.remove("sh-hero--event", "capa-sem-foto");
     capa.setAttribute("data-sh-surface", "inverse");
   }
 

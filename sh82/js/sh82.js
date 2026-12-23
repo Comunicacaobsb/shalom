@@ -27,7 +27,7 @@
 
   var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   var DIAS_C = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-  var ESTADO_TXT = { recebido: "Recebido · confirme no balcão", confirmado: "Confirmado · já vai sair", entregue: "Entregue", cancelado: "Cancelado", juntado: "Juntado a outro pedido" };
+  var ESTADO_TXT = { recebido: "Recebido\u00a0· confirme no balcão", confirmado: "Confirmado\u00a0· já vai sair", entregue: "Entregue", cancelado: "Cancelado", juntado: "Juntado a outro pedido" };
   var FALHA_REDE = "Não conseguimos enviar agora. Seu pedido continua aqui; tente de novo.";
 
   /* ---------------- utilidades ---------------- */
@@ -147,7 +147,7 @@
       if (!ok) {
         var nome = l.nomeVisto || (it && it.nome) || "Um item";
         var motivo = it && it.esgotado ? "acabou hoje" : "não está mais no cardápio de hoje";
-        var txt = "“" + nome + (l.sabor ? " · " + l.sabor : "") + "” " + motivo + " e saiu do seu pedido.";
+        var txt = "“" + nome + (l.sabor ? "\u00a0· " + l.sabor : "") + "” " + motivo + " e saiu do seu pedido.";
         if (saiu.indexOf(txt) === -1) saiu.push(txt);
       }
       return ok;
@@ -246,11 +246,11 @@
   /* ---------------- texto da situação ---------------- */
   function textoSituacao() {
     var s = sit();
-    if (s.aberto) return "Aberto agora" + (s.fecha_as ? " · até " + hora(s.fecha_as) : "");
+    if (s.aberto) return "Aberto agora" + (s.fecha_as ? "\u00a0· até " + hora(s.fecha_as) : "");
     var p = s.proxima_abertura;
     if (!p) return "Fechado agora";
     var quando = p.em_dias === 0 ? "hoje" : p.em_dias === 1 ? "amanhã" : p.em_dias < 7 ? (p.dia === 0 || p.dia === 6 ? "no " : "na ") + DIAS[p.dia] : "em " + ddmm(p.data);
-    return "Fechado agora · abre " + quando + " às " + hora(p.abre);
+    return "Fechado agora\u00a0· abre " + quando + " às " + hora(p.abre);
   }
 
   /* ---------------- render ---------------- */
@@ -281,7 +281,7 @@
     $("#heroMarca").textContent = marca;
     $("#heroNome").textContent = nome;
     // Evento: datas (o local, que costuma ser longo, fica nas informações).
-    $("#heroSub").textContent = u.tipo === "evento" ? ddmm(u.inicio) + " a " + ddmm(u.fim) + " · Cardápio" : (u.local ? u.local + " · " : "") + "Cardápio";
+    $("#heroSub").textContent = u.tipo === "evento" ? ddmm(u.inicio) + " a " + ddmm(u.fim) + "\u00a0· Cardápio" : (u.local ? u.local + "\u00a0· " : "") + "Cardápio";
   }
 
   /* Horário do item (ex.: almoço a partir das 12h): fora dele o item aparece, mas não dá para pedir. */
@@ -326,7 +326,7 @@
     if (it.sabores && it.sabores.length) {
       var attrs = 'data-act="sabor" data-id="' + esc(it.id) + '" data-k="sab-' + esc(it.id) + '" aria-haspopup="dialog"' + off +
         ' aria-label="' + (q ? q + " " + nome + " no pedido. Mudar sabores" : "Escolher sabores de " + nome) + '"';
-      return botao(q ? q + " no pedido · mudar" : (grande ? "Escolher sabores" : "Sabores"), attrs, "sh-btn--sm" + (grande ? " sh-btn--primary" : ""));
+      return botao(q ? q + " no pedido\u00a0· mudar" : (grande ? "Escolher sabores" : "Sabores"), attrs, "sh-btn--sm" + (grande ? " sh-btn--primary" : ""));
     }
     if (q && pode) {
       return quantidade({ tipo: "item", id: it.id, q: q, max: maximo(q), nome: nome, km: "m-" + it.id, kp: "a-" + it.id, lixo: q === 1, tirar: "Tirar um " + nome, mais: "Mais um " + nome });
@@ -398,7 +398,7 @@
       // Hoje
       h += '<section class="sh-page__section" aria-labelledby="hHoje">' + tituloSecao("hHoje", "Hoje", quandoHoje);
       h += esp.length ? '<div class="pratos">' + esp.map(function (it) {
-        var desc = [it.descricao || (it.sabores && it.sabores.length ? it.sabores.map(function (x) { return x.nome; }).join(", ") : ""), cap(horarioItem(it))].filter(Boolean).join(" · ");
+        var desc = [it.descricao || (it.sabores && it.sabores.length ? it.sabores.map(function (x) { return x.nome; }).join(", ") : ""), cap(horarioItem(it))].filter(Boolean).join("\u00a0· ");
         return prato(it, desc, true, "h3");
       }).join("") + "</div>" : vazio("Hoje vale o menu padrão.");
       if (notaDoDia(d)) h += nota(notaDoDia(d));
@@ -437,7 +437,7 @@
 
   function linhaItem(it) {
     // Fora do horário, o horário já está no lugar do botão; não repete na descrição.
-    var desc = [it.descricao, foraDaHora(it) ? "" : cap(horarioItem(it))].filter(Boolean).join(" · ");
+    var desc = [it.descricao, foraDaHora(it) ? "" : cap(horarioItem(it))].filter(Boolean).join("\u00a0· ");
     return prato(it, desc, false, "h4");
   }
 
@@ -466,7 +466,7 @@
     }
     if (u.pagamento && u.pagamento.length) bloco("Pagamento no balcão", '<ul class="sh-cluster" role="list">' + u.pagamento.map(function (p) { return "<li>" + selo(p) + "</li>"; }).join("") + "</ul>");
     if (u.endereco) bloco("Onde fica", '<p class="sh-body">' + esc(u.endereco) + "</p>");
-    if (u.instagram || u.whatsapp) bloco("Contato", '<p class="sh-body">' + [u.instagram ? linkInstagram(u.instagram) : "", u.whatsapp ? linkWhats(u.whatsapp) : ""].filter(Boolean).join(" · ") + "</p>");
+    if (u.instagram || u.whatsapp) bloco("Contato", '<p class="sh-body">' + [u.instagram ? linkInstagram(u.instagram) : "", u.whatsapp ? linkWhats(u.whatsapp) : ""].filter(Boolean).join("\u00a0· ") + "</p>");
     f.innerHTML = '<div class="sh-grid sh-grid--auto infos" style="--sh-grid-min: 16rem">' + blocos.join("") + "</div>";
     f.hidden = !blocos.length;
   }
@@ -518,7 +518,7 @@
         : botaoIcone("mais", 'data-act="sab-mais" data-i="' + i + '" data-k="sa-' + i + '" aria-label="Adicionar um de ' + n + '"' + (podeMais ? "" : " disabled"));
       return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + n + '</p><p class="sh-list__sub">' + esc(BRL(s.preco_centavos)) + ' cada</p></div><div class="sh-list__actions">' + controle + "</div></li>";
     }).join("") + "</ul>";
-    var rot = tot ? (tinha ? "Atualizar pedido" : "Adicionar ao pedido") + " · " + tot + " · " + BRL(valor) : tinha ? "Tirar do pedido" : "Escolha um sabor";
+    var rot = tot ? (tinha ? "Atualizar pedido" : "Adicionar ao pedido") + "\u00a0· " + tot + "\u00a0· " + BRL(valor) : tinha ? "Tirar do pedido" : "Escolha um sabor";
     if (!podePedir()) corpo += alerta("info", "relogio", textoAlerta("Os pedidos pelo celular não estão abertos agora."));
     var pe = botao(esc(rot), 'data-act="sab-ok" data-k="sab-ok"' + ((tot || tinha) && podePedir() ? "" : " disabled"), "sh-btn--primary sh-btn--block");
     return folha(esc(it.nome), "Escolha quantos quer de cada sabor", corpo, pe);
@@ -540,7 +540,7 @@
       var it = porId(l.id), nome = esc(it ? it.nome : l.nomeVisto || "Item");
       var podeMais = l.qtd < MAX_LINHA && qtdCarrinho() < MAX_TOTAL;
       var chave = l.id + (l.sabor || "");
-      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + nome + '</p><p class="sh-list__sub">' + (l.sabor ? esc(l.sabor) + " · " : "") + esc(BRL(precoLinha(l))) + " cada</p></div>" +
+      return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + nome + '</p><p class="sh-list__sub">' + (l.sabor ? esc(l.sabor) + "\u00a0· " : "") + esc(BRL(precoLinha(l))) + " cada</p></div>" +
         '<div class="sh-list__actions">' + quantidade({ tipo: "linha", i: i, q: l.qtd, max: podeMais ? MAX_LINHA : l.qtd, nome: nome, km: "lm-" + chave, kp: "la-" + chave, lixo: l.qtd === 1,
           tirar: l.qtd === 1 ? "Tirar " + nome + " do pedido" : "Tirar um " + nome, mais: "Mais um " + nome }) + "</div></li>";
     }).join("") + "</ul>" +
@@ -561,7 +561,7 @@
     }
     corpo += '<div class="sh-visually-hidden" aria-hidden="true"><label for="fSite">Site</label><input id="fSite" name="site" type="text" tabindex="-1" autocomplete="off" value=""></div>';
     if (E.erro) corpo += alerta("danger", "alerta", textoAlerta(esc(E.erro)), "alert");
-    var rot = E.enviando ? "Enviando…" : E.erro && E.idem ? "Tentar de novo" : junta ? "Juntar ao " + alvo.numero + " · + " + BRL(tot) : "Enviar pedido · " + BRL(tot);
+    var rot = E.enviando ? "Enviando…" : E.erro && E.idem ? "Tentar de novo" : junta ? "Juntar ao " + alvo.numero + "\u00a0· + " + BRL(tot) : "Enviar pedido\u00a0· " + BRL(tot);
     var pe = botao(esc(rot), 'data-act="enviar" data-k="enviar"' + (podePedir() ? "" : " disabled") + (E.enviando ? ' aria-disabled="true" aria-busy="true"' : ""), "sh-btn--primary sh-btn--block");
     return folha("Seu pedido", "Confira e envie. O pagamento é no balcão.", corpo, pe);
   }
@@ -594,7 +594,7 @@
       ? botao("Fazer outro pedido", 'data-act="novo" data-k="novo"', "sh-btn--primary sh-btn--block")
       : '<button type="button" class="sh-btn sh-btn--ghost sh-btn--block" data-sh-close data-k="voltar"><span class="sh-btn__label">Voltar ao cardápio</span></button>';
     var titulo = p.status === "cancelado" ? "Pedido cancelado" : p.status === "entregue" ? "Pedido entregue" : "Pedido enviado";
-    return folha(titulo, esc((p.nome ? p.nome + " · " : "") + BRL(p.total_centavos)), corpo, pe);
+    return folha(titulo, esc((p.nome ? p.nome + "\u00a0· " : "") + BRL(p.total_centavos)), corpo, pe);
   }
 
   function abrirFolha(f, opener) {

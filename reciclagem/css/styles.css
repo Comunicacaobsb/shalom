@@ -10,6 +10,8 @@
 .livro__capa { margin: 0; justify-self: center; inline-size: min(100%, 11rem); }
 .livro__capa img { display: block; inline-size: 100%; block-size: auto; }
 .passos { list-style: none; padding: 0; overflow-wrap: anywhere; }
+.precos { margin-block-start: var(--sh-space-8); }
+.selo-turma { align-self: flex-start; justify-self: start; }
 .mapa { --sh-frame-ratio: 4 / 3; }
 .mapa iframe { border: 0; }
 .quebra { overflow-wrap: anywhere; }

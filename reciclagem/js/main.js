@@ -47,7 +47,7 @@
     var li = document.createElement('li');
     li.innerHTML =
       '<article class="sh-card' + (aberta && !espera ? ' sh-card--featured' : '') + '"><div class="sh-card__body">' +
-      '<span class="sh-badge sh-badge--' + selo[0] + '">' + selo[1] + '</span>' +
+      '<span class="sh-badge selo-turma sh-badge--' + selo[0] + '">' + selo[1] + '</span>' +
       '<h3 class="sh-card__title">' + mes.charAt(0).toUpperCase() + mes.slice(1) + ' de ' + ini.getFullYear() + '</h3>' +
       '<p class="sh-heading-1">' + String(ini.getDate()).padStart(2, '0') + ' a ' + String(fim.getDate()).padStart(2, '0') + '</p>' +
       '<p class="sh-card__meta">de ' + mes + '</p>' +

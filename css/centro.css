@@ -1,4 +1,7 @@
 /* Centros de evangelização · só arrumação. Cor, letra e raio são do Shalom DS. */
+/* Abertura sem foto: o texto fica no centro, os botões vão junto. */
+.capa-sem-foto .capa-acoes { justify-content: center; }
+
 ul.horarios, ul.noticias { list-style: none; padding: 0; }
 .horarios { --sh-stack-gap: var(--sh-space-2); overflow-wrap: anywhere; }
 .noticias > li > * { block-size: 100%; }
@@ -23,3 +26,6 @@ ul.horarios, ul.noticias { list-style: none; padding: 0; }
 .tema-gaveta { align-self: start; }
 @media (min-width: 24rem) { .tema-gaveta { display: none; } }
 @media (max-width: 23.99rem) { .tema-barra { display: none; } }
+
+/* Fim da página: respiro para o botão do WhatsApp não ficar sobre o rodapé. */
+@media (max-width: 79.99rem) { .rodape-fab { padding-block-end: calc(env(safe-area-inset-bottom, 0px) + var(--sh-space-24)); } }
