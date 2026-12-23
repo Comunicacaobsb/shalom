@@ -1,6 +1,92 @@
-/* SH82: só arrumação. Cor, letra e raio vêm do Shalom DS e de /temas/sh82.css. */
-#pub { --sh-stack-gap: var(--sh-space-4); }
-.pratos { display: grid; gap: var(--sh-space-3); grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+/* SH82: só arrumação e o desenho das luminárias. Cor, letra e raio vêm do Shalom DS e de /temas/sh82.css. */
+.preso { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- abertura
+   "O balcão aceso": duas luminárias descem do teto do bloco. O script escreve
+   data-balcao="aceso" quando a lanchonete está aberta e elas acendem, uma vez.
+   A situação está sempre escrita ao lado. */
+.abertura { isolation: isolate; --altura: 27rem; --sh-tile-hero-size: var(--altura); --sh-scene-size: 44%; --sh-tile-hero-text: 32rem; --sh-scene-size-sm: 14rem; --sh-scene-size-md: 19rem; }
+.abertura--curta { --altura: 23rem; }
+.abertura__marca { font-weight: var(--sh-weight-strong); }
+.abertura__sit { display: grid; gap: var(--sh-space-2); margin-block-start: var(--sh-space-4); min-block-size: 5rem; align-content: start; }
+.abertura__linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sh-space-2) var(--sh-space-3); margin: 0; }
+.abertura__acoes { --sh-action-secondary-bg: var(--sh-surface-page); display: flex; flex-wrap: wrap; gap: var(--sh-space-2); padding-block-start: var(--sh-space-4); }
+@media (max-width: 47.99rem) { .abertura__acoes > a { flex: 1 1 auto; } }
+.abertura__quando { font-weight: var(--sh-weight-strong); color: var(--sh-text-strong); }
+
+/* Sem cardápio carregado, não há situação para mostrar nem lugar para os atalhos levarem. */
+.abertura[data-falha] :is(.abertura__sit, .abertura__acoes) { display: none; }
+
+/* O desenho das luminárias usa o mesmo quadrado da cena, preso no alto do bloco. */
+.luzes { position: absolute; z-index: -1; order: -2; overflow: visible; pointer-events: none; fill: none; stroke: var(--sh-icon-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.luzes__cupula { fill: var(--sh-surface-sunken); transition: fill var(--sh-motion-expressive) var(--sh-motion-ease-feedback); }
+.luzes__bulbo { fill: var(--sh-surface-raised); transition: fill var(--sh-motion-expressive) var(--sh-motion-ease-feedback); }
+.luzes__facho { fill: rgb(var(--sh-glow-rgb)); stroke: none; opacity: 0; transition: opacity calc(var(--sh-motion-expressive) * 1.6) var(--sh-motion-ease-enter); }
+.luzes__raio { opacity: 0; stroke: var(--sh-icon-light); transition: opacity var(--sh-motion-expressive) var(--sh-motion-ease-enter); }
+.luzes > g:last-child > * { transition-delay: calc(var(--sh-motion-expressive) * 0.7); }
+[data-balcao="aceso"] .luzes__cupula { fill: var(--sh-surface-brand); }
+[data-balcao="aceso"] .luzes__bulbo { fill: var(--sh-surface-brand); }
+[data-balcao="aceso"] .luzes__facho { opacity: calc(var(--sh-glow-strength) * 1.3); }
+[data-balcao="aceso"] .luzes__raio { opacity: 1; }
+
+/* Celular e tablet: a cena vem no alto, embaixo das luminárias, e o texto depois. */
+@media (max-width: 63.99rem) {
+  .abertura__cena { order: -1; margin-block: calc(var(--sh-tile-padding) * -1) calc(var(--sh-space-4) * -1); }
+  .luzes { inset-block-start: 0; inset-inline-start: 50%; inline-size: var(--sh-scene-size-sm); block-size: var(--sh-scene-size-sm); translate: -50% 0; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .luzes { inline-size: var(--sh-scene-size-md); block-size: var(--sh-scene-size-md); } }
+@media (min-width: 64rem) { .luzes { inset: 0 0 auto auto; inline-size: var(--altura); max-inline-size: 44%; block-size: var(--altura); } }
+
+/* ------------------------------------------------------ cardápio, lado a lado */
+#pub { --sh-stack-gap: var(--sh-space-12); }
+.recados { display: grid; gap: var(--sh-space-3); }
+.recado { display: flex; flex-direction: row; align-items: center; gap: var(--sh-space-3); }
+.recado > :first-child { flex: none; }
+.cardapio { display: grid; gap: var(--sh-space-10); }
+@media (min-width: 64rem) {
+  .cardapio { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: var(--sh-space-10) var(--sh-space-16); align-items: start; }
+  .cardapio__lista { grid-area: 1 / 2 / span 2 / 2; }
+}
+.hoje { --sh-tile-padding: var(--sh-space-5); gap: var(--sh-space-6); }
+.hoje__topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sh-space-1) var(--sh-space-4); }
+.hoje__prato { display: grid; gap: var(--sh-space-2); }
+.hoje__pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sh-space-3); margin-block-start: var(--sh-space-3); }
+@media (min-width: 48rem) { .hoje { --sh-tile-padding: var(--sh-space-8); } }
+
+.grupos { display: grid; gap: var(--sh-space-8); margin-block-start: var(--sh-space-4); }
+.grupos--largos { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: var(--sh-space-8) var(--sh-space-12); align-items: start; }
+.grupo { display: grid; gap: var(--sh-space-1); }
+/* Celular: preço embaixo do nome. Tela maior: preço numa coluna, reto de cima a baixo. */
+.item__texto { display: grid; gap: calc(var(--sh-space-1) / 2); min-inline-size: 0; }
+.item__preco { margin: 0; font-weight: var(--sh-weight-stronger); font-variant-numeric: tabular-nums; color: var(--sh-text-strong); white-space: nowrap; }
+.item__preco small { font-size: var(--sh-font-size-xs); font-weight: var(--sh-weight-strong); color: var(--sh-text-muted); }
+.item--lido { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--sh-space-4); }
+@media (min-width: 40rem) {
+  .item { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--sh-space-5); }
+  .item__preco { text-align: end; }
+  .hoje .item__preco { text-align: start; }
+  .item__preco small { display: block; }
+  .item__acao { min-inline-size: 8.5rem; justify-content: flex-end; }
+}
+
+/* ------------------------------------------------------------ próximos dias */
+.semana { --sh-rail-item: 9.25rem; --sh-rail-height: 12rem; }
+.dia { display: grid; gap: var(--sh-space-2); }
+.dia:not(:first-child) { padding-block-start: var(--sh-space-4); }
+.dia > * { margin: 0; }
+
+/* ----------------------------------------------------------- horário e contato */
+.infos { display: grid; gap: var(--sh-space-8); }
+@media (min-width: 64rem) { .infos--larga { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sh-space-16); } }
 .codigo { display: grid; justify-items: center; margin: 0; }
-.cartoes { padding: 0; list-style: none; }
-.infos { align-items: start; }
+
+/* ------------------------------------------------------------------ o hub */
+.balcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--sh-space-3); }
+.balcao { min-block-size: 24rem; --sh-tile-padding: var(--sh-space-6); --sh-scene-size: 70%; }
+.balcao--evento { --sh-tile-hero-size: 22rem; --sh-scene-size: 48%; }
+.balcao__sit { display: flex; align-items: center; gap: var(--sh-space-2); }
+.balcao__luz { flex: none; inline-size: 1.75rem; block-size: 1.75rem; overflow: visible; fill: none; stroke: var(--sh-icon-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .luzes * { transition: none; }
+}

@@ -26,7 +26,6 @@
   var ACOMPANHAR_MS = 8000, RECARREGAR_MS = 60000;
 
   var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
-  var DIAS_C = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
   var ESTADO_TXT = { recebido: "Recebido\u00a0· confirme no balcão", confirmado: "Confirmado\u00a0· já vai sair", entregue: "Entregue", cancelado: "Cancelado", juntado: "Juntado a outro pedido" };
   var FALHA_REDE = "Não conseguimos enviar agora. Seu pedido continua aqui; tente de novo.";
 
@@ -101,7 +100,7 @@
     avisos: [],               // recados que a pessoa precisa ver (carrinho revalidado, pedido juntado)
     juntar: true,
     envio: { idem: null, enviando: false, erro: "", info: "", campos: {} },
-    folha: null, abriu: null, diaSel: null
+    folha: null, abriu: null, sitVista: ""
   };
   (function () {
     var c = ler(CHAVE.carrinho, null);
@@ -179,7 +178,7 @@
         anunciar(textoSituacao() + ". " + (podePedir() ? "Pedidos pelo celular abertos." : sit().aberto ? "Pedidos pelo celular pausados agora." : "Pedidos pelo celular abrem no horário."));
       }
       if (S.folha && S.folha.tipo === "pedido" && !S.carrinho.length) fecharFolha();
-      if (mudou) pintar(function () { renderTopo(); renderPub(); renderRodape(); renderBarra(); if (!digitando()) renderCamada(); });
+      if (mudou) pintar(function () { renderTopo(); renderPub(); renderBarra(); if (!digitando()) renderCamada(); });
     });
   }
 
@@ -244,14 +243,16 @@
   }
 
   /* ---------------- texto da situação ---------------- */
-  function textoSituacao() {
+  // Duas partes: a palavra e o quando. O alto da página mostra separado; o aviso falado, junto.
+  function situacao() {
     var s = sit();
-    if (s.aberto) return "Aberto agora" + (s.fecha_as ? "\u00a0· até " + hora(s.fecha_as) : "");
+    if (s.aberto) return ["Aberto agora", s.fecha_as ? "até " + hora(s.fecha_as) : ""];
     var p = s.proxima_abertura;
-    if (!p) return "Fechado agora";
+    if (!p) return ["Fechado agora", ""];
     var quando = p.em_dias === 0 ? "hoje" : p.em_dias === 1 ? "amanhã" : p.em_dias < 7 ? (p.dia === 0 || p.dia === 6 ? "no " : "na ") + DIAS[p.dia] : "em " + ddmm(p.data);
-    return "Fechado agora\u00a0· abre " + quando + " às " + hora(p.abre);
+    return ["Fechado agora", "abre " + quando + " às " + hora(p.abre)];
   }
+  function textoSituacao() { return situacao().filter(Boolean).join("\u00a0· "); }
 
   /* ---------------- render ---------------- */
   // Redesenha sem perder o foco (data-k identifica o controle) nem o cursor do campo.
@@ -269,7 +270,7 @@
     }
   }
   function digitando() { var a = document.activeElement; return !!(a && a.matches && a.matches("#camada input.sh-input")); }
-  function renderTudo() { renderTopo(); renderPub(); renderRodape(); renderBarra(); renderCamada(); }
+  function renderTudo() { renderTopo(); renderPub(); renderBarra(); renderCamada(); }
 
   function renderTopo() {
     if (!S.C) return;
@@ -282,6 +283,13 @@
     $("#heroNome").textContent = nome;
     // Evento: datas (o local, que costuma ser longo, fica nas informações).
     $("#heroSub").textContent = u.tipo === "evento" ? ddmm(u.inicio) + " a " + ddmm(u.fim) + "\u00a0· Cardápio" : (u.local ? u.local + "\u00a0· " : "") + "Cardápio";
+    // O balcão acende (luminárias) quando está aberto. A palavra está sempre escrita.
+    var s = sit(), p = situacao();
+    var h = '<p class="abertura__linha"><span class="sh-badge ' + (s.aberto ? "sh-badge--success" : "sh-badge--neutral") + '">' + (s.aberto ? '<span class="sh-badge__dot" aria-hidden="true"></span>' : "") + p[0] + "</span>" +
+      (p[1] ? '<span class="abertura__quando">' + esc(cap(p[1])) + "</span>" : "") + "</p>" +
+      '<p class="sh-body">' + (s.aberto ? "Peça pelo celular. O pagamento e a confirmação são no balcão." : "Pedidos pelo celular abrem no horário. Você já pode olhar o cardápio.") + "</p>";
+    if (h !== S.sitVista) { S.sitVista = h; $("#heroSit").innerHTML = h; }
+    $("#abertura").setAttribute("data-balcao", s.aberto ? "aceso" : "apagado");
   }
 
   /* Horário do item (ex.: almoço a partir das 12h): fora dele o item aparece, mas não dá para pedir. */
@@ -322,24 +330,31 @@
   function botaoItem(it, grande) {
     if (it.esgotado) return selo("Acabou hoje", "danger");
     if (foraDaHora(it)) return selo(cap(horarioItem(it)));
-    var pode = podePedir(), q = qtdDe(it.id), nome = esc(it.nome), off = pode ? "" : " disabled";
+    var q = qtdDe(it.id), nome = esc(it.nome);
+    if (!podePedir()) return "";      // fora do horário o cardápio é só leitura: nada de botão apagado em cada linha
     if (it.sabores && it.sabores.length) {
-      var attrs = 'data-act="sabor" data-id="' + esc(it.id) + '" data-k="sab-' + esc(it.id) + '" aria-haspopup="dialog"' + off +
+      var attrs = 'data-act="sabor" data-id="' + esc(it.id) + '" data-k="sab-' + esc(it.id) + '" aria-haspopup="dialog"' +
         ' aria-label="' + (q ? q + " " + nome + " no pedido. Mudar sabores" : "Escolher sabores de " + nome) + '"';
-      return botao(q ? q + " no pedido\u00a0· mudar" : (grande ? "Escolher sabores" : "Sabores"), attrs, "sh-btn--sm" + (grande ? " sh-btn--primary" : ""));
+      return botao(q ? q + " no pedido\u00a0· mudar" : (grande ? "Escolher sabores" : "Sabores"), attrs, grande ? "sh-btn--primary" : "sh-btn--sm");
     }
-    if (q && pode) {
+    if (q) {
       return quantidade({ tipo: "item", id: it.id, q: q, max: maximo(q), nome: nome, km: "m-" + it.id, kp: "a-" + it.id, lixo: q === 1, tirar: "Tirar um " + nome, mais: "Mais um " + nome });
     }
-    return botaoIcone("mais", 'data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '"' + off + ' aria-label="Adicionar ' + nome + ' ao pedido"', grande ? "sh-btn--primary" : "");
+    var soma = 'data-act="mais" data-id="' + esc(it.id) + '" data-k="a-' + esc(it.id) + '" aria-label="Adicionar ao pedido: ' + nome + '"';
+    return grande ? botao("Adicionar ao pedido", soma, "sh-btn--primary", "mais") : botaoIcone("mais", soma);
   }
 
-  function prato(it, desc, grande, nivel) {
-    return '<article class="sh-dish"' + (it.esgotado ? ' data-state="indisponivel"' : "") + '><div class="sh-dish__body">' +
-      "<" + nivel + ' class="sh-dish__name">' + esc(it.nome) + "</" + nivel + ">" +
-      (desc ? '<p class="sh-dish__desc">' + esc(desc) + "</p>" : "") +
-      '<div class="sh-dish__footer"><span class="sh-dish__price">' + precoTxt(it) + "</span>" + botaoItem(it, grande) + "</div></div></article>";
+  function nomesSabores(it) { return (it.sabores || []).map(function (x) { return x.nome; }).join(", "); }
+  // Fora do horário do item, o horário já está no lugar do botão; não repete na descrição.
+  function descricao(it) { return [it.descricao || nomesSabores(it), foraDaHora(it) && !it.esgotado ? "" : cap(horarioItem(it))].filter(Boolean).join("\u00a0· "); }
+  // Especial do dia: letra grande, preço grande. O botão cheio só aparece quando o prato é um só.
+  function prato(it, sozinho) {
+    var d = descricao(it);
+    return '<article class="hoje__prato"><h3 class="' + (sozinho ? "sh-heading-1" : "sh-heading-3") + '">' + esc(it.nome) + "</h3>" +
+      (d ? '<p class="sh-body">' + esc(d) + "</p>" : "") +
+      '<div class="hoje__pe"><p class="item__preco ' + (sozinho ? "sh-heading-3" : "sh-title-lg") + '">' + precoTxt(it) + "</p>" + botaoItem(it, sozinho) + "</div></article>";
   }
+  function recado(icone, corpo, cor) { return '<div class="sh-tile sh-tile--' + cor + ' recado" role="note">' + ic(icone) + '<p class="sh-body">' + corpo + "</p></div>"; }
 
   function faixaPedido(p, varios, k) {
     var nome = (varios ? "Pedido " : "Seu pedido ") + esc(p.numero);
@@ -348,10 +363,10 @@
   }
 
   function tituloSecao(id, titulo, extra) {
-    return '<div class="sh-page__section-head"><h2 class="sh-heading-3" id="' + id + '">' + titulo + "</h2>" + (extra ? '<span class="sh-caption">' + esc(extra) + "</span>" : "") + "</div>";
+    return '<div class="sh-page__section-head"><h2 class="sh-heading-2" id="' + id + '">' + titulo + "</h2>" + (extra ? '<span class="sh-caption">' + esc(extra) + "</span>" : "") + "</div>";
   }
   function grupo(g) {
-    return '<h3 class="sh-title">' + esc(g.nome) + '</h3><div class="pratos">' + g.itens.map(linhaItem).join("") + "</div>";
+    return '<div class="grupo"><h3 class="sh-title-lg">' + esc(g.nome) + '</h3><ul class="sh-list" aria-label="' + esc(g.nome) + '">' + g.itens.map(linhaItem).join("") + "</ul></div>";
   }
 
   function renderPub() {
@@ -359,86 +374,69 @@
     if (S.carga === "carregando") return;
     host.removeAttribute("aria-busy");
     var meus = pedidosVisiveis();
-    var faixas = meus.length ? '<ul class="sh-list" aria-label="Seus pedidos de hoje">' + meus.map(function (p) { return faixaPedido(p, meus.length > 1, "meu-"); }).join("") + "</ul>" : "";
+    var faixas = meus.length ? '<div class="sh-tile sh-tile--blush"><ul class="sh-list" aria-label="Seus pedidos de hoje">' + meus.map(function (p) { return faixaPedido(p, meus.length > 1, "meu-"); }).join("") + "</ul></div>" : "";
 
+    $("#abertura").toggleAttribute("data-falha", S.carga === "erro");
     if (S.carga === "erro") {
-      host.innerHTML = faixas + alerta("danger", "alerta", textoAlerta(esc(S.erroCarga || "Não conseguimos carregar o cardápio agora. Confira sua internet e tente de novo.")), "alert") +
-        '<div class="sh-cluster">' + botao("Tentar de novo", 'data-act="recarregar" data-k="recarregar"', "sh-btn--primary", "atualizar") + "</div>";
+      host.innerHTML = '<div class="recados">' + faixas + alerta("danger", "alerta", textoAlerta(esc(S.erroCarga || "Não conseguimos carregar o cardápio agora. Confira sua internet e tente de novo.")), "alert") +
+        '<div class="sh-cluster">' + botao("Tentar de novo", 'data-act="recarregar" data-k="recarregar"', "sh-btn--primary", "atualizar") + "</div></div>";
       return;
     }
 
     var C = S.C, s = sit(), d = dow(C.hoje), esp = (C.dias && C.dias[0] && C.dias[0].especiais) || [];
-    var u = C.unidade || {};
-    var h = "";
-    if (s.aberto) h += '<p><span class="sh-badge sh-badge--success"><span class="sh-badge__dot" aria-hidden="true"></span>' + esc(textoSituacao()) + "</span></p>";
-    else h += alerta("info", "relogio", '<p class="sh-alert__title">' + esc(textoSituacao()) + "</p>" + textoAlerta("Pedidos pelo celular abrem no horário. Você já pode olhar o cardápio."), "note");
-    if (S.desatualizado) h += alerta("warning", "alerta", textoAlerta("Sem conexão agora. Mostrando o cardápio carregado às " + esc(horaSP(new Date(S.ultimaCarga).toISOString())) + "."), "note");
-    if (u.aviso) h += alerta("info", "avisos", textoAlerta(esc(u.aviso)), "note");
-    h += faixas;
+    var u = C.unidade || {}, evento = u.tipo === "evento", prox = (C.dias || []).slice(1, 8);
+    var r = "";
+    if (S.desatualizado) r += alerta("warning", "alerta", textoAlerta("Sem conexão agora. Mostrando o cardápio carregado às " + esc(horaSP(new Date(S.ultimaCarga).toISOString())) + "."), "note");
+    if (s.aberto && !s.recebendo) r += alerta("warning", "informacao", '<p class="sh-alert__title">Pedidos pelo celular pausados agora.</p>' + textoAlerta("Faça seu pedido direto no balcão."), "note");
+    r += faixas;
     if (S.avisos.length) {
-      h += alerta("info", "informacao", S.avisos.map(function (a) { return textoAlerta(esc(a)); }).join("") +
+      r += alerta("info", "informacao", S.avisos.map(function (a) { return textoAlerta(esc(a)); }).join("") +
         "<p>" + botao("Entendi", 'data-act="ok-avisos" data-k="ok-avisos"', "sh-btn--sm") + "</p>", "status");
     }
-    if (s.aberto && !s.recebendo) h += alerta("warning", "informacao", '<p class="sh-alert__title">Pedidos pelo celular pausados agora.</p>' + textoAlerta("Faça seu pedido direto no balcão."), "note");
+    if (u.aviso) r += recado("avisos", esc(u.aviso), "quiet");
+    var h = r ? '<div class="recados">' + r + "</div>" : "";
 
-    var quandoHoje = DIAS[d] + ", " + ddmm(C.hoje);
-    // Evento: tudo o que sai hoje (todos os dias e só hoje) num bloco só, pelos grupos do painel.
-    if (u.tipo === "evento") {
-      var todos = (C.padrao || []).concat(esp);
-      var gs = (C.categorias || []).map(function (c) { return { nome: c.nome, itens: todos.filter(function (i) { return i.categoria_id === c.id; }) }; });
-      var cs = {}; (C.categorias || []).forEach(function (c) { cs[c.id] = 1; });
-      var fora = todos.filter(function (i) { return !cs[i.categoria_id]; });
-      if (fora.length) gs.push({ nome: "Outros", itens: fora });
-      gs = gs.filter(function (g) { return g.itens.length; });
-      h += '<section class="sh-page__section" aria-labelledby="hHoje">' + tituloSecao("hHoje", "Hoje", quandoHoje);
-      h += gs.length ? gs.map(grupo).join("") : vazio("O cardápio de hoje ainda não foi cadastrado.");
-      if (notaDoDia(d)) h += nota(notaDoDia(d));
-      h += "</section>";
+    // Itens agrupados pelas categorias, na ordem do servidor. Evento junta os de todo dia e os de hoje num bloco só.
+    var todos = (C.padrao || []).concat(evento ? esp : []), ids = {};
+    var grupos = (C.categorias || []).map(function (c) { ids[c.id] = 1; return { nome: c.nome, itens: todos.filter(function (i) { return i.categoria_id === c.id; }) }; });
+    grupos.push({ nome: "Outros", itens: todos.filter(function (i) { return !ids[i.categoria_id]; }) });
+    grupos = grupos.filter(function (g) { return g.itens.length; });
+
+    var quandoHoje = DIAS[d] + ", " + ddmm(C.hoje), seguinte = prox.filter(function (x) { return x.especiais && x.especiais.length; })[0];
+    var recadoDoDia = notaDoDia(d) ? '<p class="sh-body">' + esc(notaDoDia(d)) + "</p>" : "";
+    if (evento) {
+      h += '<section class="sh-page__section" aria-labelledby="hHoje">' + tituloSecao("hHoje", "Hoje", quandoHoje) +
+        (grupos.length ? '<div class="grupos grupos--largos">' + grupos.map(grupo).join("") + "</div>" : vazio("O cardápio de hoje ainda não foi cadastrado.")) + recadoDoDia + "</section>";
     } else {
-      // Hoje
-      h += '<section class="sh-page__section" aria-labelledby="hHoje">' + tituloSecao("hHoje", "Hoje", quandoHoje);
-      h += esp.length ? '<div class="pratos">' + esp.map(function (it) {
-        var desc = [it.descricao || (it.sabores && it.sabores.length ? it.sabores.map(function (x) { return x.nome; }).join(", ") : ""), cap(horarioItem(it))].filter(Boolean).join("\u00a0· ");
-        return prato(it, desc, true, "h3");
-      }).join("") + "</div>" : vazio("Hoje vale o menu padrão.");
-      if (notaDoDia(d)) h += nota(notaDoDia(d));
-      h += "</section>";
-
-      // Menu padrão, agrupado pelas categorias na ordem do servidor
-      var grupos = (C.categorias || []).map(function (c) { return { nome: c.nome, itens: (C.padrao || []).filter(function (i) { return i.categoria_id === c.id; }) }; });
-      var ids = {}; (C.categorias || []).forEach(function (c) { ids[c.id] = 1; });
-      var soltos = (C.padrao || []).filter(function (i) { return !ids[i.categoria_id]; });
-      if (soltos.length) grupos.push({ nome: "Outros", itens: soltos });
-      grupos = grupos.filter(function (g) { return g.itens.length; });
-      h += '<section class="sh-page__section" aria-labelledby="hPadrao">' + tituloSecao("hPadrao", "Menu padrão", "todo dia");
-      h += grupos.length ? grupos.map(grupo).join("") : vazio("O menu padrão ainda não foi cadastrado.");
-      h += "</section>";
+      h += '<div class="cardapio"><section class="cardapio__hoje" aria-labelledby="hHoje"><div class="sh-tile sh-tile--cool hoje">' +
+        '<div class="hoje__topo"><h2 class="sh-title-lg" id="hHoje">Hoje</h2><p class="sh-tile__meta">' + esc(quandoHoje) + "</p></div>" +
+        (esp.length ? esp.map(function (it) { return prato(it, esp.length === 1); }).join("") : '<p class="sh-heading-2">Vale o menu padrão.</p>') + recadoDoDia +
+        (!esp.length && seguinte ? '<div class="dia"><p class="sh-tile__meta">' + esc(quandoDia(seguinte.data, prox)) + "</p>" + itensDoDia(seguinte.especiais) + "</div>" : "") + "</div></section>" +
+        '<section class="cardapio__lista sh-page__section" aria-labelledby="hPadrao">' + tituloSecao("hPadrao", "Menu padrão", "todo dia") +
+        (grupos.length ? '<div class="grupos">' + grupos.map(grupo).join("") + "</div>" : vazio("O menu padrão ainda não foi cadastrado.")) + "</section>" + infos() + "</div>";
     }
 
-    // Próximos dias
-    var prox = (C.dias || []).slice(1, 8);
+    // Próximos dias: a semana inteira à vista, um bloco por dia.
     if (prox.length) {
-      var datas = prox.map(function (x) { return x.data; });
-      if (!S.diaSel || datas.indexOf(S.diaSel) === -1) S.diaSel = datas[0];
-      h += '<section class="sh-page__section" aria-labelledby="hProx">' + tituloSecao("hProx", "Próximos dias") + '<div class="sh-cluster" role="group" aria-label="Escolha um dia">';
-      h += prox.map(function (x, i) {
-        var dd = dow(x.data), tem = (x.especiais && x.especiais.length) || notaDoDia(dd);
-        return '<button class="sh-chip" type="button" data-act="dia" data-s="' + esc(x.data) + '" data-k="dia-' + i + '" aria-pressed="' + (S.diaSel === x.data) + '"' +
-          ' aria-label="' + esc(DIAS[dd] + ", " + ddmm(x.data) + (tem ? ", tem especial ou aviso" : "")) + '">' + (tem ? ic("estrela") : "") + DIAS_C[dd] + " " + esc(String(x.data).slice(8, 10)) + "</button>";
-      }).join("") + "</div>";
-      var sel = prox.filter(function (x) { return x.data === S.diaSel; })[0], sd = dow(sel.data), se = sel.especiais || [];
-      h += '<div class="sh-panel" aria-live="polite"><div class="sh-panel__body"><p class="sh-title">' + esc(cap(DIAS[sd]) + ", " + ddmm(sel.data)) + "</p>" +
-        (se.length ? '<ul class="sh-list">' + se.map(function (it) { return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(it.nome) + '</p></div><div class="sh-list__meta">' + precoTxt(it) + "</div></li>"; }).join("") + "</ul>"
-          : vazio(u.tipo === "evento" ? "Só os itens de todos os dias." : "Só o menu padrão.")) +
-        (notaDoDia(sd) ? nota(notaDoDia(sd)) : "") + "</div></div></section>";
+      var cores = ["warm", "blush", "cool"], n = 0;
+      h += '<section class="sh-page__section" aria-labelledby="hProx">' + tituloSecao("hProx", "Próximos dias") + '<ul class="sh-reel sh-rail semana" aria-labelledby="hProx" tabindex="0">' +
+        prox.map(function (x) {
+          var dd = dow(x.data), es = x.especiais || [], nt = notaDoDia(dd), cor = es.length || nt ? cores[n++ % 3] : "quiet";
+          return '<li><article class="sh-tile sh-tile--' + cor + '"><h3 class="dia"><span class="sh-tile__meta">' + esc(cap(DIAS[dd])) + '</span><span class="sh-tile__value">' + esc(ddmm(x.data)) + "</span></h3>" +
+            '<div class="dia sh-tile__push">' + (es.length ? itensDoDia(es) : '<p class="sh-tile__meta">' + (evento ? "Só os itens de todos os dias" : "Só o menu padrão") + "</p>") + (nt ? '<p class="sh-tile__meta">' + esc(nt) + "</p>" : "") + "</div></article></li>";
+        }).join("") + "</ul></section>";
     }
+    if (evento) h += infos(true);
     host.innerHTML = h;
   }
+  function quandoDia(data, prox) { return prox[0] && prox[0].data === data ? "Amanhã, " + ddmm(data) : cap(DIAS[dow(data)]) + ", " + ddmm(data); }
+  function itensDoDia(es) { return es.map(function (it) { return '<div><p class="sh-tile__title">' + esc(it.nome) + '</p><p class="sh-tile__meta">' + precoTxt(it) + "</p></div>"; }).join(""); }
 
   function linhaItem(it) {
-    // Fora do horário, o horário já está no lugar do botão; não repete na descrição.
-    var desc = [it.descricao, foraDaHora(it) ? "" : cap(horarioItem(it))].filter(Boolean).join("\u00a0· ");
-    return prato(it, desc, false, "h4");
+    var d = descricao(it), b = botaoItem(it, false);
+    return '<li class="sh-list__row"' + (it.esgotado ? ' aria-disabled="true"' : "") + '><div class="sh-list__main item' + (b ? "" : " item--lido") + '"><div class="item__texto"><p class="sh-list__title">' + esc(it.nome) + "</p>" +
+      (d ? '<p class="sh-list__sub">' + esc(d) + "</p>" : "") + '</div><p class="item__preco">' + precoTxt(it) + "</p></div>" +
+      (b ? '<div class="sh-list__actions item__acao">' + b + "</div>" : "") + "</li>";
   }
 
   function linkInstagram(v) {
@@ -448,27 +446,34 @@
   function linkWhats(v) {
     var d = String(v || "").replace(/\D/g, "");
     if (d.length === 10 || d.length === 11) d = "55" + d;
-    return d.length >= 12 && d.length <= 13 ? '<a href="https://wa.me/' + d + '" rel="noopener" target="_blank">WhatsApp ' + esc(v) + "</a>" : esc(v);
+    return d.length >= 12 && d.length <= 13 ? '<a href="https://wa.me/' + d + '" rel="noopener" target="_blank">' + esc(v) + "</a>" : esc(v);
   }
-  function renderRodape() {
-    var f = $("#rodape");
-    if (!S.C) { f.hidden = true; f.innerHTML = ""; return; }
-    var u = S.C.unidade || {}, hs = S.C.horarios || [], hd = dow(S.C.hoje), porDia = {};
+  // Dias seguidos com o mesmo horário viram uma linha só: "Segunda a sábado, 14h às 22h".
+  function faixasDeHorario(hs) {
+    var porDia = {}, fs = [];
     hs.forEach(function (x) { porDia[x.dia] = x; });
-    var blocos = [];
-    function bloco(titulo, corpo) { blocos.push('<div class="sh-panel"><div class="sh-panel__body"><h2 class="sh-title">' + titulo + "</h2>" + corpo + "</div></div>"); }
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+      var x = porDia[d], txt = x && x.aberto ? hora(x.abre) + " às " + hora(x.fecha) : "Fechado", u = fs[fs.length - 1];
+      if (u && u.txt === txt) u.ate = d; else fs.push({ de: d, ate: d, txt: txt });
+    });
+    return fs.map(function (f) { return { dias: cap(DIAS[f.de]) + (f.ate === f.de ? "" : (f.ate === (f.de + 1) % 7 ? " e " : " a ") + DIAS[f.ate]), txt: f.txt }; });
+  }
+  function lista(nomes) { return nomes.join(", ").replace(/, ([^,]*)$/, " e $1"); }
+  // Horário, pagamento, endereço e contato: texto direto na página, sem caixa.
+  function infos(larga) {
+    var u = S.C.unidade || {}, hs = S.C.horarios || [], h = "", d = [];
+    function dado(t, corpo) { d.push('<div class="sh-definition__item"><dt>' + t + "</dt><dd>" + corpo + "</dd></div>"); }
     if (hs.length) {
-      bloco("Horário", '<ul class="sh-list">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) {
-        var x = porDia[d];
-        var txt = x && x.aberto ? hora(x.abre) + " às " + hora(x.fecha) : "Fechado";
-        return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(cap(DIAS[d])) + (d === hd ? " (hoje)" : "") + '</p></div><div class="sh-list__meta">' + esc(txt) + "</div></li>";
-      }).join("") + "</ul>");
+      h += '<div class="grupo"><h2 class="sh-title-lg" id="hHora">Horário</h2><ul class="sh-list" aria-labelledby="hHora">' + faixasDeHorario(hs).map(function (x) {
+        return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(x.dias) + '</p></div><p class="item__preco">' + esc(x.txt) + "</p></li>";
+      }).join("") + "</ul></div>";
     }
-    if (u.pagamento && u.pagamento.length) bloco("Pagamento no balcão", '<ul class="sh-cluster" role="list">' + u.pagamento.map(function (p) { return "<li>" + selo(p) + "</li>"; }).join("") + "</ul>");
-    if (u.endereco) bloco("Onde fica", '<p class="sh-body">' + esc(u.endereco) + "</p>");
-    if (u.instagram || u.whatsapp) bloco("Contato", '<p class="sh-body">' + [u.instagram ? linkInstagram(u.instagram) : "", u.whatsapp ? linkWhats(u.whatsapp) : ""].filter(Boolean).join("\u00a0· ") + "</p>");
-    f.innerHTML = '<div class="sh-grid sh-grid--auto infos" style="--sh-grid-min: 16rem">' + blocos.join("") + "</div>";
-    f.hidden = !blocos.length;
+    if (u.pagamento && u.pagamento.length) dado("Pagamento no balcão", esc(lista(u.pagamento)));
+    if (u.endereco) dado("Onde fica", esc(u.endereco));
+    if (u.whatsapp) dado("WhatsApp", linkWhats(u.whatsapp));
+    if (u.instagram) dado("Instagram", linkInstagram(u.instagram));
+    if (d.length) h += '<dl class="sh-definition">' + d.join("") + "</dl>";
+    return h ? '<section class="infos' + (larga ? " infos--larga" : "") + '" aria-label="Informações da lanchonete">' + h + "</section>" : "";
   }
 
   function renderBarra() {
@@ -747,7 +752,6 @@
       case "esquecer": gravar(CHAVE.cliente, null); S.lembrado = false; S.form = { nome: "", tel: "" }; renderCamada(); anunciar("Nome e telefone apagados deste aparelho."); var fn = $("#fNome"); if (fn) fn.focus(); break;
       case "status": abrirFolha({ tipo: "status", token: b.getAttribute("data-token") }, b.getAttribute("data-k")); break;
       case "novo": { var t = S.folha && S.folha.token; S.abriu = null; if (t) tirarToken(t); fecharFolha(); break; }
-      case "dia": S.diaSel = b.getAttribute("data-s"); pintar(renderPub); break;
     }
   });
 

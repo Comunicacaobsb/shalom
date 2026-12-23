@@ -1,6 +1,6 @@
-/* Livraria: só arrumação. Cor, letra e raio vêm do Shalom DS e de /temas/livraria.css. */
-#pub { --sh-stack-gap: var(--sh-space-4); }
-.pratos { display: grid; gap: var(--sh-space-3); grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+/* Livraria: só arrumação e o desenho da estante. Cor, letra e raio vêm do Shalom DS e de /temas/livraria.css. */
+#pub { --sh-stack-gap: var(--sh-space-10); }
+#rodape { --sh-stack-gap: var(--sh-space-12); }
 .codigo { display: grid; justify-items: center; margin: 0; text-align: center; }
 .dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
 /* O logo é de uma cor só: vira máscara e recebe o azul do tema, que já muda no escuro. */
@@ -9,3 +9,81 @@
   -webkit-mask: url("/livraria/img/logo-livraria-shalom.webp") center / contain no-repeat;
           mask: url("/livraria/img/logo-livraria-shalom.webp") center / contain no-repeat;
 }
+
+/* ---------------------------------------------------------------- abertura */
+.abertura { --sh-tile-hero-size: 26rem; --sh-scene-size: 44%; --sh-tile-hero-text: 32rem; --sh-scene-size-sm: 13rem; --sh-scene-size-md: 18rem; }
+.abertura__sit { display: grid; gap: var(--sh-space-2); margin-block-start: var(--sh-space-3); min-block-size: 4rem; align-content: start; }
+.abertura__linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sh-space-2) var(--sh-space-3); margin: 0; }
+.abertura__quando { font-weight: var(--sh-weight-strong); color: var(--sh-text-strong); }
+
+.abertura[data-falha] .abertura__sit { display: none; }
+
+/* ----------------------------------------------------------------- recados */
+.recados { display: grid; gap: var(--sh-space-3); }
+.recado { display: flex; flex-direction: row; align-items: center; gap: var(--sh-space-3); }
+.recado > :first-child { flex: none; }
+
+/* ----------------------------------------------------------------- estante
+   Cada obra fica em pé sobre a mesma tábua: um traço na cor da tinta que corre
+   por baixo da fileira inteira. O texto vem embaixo, como etiqueta. */
+.estante { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11.5rem, 50%), 1fr)); row-gap: var(--sh-space-10); margin: 0; padding: 0; overflow-x: clip; list-style: none; }
+.obra { position: relative; display: flex; flex-direction: column; gap: var(--sh-space-4); min-inline-size: 0; }
+.obra__pe { position: relative; display: flex; align-items: flex-end; block-size: 13rem; padding-inline: var(--sh-space-2); }
+.obra__pe::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 0; inline-size: 100vw; block-size: 0.1875rem; background-color: var(--sh-icon-ink); }
+.obra__texto { display: flex; flex: 1; flex-direction: column; gap: var(--sh-space-1); padding-inline: var(--sh-space-2) var(--sh-space-1); }
+.obra__texto > * { margin: 0; }
+.obra__fim { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sh-space-1); margin-block-start: auto; padding-block-start: var(--sh-space-2); min-block-size: 3.25rem; }
+.preco { margin: 0; font-weight: var(--sh-weight-stronger); font-variant-numeric: tabular-nums; color: var(--sh-text-strong); }
+.obra .preco { padding-block-end: var(--sh-space-1); }
+.obra__resta { align-self: flex-start; }
+.visita { text-wrap: balance; }
+.obra .preco > .preco__antes { display: block; }
+/* Fileira só de artigos: os objetos são mais baixos, a prateleira também. */
+.estante--baixa .obra__pe { block-size: 8.5rem; }
+
+/* Encadernações. Papel e tinta são os mesmos no claro e no escuro, como nas cenas:
+   a cor vem do azul e do amarelo do tema, só com a claridade fixada. */
+.pano--ceu { --pano: oklch(from var(--sh-surface-brand) 0.86 0.075 calc(h - 12)); }
+.pano--sol { --pano: oklch(from var(--sh-surface-accent) 0.9 0.115 calc(h + 9)); }
+.pano--mel { --pano: oklch(from var(--sh-surface-accent) 0.965 0.045 calc(h + 9)); }
+.pano--folha { --pano: oklch(from var(--sh-surface-brand) 0.99 0.005 h); }
+.pano--tinta { --pano: oklch(from var(--sh-surface-brand) 0.42 0.13 h); }
+
+/* Capa sem foto: o livro desenhado a traço, com o vinco da lombada e o título. */
+.capa {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: var(--sh-space-2);
+  inline-size: 8.25rem; block-size: 11.75rem; max-inline-size: 100%;
+  padding: var(--sh-space-4) var(--sh-space-3) var(--sh-space-3) var(--sh-space-6);
+  font-size: var(--sh-font-size-xs); line-height: var(--sh-leading-snug); color: oklch(from var(--sh-surface-brand) 0.27 0.07 h);
+}
+.capa.pano--tinta { color: oklch(from var(--sh-surface-brand) 0.99 0.005 h); }
+.capa--b { inline-size: 7.5rem; block-size: 10.5rem; }
+.capa--c { inline-size: 8.75rem; block-size: 12.5rem; }
+.capa__desenho { position: absolute; z-index: -1; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.capa__desenho > rect:first-child { fill: var(--pano); stroke: var(--sh-icon-ink); }
+.capa__enfeite { opacity: 0.45; stroke-width: 2; }
+.capa__titulo { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 5; font-size: var(--sh-font-size-sm); font-weight: var(--sh-weight-stronger); text-wrap: balance; overflow-wrap: anywhere; }
+.capa__foto { display: block; max-inline-size: 100%; max-block-size: 12.5rem; }
+.objeto { inline-size: 5.5rem; block-size: 6.35rem; margin-inline-start: var(--sh-space-1); fill: none; stroke: var(--sh-icon-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.objeto > path:first-child { fill: var(--pano); }
+[data-state="esgotado"] .obra__pe > * { opacity: 0.45; }
+
+/* Sem catálogo: uma fileira de lombadas. Só aparece livro inteiro: o que não cabe na
+   largura passa para a linha de baixo, que fica escondida. Eles chegam um a um, uma vez. */
+.fileira { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; block-size: 13rem; overflow: hidden; }
+.fileira::before { content: ""; inline-size: 0; block-size: 100%; }
+.fileira::after { content: ""; position: absolute; inset: auto 0 0; block-size: 0.1875rem; background-color: var(--sh-icon-ink); }
+.lombada { flex: none; margin-block-end: 0.125rem; overflow: visible; fill: var(--pano); stroke: var(--sh-icon-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.lombada--vao { margin-inline-end: var(--sh-space-8); }
+.lombada g { fill: var(--pano); }
+.lombada__traco { fill: none; }
+.pano--tinta > .lombada__traco { stroke: oklch(from var(--sh-surface-brand) 0.99 0.005 h); }
+@media (prefers-reduced-motion: no-preference) {
+  .fileira[data-estado="chegando"] .lombada { animation: livro-chega calc(var(--sh-motion-expressive) * 1.2) var(--sh-motion-ease-enter) both; animation-delay: calc(var(--n) * var(--sh-motion-stagger) * 1.4); }
+}
+@keyframes livro-chega { from { opacity: 0; translate: 0 calc(var(--sh-space-10) * -1); } }
+
+/* ------------------------------------------------------- horário e contato */
+.grupo { display: grid; gap: var(--sh-space-1); align-content: start; }
+.split { display: grid; gap: var(--sh-space-10); }
+@media (min-width: 64rem) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sh-space-16); } }

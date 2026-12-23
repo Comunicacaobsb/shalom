@@ -34,20 +34,42 @@
   </div>
 </header>
 
-<main class="sh-page sh-page--public sh-page--narrow" id="conteudo" tabindex="-1">
-  <section class="sh-hero sh-hero--event sh-hero--rounded" data-sh-surface="inverse">
-    <div class="sh-hero__inner">
-      <p class="sh-hero__eyebrow" id="heroMarca">SH82</p>
-      <h1 class="sh-hero__title" id="heroNome">Lanchonete Shalom</h1>
-      <p class="sh-hero__sub" id="heroSub">Escolha a lanchonete</p>
-    </div>
+<main class="sh-page sh-page--public" id="conteudo" tabindex="-1">
+  <section class="sh-tile sh-tile--warm sh-tile--full sh-tile--hero abertura abertura--curta" id="abertura" data-balcao="apagado">
+    <svg class="luzes" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+      <g>
+        <path class="luzes__facho" d="M78 80 L182 80 L300 452 Q150 520 0 452 Z"/>
+        <path d="M130 -60 V18"/>
+        <path class="luzes__cupula" d="M118 32 V24 Q118 16 130 16 Q142 16 142 24 V32 Q186 40 192 76 H68 Q74 40 118 32 Z"/>
+        <path class="luzes__bulbo" d="M112 77 A18 17 0 0 0 148 77 Z"/>
+      </g>
+      <g>
+        <path class="luzes__facho" d="M352 196 L488 196 L620 470 Q420 590 220 470 Z"/>
+        <path d="M420 -60 V112"/>
+        <path class="luzes__cupula" d="M405 130 V120 Q405 110 420 110 Q435 110 435 120 V130 Q492 140 500 190 H340 Q348 140 405 130 Z"/>
+        <path class="luzes__bulbo" d="M397 191 A23 21 0 0 0 443 191 Z"/>
+        <path class="luzes__raio" d="M420 232 V250 M378 224 L366 238 M462 224 L474 238"/>
+      </g>
+    </svg>
+    <div class="sh-scene abertura__cena" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/lanchonete.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/lanchonete-noite.webp" alt=""></div>
+    <p class="sh-tile__meta abertura__marca" id="heroMarca">SH82</p>
+    <h1 class="sh-display-md" id="heroNome">Lanchonete Shalom</h1>
+    <p class="sh-body-lg" id="heroSub">Escolha a lanchonete e veja o cardápio do dia.</p>
   </section>
-  <div class="sh-stack" id="hub" aria-busy="true">
+  <div class="sh-stack" id="hub" style="--sh-stack-gap: var(--sh-space-12)" aria-busy="true">
     <div class="sh-skeleton sh-skeleton--title" aria-hidden="true"></div>
     <div class="sh-skeleton sh-skeleton--media" aria-hidden="true"></div>
     <p class="sh-visually-hidden" role="status">Carregando as lanchonetes…</p>
   </div>
   <noscript><p class="sh-body">Para ver as lanchonetes, ative o JavaScript do navegador.</p></noscript>
+  <section class="sh-page__section" aria-labelledby="hComo">
+    <h2 class="sh-heading-2" id="hComo">Como pedir</h2>
+    <ol class="sh-bento sh-bento--steps">
+      <li class="sh-tile sh-tile--quiet"><p class="sh-tile__value">1</p><h3 class="sh-tile__title">Escolha a lanchonete</h3><p class="sh-tile__text">Cada uma tem o seu cardápio e o seu horário.</p></li>
+      <li class="sh-tile sh-tile--blush"><p class="sh-tile__value">2</p><h3 class="sh-tile__title">Peça pelo celular</h3><p class="sh-tile__text">Os pedidos abrem no horário da lanchonete.</p></li>
+      <li class="sh-tile sh-tile--cool"><p class="sh-tile__value">3</p><h3 class="sh-tile__title">Confirme no balcão</h3><p class="sh-tile__text">Diga o número e pague. O preparo começa depois disso.</p></li>
+    </ol>
+  </section>
 </main>
 
 <footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">

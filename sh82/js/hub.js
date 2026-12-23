@@ -25,20 +25,24 @@
     }
     return cfg;
   }
-  // Lanchonete de centro é um cartão; a de evento é um bloco na cor do evento.
-  function cartao(u) {
-    var aberto = !!(u.situacao && u.situacao.aberto), texto = situacao(u.situacao);
-    var sit = aberto ? '<p><span class="sh-badge sh-badge--success sh-badge--sm"><span class="sh-badge__dot" aria-hidden="true"></span>' + esc(texto) + "</span></p>"
-      : '<p class="sh-caption">' + esc(texto) + "</p>";
-    var href = esc(String(u.id) + "/");
-    if (u.tipo !== "evento")
-      return '<li><article class="sh-card sh-card--interactive"><div class="sh-card__body"><h3 class="sh-card__title"><a class="sh-card__link" href="' + href + '">' + esc(u.marca) + "\u00a0· " + esc(u.local) + "</a></h3>" + sit + "</div></article></li>";
-    var tema = (window.sh82Tema && window.sh82Tema(u.id, u.cor, u.cor_fundo)) || "sh82";
-    return '<li data-sh-theme="' + esc(tema) + '"><article class="sh-tile sh-tile--deep"><h3 class="sh-tile__title"><a class="sh-tile__link" href="' + href + '">' + esc(u.marca) + "</a></h3>" +
-      '<p class="sh-tile__meta">' + esc(ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? "\u00a0· " + u.local : "")) + "</p>" + sit + "</article></li>";
+  // Cada centro tem a cor e a cena que já tem na página dele; a lanchonete de evento usa a cor do evento.
+  var CENTROS = { asasul: ["cool", "acolhida"], taguatinga: ["warm", "evangelizacao"], santamaria: ["blush", "celula"] }, CORES = ["cool", "blush", "warm"];
+  // A luminária do balcão, em ícone: acesa quando está aberto. A palavra vem escrita ao lado.
+  function luz(aberto) {
+    return '<svg class="balcao__luz" viewBox="0 0 64 64" aria-hidden="true" data-balcao="' + (aberto ? "aceso" : "apagado") + '"><path d="M32 2 V14"/><path class="luzes__cupula" d="M8 40 Q10 14 32 14 Q54 14 56 40 Z"/><path class="luzes__bulbo" d="M23 41 A9 9 0 0 0 41 41 Z"/><path class="luzes__raio" d="M32 57 V62 M15 52 L11 57 M49 52 L53 57"/></svg>';
+  }
+  function cena(nome) { var c = "/ds/v3/assets/cenas/" + nome; return '<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt=""></div>'; }
+  function cartao(u, i) {
+    var aberto = !!(u.situacao && u.situacao.aberto), texto = situacao(u.situacao), evento = u.tipo === "evento";
+    var jeito = evento ? ["warm", "oracao"] : CENTROS[u.id] || [CORES[i % 3], "acolhida"];
+    var tema = evento ? (window.sh82Tema && window.sh82Tema(u.id, u.cor, u.cor_fundo)) || "sh82" : "";
+    return '<article class="sh-tile sh-tile--' + jeito[0] + " " + (evento ? "sh-tile--hero sh-tile--full balcao--evento" : "balcao") + '"' + (tema ? ' data-sh-theme="' + esc(tema) + '"' : "") + ">" + cena(jeito[1]).replace('class="sh-scene"', evento ? 'class="sh-scene"' : 'class="sh-scene sh-scene--bottom"') +
+      '<p class="sh-tile__meta">' + esc(evento ? ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? "\u00a0· " + u.local : "") : u.marca) + "</p>" +
+      '<h3 class="sh-heading-2"><a class="sh-tile__link" href="' + esc(String(u.id) + "/") + '">' + esc(evento ? u.marca : u.local || u.marca) + "</a></h3>" +
+      (texto ? '<p class="sh-body balcao__sit">' + luz(aberto) + "<span>" + esc(texto) + "</span></p>" : "") + "</article>";
   }
   function secao(id, titulo, lista) {
-    return '<section class="sh-page__section" aria-labelledby="' + id + '"><h2 class="sh-heading-3" id="' + id + '">' + titulo + '</h2><ul class="sh-stack cartoes" role="list">' + lista.map(cartao).join("") + "</ul></section>";
+    return '<section class="sh-page__section" aria-labelledby="' + id + '"><h2 class="sh-heading-2" id="' + id + '">' + titulo + '</h2><div class="balcoes">' + lista.map(cartao).join("") + "</div></section>";
   }
   function pintar(lista) {
     var host = document.getElementById("hub");
@@ -47,6 +51,8 @@
     var h = secao("hCevs", "Nos centros de evangelização", cevs);
     if (eventos.length) h += secao("hEv", "Em eventos", eventos);
     host.innerHTML = h;
+    // As luminárias da abertura acendem se houver um balcão aberto.
+    document.getElementById("abertura").setAttribute("data-balcao", lista.some(function (u) { return u.situacao && u.situacao.aberto; }) ? "aceso" : "apagado");
   }
   function falhar() {
     var host = document.getElementById("hub");

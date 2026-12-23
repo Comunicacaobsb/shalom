@@ -213,18 +213,26 @@
       '<button type="button" class="sh-quantity__plus" data-k="' + esc(o.kp) + '" aria-label="Mais um de ' + o.nome + '">' + ic("mais") + "</button></div>";
   }
 
-  function textoSituacao() {
+  // Duas partes: a palavra e o quando.
+  function situacao() {
     var s = sit();
-    if (s.aberto) return "Aberta agora" + (s.fecha_as ? "\u00a0· até " + hora(s.fecha_as) : "");
+    if (s.aberto) return ["Aberta agora", s.fecha_as ? "Até " + hora(s.fecha_as) : ""];
     var p = s.proxima_abertura;
-    if (!p) return "Fechada agora";
+    if (!p) return ["Fechada agora", ""];
     var q = p.em_dias === 0 ? "hoje" : p.em_dias === 1 ? "amanhã" : p.em_dias < 7 ? (p.dia === 0 || p.dia === 6 ? "no " : "na ") + DIAS[p.dia] : "em " + ddmm(p.data);
-    return "Fechada agora\u00a0· abre " + q + " às " + hora(p.abre);
+    return ["Fechada agora", "Abre " + q + " às " + hora(p.abre)];
   }
+  function endereco(u) { return esc(u.endereco).replace(/ · /g, "\u00a0· "); }   // o ponto nunca começa uma linha
+  function temCatalogo() { return !!((S.C && S.C.padrao) || []).length; }
+  var LOJA = "https://livrariashalom.org";
+  function linkBotao(rotulo, href, classe, fora) { return '<a class="sh-btn ' + classe + '" href="' + href + '"' + (fora ? ' target="_blank" rel="noopener"' : "") + '><span class="sh-btn__label">' + rotulo + "</span></a>"; }
   function renderTopo() {
     if (!S.C) return;
-    var u = S.C.unidade || {};
-    $("#sit").innerHTML = '<p class="sh-hero__sub">' + esc(textoSituacao()) + (u.endereco ? "<br>" + esc(u.endereco) : "") + "</p>";
+    var u = S.C.unidade || {}, p = situacao(), w = linkWhats(u.whatsapp), aberto = !!sit().aberto;
+    $("#sit").innerHTML = '<p class="abertura__linha"><span class="sh-badge ' + (aberto ? "sh-badge--success" : "sh-badge--neutral") + '">' + (aberto ? '<span class="sh-badge__dot" aria-hidden="true"></span>' : "") + p[0] + "</span>" +
+      (p[1] ? '<span class="abertura__quando">' + esc(p[1]) + "</span>" : "") + "</p>" + (u.endereco ? '<p class="sh-body">' + endereco(u) + "</p>" : "");
+    $("#acoes").innerHTML = temCatalogo() ? linkBotao("Ver o catálogo", "#catalogo", "sh-btn--primary") + linkBotao("Visitar a loja online", LOJA, "sh-btn--secondary", true)
+      : linkBotao("Visitar a loja online", LOJA, "sh-btn--primary", true) + (w ? linkBotao("Falar no WhatsApp", w, "sh-btn--secondary", true) : "");
   }
 
   function botao(it) {
@@ -242,61 +250,135 @@
     var varias = it.sabores && it.sabores.length;
     var por = varias ? Math.min.apply(null, it.sabores.map(function (s) { return preco(it, s.nome); })) : preco(it);
     var de = varias ? Math.min.apply(null, it.sabores.map(function (s) { return s.preco_centavos; })) : it.preco_centavos;
-    var faixa = varias && it.sabores.some(function (s) { return preco(it, s.nome) !== por; }) ? '<span class="sh-caption">a partir de</span> ' : "";
-    return faixa + (por < de ? '<s class="sh-caption"><span class="sh-visually-hidden">de </span>' + BRL(de) + '</s> <span><span class="sh-visually-hidden">por </span>' + BRL(por) + "</span>" : "<span>" + BRL(por) + "</span>");
+    var faixa = varias && it.sabores.some(function (s) { return preco(it, s.nome) !== por; }) ? '<span class="sh-caption preco__antes">a partir de</span> ' : "";
+    return faixa + (por < de ? '<s class="sh-caption preco__antes"><span class="sh-visually-hidden">de </span>' + BRL(de) + '</s> <span><span class="sh-visually-hidden">por </span>' + BRL(por) + "</span>" : "<span>" + BRL(por) + "</span>");
+  }
+  /* ---- estante ---- */
+  var PANOS = ["tinta", "sol", "ceu", "mel", "folha"], TAMANHOS = ["", " capa--b", " capa--c", " capa--b", ""],
+    ENFEITES = ["M24 128 H58 M24 135 H44", "M13 122 H131 M13 129 H131", "M13 150 Q50 108 84 138 T131 126", "M100 116 V144 M89 126 H111", "M96 146 Q92 128 104 116 M99 130 Q86 130 82 118 Q96 116 99 130"];
+  var OBJETOS = [[/ter[çc]o|ros[áa]rio|dezena/i, "terco"], [/cruz|crucifixo/i, "cruz"], [/b[íi]blia/i, "palavra"], [/vela|c[íi]rio/i, "oracao"]];
+  // O que não é livro (sem autor) fica em pé na tábua: o ícone do assunto ou uma sacola.
+  function objeto(it) {
+    var o = OBJETOS.filter(function (x) { return x[0].test(it.nome); })[0];
+    return o ? '<i data-sh-icon="' + o[1] + '" data-sh-icon-size="96"></i>'
+      : '<svg class="objeto pano--mel" viewBox="0 0 104 120"><path d="M12 40 H92 L98 118 H6 Z"/><path d="M34 54 V26 Q34 6 52 6 Q70 6 70 26 V54"/></svg>';
+  }
+  function capa(it, i) {
+    if (/^https:\/\/\S+$/.test(it.foto_url || "")) return '<img class="capa__foto" src="' + esc(it.foto_url) + '" alt="" loading="lazy">';
+    if (!it.autor) return objeto(it);
+    return '<div class="capa pano--' + PANOS[i % 5] + TAMANHOS[i % 5] + '"><svg class="capa__desenho" viewBox="0 0 132 188" preserveAspectRatio="none" focusable="false"><rect x="1" y="1" width="130" height="186" rx="4"/><path d="M13 1 V187"/><path class="capa__enfeite" d="' + ENFEITES[i % 5] + '"/></svg><span class="capa__titulo">' + esc(it.nome) + "</span><span>" + esc(it.autor) + "</span></div>";
   }
   function linha(it) {
     var d = disp(it), esg = d <= 0;
-    var sub = [it.autor ? esc(it.autor) : "",
-      it.sabores && it.sabores.length ? esc(it.sabores.filter(function (s) { return disp(it, s.nome) > 0; }).map(function (s) { return s.nome; }).join(", ") || "Sem opções disponíveis") : "",
-      !esg && d <= 2 ? "Restam " + d : ""].filter(Boolean).join("\u00a0· ");
-    return '<article class="sh-dish"' + (esg ? ' data-state="indisponivel"' : "") + '><div class="sh-dish__body"><h3 class="sh-dish__name">' + esc(it.nome) + "</h3>" +
-      (sub ? '<p class="sh-dish__desc">' + sub + "</p>" : "") + '<div class="sh-dish__footer"><span class="sh-dish__price">' + precoHtml(it) + "</span>" + botao(it) + "</div></div></article>";
+    var ops = it.sabores && it.sabores.length ? esc(it.sabores.filter(function (s) { return disp(it, s.nome) > 0; }).map(function (s) { return s.nome; }).join(", ") || "Sem opções disponíveis") : "";
+    return '<li class="obra"' + (esg ? ' data-state="esgotado"' : "") + '><div class="obra__pe" aria-hidden="true">' + capa(it, (S.C.padrao || []).indexOf(it)) + "</div>" +
+      '<div class="obra__texto"><h3 class="sh-title-sm">' + esc(it.nome) + '</h3><p class="sh-caption">' + [it.autor ? esc(it.autor) : "", ops].filter(Boolean).join("\u00a0· ") + "</p>" +
+      (!esg && d <= 2 ? '<p class="sh-badge sh-badge--sm sh-badge--warning obra__resta">' + (d === 1 ? "Resta 1" : "Restam " + d) + "</p>" : "") +
+      '<div class="obra__fim"><p class="preco">' + precoHtml(it) + "</p>" + botao(it) + "</div></div></li>";
   }
+  function recado(icone, corpo, cor) { return '<div class="sh-tile sh-tile--' + cor + ' recado" role="note">' + ic(icone) + '<p class="sh-body">' + corpo + "</p></div>"; }
+
+  // Enquanto não há catálogo: uma estante de lombadas. É desenho, sem nome de livro nenhum.
+  // [largura, altura, pano, traço (1 faixas, 2 etiqueta, 3 ponto), inclinação, vão depois]
+  var FILA = [[36, 168, "ceu", 1], [26, 190, "tinta", 2], [42, 150, "sol", 1], [30, 178, "folha", 3], [34, 162, "mel", 2], [24, 186, "ceu", 3], [30, 160, "tinta", 1, 9, 1], "pilha",
+    [40, 158, "sol", 2], [28, 184, "tinta", 1], [34, 172, "folha", 1], [26, 150, "ceu", 3], [44, 190, "mel", 2], [28, 164, "sol", 1, 0, 1], [30, 176, "tinta", 3], [38, 154, "ceu", 2], [26, 188, "folha", 1], [34, 166, "sol", 1], [28, 158, "ceu", 3, 8, 1],
+    [42, 182, "tinta", 2], [28, 160, "mel", 1], [32, 174, "ceu", 2], [26, 188, "sol", 1], [36, 152, "folha", 3], [30, 170, "tinta", 1]];
+  function traco(d) { return '<path class="lombada__traco" d="' + d + '"/>'; }
+  function tomo(larg, alt, classe, n, dentro) {
+    return '<svg class="lombada ' + classe + '" style="--n: ' + n + "; inline-size: " + larg / 16 + "rem; block-size: " + alt / 16 + 'rem" viewBox="0 0 ' + larg + " " + alt + '" focusable="false">' + dentro + "</svg>";
+  }
+  function pilha(n) {   // três livros deitados e um vaso com flor
+    var y = 190, h = "";
+    [[168, 28, "ceu", 2], [140, 24, "sol", 14], [152, 26, "folha", 6]].forEach(function (p) {
+      y -= p[1];
+      h += '<g class="pano--' + p[2] + '"><rect x="' + p[3] + '" y="' + y + '" width="' + p[0] + '" height="' + p[1] + '" rx="4"/>' + traco("M" + (p[3] + 14) + " " + y + " v" + p[1] + " M" + (p[3] + 22) + " " + y + " v" + p[1]) + "</g>";
+    });
+    h += '<g class="pano--mel"><path d="M64 78 h36 l-5 34 h-26 z"/></g>' + traco("M82 78 q-3 -20 8 -36 M82 60 q-12 -2 -16 -14 q14 0 16 14") +
+      '<g class="pano--sol">' + [0, 72, 144, 216, 288].map(function (g) { return '<ellipse cx="92" cy="18" rx="7" ry="9" transform="rotate(' + g + ' 92 28)"/>'; }).join("") + "</g>";
+    return tomo(172, 191, "lombada--vao", n, h);
+  }
+  function prateleira() {
+    var estado = S.estante ? "pronta" : "chegando"; S.estante = true;
+    return '<div class="fileira" data-estado="' + estado + '" aria-hidden="true">' + FILA.map(function (f, n) {
+      if (f === "pilha") return pilha(n);
+      var w = f[0], a = f[1], sobra = f[4] ? Math.ceil(a * Math.sin(f[4] * Math.PI / 180)) + 2 : 0, x = 2 + sobra, pe = a + 2, t;
+      if (f[3] === 1) t = traco("M" + x + " 22 h" + w + " M" + x + " 30 h" + w + " M" + x + " " + (pe - 22) + " h" + w);
+      else if (f[3] === 2) t = '<g class="pano--folha"><rect x="' + (x + 6) + '" y="28" width="' + (w - 12) + '" height="46" rx="2"/></g>' + traco("M" + x + " " + (pe - 18) + " h" + w);
+      else t = traco("M" + (x + w / 2) + " 26 V" + (pe - 54) + " M" + (x + w / 2 - 4) + " " + (pe - 30) + " h8");
+      var livro = '<rect x="' + x + '" y="2" width="' + w + '" height="' + a + '" rx="3"/>' + t;
+      return tomo(w + 4 + sobra + (sobra ? 4 : 0), a + 3, "pano--" + f[2] + (f[5] ? " lombada--vao" : ""), n, f[4] ? '<g class="pano--' + f[2] + '" transform="rotate(-' + f[4] + " " + x + " " + pe + ')">' + livro + "</g>" : livro);
+    }).join("") + "</div>";
+  }
+
   function renderPub() {
     var el = $("#pub");
     el.removeAttribute("aria-busy");
+    $("#abertura").toggleAttribute("data-falha", S.carga === "erro");
     if (S.carga === "erro") {
-      el.innerHTML = alerta("danger", "alerta", textoAlerta("Não conseguimos abrir o catálogo agora. Confira sua internet."), "alert") +
-        '<div class="sh-cluster">' + botaoTexto("Tentar de novo", 'data-act="recarregar" data-k="recarregar"', "sh-btn--primary", "atualizar") + "</div>";
+      el.innerHTML = '<div class="recados">' + alerta("danger", "alerta", textoAlerta("Não conseguimos abrir o catálogo agora. Confira sua internet."), "alert") +
+        '<div class="sh-cluster">' + botaoTexto("Tentar de novo", 'data-act="recarregar" data-k="recarregar"', "sh-btn--primary", "atualizar") + "</div></div>";
       return;
     }
     if (!S.C) return;
-    var u = S.C.unidade || {}, h = "";
-    if (u.aviso) h += alerta("warning", "avisos", textoAlerta(esc(u.aviso)), "note");
-    if (!pode()) h += alerta("warning", "informacao", textoAlerta("As reservas pelo celular estão pausadas agora. Fale com a livraria pelo WhatsApp ou passe lá."), "note");
-    var promos = S.C.promocoes || [];
-    if (promos.length) h += alerta("info", "estrela", textoAlerta(promos.slice(0, 2).map(function (p) { return "<strong>" + esc(p.nome) + "</strong> até " + ddmm(p.ate); }).join("\u00a0· ") + (promos.length > 2 ? "\u00a0· e mais " + (promos.length - 2) : "") + ". Enquanto durar o estoque."), "note");
+    var u = S.C.unidade || {}, r = "", h = "";
+    if (!pode()) r += alerta("warning", "informacao", textoAlerta("As reservas pelo celular estão pausadas agora. Fale com a livraria pelo WhatsApp ou passe lá."), "note");
     var minhas = ativas();
-    if (minhas.length) h += '<ul class="sh-list" aria-label="Suas reservas">' + minhas.map(function (p) {
+    if (minhas.length) r += '<div class="sh-tile sh-tile--blush"><ul class="sh-list" aria-label="Suas reservas">' + minhas.map(function (p) {
       return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">Reserva ' + esc(p.numero) + '</p><p class="sh-list__sub">' + esc(textoEtapa(p) + (p.retirar_ate ? "\u00a0· até " + quando(p.retirar_ate) : "")) + "</p></div>" +
         '<div class="sh-list__actions">' + botaoTexto("Acompanhar", 'data-act="status" data-token="' + esc(p.token) + '" data-k="meu-' + esc(p.numero) + '" aria-haspopup="dialog" aria-label="Acompanhar a reserva ' + esc(p.numero) + '"', "sh-btn--sm") + "</div></li>";
-    }).join("") + "</ul>";
+    }).join("") + "</ul></div>";
+    if (u.aviso) r += recado("avisos", esc(u.aviso), "quiet");
+    var promos = S.C.promocoes || [];
+    if (promos.length) r += recado("estrela", promos.slice(0, 2).map(function (p) { return "<strong>" + esc(p.nome) + "</strong> até " + ddmm(p.ate); }).join("\u00a0· ") + (promos.length > 2 ? "\u00a0· e mais " + (promos.length - 2) : "") + ". Enquanto durar o estoque.", "warm");
+    if (r) h += '<div class="recados">' + r + "</div>";
+
+    if (!temCatalogo()) {
+      el.innerHTML = h + '<section class="sh-page__section" aria-labelledby="hVazio"><h2 class="sh-heading-2" id="hVazio">O catálogo está sendo preparado</h2><p class="sh-body-lg">Volte em breve.</p>' + prateleira() + "</section>";
+      return;
+    }
+
     var cats = S.C.categorias || [];
-    h += '<div class="sh-field"><label class="sh-field__label" for="busca">Buscar título ou autor</label><div class="sh-search">' + ic("buscar", "sh-search__icon") +
-      '<input class="sh-input sh-search__input" type="search" id="busca" data-busca data-k="busca" value="' + esc(S.busca) + '" autocomplete="off"></div></div>';
+    h += '<div class="sh-page__tools" id="catalogo"><div class="sh-search sh-page__search"><label class="sh-visually-hidden" for="busca">Buscar título ou autor</label>' + ic("buscar", "sh-search__icon") +
+      '<input class="sh-input sh-search__input" type="search" id="busca" data-busca data-k="busca" placeholder="Buscar título ou autor" value="' + esc(S.busca) + '" autocomplete="off"></div>';
     if (cats.length > 1) h += '<div class="sh-cluster" role="group" aria-label="Grupos">' + [{ id: "todos", nome: "Tudo" }].concat(cats).map(function (c) {
       return '<button class="sh-chip" type="button" data-act="cat" data-id="' + esc(c.id) + '" data-k="c-' + esc(c.id) + '" aria-pressed="' + (S.cat === c.id) + '">' + esc(c.nome.split(" & ")[0]) + "</button>";
     }).join("") + "</div>";
+    h += "</div>";
     var t = S.busca.trim().toLocaleLowerCase("pt-BR");
     var lista = (S.C.padrao || []).filter(function (i) { return (S.cat === "todos" || i.categoria_id === S.cat) && (!t || (i.nome + " " + (i.autor || "")).toLocaleLowerCase("pt-BR").indexOf(t) !== -1); });
     var grupos = cats.map(function (c) { return { c: c, l: lista.filter(function (i) { return i.categoria_id === c.id; }) }; }).filter(function (g) { return g.l.length; });
     h += grupos.length ? grupos.map(function (g) {
-      return '<section class="sh-page__section" aria-labelledby="g-' + esc(g.c.id) + '"><div class="sh-page__section-head"><h2 class="sh-heading-3" id="g-' + esc(g.c.id) + '">' + esc(g.c.nome) + '</h2><span class="sh-caption">' + g.l.length + "</span></div>" +
-        '<div class="pratos">' + g.l.map(linha).join("") + "</div></section>";
+      return '<section class="sh-page__section" aria-labelledby="g-' + esc(g.c.id) + '"><div class="sh-page__section-head"><h2 class="sh-heading-2" id="g-' + esc(g.c.id) + '">' + esc(g.c.nome) + '</h2><span class="sh-caption">' + g.l.length + (g.l.length === 1 ? " item" : " itens") + "</span></div>" +
+        '<ul class="estante' + (g.l.some(function (i) { return i.autor || i.foto_url; }) ? "" : " estante--baixa") + '" role="list">' + g.l.map(linha).join("") + "</ul></section>";
     }).join("") : vazio(t ? "Nada com “" + esc(S.busca) + "”. Tente outra palavra ou pergunte à livraria." : "O catálogo está sendo preparado. Volte em breve.");
     el.innerHTML = h;
   }
   function linkWhats(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length < 10) return ""; return "https://wa.me/" + (d.length <= 11 ? "55" + d : d); }
+  // Dias seguidos com o mesmo horário viram uma linha só: "Segunda a sexta, 9h às 19h".
+  function faixasDeHorario(hs) {
+    var porDia = {}, fs = [];
+    hs.forEach(function (x) { porDia[x.dia] = x; });
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+      var x = porDia[d], txt = x && x.aberto ? hora(x.abre) + " às " + hora(x.fecha) : "Fechada", u = fs[fs.length - 1];
+      if (u && u.txt === txt) u.ate = d; else fs.push({ de: d, ate: d, txt: txt });
+    });
+    return fs.map(function (f) { var a = DIAS[f.de]; return { dias: a.charAt(0).toUpperCase() + a.slice(1) + (f.ate === f.de ? "" : (f.ate === (f.de + 1) % 7 ? " e " : " a ") + DIAS[f.ate]), txt: f.txt }; });
+  }
   function renderRodape() {
     if (!S.C) return;
-    var u = S.C.unidade || {}, w = linkWhats(u.whatsapp);
-    var pag = (u.pagamento || []).join(", ").replace(/, ([^,]*)$/, " e $1");
-    var hs = (S.C.horarios || []).filter(function (x) { return x.aberto; });
-    $("#rodape").innerHTML = '<p class="sh-body">Reserve aqui, pague e retire na livraria até o dia escolhido.' + (pag ? " Pagamento na livraria: " + esc(pag) + "." : "") + "</p>" +
-      (hs.length ? '<p class="sh-body">Horário: ' + hs.map(function (x) { return DIAS_C[x.dia] + " " + hora(x.abre) + " às " + hora(x.fecha); }).join("\u00a0· ") + "</p>" : "") +
-      (w ? '<p class="sh-body">Dúvidas: <a href="' + w + '" target="_blank" rel="noopener">WhatsApp da livraria ' + esc(u.whatsapp) + "</a></p>" : "") +
-      '<p class="sh-body"><a href="https://livrariashalom.org" target="_blank" rel="noopener">Loja online da Livraria Shalom</a></p>';
+    var u = S.C.unidade || {}, w = linkWhats(u.whatsapp), hs = S.C.horarios || [], d = [];
+    function dado(t, corpo) { d.push('<div class="sh-definition__item"><dt>' + t + "</dt><dd>" + corpo + "</dd></div>"); }
+    if (u.endereco) dado("Onde fica", endereco(u));
+    if (u.pagamento && u.pagamento.length) dado("Pagamento na livraria", esc(u.pagamento.join(", ").replace(/, ([^,]*)$/, " e $1")));
+    if (w) dado("Dúvidas", '<a href="' + w + '" target="_blank" rel="noopener">WhatsApp ' + esc(u.whatsapp) + "</a>");
+    dado("Loja online", '<a href="' + LOJA + '" target="_blank" rel="noopener">livrariashalom.org</a>');
+    $("#rodape").innerHTML = '<section class="sh-page__section" aria-labelledby="hComo"><h2 class="sh-heading-2" id="hComo">Como funciona a reserva</h2><ol class="sh-bento sh-bento--steps">' +
+      [["warm", "Reserve aqui", "Escolha os itens e diga seu nome e telefone."], ["blush", "Escolha o dia", "Se não der para buscar até lá, a reserva vence sozinha."], ["cool", "Pague e retire", "Na livraria, com o número da reserva."]].map(function (p, i) {
+        return '<li class="sh-tile sh-tile--' + p[0] + '"><p class="sh-tile__value">' + (i + 1) + '</p><h3 class="sh-tile__title">' + p[1] + '</h3><p class="sh-tile__text">' + p[2] + "</p></li>";
+      }).join("") + "</ol></section>" +
+      '<section class="split" aria-label="Horário e contato">' + (hs.length ? '<div class="grupo"><h2 class="sh-heading-2" id="hHora">Horário</h2><ul class="sh-list" aria-labelledby="hHora">' + faixasDeHorario(hs).map(function (x) {
+        return '<li class="sh-list__row"><div class="sh-list__main"><p class="sh-list__title">' + esc(x.dias) + '</p></div><p class="preco">' + esc(x.txt) + "</p></li>";
+      }).join("") + "</ul></div>" : "") + '<div class="grupo"><h2 class="sh-heading-2">Visite a livraria</h2><dl class="sh-definition visita">' + d.join("") + "</dl></div></section>";
   }
   function renderBarra() {
     var b = $("#barra"), api = window.ShalomDSIntegrations, q = qtdCarrinho();

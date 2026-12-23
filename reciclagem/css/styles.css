@@ -1,24 +1,154 @@
-/* Reciclagem 2026 · só arrumação. Cor, letra e raio são do Shalom DS e do tema reciclagem. */
-.cartaz { display: grid; gap: var(--sh-space-6); align-items: center; }
-.cartaz__titulo { margin: 0; }
-.cartaz__titulo img { display: block; inline-size: min(100%, 40rem); block-size: auto; }
-.cartaz__figura { margin: 0; justify-self: center; inline-size: min(100%, 34rem); }
-.cartaz__figura img { display: block; inline-size: 100%; block-size: auto; }
-.turmas { list-style: none; padding: 0; }
-.turmas > li > * { block-size: 100%; }
-.livro { display: grid; gap: var(--sh-space-6); align-items: center; }
-.livro__capa { margin: 0; justify-self: center; inline-size: min(100%, 11rem); }
-.livro__capa img { display: block; inline-size: 100%; block-size: auto; }
-.passos { list-style: none; padding: 0; overflow-wrap: anywhere; }
-.precos { margin-block-start: var(--sh-space-8); }
-.selo-turma { align-self: flex-start; justify-self: start; }
-.mapa { --sh-frame-ratio: 4 / 3; }
-.mapa iframe { border: 0; }
+/* Reciclagem 2026 · "Casa simples": parede caiada, a luz de uma janela, as flores do cartaz e uma mala pequena.
+   Aqui ficam só o arranjo e os desenhos desta página. Cor, letra, raio e tempo vêm do Shalom DS e do tema reciclagem. */
+
+body { overflow-x: clip; }
+.pagina { --sh-page-gap: var(--sh-space-16); --sh-page-section-gap: var(--sh-space-5); --sh-page-end: 0px; }
+@media (min-width: 60rem) { .pagina { --sh-page-gap: var(--sh-space-24); } }
+
+/* ---------- Abertura: a parede e a luz ---------- */
+.parede { position: relative; isolation: isolate; display: grid; gap: var(--sh-space-4); padding-block-start: var(--sh-space-4); }
+.parede__cal {
+  position: absolute; z-index: -2; inset: calc(var(--sh-space-20) * -1) calc(50% - 50vw) calc(var(--sh-space-16) * -1);
+  display: var(--sh-scheme-day); background: url("../images/textura.webp") center / 64rem;
+  mask-image: linear-gradient(to bottom, transparent 10%, black 32%, black 62%, transparent); /* ds-ok R05: preto de máscara, não pinta nada */
+}
+.parede__texto { display: grid; justify-items: start; gap: var(--sh-space-4); min-inline-size: 0; }
+.parede__texto > * { margin: 0; }
+.titulo { inline-size: 100%; }
+.titulo__arte {
+  display: block; aspect-ratio: 1050 / 380; inline-size: 100%; max-inline-size: 38rem;
+  background-color: var(--sh-text-accent); mask: url("../images/titulo-pobreza.png") left center / contain no-repeat;
+  forced-color-adjust: none;
+}
+.parede__frase { max-inline-size: 26rem; }
+.parede__icone { position: relative; margin: var(--sh-space-10) 0 0; }
+.parede__icone img { display: block; inline-size: 100%; block-size: auto; }
+
+.luz {
+  position: absolute; z-index: -1; inset-block-start: -15%; inset-inline-start: 0; inline-size: 100%; block-size: auto; overflow: visible; filter: blur(5px);
+  mask-image: linear-gradient(to bottom, black 45%, transparent 96%); /* ds-ok R05: preto de máscara */
+  animation: luz-entra calc(var(--sh-motion-expressive) * 4) var(--sh-motion-ease-enter) both;
+}
+.luz__dia { display: var(--sh-scheme-day); fill: var(--sh-tile-warm); }
+.luz__noite { display: var(--sh-scheme-night); fill: var(--sh-surface-accent); }
+.luz__fundo { opacity: 0.6; }
+@keyframes luz-entra { from { opacity: 0; transform: translateX(-12%); } }
+
+@media (min-width: 48rem) {
+  .parede { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; min-block-size: 30rem; padding-block-start: 0; }
+  .parede__icone { margin: 0 calc(var(--sh-gutter) * -1) 0 calc(var(--sh-space-10) * -1); }
+}
+@media (min-width: 60rem) {
+  .parede { min-block-size: 36rem; }
+  .parede__texto { gap: var(--sh-space-5); }
+}
+
+/* ---------- As turmas: dois convites, a data em tamanho de cartaz ---------- */
+.turmas { display: grid; gap: var(--sh-space-3); padding: 0; list-style: none; }
+.turma { position: relative; display: grid; container-type: inline-size; }
+.turma > .turma__convite { --sh-tile-padding: var(--sh-space-6); --sh-tile-gap: var(--sh-space-3); }
+.turma__topo { display: flex; flex-wrap: wrap; gap: var(--sh-space-2) var(--sh-space-3); align-items: center; justify-content: space-between; }
+.turma__topo > * { margin: 0; }
+.selo-turma { align-self: center; justify-self: start; }
+.turma__dias { display: flex; gap: 0.18em; align-items: baseline; font-size: min(calc(var(--sh-font-size-display-xl) * 2.2), 29cqi); font-weight: var(--sh-weight-strong); line-height: var(--sh-leading-none); letter-spacing: -0.03em; white-space: nowrap; }
+.turma__dias small { font-size: 0.4em; letter-spacing: 0; }
+.turma--aberta .turma__dias { color: var(--sh-text-accent); }
+.turma__info { max-inline-size: 30rem; }
+
+/* As flores do cartaz nascem atrás do convite que está aberto. O recorte segue os lírios e tira as pontas soltas da arte. */
+.turma--aberta { margin-block-start: var(--sh-space-32); }
+.turma--aberta::before {
+  content: ""; position: absolute; inset-block-end: 100%; inset-inline-end: var(--sh-space-8); inline-size: 15rem; aspect-ratio: 450 / 238;
+  background: url("../images/flores-direita.webp") center / contain no-repeat;
+  clip-path: polygon(12.4% 100.0%, 12.4% 95.0%, 14.2% 83.2%, 15.6% 73.9%, 17.8% 61.3%, 18.9% 53.8%, 17.6% 42.0%, 16.7% 29.4%, 15.8% 15.1%, 22.2% 13.9%, 27.6% 13.9%, 30.7% 24.4%, 29.8% 30.3%, 23.6% 48.7%, 28.4% 58.8%, 32.9% 47.5%, 36.7% 50.4%, 41.8% 41.2%, 44.9% 41.2%, 46.7% 48.7%, 49.3% 50.4%, 51.1% 63.0%, 52.9% 59.7%, 53.1% 49.6%, 57.8% 30.3%, 60.2% 31.9%, 59.8% 47.1%, 56.9% 59.7%, 64.4% 59.7%, 63.6% 64.3%, 52.4% 72.3%, 58.2% 79.8%, 65.8% 78.2%, 68.0% 72.7%, 72.2% 73.5%, 75.1% 82.4%, 76.9% 89.9%, 76.4% 100.0%, 79.6% 100.0%, 80.4% 89.1%, 84.0% 78.2%, 85.6% 84.0%, 85.1% 100.0%);
+}
+@media (min-width: 48rem) {
+  .turmas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); align-items: stretch; }
+  .turmas:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .turma--aberta { margin-block-start: 0; }
+  .turma--aberta::before { inline-size: 21rem; }
+  .datas { padding-block-start: var(--sh-space-10); }
+}
+
+/* ---------- Os dias ---------- */
+.dias { display: grid; gap: var(--sh-space-8); }
+/* O respiro escrito aqui deixa o ipê encostar na borda também no celular. */
+.manha { --sh-tile-padding: var(--sh-space-5); }
+.tarde { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: var(--sh-space-5); align-items: center; }
+/* A foto da capa veio com fundo branco: o recorte segue a borda do livro. */
+.tarde__capa { display: block; inline-size: 100%; block-size: auto; clip-path: polygon(5.6% 3.9%, 90.5% 2.3%, 94% 2.8%, 94% 96%, 90.8% 97.4%, 5.6% 92.4%); filter: var(--sh-scheme-dim); }
+.tarde__texto { display: grid; gap: var(--sh-space-2); }
+.tarde__texto > * { margin: 0; }
+@media (min-width: 60rem) {
+  .dias { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sh-space-12); align-items: center; }
+  .tarde { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+}
+
+/* ---------- A inscrição e os valores ---------- */
+.passo { --sh-tile-gap: var(--sh-space-2); }
+.passo__numero { color: var(--sh-text-accent); font-size: var(--sh-font-size-display-md); line-height: var(--sh-leading-none); }
+.passos { padding: 0; list-style: none; overflow-wrap: anywhere; }
+.maos { display: grid; gap: var(--sh-space-2); padding: 0; list-style: none; color: var(--sh-text-muted); font-size: var(--sh-font-size-sm); line-height: var(--sh-leading-snug); }
+.valores { display: grid; gap: var(--sh-space-8); align-items: center; }
+.precos { display: flex; flex-wrap: wrap; gap: var(--sh-space-6) var(--sh-space-12); margin: 0; }
+.precos__item > * { margin: 0; }
+.precos__valor { color: var(--sh-text-strong); font-size: var(--sh-font-size-display-xl); font-weight: var(--sh-weight-strong); line-height: var(--sh-leading-tight); letter-spacing: -0.04em; white-space: nowrap; }
+.precos__valor--menor { font-size: var(--sh-font-size-display-md); }
+.precos__valor small { font-size: 0.42em; font-weight: var(--sh-weight-strong); letter-spacing: 0; }
+@media (min-width: 60rem) { .valores { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--sh-space-12); } .precos__item { flex: 1 1 100%; } }
+
+/* ---------- A mala ---------- */
+.mala { --sh-surface-selected: transparent; display: grid; gap: var(--sh-space-6); align-items: center; }
+.mala__lista { display: grid; gap: var(--sh-space-3); }
+.mala__lista > * { margin: 0; }
+.mala__arte { inline-size: min(100%, 34rem); block-size: auto; justify-self: center; overflow: visible; fill: none; stroke: var(--sh-icon-ink); stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+.mala__chao { stroke: var(--sh-icon-light); }
+.mala__couro { fill: color-mix(in oklab, var(--sh-icon-light) 42%, var(--sh-surface-page)); }
+.mala__tira { fill: var(--sh-icon-light); }
+.mala__forro, .mala__fivela { fill: var(--sh-surface-raised); }
+.mala__risco { stroke-width: 2; }
+.mala__peca { transition: transform var(--sh-motion-overlay-enter) var(--sh-motion-ease-spring); transform: translateY(-0.5rem); }
+.mala__cor { fill: var(--sh-surface-raised); transition: fill var(--sh-motion-overlay-enter) var(--sh-motion-ease-feedback); }
+.mala:has(#mala-lencol:checked) .mala__peca--lencol,
+.mala:has(#mala-cobertor:checked) .mala__peca--cobertor,
+.mala:has(#mala-travesseiro:checked) .mala__peca--travesseiro,
+.mala:has(#mala-toalha:checked) .mala__peca--toalha,
+.mala:has(#mala-livro:checked) .mala__peca--livro,
+.mala:has(#mala-remedios:checked) .mala__peca--remedios,
+.mala:has(#mala-comida:checked) .mala__peca--comida { transform: none; }
+/* As cores da mala cheia são os campos do tema, mais vivos: a conta escurece o tom no claro e clareia no escuro. */
+.mala__peca--travesseiro, .mala__peca--toalha { --_cor: var(--sh-tile-cool); }
+.mala__peca--lencol, .mala__peca--remedios { --_cor: var(--sh-tile-blush); }
+.mala__peca--cobertor, .mala__peca--comida { --_cor: var(--sh-tile-warm); }
+.mala__peca--livro { --_cor: var(--sh-feedback-success-solid); }
+.mala:has(#mala-livro:checked) .mala__peca--livro .mala__cor,
+.mala:has(#mala-lencol:checked) .mala__peca--lencol .mala__cor,
+.mala:has(#mala-cobertor:checked) .mala__peca--cobertor .mala__cor,
+.mala:has(#mala-travesseiro:checked) .mala__peca--travesseiro .mala__cor,
+.mala:has(#mala-toalha:checked) .mala__peca--toalha .mala__cor,
+.mala:has(#mala-remedios:checked) .mala__peca--remedios .mala__cor,
+.mala:has(#mala-comida:checked) .mala__peca--comida .mala__cor {
+  fill: var(--_cor);
+  fill: hsl(from var(--_cor) h 50 calc(l * 0.5 + 32)); /* ds-ok R05: o matiz vem do token do campo */
+}
+@media (min-width: 48rem) { .mala { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--sh-space-8); } }
+@media (min-width: 60rem) { .mala { gap: var(--sh-space-10); --sh-tile-padding: var(--sh-space-10); } }
+
+/* ---------- O lugar ---------- */
+.mapa { min-block-size: 15rem; background-color: var(--sh-surface-sunken); }
+.mapa iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+
+/* ---------- Fim ---------- */
 .quebra { overflow-wrap: anywhere; }
-@media (min-width: 40rem) { .livro { grid-template-columns: 11rem minmax(0, 1fr); } }
-@media (min-width: 60rem) { .cartaz { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
+.flores { line-height: 0; }
+.flores img { inline-size: min(70%, 22rem); block-size: auto; clip-path: inset(8% 10% 0 0); }
 
 /* Em tela estreita o claro/escuro sai da barra e passa para o menu. */
 .tema-gaveta { align-self: start; }
 @media (min-width: 24rem) { .tema-gaveta { display: none; } }
 @media (max-width: 23.99rem) { .tema-barra { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .luz { animation: none; }
+  .mala__peca, .mala__cor { transition: none; }
+}

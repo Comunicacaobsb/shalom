@@ -34,13 +34,29 @@
   </div>
 </header>
 
-<main class="sh-page sh-page--public sh-page--narrow" id="conteudo" tabindex="-1">
-  <section class="sh-hero sh-hero--event sh-hero--rounded" data-sh-surface="inverse">
-    <div class="sh-hero__inner">
-      <p class="sh-hero__eyebrow" id="heroMarca">SH82</p>
-      <h1 class="sh-hero__title" id="heroNome">Lanchonete Shalom</h1>
-      <p class="sh-hero__sub" id="heroSub">Taguatinga&nbsp;· Cardápio</p>
-    </div>
+<main class="sh-page sh-page--public" id="conteudo" tabindex="-1">
+  <section class="sh-tile sh-tile--warm sh-tile--full sh-tile--hero abertura" id="abertura" data-balcao="apagado">
+    <svg class="luzes" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+      <g>
+        <path class="luzes__facho" d="M78 80 L182 80 L300 452 Q150 520 0 452 Z"/>
+        <path d="M130 -60 V18"/>
+        <path class="luzes__cupula" d="M118 32 V24 Q118 16 130 16 Q142 16 142 24 V32 Q186 40 192 76 H68 Q74 40 118 32 Z"/>
+        <path class="luzes__bulbo" d="M112 77 A18 17 0 0 0 148 77 Z"/>
+      </g>
+      <g>
+        <path class="luzes__facho" d="M352 196 L488 196 L620 470 Q420 590 220 470 Z"/>
+        <path d="M420 -60 V112"/>
+        <path class="luzes__cupula" d="M405 130 V120 Q405 110 420 110 Q435 110 435 120 V130 Q492 140 500 190 H340 Q348 140 405 130 Z"/>
+        <path class="luzes__bulbo" d="M397 191 A23 21 0 0 0 443 191 Z"/>
+        <path class="luzes__raio" d="M420 232 V250 M378 224 L366 238 M462 224 L474 238"/>
+      </g>
+    </svg>
+    <div class="sh-scene abertura__cena" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/lanchonete.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/lanchonete-noite.webp" alt=""></div>
+    <p class="sh-tile__meta abertura__marca" id="heroMarca">SH82</p>
+    <h1 class="sh-display-md" id="heroNome">Lanchonete Shalom</h1>
+    <p class="sh-body-lg" id="heroSub">Taguatinga&nbsp;· Cardápio</p>
+    <div class="abertura__sit" id="heroSit"></div>
+    <div class="sh-cluster abertura__acoes"><a class="sh-btn sh-btn--primary" href="#pub"><span class="sh-btn__label">Ver o cardápio</span></a><a class="sh-btn sh-btn--secondary" href="#hProx"><span class="sh-btn__label">Próximos dias</span></a></div>
   </section>
   <div class="sh-stack" id="pub" aria-busy="true">
     <div class="sh-skeleton sh-skeleton--title" aria-hidden="true"></div>
@@ -50,7 +66,6 @@
     <p class="sh-visually-hidden" role="status">Carregando o cardápio…</p>
   </div>
   <noscript><p class="sh-body">Para ver o cardápio e pedir pelo celular, ative o JavaScript do navegador.</p></noscript>
-  <section class="sh-page__section" id="rodape" aria-label="Informações da lanchonete" hidden></section>
 </main>
 
 <footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">

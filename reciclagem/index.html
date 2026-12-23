@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F0EDE8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
 
   <title>Reciclagem 2026 · Missão Brasília | Comunidade Católica Shalom</title>
@@ -140,7 +140,7 @@
 
 <body>
 <a class="sh-skip-link" href="#conteudo">Ir para o conteúdo</a>
-<header class="sh-header">
+<header class="sh-header" style="--sh-header-bg: var(--sh-surface-page); --sh-header-border: transparent">
   <div class="sh-header__inner">
     <a class="sh-header__brand" href="../25anos/" aria-label="Voltar ao site da Missão"><i data-sh-brand="pomba"></i><span class="sh-title-sm">Missão</span></a>
     <nav class="sh-header__nav sh-nav sh-nav--horizontal" aria-label="Seções da página">
@@ -183,185 +183,259 @@
   </div>
 </dialog>
 
-<main class="sh-page sh-page--public" id="conteudo">
-  <!-- Abertura: o cartaz da Reciclagem. Fica claro nos dois modos, porque as peças foram recortadas do papel. -->
-  <section class="sh-tile sh-tile--cool" id="inicio" data-theme="light">
-    <div class="cartaz">
-      <div class="sh-stack">
-        <p class="sh-eyebrow">Reciclagem 2026&nbsp;· Missão Brasília</p>
-        <h1 class="cartaz__titulo">
-          <span class="sh-visually-hidden">O novo que Deus realmente quer realizar em nós é um novo baseado na Pobreza</span>
-          <img src="images/titulo-pobreza.png" alt="" width="1050" height="380">
-        </h1>
-        <dl class="sh-definition sh-definition--inline">
-          <div class="sh-definition__item"><dt>Manhãs</dt><dd>Escrito Pobreza</dd></div>
-          <div class="sh-definition__item"><dt>Tardes</dt><dd>Virgem Maria</dd></div>
-        </dl>
-        <div class="sh-tile__actions">
-          <a class="sh-btn sh-btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener"><span class="sh-btn__label">Quero me inscrever<span class="sh-visually-hidden"> (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a>
-          <a class="sh-btn sh-btn--secondary" href="#datas"><span class="sh-btn__label">Ver as datas</span></a>
-        </div>
-        <p class="sh-body-sm" id="proxima" hidden></p>
+<main class="sh-page sh-page--public pagina" id="conteudo">
+  <!-- Abertura: uma parede caiada, a luz de uma janela e o cartaz da Reciclagem solto sobre ela. -->
+  <section class="parede" id="inicio">
+    <div class="parede__cal" aria-hidden="true"></div>
+    <div class="parede__texto">
+      <p class="sh-eyebrow">Reciclagem 2026&nbsp;· Missão Brasília</p>
+      <h1 class="titulo">
+        <span class="sh-visually-hidden">O novo que Deus realmente quer realizar em nós é um novo baseado na Pobreza</span>
+        <span class="titulo__arte" aria-hidden="true"></span>
+      </h1>
+      <p class="sh-body-lg parede__frase">Manhãs com o Escrito Pobreza, tardes com a Virgem Maria.</p>
+      <div class="sh-cluster">
+        <a class="sh-btn sh-btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener"><span class="sh-btn__label">Quero me inscrever<span class="sh-visually-hidden"> (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a>
+        <a class="sh-btn sh-btn--secondary" href="#datas"><span class="sh-btn__label">Ver as datas</span></a>
       </div>
-      <figure class="cartaz__figura">
-        <img src="images/francisco.webp" alt="Ícone de São Francisco de Assis abraçando Jesus" width="900" height="590">
-      </figure>
+      <p class="sh-body-sm parede__conta" id="proxima" hidden></p>
     </div>
+    <figure class="parede__icone">
+      <!-- A luz da janela na parede. A travessa e o montante fazem a cruz. Uma versão para o dia, outra para a noite. -->
+      <svg class="luz" viewBox="0 0 760 660" aria-hidden="true" focusable="false">
+        <g transform="translate(140 0) skewX(-12)">
+          <g class="luz__dia">
+            <path d="M0 0h396v112H0zM420 0h176v112H420zM0 136h396v524H0zM420 136h176v524H420z"/>
+          </g>
+          <g class="luz__noite">
+            <path class="luz__fundo" d="M0 0h596v660H0z"/>
+            <path d="M0 0h396v112H0zM420 0h176v112H420zM0 136h396v524H0zM420 136h176v524H420z"/>
+          </g>
+        </g>
+      </svg>
+      <img src="images/francisco.webp" alt="Ícone de São Francisco de Assis abraçando Jesus" width="900" height="590">
+    </figure>
   </section>
 
-  <section class="sh-page__section" id="datas" aria-labelledby="h-datas">
-    <h2 class="sh-heading-2" id="h-datas">Próximas reciclagens em Janeiro e Março de 2027</h2>
+  <section class="sh-page__section datas" id="datas" aria-labelledby="h-datas">
+    <h2 class="sh-heading-1" id="h-datas">Próximas reciclagens</h2>
     <!-- As datas vêm de js/main.js (RECICLAGENS): datas, situação e prazo ficam lá, num lugar só. -->
-    <ol class="sh-grid sh-grid--auto sh-stagger turmas" id="turmas-lista"></ol>
+    <ol class="turmas" id="turmas-lista"></ol>
     <noscript><p class="sh-body">8 a 17 de janeiro de 2027 (lista de espera) e 14 a 23 de março de 2027. <a href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform">Formulário de inscrição</a>.</p></noscript>
   </section>
 
-  <section class="sh-tile sh-tile--warm" aria-labelledby="h-livro">
-    <div class="livro">
-      <figure class="livro__capa">
-        <img src="images/livro-a-virgem-maria.webp" alt="Capa do livro A Virgem Maria, Série Philippos, volume III, de Ana Paula Gomes" width="380" height="560" loading="lazy">
-      </figure>
-      <div class="sh-stack">
-        <p class="sh-eyebrow">Não esqueça</p>
-        <h2 class="sh-heading-2" id="h-livro">Leve o seu livro</h2>
-        <p class="sh-title"><em>A Virgem Maria</em></p>
-        <p class="sh-body">Série Philippos, volume III, edição revisada, de Ana Paula Gomes. É o livro das tardes da Reciclagem.</p>
-      </div>
+  <section class="sh-page__section" aria-labelledby="h-dias">
+    <h2 class="sh-heading-2" id="h-dias">Como são os dias</h2>
+    <div class="dias">
+      <article class="sh-tile sh-tile--cool sh-tile--hero manha" style="--sh-tile-hero-size: 23rem; --sh-scene-size: 58%; --sh-scene-size-sm: 13rem">
+        <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/formacao.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/formacao-noite.webp" alt=""></div>
+        <p class="sh-tile__meta">Manhãs</p>
+        <h3 class="sh-heading-1">Escrito Pobreza</h3>
+      </article>
+      <article class="tarde">
+        <img class="tarde__capa" src="images/livro-a-virgem-maria.webp" alt="Capa do livro A Virgem Maria, Série Philippos, volume III, de Ana Paula Gomes" width="380" height="560" loading="lazy">
+        <div class="tarde__texto">
+          <p class="sh-caption">Tardes</p>
+          <h3 class="sh-heading-1">Virgem Maria</h3>
+          <p class="sh-body">Leve o seu livro: <em>A Virgem Maria</em>, de Ana Paula Gomes.</p>
+          <p class="sh-caption">Série Philippos, volume III, edição revisada.</p>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="sh-page__section" id="inscricao" aria-labelledby="h-inscricao">
     <h2 class="sh-heading-2" id="h-inscricao">Como se inscrever</h2>
-    <ol class="sh-stack passos">
-      <li>
-        <div class="sh-tile sh-tile--quiet">
-          <p class="sh-tile__value">1</p>
-          <h3 class="sh-tile__title">Faça o Pix do sinal de R$&nbsp;150</h3>
-          <div class="sh-copy" data-sh-copy data-sh-copy-done="Chave copiada">
-            <p class="sh-label">Chave Pix (e-mail)</p>
-            <code class="sh-copy__value" id="pix-chave">casaderetirosantoantonio@comshalom.org</code>
-            <button type="button" class="sh-btn sh-btn--sm sh-btn--primary sh-copy__button" data-sh-copy-button aria-describedby="pix-chave" hidden>
-              <i data-sh-icon="copiar" class="sh-btn__icon sh-copy__icon"></i>
-              <i data-sh-icon="confirmar" class="sh-btn__icon sh-copy__icon--done"></i>
-              <span class="sh-btn__label">Copiar chave</span>
-            </button>
-            <span class="sh-copy__status" role="status" aria-live="polite"></span>
-          </div>
-          <div class="sh-accordion">
-            <details class="sh-accordion__item">
-              <summary class="sh-accordion__trigger"><span>Prefere transferência?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
-              <div class="sh-accordion__panel"><dl class="sh-definition"><div class="sh-definition__item"><dt>Banco</dt><dd>Banco do Brasil</dd></div><div class="sh-definition__item"><dt>Favorecido</dt><dd>Associação Shalom</dd></div><div class="sh-definition__item"><dt>Agência</dt><dd>1230-0</dd></div><div class="sh-definition__item"><dt>Conta corrente</dt><dd>128.000-7</dd></div><div class="sh-definition__item"><dt>CNPJ</dt><dd>07.044.456/0029-01</dd></div></dl></div>
-            </details>
-          </div>
-          <p class="sh-caption">Guarde o comprovante: ele vai anexado no formulário. Para janeiro (lista de espera), não pague agora.</p>
+    <ol class="sh-bento sh-bento--steps passos">
+      <li class="sh-tile sh-tile--warm passo">
+        <p class="sh-tile__value passo__numero">1</p>
+        <h3 class="sh-tile__title">Faça o Pix do sinal de R$&nbsp;150</h3>
+        <p class="sh-tile__text">Guarde o comprovante. Para janeiro, que está em lista de espera, não pague agora.</p>
+        <div class="sh-copy" data-sh-copy data-sh-copy-done="Chave copiada" style="--sh-copy-bg: var(--sh-surface-page)">
+          <p class="sh-label">Chave Pix (e-mail)</p>
+          <code class="sh-copy__value" id="pix-chave">casaderetirosantoantonio<wbr>@comshalom.org</code>
+          <button type="button" class="sh-btn sh-btn--sm sh-btn--secondary sh-copy__button" data-sh-copy-button aria-describedby="pix-chave" hidden>
+            <i data-sh-icon="copiar" class="sh-btn__icon sh-copy__icon"></i>
+            <i data-sh-icon="confirmar" class="sh-btn__icon sh-copy__icon--done"></i>
+            <span class="sh-btn__label">Copiar chave</span>
+          </button>
+          <span class="sh-copy__status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="sh-accordion">
+          <details class="sh-accordion__item">
+            <summary class="sh-accordion__trigger"><span>Prefere transferência?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
+            <div class="sh-accordion__panel"><dl class="sh-definition"><div class="sh-definition__item"><dt>Banco</dt><dd>Banco do Brasil</dd></div><div class="sh-definition__item"><dt>Favorecido</dt><dd>Associação Shalom</dd></div><div class="sh-definition__item"><dt>Agência</dt><dd>1230-0</dd></div><div class="sh-definition__item"><dt>Conta corrente</dt><dd>128.000-7</dd></div><div class="sh-definition__item"><dt>CNPJ</dt><dd>07.044.456/0029-01</dd></div></dl></div>
+          </details>
         </div>
       </li>
-      <li>
-        <div class="sh-tile sh-tile--quiet">
-          <p class="sh-tile__value">2</p>
-          <h3 class="sh-tile__title">Tenha em mãos</h3>
-          <ul class="sh-body">
-            <li>O comprovante do sinal</li>
-            <li>Nível formativo e nome do formador comunitário</li>
-            <li>Ministério ou apostolado</li>
-            <li>Saúde, alergias e restrição alimentar</li>
-            <li>Um contato de urgência (nome, telefone e parentesco)</li>
-          </ul>
-        </div>
+      <li class="sh-tile sh-tile--quiet passo">
+        <p class="sh-tile__value passo__numero">2</p>
+        <h3 class="sh-tile__title">Tenha em mãos</h3>
+        <ul class="maos">
+          <li>O comprovante do sinal</li>
+          <li>Nível formativo e nome do formador comunitário</li>
+          <li>Ministério ou apostolado</li>
+          <li>Saúde, alergias e restrição alimentar</li>
+          <li>Um contato de urgência (nome, telefone e parentesco)</li>
+        </ul>
       </li>
-      <li>
-        <div class="sh-tile sh-tile--quiet">
-          <p class="sh-tile__value">3</p>
-          <h3 class="sh-tile__title">Preencha o formulário</h3>
-          <p class="sh-caption">Precisa entrar com uma conta Google. Leva uns 10 minutos.</p>
-          <div class="sh-tile__actions"><a class="sh-btn sh-btn--primary sh-btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener"><span class="sh-btn__label">Quero me inscrever<span class="sh-visually-hidden"> (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>
-        </div>
+      <li class="sh-tile sh-tile--blush passo">
+        <p class="sh-tile__value passo__numero">3</p>
+        <h3 class="sh-tile__title">Preencha o formulário</h3>
+        <p class="sh-tile__text">Entre com uma conta Google e anexe o comprovante. Leva uns 10 minutos.</p>
+        <div class="sh-tile__actions sh-tile__push"><a class="sh-btn sh-btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener"><span class="sh-btn__label">Abrir o formulário<span class="sh-visually-hidden"> (em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>
       </li>
     </ol>
-    <dl class="sh-definition precos">
-      <div class="sh-definition__item"><dt>Comunidade de Aliança e de Vida</dt><dd>R$&nbsp;1.350</dd></div>
-      <div class="sh-definition__item"><dt>Acompanhante</dt><dd>R$&nbsp;1.200</dd></div>
-    </dl>
-    <ul class="sh-body">
-      <li>Saldo até <strong>18/12/2026</strong> (janeiro) ou <strong>22/02/2027</strong> (março), com o comprovante enviado para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>.</li>
-      <li>Cartão de crédito em até 10 vezes, com juros.</li>
-      <li>O sinal não é devolvido em caso de desistência.</li>
-    </ul>
+  </section>
+
+  <section class="sh-page__section" aria-labelledby="h-valores">
+    <h2 class="sh-visually-hidden" id="h-valores">Valores</h2>
+    <div class="valores">
+      <dl class="precos">
+        <div class="precos__item"><dt class="sh-body">Comunidade de Aliança e de Vida</dt><dd class="precos__valor"><small>R$&nbsp;</small>1.350</dd></div>
+        <div class="precos__item"><dt class="sh-body">Acompanhante</dt><dd class="precos__valor precos__valor--menor"><small>R$&nbsp;</small>1.200</dd></div>
+      </dl>
+      <ul class="sh-list" aria-label="Como pagar">
+        <li class="sh-list__row"><div class="sh-list__main"><span class="sh-list__title">Sinal de R$&nbsp;150 na inscrição</span><p class="sh-list__sub">Não é devolvido em caso de desistência.</p></div></li>
+        <li class="sh-list__row"><div class="sh-list__main"><span class="sh-list__title">Saldo até 22/02/2027 para março</span><p class="sh-list__sub">Para janeiro, até 18/12/2026. Envie o comprovante para <a href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia@comshalom.org</a>.</p></div></li>
+        <li class="sh-list__row"><div class="sh-list__main"><span class="sh-list__title">Cartão de crédito em até 10 vezes</span><p class="sh-list__sub">Com juros.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- A mala: cada coisa marcada na lista ganha cor no desenho. As marcas ficam no aparelho (js/main.js). -->
+  <section class="sh-tile sh-tile--cool sh-tile--full mala" id="mala" aria-labelledby="h-mala">
+    <div class="mala__lista">
+      <h2 class="sh-heading-2" id="h-mala">O que levar</h2>
+      <p class="sh-body" id="mala-conta" role="status">Marque o que já está na mala.</p>
+      <ul class="sh-list" aria-labelledby="h-mala">
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-lencol"><div class="sh-list__main"><label class="sh-list__title" for="mala-lencol">Lençol</label></div></li>
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-cobertor"><div class="sh-list__main"><label class="sh-list__title" for="mala-cobertor">Cobertor</label></div></li>
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-travesseiro"><div class="sh-list__main"><label class="sh-list__title" for="mala-travesseiro">Travesseiro</label></div></li>
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-toalha"><div class="sh-list__main"><label class="sh-list__title" for="mala-toalha">Toalha</label></div></li>
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-livro"><div class="sh-list__main"><label class="sh-list__title" for="mala-livro">O livro <em>A Virgem Maria</em></label></div></li>
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-remedios"><div class="sh-list__main"><label class="sh-list__title" for="mala-remedios">Seus remédios</label></div></li>
+        <li class="sh-list__row"><input class="sh-list__select" type="checkbox" id="mala-comida"><div class="sh-list__main"><label class="sh-list__title" for="mala-comida">Sua comida, se tiver restrição alimentar</label></div></li>
+      </ul>
+    </div>
+    <svg class="mala__arte" viewBox="24 20 512 440" aria-hidden="true" focusable="false">
+      <path class="mala__chao" d="M40 436h56M424 446h92M476 434h44"/>
+      <path class="mala__couro" d="M80 270V72q0-32 32-32h336q32 0 32 32v198z"/>
+      <path class="mala__forro" d="M100 270V84q0-24 24-24h312q24 0 24 24v186z"/>
+      <path class="mala__risco" d="M100 112q180 40 360 0"/>
+      <g class="mala__peca mala__peca--livro">
+        <path d="M412 100l62 12q5 1 4 6l-17 92-70-13 16-92q1-6 5-5z" class="mala__cor"/>
+        <path d="M418 101l-18 97M436 128l24 5M434 140l16 3"/>
+      </g>
+      <g class="mala__peca mala__peca--travesseiro">
+        <path d="M82 152q70 6 144-12 17-4 16 12-4 48 14 96 5 14-11 16-76 6-144 24-16 4-16-12 1-54-15-106-5-16 12-18z" class="mala__cor"/>
+        <path d="M88 168q16 6 22 20M228 156q-12 8-13 24M124 262q-10 2-18 12"/>
+      </g>
+      <g class="mala__peca mala__peca--cobertor">
+        <path d="M250 218h146q17 0 17 26t-17 26H250q-19 0-19-26t19-26z" class="mala__cor"/>
+        <path d="M246 244h152M362 218v26M374 218v26"/>
+      </g>
+      <g class="mala__peca mala__peca--lencol">
+        <path d="M262 176h122q14 0 14 21t-14 21H262q-16 0-16-21t16-21z" class="mala__cor"/>
+        <path d="M258 197h126"/>
+      </g>
+      <g class="mala__peca mala__peca--remedios">
+        <path d="M274 142h30q7 0 7 7v27h-44v-27q0-7 7-7z" class="mala__cor"/>
+        <path d="M276 130h26v12h-26z" class="mala__cor"/>
+        <path d="M289 151v16M281 159h16"/>
+      </g>
+      <g class="mala__peca mala__peca--comida">
+        <path d="M326 146h54v16q0 14-14 14h-26q-14 0-14-14z" class="mala__cor"/>
+        <path d="M320 138h66q4 0 4 4t-4 4h-66q-4 0-4-4t4-4zM346 138q0-9 7-9t7 9" class="mala__cor"/>
+      </g>
+      <g class="mala__peca mala__peca--toalha">
+        <path d="M430 208a38 38 0 1 1-.1 0z" class="mala__cor"/>
+        <path d="M430 246q-6-8 4-12 14-2 16 12 0 18-20 18-22-2-22-20 2-24 26-26"/>
+      </g>
+      <path class="mala__couro" d="M62 262h436q12 0 11 12l-10 130q-2 22-24 22H85q-22 0-24-22L51 274q-1-12 11-12z"/>
+      <path class="mala__risco" d="M54 286h452"/>
+      <path class="mala__tira" d="M142 262h30v164h-30zM388 262h30v164h-30z"/>
+      <path class="mala__fivela" d="M136 322h42v30h-42zM382 322h42v30h-42z"/>
+      <path class="mala__risco" d="M157 322v18M403 322v18"/>
+      <path class="mala__tira" d="M232 352v-14q0-22 22-22h52q22 0 22 22v14h-15v-12q0-9-9-9h-48q-9 0-9 9v12z"/>
+      <path class="mala__fivela" d="M226 350h28v12h-28zM306 350h28v12h-28z"/>
+    </svg>
   </section>
 
   <section class="sh-page__section" id="local" aria-labelledby="h-local">
-    <div class="sh-page__split">
-      <div class="sh-stack">
-        <h2 class="sh-heading-2" id="h-local">Onde será</h2>
-        <p class="sh-title">Casa de Retiro Família de Nazaré</p>
-        <ul class="sh-list">
-          <li class="sh-list__row">
-            <i data-sh-icon="local" data-sh-icon-size="28"></i>
-            <div class="sh-list__main"><span class="sh-list__title">Jardins Guaraná</span><p class="sh-list__sub">Rua 17, Chácara 528 G, Núcleo Rural Lago Oeste, Brasília (DF)</p></div>
-          </li>
-          <li class="sh-list__row">
-            <i data-sh-icon="relogio" data-sh-icon-size="28"></i>
-            <div class="sh-list__main"><span class="sh-list__title">Chegada das 16h30 às 19h30</span><p class="sh-list__sub">A tempo do jantar. Depois das 20h30, só com autorização.</p></div>
-          </li>
-          <li class="sh-list__row">
-            <i data-sh-icon="caminho" data-sh-icon-size="28"></i>
-            <div class="sh-list__main"><span class="sh-list__title">1 hora do aeroporto</span><p class="sh-list__sub">O deslocamento é por conta de cada um.</p></div>
-          </li>
-          <li class="sh-list__row">
-            <i data-sh-icon="retiro" data-sh-icon-size="28"></i>
-            <div class="sh-list__main"><span class="sh-list__title">Leve roupa de cama e banho</span><p class="sh-list__sub">E o livro <i>A Virgem Maria</i> (Série Philippos, vol. III). Lençol, cobertor, travesseiro e toalha. Os quartos têm ventilador, sem ar-condicionado. Leve seus remédios e, se tiver restrição alimentar, sua comida.</p></div>
-          </li>
-        </ul>
-        <div class="sh-cluster">
+    <div class="sh-bento" style="--sh-bento-cols-lg: 4">
+      <div class="sh-tile sh-tile--warm sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 25rem; --sh-scene-size: 52%; --sh-tile-hero-text: 24rem">
+        <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/acolhida.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/acolhida-noite.webp" alt=""></div>
+        <p class="sh-tile__meta">Onde será</p>
+        <h2 class="sh-heading-1" id="h-local">Casa de Retiro Família de Nazaré</h2>
+        <p class="sh-body">Jardins Guaraná. Rua 17, Chácara 528 G, Núcleo Rural Lago Oeste, Brasília (DF).</p>
+        <div class="sh-tile__actions">
           <a class="sh-btn sh-btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20Retiro%20Fam%C3%ADlia%20de%20Nazar%C3%A9%20Lago%20Oeste%20Bras%C3%ADlia" target="_blank" rel="noopener"><span class="sh-btn__label">Como chegar<span class="sh-visually-hidden"> (abre o Google Maps em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a>
           <a class="sh-btn sh-btn--secondary" href="https://www.instagram.com/jardins.guarana/" target="_blank" rel="noopener"><span class="sh-btn__label">Ver fotos da casa<span class="sh-visually-hidden"> (Instagram, abre em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a>
         </div>
       </div>
-      <div class="sh-frame mapa">
+      <div class="sh-tile sh-tile--large sh-tile--media mapa">
         <iframe title="Mapa: Casa de Retiro Família de Nazaré, Núcleo Rural Lago Oeste, Brasília (DF)" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Casa%20de%20Retiro%20Fam%C3%ADlia%20de%20Nazar%C3%A9%2C%20N%C3%BAcleo%20Rural%20Lago%20Oeste%2C%20Bras%C3%ADlia%20DF&amp;output=embed"></iframe>
+      </div>
+      <div class="sh-tile sh-tile--blush sh-tile--wide">
+        <i data-sh-icon="relogio" data-sh-icon-size="30" class="sh-tile__icon"></i>
+        <h3 class="sh-tile__title">Chegada das 16h30 às 19h30</h3>
+        <p class="sh-tile__text">A tempo do jantar. Depois das 20h30, só com autorização.</p>
+      </div>
+      <div class="sh-tile sh-tile--quiet">
+        <i data-sh-icon="caminho" data-sh-icon-size="30" class="sh-tile__icon"></i>
+        <h3 class="sh-tile__title">1 hora do aeroporto</h3>
+        <p class="sh-tile__meta">Deslocamento por conta de cada um</p>
+      </div>
+      <div class="sh-tile sh-tile--cool">
+        <i data-sh-icon="retiro" data-sh-icon-size="30" class="sh-tile__icon"></i>
+        <h3 class="sh-tile__title">Quartos com ventilador</h3>
+        <p class="sh-tile__meta">Sem ar-condicionado</p>
       </div>
     </div>
   </section>
 
-  <section class="sh-page__section" id="duvidas" aria-labelledby="h-duvidas">
-    <h2 class="sh-heading-2" id="h-duvidas">Dúvidas</h2>
-    <div class="sh-accordion">
-      <details class="sh-accordion__item">
-        <summary class="sh-accordion__trigger"><span>Sou de outra missão. Posso fazer aqui?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
-        <div class="sh-accordion__panel"><p>Pode. A Reciclagem é para membros da Comunidade de Aliança e de Vida, de qualquer missão.</p></div>
-      </details>
-      <details class="sh-accordion__item">
-        <summary class="sh-accordion__trigger"><span>Janeiro está em lista de espera. Como funciona?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
-        <div class="sh-accordion__panel"><p>Escolha janeiro no formulário, sem pagar o sinal. Se abrir vaga, a equipe entra em contato.</p></div>
-      </details>
-      <details class="sh-accordion__item">
-        <summary class="sh-accordion__trigger"><span>Posso levar meu bebê?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
-        <div class="sh-accordion__panel"><p>Até 1 ano, só com a mãe. De 1 a 2 anos, precisa de um acompanhante (R$ 1.200). Avise no formulário, junto com gestação ou outra necessidade.</p></div>
-      </details>
-      <details class="sh-accordion__item">
-        <summary class="sh-accordion__trigger"><span>Já paguei e preciso desistir.</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
-        <div class="sh-accordion__panel"><p>O sinal não é devolvido. Se você pagou mais que o sinal, fale com a coordenação da Reciclagem.</p></div>
-      </details>
-    </div>
-  </section>
+  <div class="sh-page__split" style="--sh-page-aside: 0.72fr">
+    <section class="sh-page__section" id="duvidas" aria-labelledby="h-duvidas">
+      <h2 class="sh-heading-2" id="h-duvidas">Dúvidas</h2>
+      <div class="sh-accordion">
+        <details class="sh-accordion__item">
+          <summary class="sh-accordion__trigger"><span>Sou de outra missão. Posso fazer aqui?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
+          <div class="sh-accordion__panel"><p>Pode. A Reciclagem é para membros da Comunidade de Aliança e de Vida, de qualquer missão.</p></div>
+        </details>
+        <details class="sh-accordion__item">
+          <summary class="sh-accordion__trigger"><span>Janeiro está em lista de espera. Como funciona?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
+          <div class="sh-accordion__panel"><p>Escolha janeiro no formulário, sem pagar o sinal. Se abrir vaga, a equipe entra em contato.</p></div>
+        </details>
+        <details class="sh-accordion__item">
+          <summary class="sh-accordion__trigger"><span>Posso levar meu bebê?</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
+          <div class="sh-accordion__panel"><p>Até 1 ano, só com a mãe. De 1 a 2 anos, precisa de um acompanhante (R$&nbsp;1.200). Avise no formulário, junto com gestação ou outra necessidade.</p></div>
+        </details>
+        <details class="sh-accordion__item">
+          <summary class="sh-accordion__trigger"><span>Já paguei e preciso desistir.</span><i data-sh-icon="descer" class="sh-icon"></i></summary>
+          <div class="sh-accordion__panel"><p>O sinal não é devolvido. Se você pagou mais que o sinal, fale com a coordenação da Reciclagem.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="sh-page__section" id="contato" aria-labelledby="h-contato">
+      <h2 class="sh-heading-2" id="h-contato">Fale com a equipe</h2>
+      <p class="sh-body">A equipe da Reciclagem responde em até 3 dias.</p>
+      <ul class="sh-list" aria-labelledby="h-contato">
+        <li class="sh-list__row">
+          <i data-sh-icon="mensagem" data-sh-icon-size="28"></i>
+          <div class="sh-list__main"><a class="sh-list__title" href="https://wa.me/5561981337928" target="_blank" rel="noopener">WhatsApp (61) 98133-7928<span class="sh-visually-hidden"> (abre em nova aba)</span></a><p class="sh-list__sub">Com Denise Reis</p></div>
+        </li>
+        <li class="sh-list__row">
+          <i data-sh-icon="email" data-sh-icon-size="28"></i>
+          <div class="sh-list__main"><a class="sh-list__title quebra" href="mailto:reciclagembrasilia@comshalom.org">reciclagembrasilia<wbr>@comshalom.org</a></div>
+        </li>
+      </ul>
+      <div class="sh-cluster"><a class="sh-btn sh-btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener"><span class="sh-btn__label">Quero me inscrever<span class="sh-visually-hidden"> (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>
+    </section>
+  </div>
 
-  <section class="sh-page__section" id="contato" aria-labelledby="h-contato">
-    <h2 class="sh-heading-2" id="h-contato">Ficou com dúvida?</h2>
-    <p class="sh-body">A equipe da Reciclagem responde em até 3 dias.</p>
-    <div class="sh-bento" style="--sh-bento-cols-md: 2; --sh-bento-cols-lg: 2">
-      <a class="sh-tile sh-tile--cool" href="https://wa.me/5561981337928" target="_blank" rel="noopener">
-        <i data-sh-icon="mensagem" data-sh-icon-size="30" class="sh-tile__icon"></i>
-        <h3 class="sh-tile__title">WhatsApp</h3>
-        <p class="sh-tile__meta">(61) 98133-7928, com Denise Reis<span class="sh-visually-hidden"> (abre em nova aba)</span></p>
-      </a>
-      <a class="sh-tile sh-tile--warm" href="mailto:reciclagembrasilia@comshalom.org">
-        <i data-sh-icon="email" data-sh-icon-size="30" class="sh-tile__icon"></i>
-        <h3 class="sh-tile__title">E-mail</h3>
-        <p class="sh-tile__meta quebra">reciclagembrasilia@comshalom.org</p>
-      </a>
-    </div>
-    <div class="sh-cluster"><a class="sh-btn sh-btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScfYhOJvqU0cBZcgIaMuxLwosWY4UNyMBlFP-qWxTmwHyVQyw/viewform" target="_blank" rel="noopener"><span class="sh-btn__label">Quero me inscrever<span class="sh-visually-hidden"> (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>
-  </section>
+  <!-- As flores do cartaz nascem na borda do rodapé. -->
+  <div class="flores" aria-hidden="true"><img src="images/flores-esquerda.webp" alt="" width="470" height="168" loading="lazy"></div>
 </main>
 
 <footer class="sh-footer sh-footer--editorial" data-sh-surface="inverse">

@@ -39,19 +39,19 @@
       : 'O link de inscrição aparece aqui assim que abrir.';
     // o ícone entra por data-sh-icon: shalom-ds-icons.js já observa o que é criado depois
     var botao = aberta
-      ? '<div class="sh-card__footer"><a class="sh-btn sh-btn--' + (espera ? 'secondary' : 'primary') + '" href="' + esc(t.link) + '" target="_blank" rel="noopener"><span class="sh-btn__label">' +
+      ? '<div class="sh-tile__actions sh-tile__push"><a class="sh-btn sh-btn--' + (espera ? 'secondary' : 'primary') + '" href="' + esc(t.link) + '" target="_blank" rel="noopener"><span class="sh-btn__label">' +
         (espera ? 'Entrar na lista de espera' : 'Quero me inscrever') +
         '<span class="sh-visually-hidden"> em ' + mes + ' (abre o formulário em nova aba)</span></span><i data-sh-icon="externo" class="sh-btn__icon"></i></a></div>'
       : '';
 
     var li = document.createElement('li');
+    li.className = 'turma' + (aberta && !espera ? ' turma--aberta' : '');
     li.innerHTML =
-      '<article class="sh-card' + (aberta && !espera ? ' sh-card--featured' : '') + '"><div class="sh-card__body">' +
-      '<span class="sh-badge selo-turma sh-badge--' + selo[0] + '">' + selo[1] + '</span>' +
-      '<h3 class="sh-card__title">' + mes.charAt(0).toUpperCase() + mes.slice(1) + ' de ' + ini.getFullYear() + '</h3>' +
-      '<p class="sh-heading-1">' + String(ini.getDate()).padStart(2, '0') + ' a ' + String(fim.getDate()).padStart(2, '0') + '</p>' +
-      '<p class="sh-card__meta">de ' + mes + '</p>' +
-      '<p class="sh-card__text">' + info + '</p></div>' + botao + '</article>';
+      '<article class="sh-tile turma__convite sh-tile--' + (aberta && !espera ? 'warm' : 'quiet') + '">' +
+      '<div class="turma__topo"><h3 class="sh-heading-3">' + mes.charAt(0).toUpperCase() + mes.slice(1) + ' de ' + ini.getFullYear() + '</h3>' +
+      '<span class="sh-badge selo-turma sh-badge--' + selo[0] + '">' + selo[1] + '</span></div>' +
+      '<p class="sh-display-xl turma__dias">' + ini.getDate() + ' <small>a</small> ' + fim.getDate() + '</p>' +
+      '<p class="sh-body turma__info">' + info + '</p>' + botao + '</article>';
     lista.appendChild(li);
   });
 
@@ -66,4 +66,29 @@
     proximaEl.innerHTML = 'A Reciclagem de ' + proxima.mes + ' ' + quando;
     proximaEl.hidden = false;
   }
+})();
+
+/* ---------- A mala ---------- */
+(function () {
+  // O desenho responde às caixas pelo CSS. Aqui ficam só a conta e a memória, que não sai deste aparelho.
+  var CHAVE = 'reciclagem:mala';
+  var caixas = [].slice.call(document.querySelectorAll('#mala input[type="checkbox"]'));
+  var conta = document.getElementById('mala-conta');
+  var guardadas = [];
+  try { guardadas = JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { /* sem memória no navegador */ }
+
+  function contar() {
+    var n = caixas.filter(function (c) { return c.checked; }).length;
+    conta.textContent = !n ? 'Marque o que já está na mala.'
+      : n === caixas.length ? 'Tudo na mala.'
+      : n + ' de ' + caixas.length + ' na mala';
+  }
+  caixas.forEach(function (c) {
+    if (guardadas.indexOf(c.id) >= 0) c.checked = true;
+    c.addEventListener('change', function () {
+      contar();
+      try { localStorage.setItem(CHAVE, JSON.stringify(caixas.filter(function (x) { return x.checked; }).map(function (x) { return x.id; }))); } catch (e) { /* segue sem guardar */ }
+    });
+  });
+  contar();
 })();

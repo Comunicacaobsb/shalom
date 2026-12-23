@@ -33,13 +33,14 @@
   </div>
 </header>
 
-<main class="sh-page sh-page--public sh-page--narrow" id="conteudo" tabindex="-1">
-  <section class="sh-hero sh-hero--event sh-hero--rounded" data-sh-surface="inverse">
-    <div class="sh-hero__inner">
-      <p class="sh-hero__eyebrow">Brasília</p>
-      <h1 class="sh-hero__title">Livraria Shalom</h1>
-      <div id="sit"></div>
-    </div>
+<main class="sh-page sh-page--public" id="conteudo" tabindex="-1">
+  <section class="sh-tile sh-tile--cool sh-tile--full sh-tile--hero abertura" id="abertura">
+    <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/livraria.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/livraria-noite.webp" alt=""></div>
+    <p class="sh-tile__meta">Brasília</p>
+    <h1 class="sh-display-md">Livraria Shalom</h1>
+    <p class="sh-body-lg">Reserve pelo celular, pague e retire na livraria.</p>
+    <div class="abertura__sit" id="sit"></div>
+    <div class="sh-tile__actions" id="acoes"><a class="sh-btn sh-btn--secondary" href="https://livrariashalom.org" target="_blank" rel="noopener"><span class="sh-btn__label">Visitar a loja online</span></a></div>
   </section>
   <div class="sh-stack" id="pub" aria-busy="true">
     <div class="sh-skeleton sh-skeleton--title" aria-hidden="true"></div>
@@ -48,7 +49,7 @@
     <p class="sh-visually-hidden" role="status">Carregando o catálogo…</p>
   </div>
   <noscript><p class="sh-body">Para ver o catálogo e reservar pelo celular, ative o JavaScript do navegador.</p></noscript>
-  <section class="sh-page__section" id="rodape" aria-label="Sobre as reservas"></section>
+  <div class="sh-stack" id="rodape"></div>
 </main>
 
 <footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">
