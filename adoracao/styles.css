@@ -1,16 +1,75 @@
 /* Adoração perpétua · Capela Kyrios
-   Só arruma posição e grade. A aparência vem do Shalom DS 3 e do tema kyrios. */
+   A aparência vem do Shalom DS 3 e do tema kyrios. Aqui fica a janela da semana
+   (janela.js), que usa as nove cores do vitral, e a arrumação da página. */
 
-.convite { display: grid; justify-items: start; gap: var(--sh-space-5); }
-.convite__logo { inline-size: 9rem; block-size: auto; aspect-ratio: 1023.86 / 680.64; }
-.versiculo { margin: 0; }
-.versiculo blockquote { margin: 0; }
+.marca { inline-size: 8rem; block-size: auto; aspect-ratio: 1023.86 / 680.64; margin-block-end: var(--sh-space-3); }
 
-.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--sh-space-2); }
-#carregando span { --sh-skeleton-h: 2.75rem; }
-.dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); gap: var(--sh-space-2); }
+/* ---------- título, contagem e legenda ---------- */
+.placar { display: grid; gap: var(--sh-space-4); margin-block-end: var(--sh-space-3); }
+.legenda { display: flex; flex-wrap: wrap; gap: var(--sh-space-2) var(--sh-space-5); margin: 0; padding: 0; list-style: none; color: var(--sh-text-muted); font-size: var(--sh-font-size-sm); }
+.legenda li { display: inline-flex; align-items: center; gap: var(--sh-space-2); }
+.amostra { inline-size: var(--sh-space-5); block-size: var(--sh-space-5); border-radius: var(--sh-radius-indicator); corner-shape: var(--sh-corner-indicator); background-color: color-mix(in srgb, var(--sh-vitral-3) 15%, var(--sh-surface-raised)); }
+.amostra--acesa { background-color: var(--sh-vitral-3); }
+/* Guarda o lugar da frase para a janela não descer quando os horários chegam. */
+#intro { min-block-size: 3lh; }
+@media (min-width: 72rem) { #intro { min-block-size: 2lh; } .placar { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
 
-@media (min-width: 48rem) {
-  .convite { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sh-space-8); }
-  .convite__logo { inline-size: 11rem; }
+/* ---------- a janela ---------- */
+.janela { --rotulo: 5.5rem; --casa: 3.75rem; display: grid; }
+.janela__linha { display: grid; grid-template-columns: var(--rotulo) repeat(var(--colunas), minmax(0, 1fr)); }
+.janela__casa { min-inline-size: 0; }
+.janela__nome { align-self: center; color: var(--sh-text-muted); font-size: var(--sh-font-size-sm); font-weight: var(--sh-weight-strong); }
+.janela__nome[data-agora] { color: var(--sh-text-brand); font-weight: var(--sh-weight-stronger); }
+.janela__topo .janela__nome { padding-block: var(--sh-space-2); text-align: center; }
+
+.janela__hora { position: relative; display: grid; place-items: center; inline-size: 100%; block-size: var(--casa); padding: 0; border: 0; background: none; color: var(--sh-text-default); font: inherit; cursor: pointer; }
+.janela__vidro { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.janela__vidro path { fill: color-mix(in srgb, var(--c) var(--luz, 15%), var(--sh-surface-raised)); stroke: var(--sh-surface-page); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill var(--sh-motion-expressive) var(--sh-motion-ease-enter); transition-delay: calc(var(--ordem, 0) * var(--sh-motion-stagger) + var(--n, 0) * var(--sh-motion-stagger)); }
+.janela__vidro .janela__chumbo { fill: none; stroke-width: 5px; }
+.janela__hora[data-luz="1"] { --luz: 46%; }
+.janela__hora[data-luz="2"] { --luz: 100%; }
+.janela__hora[data-luz="missa"] .janela__vidro path:not(.janela__chumbo) { fill: color-mix(in srgb, var(--sh-vitral-7) 42%, var(--sh-surface-raised)); }
+.janela__hora[data-luz="recolhido"] .janela__vidro path:not(.janela__chumbo) { fill: var(--sh-tile-quiet); }
+.janela[data-apagada] .janela__hora { --luz: 7%; }
+.janela[aria-busy="true"] { pointer-events: none; }
+.janela[aria-busy="true"] .janela__hora > b { visibility: hidden; }
+
+/* Os quatro cantos da janela: arredonda só o de fora, para o chumbo seguir passando para o vizinho. */
+.janela__linha:nth-child(2) .janela__casa:nth-child(2) { clip-path: inset(0 -1rem -1rem 0 round var(--sh-radius-surface) 0 0 0); }
+.janela__linha:nth-child(2) .janela__casa:last-child { clip-path: inset(0 0 -1rem -1rem round 0 var(--sh-radius-surface) 0 0); }
+.janela__linha:last-child .janela__casa:nth-child(2) { clip-path: inset(-1rem -1rem 0 0 round 0 0 0 var(--sh-radius-surface)); }
+.janela__linha:last-child .janela__casa:last-child { clip-path: inset(-1rem 0 0 -1rem round 0 0 var(--sh-radius-surface) 0); }
+
+/* A hora escrita no vidro apagado é o convite. Fica por cima dos vidros vizinhos. */
+.janela__hora > b, .janela__hora > i { position: relative; z-index: 1; }
+.janela__hora > b { font-size: var(--sh-font-size-sm); font-weight: var(--sh-weight-strong); }
+/* O anel vai num véu por cima: os vidros passam da própria casa e o cobririam. */
+.janela__hora:focus-visible { z-index: 2; box-shadow: none; }
+.janela__hora:focus-visible::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: var(--sh-radius-indicator); corner-shape: var(--sh-corner-indicator); box-shadow: var(--sh-focus-ring); }
+@media (hover: hover) and (pointer: fine) {
+  /* Ao passar, o vidro apagado promete a luz que terá. */
+  .janela__hora[data-luz="0"]:hover { --luz: 38%; }
+  .janela__hora:hover .janela__vidro path { transition-delay: calc(var(--n, 0) * var(--sh-motion-stagger)); transition-duration: var(--sh-motion-state); }
 }
+
+/* No celular a janela fica de pé: sete dias lado a lado, a manhã em cima e a noite embaixo. */
+.janela[data-forma="de-pe"] { --rotulo: 2.25rem; --casa: 2.875rem; }
+.janela[data-forma="de-pe"] .janela__nome--hora { font-size: var(--sh-font-size-xs); }
+
+/* ---------- o pedaço da janela, na folha ---------- */
+.trecho { margin-block-end: var(--sh-space-4); overflow: clip; border-radius: var(--sh-radius-surface); corner-shape: var(--sh-corner-surface); }
+.trecho__vidros { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); scale: 1.14; }
+.trecho__casa { position: relative; aspect-ratio: 100 / 72; --luz: 9%; }
+.trecho__casa[data-escolhido] { --luz: 15%; }
+.trecho[data-luz="1"] .trecho__casa[data-escolhido] { --luz: 46%; }
+.trecho[data-luz="2"] .trecho__casa[data-escolhido] { --luz: 100%; }
+.trecho .janela__vidro path { stroke: var(--sh-surface-raised); }
+
+/* ---------- convites e lista ---------- */
+.proxima[hidden] + .palavra { grid-column: 1 / -1; }
+.palavra { margin: 0; justify-content: center; }
+.palavra blockquote { margin: 0; max-inline-size: 18ch; }
+.dia { display: grid; grid-template-columns: 6rem minmax(0, 1fr); }
+.esperam { color: var(--sh-text-muted); font-weight: var(--sh-weight-regular); }
+
+@media (prefers-reduced-motion: reduce) { .janela__vidro path { transition: none; } }

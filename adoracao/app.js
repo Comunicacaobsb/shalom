@@ -1,6 +1,7 @@
 /* Adoração perpétua · Capela Kyrios
-   Mostra as horas da semana, vindas do banco sem login e sem nomes.
-   Cada hora é um link que abre o WhatsApp com a mensagem pronta. */
+   Mostra as horas da semana, vindas do banco sem login e sem nomes: na janela
+   (janela.js), um vidro por hora, e em lista. A hora escolhida abre uma folha,
+   e dela sai o WhatsApp com a mensagem pronta. */
 
 // Os números vêm do banco: a Administração troca no Portal (Adoração, Contatos e meta).
 // Este só vale quando o banco não responde. Com DDD, sem o 55.
@@ -20,23 +21,21 @@ const WHATSAPP_AJUDA = 'Olá! Tenho uma dúvida sobre a Adoração Perpétua.';
 
 // Segunda a domingo; ds é o dia_semana do banco (0 domingo a 6 sábado)
 const DIAS = [
-  { ds: 1, nome: 'Segunda', em: 'na' },
-  { ds: 2, nome: 'Terça', em: 'na' },
-  { ds: 3, nome: 'Quarta', em: 'na' },
-  { ds: 4, nome: 'Quinta', em: 'na' },
-  { ds: 5, nome: 'Sexta', em: 'na' },
-  { ds: 6, nome: 'Sábado', em: 'no' },
-  { ds: 0, nome: 'Domingo', em: 'no' },
+  { ds: 1, nome: 'Segunda', curto: 'Seg', em: 'na' },
+  { ds: 2, nome: 'Terça', curto: 'Ter', em: 'na' },
+  { ds: 3, nome: 'Quarta', curto: 'Qua', em: 'na' },
+  { ds: 4, nome: 'Quinta', curto: 'Qui', em: 'na' },
+  { ds: 5, nome: 'Sexta', curto: 'Sex', em: 'na' },
+  { ds: 6, nome: 'Sábado', curto: 'Sáb', em: 'no' },
+  { ds: 0, nome: 'Domingo', curto: 'Dom', em: 'no' },
 ];
+const HORAS = Array.from({ length: 16 }, (_, i) => i + 6); // das 6h às 22h
 const ESPECIAL = { missa: 'Missa', recolhido: 'Santíssimo recolhido' };
-const INTRO_TODOS = 'Escolha o dia e a hora. Se a hora já tem adorador, você pode somar: mais de uma pessoa na mesma hora é bom.';
-const SETA = '<i data-sh-icon="seta" class="sh-btn__icon"></i>';
+const SOMAR = 'Você pode somar: mais de uma pessoa na mesma hora é bom.';
 
 const $ = (s) => document.querySelector(s);
 const faixa = (h) => `${h}h às ${h + 1}h`;
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-const marcado = (nome) => $(`input[name="${nome}"]:checked`).value;
-let introVagos = '';
 
 function whatsappURL(dia, horario) {
   const msg = WHATSAPP_MSG
@@ -66,95 +65,127 @@ function rpc(nome) {
   return c.rpc(nome).then((r) => r, (e) => ({ data: null, error: { message: String((e && e.message) || e) } }));
 }
 
-/* ---------- desenho ---------- */
-// Na visão dos vagos, cada hora é um botão; em "todos", uma linha com o estado escrito.
-function hora(D, x, todos) {
-  const texto = `<span class="sh-visually-hidden">${D.nome}, das </span>${faixa(x.hora)}`;
-  const selo = (cor, nome) => `<div class="sh-list__meta"><span class="sh-badge sh-badge--${cor} sh-badge--sm">${nome}</span></div>`;
-  if (x.tipo !== 'normal') return `<div class="sh-list__main"><span class="sh-list__title">${texto}</span></div>${selo('neutral', ESPECIAL[x.tipo])}`;
-  const url = whatsappURL(`${D.em} ${D.nome.toLowerCase()}`, faixa(x.hora));
-  const link = `href="${url}" target="_blank" rel="noopener"`;
-  if (!todos) return `<a class="sh-btn sh-btn--secondary sh-btn--block" ${link}><span class="sh-btn__label">${texto}</span></a>`;
-  return `<div class="sh-list__main"><a class="sh-list__title" ${link}>${texto}</a></div>${x.tem_adorador ? selo('neutral', 'Com adorador') : selo('warning', 'Vago')}`;
-}
-const listaHoras = (D, linhas, todos) => `<ul class="${todos ? 'sh-list' : 'horas'}" aria-label="${D.nome}">${linhas.map((x) => `<li${todos ? ' class="sh-list__row"' : ''}>${hora(D, x, todos)}</li>`).join('')}</ul>`;
-const painelDia = (titulo, corpo) => `<section class="sh-panel"><div class="sh-panel__head">${titulo}</div><div class="sh-panel__body">${corpo}</div></section>`;
+/* ---------- a semana ---------- */
+let semana = {}; // "ds-hora" → { ds, hora, tipo, luz }
+const chave = (ds, h) => `${ds}-${h}`;
 
-function desenhar(horas) {
-  const semana = DIAS.map((D) => {
-    const linhas = horas.filter((x) => x.dia_semana === D.ds);
-    return { D, linhas, vagas: linhas.filter((x) => x.tipo === 'normal' && !x.tem_adorador), especiais: linhas.filter((x) => x.tipo !== 'normal') };
+// O banco diz se há adorador. Se um dia disser quantos (`pessoas`), o vidro acende aos poucos: uma pessoa, meia-luz.
+function luz(x) {
+  if (Number.isFinite(x.pessoas)) return Math.max(0, Math.min(2, x.pessoas));
+  return x.tem_adorador ? 2 : 0;
+}
+function guardar(horas) {
+  semana = {};
+  horas.forEach((x) => {
+    const ds = Number(x.dia_semana), hora = Number(x.hora), tipo = ESPECIAL[x.tipo] ? x.tipo : 'normal';
+    semana[chave(ds, hora)] = { ds, hora, tipo, luz: tipo === 'normal' ? luz(x) : 0 };
   });
-  const total = semana.reduce((s, d) => s + d.vagas.length, 0);
-  introVagos = total
-    ? `Ainda faltam adoradores em ${plural(total, 'hora', 'horas')} da semana. Escolha a que você pode assumir.`
-    : 'Todos os horários da semana têm adorador. Você pode somar a qualquer um.';
+}
+const livre = (x) => x && x.tipo === 'normal' && !x.luz;
+const situacao = (x) => (x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.luz ? 'com adorador' : 'espera alguém');
 
-  $('#vagos').innerHTML = semana.map(({ D, vagas, especiais }) => `<li>${painelDia(
-    `<h3 class="sh-panel__title">${D.nome}</h3>`,
-    `${vagas.length ? listaHoras(D, vagas, false) : `<p class="sh-body">Todos os horários com adorador. Você pode somar a qualquer um.</p>
-      <button type="button" class="sh-btn sh-btn--secondary" data-ver-dia="${D.ds}"><span class="sh-btn__label">Ver os horários de ${D.nome.toLowerCase()}</span>${SETA}</button>`}
-      ${especiais.length ? `<ul class="sh-cluster">${especiais.map((x) => `<li class="sh-caption">${ESPECIAL[x.tipo]} às ${x.hora}h</li>`).join('')}</ul>` : ''}`
-  )}</li>`).join('');
-
-  $('#dias').innerHTML = semana.map(({ D, vagas }, i) => `<label class="sh-radio sh-radio--card"><input class="sh-radio__input" type="radio" name="dia" value="${D.ds}"${i ? '' : ' checked'}><span class="sh-radio__box"></span><span class="sh-radio__label">${D.nome}</span><span class="sh-radio__hint">${vagas.length ? plural(vagas.length, 'vago', 'vagos') : 'sem vaga'}</span></label>`).join('');
-
-  $('#paineis').innerHTML = semana.map(({ D, linhas, vagas }) => `<div class="painel" data-dia="${D.ds}">${painelDia(
-    `<h3 class="sh-panel__title" id="dia-${D.ds}" tabindex="-1">${D.nome}</h3>`,
-    `<p class="sh-body">${vagas.length ? `${plural(vagas.length, 'horário vago', 'horários vagos')}. As horas com adorador também podem ser escolhidas.` : 'Todos os horários com adorador. Você pode somar a qualquer um.'}</p>
-    ${listaHoras(D, linhas, true)}`
-  )}</div>`).join('');
-
-  aplicar();
+// O dia e a hora de Brasília, onde quer que a pessoa esteja.
+function agora() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return { ds: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), hora: Number(p.hour) };
+}
+function proximaLivre() {
+  const a = agora();
+  for (let i = 0; i <= 7; i++) {
+    const ds = (a.ds + i) % 7;
+    const h = HORAS.find((x) => (i || x > a.hora) && livre(semana[chave(ds, x)]));
+    if (h !== undefined) return { ds, hora: h, quando: i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : DIAS.find((D) => D.ds === ds).nome };
+  }
+  return null;
 }
 
-// Os rádios guardam a escolha; aqui só se mostra o que eles dizem.
-function aplicar() {
-  const todos = marcado('modo') === 'todos';
-  const dia = marcado('dia');
-  $('#vagos').hidden = todos;
-  $('#todos').hidden = !todos;
-  $('#h-horarios').textContent = todos ? 'Todos os horários da semana' : 'Horários vagos desta semana';
-  $('#intro').textContent = todos ? INTRO_TODOS : introVagos;
-  document.querySelectorAll('.painel').forEach((p) => { p.hidden = p.dataset.dia !== dia; });
+/* ---------- desenho ---------- */
+function janela(carregada) {
+  Janela.montar($('#janela'), {
+    dias: DIAS, horas: HORAS, agora: agora(), aoEscolher: abrirHora,
+    celula: (ds, h) => {
+      const x = semana[chave(ds, h)] || { tipo: 'normal', luz: 0 };
+      return { tipo: x.tipo, luz: x.luz, fala: `${DIAS.find((D) => D.ds === ds).nome}, ${faixa(h)}, ${carregada ? situacao(x) : 'carregando'}` };
+    },
+  });
+}
+
+function desenhar() {
+  const todas = Object.values(semana).filter((x) => x.tipo === 'normal');
+  const vagas = todas.filter(livre).length;
+  $('#intro').textContent = vagas
+    ? `${plural(todas.length - vagas, 'vidro aceso', 'vidros acesos')} nesta semana. ${vagas === 1 ? '1 hora ainda espera' : `${vagas} horas ainda esperam`} alguém. Toque num vidro para escolher.`
+    : `Todas as horas da semana têm adorador. ${SOMAR}`;
+  janela(true);
+
+  const p = proximaLivre();
+  $('#proxima').hidden = !p;
+  if (p) {
+    $('#proxima-hora').textContent = `${p.quando}, ${faixa(p.hora)}`;
+    $('#proxima-abrir').onclick = () => abrirHora(p.ds, p.hora);
+  }
+
+  $('#dias').innerHTML = DIAS.map((D) => {
+    const linhas = HORAS.map((h) => semana[chave(D.ds, h)]).filter(Boolean);
+    const n = linhas.filter(livre).length;
+    return `<details class="sh-accordion__item"><summary class="sh-accordion__trigger"><span class="dia"><span>${D.nome}</span> <span class="esperam">${n ? plural(n, 'hora espera alguém', 'horas esperam alguém') : 'todas com adorador'}</span></span><i data-sh-icon="descer"></i></summary>
+      <div class="sh-accordion__panel"><ul class="sh-list" aria-label="Horas de ${D.nome.toLowerCase()}">${linhas.map((x) => linhaHora(D, x)).join('')}</ul></div></details>`;
+  }).join('');
+  $('#lista').hidden = false;
+}
+function linhaHora(D, x) {
+  const selo = x.tipo !== 'normal' ? ['neutral', ESPECIAL[x.tipo]] : x.luz ? ['neutral', 'Com adorador'] : ['warning', 'Espera alguém'];
+  const nome = `<span class="sh-visually-hidden">${D.nome}, das </span>${faixa(x.hora)}`;
+  return `<li class="sh-list__row"><div class="sh-list__main">${x.tipo === 'normal' ? `<a class="sh-list__title" href="${linkHora(D, x.hora)}" target="_blank" rel="noopener">${nome}</a>` : `<span class="sh-list__title">${nome}</span>`}</div>
+    <div class="sh-list__meta"><span class="sh-badge sh-badge--${selo[0]} sh-badge--sm">${selo[1]}</span></div></li>`;
+}
+const linkHora = (D, h) => whatsappURL(`${D.em} ${D.nome.toLowerCase()}`, faixa(h));
+
+/* A folha: um pedaço da janela com o vidro escolhido. Vazio, ele acende para mostrar o que a hora vira com a pessoa. */
+function abrirHora(ds, h) {
+  const x = semana[chave(ds, h)]; if (!x) return;
+  const D = DIAS.find((d) => d.ds === ds), normal = x.tipo === 'normal';
+  $('#hora-t').textContent = `${D.nome}, ${faixa(h)}`;
+  $('#hora-quando').textContent = normal ? (x.luz ? 'Esta hora tem adorador' : 'Esta hora espera alguém') : ESPECIAL[x.tipo];
+  $('#hora-texto').textContent = !normal ? (x.tipo === 'missa' ? 'Nesta hora há Missa. Escolha outro vidro para a sua adoração.' : 'Nesta hora o Santíssimo fica recolhido. Escolha outro vidro para a sua adoração.')
+    : x.luz ? SOMAR : 'Com você, este vidro acende.';
+  $('#hora-aviso').hidden = $('#hora-assumir').hidden = !normal;
+  $('#hora-assumir').href = linkHora(D, h);
+  const v = $('#hora-vidro');
+  v.hidden = !normal;
+  v.innerHTML = Janela.trecho(DIAS.indexOf(D), h - 6);
+  v.dataset.luz = x.luz;
+  ShalomSurface.open('#hora');
+  if (normal && !x.luz) setTimeout(() => { v.dataset.luz = 2; }, 450);
 }
 
 function estado(e) {
-  $('#carregando').hidden = e !== 'carregando';
   $('#erro').hidden = e !== 'erro';
-  $('#lista').hidden = e !== 'ok';
+  $('#janela').hidden = $('.legenda').hidden = e === 'erro';
+  $('#convites').hidden = e !== 'ok';
+  $('#janela').setAttribute('aria-busy', String(e === 'carregando'));
+  $('#intro').hidden = e === 'erro';
+  if (e !== 'ok') $('#lista').hidden = true;
 }
 
 // ponytail: sem tempo-limite próprio; a falha aparece quando o navegador desiste da conexão.
 async function carregar(focar) {
-  estado('carregando');
+  $('#intro').textContent = 'Carregando os horários…';
+  semana = {};
+  estado('carregando'); janela(false);
   const { data, error } = await rpc('capela_adoracao_vagas');
   const ok = !error && data && data.horas;
   if (ok) {
     Object.assign(contato, Object.fromEntries(Object.entries(data.contatos || {}).filter(([, v]) => v)));
     ligarContatos();
-    desenhar(data.horas);
+    guardar(data.horas);
+    desenhar();
   }
   estado(ok ? 'ok' : 'erro');
   if (focar) $(ok ? '#h-horarios' : '#tentar').focus();
 }
 
 /* ---------- ações ---------- */
-$('#lista').addEventListener('change', aplicar);
-
-// Dia sem vaga: "Ver os horários de quinta" leva direto àquele dia.
-$('#vagos').addEventListener('click', (ev) => {
-  const bt = ev.target.closest('[data-ver-dia]');
-  if (!bt) return;
-  const dia = bt.dataset.verDia;
-  $('input[name="modo"][value="todos"]').checked = true;
-  $(`input[name="dia"][value="${dia}"]`).checked = true;
-  aplicar();
-  const titulo = $(`#dia-${dia}`);
-  titulo.focus({ preventScroll: true });
-  titulo.scrollIntoView({ block: 'start' });
-});
-
 $('#tentar').addEventListener('click', () => carregar(true));
 function ligarContatos() {
   $('#wa-geral').href = wa(contato.assumir, WHATSAPP_GERAL);

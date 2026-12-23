@@ -33,26 +33,37 @@
     </div>
   </header>
 
-  <main id="conteudo" class="sh-page sh-page--public sh-page--narrow">
-    <header class="convite">
-      <svg class="convite__logo" viewBox="0 0 1023.86 680.64" role="img" aria-label="Capela Kyrios"><use href="kyrios.svg#kyrios"/></svg>
-      <div class="sh-stack">
-        <h1 class="sh-display-sm">Adoração perpétua</h1>
-        <p class="sh-body-lg">Escolha uma hora da semana para ficar com Jesus, diante do Santíssimo, na Capela Kyrios.</p>
-        <figure class="versiculo">
-          <blockquote class="sh-quote">“Então não pudestes vigiar uma hora comigo?”</blockquote>
-          <figcaption class="sh-caption">Mt 26,40</figcaption>
-        </figure>
+  <main id="conteudo" class="sh-page sh-page--public">
+    <!-- Abertura: o convite e o Santíssimo no altar -->
+    <section class="sh-tile sh-tile--warm sh-tile--hero sh-tile--full" aria-labelledby="h-adoracao">
+      <div class="sh-scene" aria-hidden="true">
+        <img class="sh-scene__day" src="/ds/v3/assets/cenas/adoracao.webp" alt="" width="760" height="760" fetchpriority="high">
+        <img class="sh-scene__night" src="/ds/v3/assets/cenas/adoracao-noite.webp" alt="" width="760" height="760">
       </div>
-    </header>
+      <svg class="marca" viewBox="0 0 1023.86 680.64" role="img" aria-label="Capela Kyrios"><use href="kyrios.svg#kyrios"/></svg>
+      <h1 class="sh-display-sm" id="h-adoracao">Adoração perpétua</h1>
+      <p class="sh-body-lg">Escolha uma hora da semana para ficar com Jesus, diante do Santíssimo.</p>
+      <div class="sh-tile__actions">
+        <a class="sh-btn sh-btn--primary sh-btn--lg" href="#h-horarios"><span class="sh-btn__label">Escolher uma hora</span></a>
+      </div>
+    </section>
 
+    <!-- A janela da semana: um vidro por hora -->
     <section class="sh-page__section" aria-labelledby="h-horarios">
-      <h2 class="sh-heading-2" id="h-horarios" tabindex="-1">Horários vagos desta semana</h2>
-
-      <div id="carregando" role="status">
-        <p class="sh-body">Carregando os horários…</p>
-        <div class="horas" aria-hidden="true"><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span><span class="sh-skeleton"></span></div>
+      <div class="placar">
+        <div class="sh-stack">
+          <h2 class="sh-heading-1" id="h-horarios" tabindex="-1">Cada hora acende um vidro</h2>
+          <p class="sh-body-lg" id="intro" role="status">Carregando os horários…</p>
+        </div>
+        <ul class="legenda" aria-label="Como ler a janela">
+          <li><span class="amostra amostra--acesa" aria-hidden="true"></span>Com adorador</li>
+          <li><span class="amostra" aria-hidden="true"></span>Espera alguém</li>
+          <li><i data-sh-icon="eucaristia" data-sh-icon-size="20"></i>Missa</li>
+          <li><i data-sh-icon="ocultar" data-sh-icon-size="20"></i>Santíssimo recolhido</li>
+        </ul>
       </div>
+
+      <div class="janela" id="janela" role="grid" aria-label="Semana na capela, das 6h às 22h. Use as setas para andar pelas horas." aria-busy="true"></div>
 
       <div id="erro" role="alert" hidden>
         <div class="sh-error-state">
@@ -64,23 +75,50 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="sh-stack" id="lista" hidden>
-        <p class="sh-body" id="intro" aria-live="polite"></p>
-        <p class="sh-caption">Toque numa hora e o WhatsApp abre com a mensagem pronta.</p>
-        <div class="sh-segmented" role="radiogroup" aria-label="Mostrar">
-          <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="modo" value="vagos" checked><span class="sh-segmented__label">Horários vagos</span></label>
-          <label class="sh-segmented__option"><input class="sh-segmented__input" type="radio" name="modo" value="todos"><span class="sh-segmented__label">Todos os horários</span></label>
-        </div>
-        <ul class="sh-stack" id="vagos"></ul>
-        <div class="sh-stack" id="todos" hidden>
-          <p class="sh-label" id="qual-dia">Qual dia?</p>
-          <div class="dias" id="dias" role="radiogroup" aria-labelledby="qual-dia"></div>
-          <div id="paineis"></div>
-        </div>
-      </div>
+    <!-- A próxima hora que espera alguém e a Palavra -->
+    <div class="sh-bento" id="convites" hidden>
+      <article class="sh-tile sh-tile--blush sh-tile--wide sh-tile--lg-3 proxima" id="proxima" hidden>
+        <p class="sh-tile__meta">A próxima hora que espera alguém</p>
+        <h3 class="sh-heading-1" id="proxima-hora"></h3>
+        <div class="sh-tile__actions"><button type="button" class="sh-btn sh-btn--primary" id="proxima-abrir"><span class="sh-btn__label">Ver esta hora</span></button></div>
+      </article>
+      <figure class="sh-tile sh-tile--deep sh-tile--wide sh-tile--lg-3 palavra">
+        <svg class="sh-tile__ornament" viewBox="0 0 240 300" aria-hidden="true" data-sh-olive></svg>
+        <blockquote class="sh-quote">“Então não pudestes vigiar uma hora comigo?”</blockquote>
+        <figcaption class="sh-tile__meta">Mt 26,40</figcaption>
+      </figure>
+    </div>
+
+    <!-- A mesma semana, em texto -->
+    <section class="sh-page__section" id="lista" aria-labelledby="h-lista" hidden>
+      <h2 class="sh-heading-2" id="h-lista">Prefere ver em lista?</h2>
+      <div class="sh-accordion" id="dias"></div>
     </section>
   </main>
+
+  <!-- A resposta ao toque num vidro -->
+  <dialog class="sh-sheet" id="hora" aria-labelledby="hora-t">
+    <div class="sh-sheet__box">
+      <span class="sh-sheet__grip" aria-hidden="true"></span>
+      <header class="sh-sheet__head">
+        <div>
+          <h2 class="sh-sheet__title" id="hora-t"></h2>
+          <p class="sh-sheet__lede" id="hora-quando"></p>
+        </div>
+        <button type="button" class="sh-sheet__close" data-sh-close aria-label="Fechar"><i data-sh-icon="fechar"></i></button>
+      </header>
+      <div class="sh-sheet__body">
+        <div class="trecho" id="hora-vidro" aria-hidden="true"></div>
+        <p class="sh-body-lg" id="hora-texto"></p>
+        <p class="sh-caption" id="hora-aviso">O WhatsApp abre com a mensagem pronta para a Administração da Adoração.</p>
+      </div>
+      <footer class="sh-sheet__foot">
+        <a class="sh-btn sh-btn--primary sh-btn--block" id="hora-assumir" href="https://wa.me/5561982497559" target="_blank" rel="noopener"><span class="sh-btn__label">Quero esta hora</span></a>
+      </footer>
+    </div>
+  </dialog>
 
   <footer class="sh-footer sh-footer--compact" data-sh-surface="inverse">
     <div class="sh-footer__bar">
@@ -96,8 +134,11 @@
   <script src="/ds/v3/js/shalom-ds.js" defer></script>
   <script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
   <script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+  <script src="/ds/v3/js/shalom-ds-surface.js" defer></script>
+  <script src="/ds/v3/js/shalom-ds-chapel.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous" defer></script>
   <script src="../js/config.js" defer></script>
+  <script src="janela.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 
