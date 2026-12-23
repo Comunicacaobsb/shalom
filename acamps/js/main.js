@@ -1,4 +1,5 @@
-/* Contagem regressiva do Acamp's 2026.2: antes, durante e depois do evento. */
+/* Acamp's 2026.2. Duas coisas: a página sabe se o evento está por vir, acontecendo ou já passou;
+   e as lâmpadas do varal acendem uma a uma quando aparecem. */
 (function () {
   var INICIO = new Date('2026-07-22T00:00:00-03:00');
   var FIM = new Date('2026-07-27T00:00:00-03:00'); /* fim do dia 26 */
@@ -13,8 +14,14 @@
   function tique() {
     var agora = new Date();
     if (agora >= FIM) {
-      titulo.textContent = "o Acamp's 2026.2 já aconteceu. até a próxima!";
+      titulo.textContent = "o Acamp's 2026.2 já aconteceu. ";
+      var ate = document.createElement('span');
+      ate.className = 'fatos__ate';
+      ate.textContent = 'até a próxima!';
+      titulo.appendChild(ate);
       grade.hidden = true;
+      /* Convite que venceu: cada texto traz a versão de depois em data-depois. */
+      document.querySelectorAll('[data-depois]').forEach(function (el) { el.textContent = el.getAttribute('data-depois'); });
       return;
     }
     if (agora >= INICIO) {
@@ -31,4 +38,25 @@
     setTimeout(tique, 1000);
   }
   tique();
+})();
+
+(function () {
+  var varais = document.querySelectorAll('[data-luzes]');
+  function acende(el) { el.setAttribute('data-luzes', 'acesas'); }
+  if (!('IntersectionObserver' in window)) { varais.forEach(acende); return; }
+  var olho = new IntersectionObserver(function (vistos) {
+    vistos.forEach(function (v) { if (v.isIntersecting) { acende(v.target); olho.unobserve(v.target); } });
+  }, { threshold: 0.4 });
+  varais.forEach(function (el) { olho.observe(el); });
+
+  /* Trocou para o escuro: as luzes acendem de novo, uma a uma. */
+  document.addEventListener('sh:theme', function (e) {
+    if (e.detail.theme !== 'dark') return;
+    varais.forEach(function (el) {
+      if (el.getAttribute('data-luzes') !== 'acesas') return;
+      el.setAttribute('data-luzes', 'apagadas');
+      el.getBoundingClientRect();
+      acende(el);
+    });
+  });
 })();
