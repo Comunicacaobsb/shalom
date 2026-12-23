@@ -1,6 +1,6 @@
 {
  "sobre": "Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system.",
- "versao": "3.0.0",
+ "versao": "3.0.1",
  "classes": [
   "sh-accordion",
   "sh-accordion--boxed",
@@ -1918,6 +1918,7 @@
    "--sh-page-edge",
    "--sh-page-edge-now",
    "--sh-page-end",
+   "--sh-page-foot",
    "--sh-page-gap",
    "--sh-page-intro-min",
    "--sh-page-section-gap",

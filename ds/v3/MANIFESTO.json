@@ -1,11 +1,11 @@
 {
   "sistema": "Shalom DS",
-  "versao": "3.0.0",
+  "versao": "3.0.1",
   "trilha": "v3",
   "publicado_em": "2026-12-22",
   "fonte": "ShalomProject/design-system (canônico). Não edite esta cópia.",
   "arquivos_total": 275,
-  "bytes_total": 6093051,
+  "bytes_total": 6094553,
   "arquivos": {
     "assets/brand/README.md": {
       "sha256": "b44346d584c4265365b9e7710a8048d882b4bcf280630980790f2d5879b2966c",
@@ -952,8 +952,8 @@
       "bytes": 682
     },
     "components/admin.css": {
-      "sha256": "c4ab68fd81697732b61e47f39b6ce7858e9dfdece791d9a92b19b79a133e6632",
-      "bytes": 63719
+      "sha256": "610d5b793c41bbabad087f91b8957a1cfc518316bbb8fcefe3dee1e4547e4f6f",
+      "bytes": 63806
     },
     "components/bento.css": {
       "sha256": "350a800db8254304179ddf950933951e93746133af63fe82f12bf187644a0fcb",
@@ -964,8 +964,8 @@
       "bytes": 4301
     },
     "components/data.css": {
-      "sha256": "22d1eb059cec9b848a83e55b3b7a0475cb81155fe7e4a52eba36f59a4893a57f",
-      "bytes": 113294
+      "sha256": "e10e2bf1bff313fc10c5a209587329939c859a833c70a8b9c36737312db42372",
+      "bytes": 113725
     },
     "components/expressive.css": {
       "sha256": "a449ddde9f76a4a0b17796fbe46109c704096efc71eeeefc3b591462496168ff",
@@ -984,28 +984,28 @@
       "bytes": 42336
     },
     "components/form.css": {
-      "sha256": "a62449f5ffa9170e2cdb973e942add21adb315444d0df885f405102fd57ce03c",
-      "bytes": 72317
+      "sha256": "633c0b1e2bcd085d8efbf247bcec79f13705c5d9397ab120cbfaf0510f042826",
+      "bytes": 72604
     },
     "components/foundation.css": {
-      "sha256": "ded66ebb1256dc9fb347139bb5b472ef6d050d0ca02e8516d1240e25b9d7ef83",
-      "bytes": 55614
+      "sha256": "649fbc73be143de1e8e0a8b902c8c58c811ad50b5da120d76f4ef4574d38ef20",
+      "bytes": 55672
     },
     "components/internal.css": {
       "sha256": "3b7e43a5fca0b55927efb7c4fd14e84e55aa8ebd96ff0bf16a52434281b38518",
       "bytes": 32937
     },
     "components/navigation.css": {
-      "sha256": "321554bd23ce887680e2e905a3c780e9e027bd72afc4d70d70dc35ff1f19cbf3",
-      "bytes": 77833
+      "sha256": "159839086958a48ef00f5b4c934b3c84990b373a4f3f6ef211190a361c9f9888",
+      "bytes": 77920
     },
     "components/page.css": {
-      "sha256": "7b0198a6ce85c94f44c2089952739995499f7a61f8c813c936df1b8e73d81baf",
-      "bytes": 6485
+      "sha256": "1e6a74683ae04e38c3e6fd4c1428e8eb73f19a0859343a2347bb252f7ce303a3",
+      "bytes": 6852
     },
     "components/surface.css": {
-      "sha256": "408eca7a7d28c84eff5c05763ceac3823a04a0366188c8f5cd1234886374d55b",
-      "bytes": 79636
+      "sha256": "0488bf562315f6f9cf56700b926767e1f272a750374a0689e0f71d1de40c356c",
+      "bytes": 79821
     },
     "foundations/layout.css": {
       "sha256": "306897cfd3b5b5185e048031c25550e3b93f8f1f7d1e2eb75dc5734c9af5bb04",
@@ -1104,7 +1104,7 @@
       "bytes": 16214
     },
     "tokens/tokens.json": {
-      "sha256": "c936a2aabd29806ca18ba5b1e73a14a40ad64a8f2b1113e91b1cb71ad2aed37d",
+      "sha256": "203c9a57a7f8397669fa6fe56b9447a58eb54428c54823fc000ffc77c288c0d7",
       "bytes": 120765
     }
   }

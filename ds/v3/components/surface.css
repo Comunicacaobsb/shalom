@@ -756,7 +756,7 @@
     padding: var(--sh-space-2) var(--sh-space-3);
     border: var(--sh-border-width-hair) solid
             var(--sh-tooltip-border, transparent);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-tooltip-bg, var(--sh-surface-inverse));
     box-shadow: var(--sh-shadow-float);
@@ -1752,8 +1752,10 @@
     align-items: center;
     padding: var(--sh-copy-padding, var(--sh-space-2));
     padding-inline-start: var(--sh-space-3);
-    /* Sem contorno: o campo de cor separa a caixa. */
-    border-radius: var(--sh-radius-control);
+    /* Sem contorno: o campo de cor separa a caixa. O raio para no de mídia:
+       numa linha a forma é a mesma, e com a chave em duas linhas a caixa
+       não vira um oval. */
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-copy-bg, var(--sh-surface-sunken));
   }

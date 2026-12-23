@@ -82,7 +82,7 @@ O tema entra por `data-sh-theme` no `<html>` mais o arquivo do tema. Nenhum sele
 
 ### R11 · Todo raio vem com o seu canto
 
-`border-radius: var(--sh-radius-X)` anda junto de `corner-shape: var(--sh-corner-X)`. X é `control`, `field`, `surface`, `media`, `indicator`, `pill` ou `circle`. Nunca `--sh-radius-md` e outros tamanhos brutos. O canto squircle é a forma da casa. Sem o par, o canto sai comum. **Automática.**
+`border-radius: var(--sh-radius-X)` anda junto de `corner-shape: var(--sh-corner-X)`. X é `control`, `field`, `surface`, `media`, `indicator`, `pill` ou `circle`. Nunca `--sh-radius-md` e outros tamanhos brutos. `control` e `pill` são para o que tem uma linha só, como botão e selo. Caixa que pode crescer, como lista, cartão ou campo com botão dentro, usa `surface` ou `media`. O canto squircle é a forma da casa. Sem o par, o canto sai comum. E `control` é uma pílula inteira: numa caixa alta, ela vira um oval. **Automática.**
 
 - Errado: `border-radius: 12px;`
 - Certo: `border-radius: var(--sh-radius-surface); corner-shape: var(--sh-corner-surface);`

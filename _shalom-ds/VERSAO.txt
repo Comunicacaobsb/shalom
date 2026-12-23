@@ -1,1 +1,1 @@
-Shalom DS 3.0.0. Pasta gerada por distribuicao/publicar-ds.sh. Não edite aqui.
+Shalom DS 3.0.1. Pasta gerada por distribuicao/publicar-ds.sh. Não edite aqui.

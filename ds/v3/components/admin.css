@@ -1049,7 +1049,7 @@
     justify-content: space-between;
     gap: var(--sh-space-3);
     padding: var(--sh-space-3) var(--sh-space-4);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-selected);
   }
@@ -1194,7 +1194,7 @@
     place-items: center;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-page);
     color: var(--sh-text-muted);
@@ -1364,7 +1364,7 @@
     align-items: center;
     gap: var(--sh-space-3);
     padding: var(--sh-space-2) var(--sh-space-3);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-raised);
     box-shadow: var(--sh-shadow-float);

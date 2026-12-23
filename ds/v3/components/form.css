@@ -212,6 +212,7 @@
   .sh-checkbox__hint,
   .sh-radio__hint,
   .sh-switch__hint {
+    display: block; /* dentro do rótulo, a explicação também começa em outra linha */
     grid-column: 2;
     font-size: var(--sh-font-size-sm);
     line-height: var(--sh-leading-normal);
@@ -577,8 +578,10 @@
     padding: var(--sh-space-1);
     border: var(--sh-border-width-hair) solid var(--sh-segmented-track-border, var(--sh-border-subtle));
     /* Trilho concêntrico (DEC-049): raio da opção + o respiro. O raio de
-       superfície (24px) num trilho de 46px virava pílula deformada. */
-    border-radius: calc(var(--sh-radius-control) + var(--sh-space-1));
+       superfície (24px) num trilho de 46px virava pílula deformada. Para no
+       raio de mídia: quando as opções descem de linha, o trilho cresce sem
+       virar um oval. */
+    border-radius: calc(min(var(--sh-radius-control), var(--sh-radius-media)) + var(--sh-space-1));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-sunken);
   }
@@ -1134,7 +1137,7 @@
     padding-block: var(--sh-space-2);
     padding-inline: var(--sh-space-3);
     border: var(--sh-border-width-hair) solid var(--sh-option-border, transparent);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-option-bg, transparent);
     color: var(--sh-option-fg, var(--sh-text-default));
@@ -1665,7 +1668,7 @@
     align-items: center;
     padding: var(--sh-space-2) var(--sh-space-3);
     border: var(--sh-border-width-hair) solid var(--sh-file-item-border, transparent);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-sunken);
   }

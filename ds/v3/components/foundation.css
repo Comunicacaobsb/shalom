@@ -1248,7 +1248,7 @@
 
   .sh-alert--inline {
     --sh-alert-padding: var(--sh-space-3);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
   }
   .sh-alert--banner {
@@ -1271,7 +1271,7 @@
     overflow: hidden;
     inline-size: var(--sh-skeleton-w, 100%);
     block-size: var(--sh-skeleton-h, 1rem);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-tone);
   }

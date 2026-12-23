@@ -440,7 +440,7 @@
     text-align: start;
   }
   :is(label, button).sh-list__title { cursor: pointer; }
-  :is(label, button).sh-list__title::after { content: ''; position: absolute; inset: 0; border-radius: var(--sh-radius-control); corner-shape: var(--sh-corner-control); }
+  :is(label, button).sh-list__title::after { content: ''; position: absolute; inset: 0; border-radius: min(var(--sh-radius-control), var(--sh-radius-media)); corner-shape: var(--sh-corner-control); }
   .sh-list__row:has(:is(label, button).sh-list__title) > :is(.sh-list__actions, .sh-list__select) { position: relative; z-index: 1; }
   button.sh-list__title:focus-visible { outline: none; box-shadow: none; }
   button.sh-list__title:focus-visible::after { inset: var(--sh-space-1); box-shadow: var(--sh-focus-ring); }
@@ -534,7 +534,7 @@
   .sh-list__row:has(> .sh-list__select:checked),
   .sh-list__row:has([aria-current]:not([aria-current="false"])) {
     border-block-end-color: transparent;
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     background-color: var(--sh-surface-selected);
   }
@@ -1245,7 +1245,7 @@
     min-inline-size: var(--sh-calendar-cell-min, var(--sh-touch-target));
     padding: var(--sh-space-1);
     border: var(--sh-border-width-hair) solid var(--sh-calendar-day-border, transparent);
-    border-radius: var(--sh-calendar-radius, var(--sh-radius-control));
+    border-radius: var(--sh-calendar-radius, min(var(--sh-radius-control), var(--sh-radius-media)));
     corner-shape: var(--sh-calendar-corner, var(--sh-corner-control));
     /* Transparente por padrao, e isto e decisao medida, nao economia.
        Pintar a celula de --sh-surface-default parece bom sobre a pagina
@@ -1310,8 +1310,8 @@
     min-block-size: 1.75rem;
     padding-inline: var(--sh-space-1);
     border: var(--sh-border-width-hair) solid transparent;
-    border-radius: var(--sh-radius-circle);
-    corner-shape: var(--sh-corner-circle);
+    border-radius: var(--sh-radius-pill);
+    corner-shape: var(--sh-corner-pill);
     font-size: var(--sh-font-size-sm);
     font-weight: var(--sh-weight-strong);
     line-height: var(--sh-leading-none);
@@ -1587,7 +1587,7 @@
     min-block-size: var(--sh-touch-target);
     padding: var(--sh-space-2) var(--sh-space-3);
     border: var(--sh-border-width-hair) solid var(--sh-calendar-slot-border, var(--sh-border-control));
-    border-radius: var(--sh-calendar-radius, var(--sh-radius-control));
+    border-radius: var(--sh-calendar-radius, min(var(--sh-radius-control), var(--sh-radius-media)));
     corner-shape: var(--sh-calendar-corner, var(--sh-corner-control));
     background-color: var(--sh-calendar-slot-bg, var(--sh-surface-default));
     color: var(--sh-calendar-slot-fg, var(--sh-text-default));
@@ -1885,7 +1885,7 @@
     /* Raio de opcao DENTRO de trilho, a mesma conta do .sh-segmented__option:
        o raio do trilho menos o padding dele. Sem isso o canto do botao encosta
        no canto do trilho e os dois raios brigam. */
-    border-radius: calc(var(--sh-calendar-radius, var(--sh-radius-control)) - var(--sh-space-1));
+    border-radius: calc(var(--sh-calendar-radius, min(var(--sh-radius-control), var(--sh-radius-media))) - var(--sh-space-1));
     corner-shape: var(--sh-corner-control);
     /* Transparente pelo mesmo motivo medido da celula da grade: pintada de
        --sh-surface-default a tira some dentro de um sh-panel branco e a
@@ -1914,8 +1914,8 @@
     min-inline-size: 1.5rem;
     min-block-size: 1.5rem;
     border: var(--sh-border-width-hair) solid transparent;
-    border-radius: var(--sh-radius-circle);
-    corner-shape: var(--sh-corner-circle);
+    border-radius: var(--sh-radius-pill);
+    corner-shape: var(--sh-corner-pill);
     font-size: var(--sh-font-size-sm);
     font-weight: var(--sh-weight-strong);
     font-variant-numeric: tabular-nums;
@@ -1995,7 +1995,10 @@
     flex-wrap: nowrap;
     align-items: flex-start;
     gap: 0;
-    padding-inline: var(--sh-space-1);
+    padding-inline: var(--sh-space-3) var(--sh-space-1);
+    /* Caixa estreita e alta: canto menor, para a marca e a hora não encostarem na curva. */
+    border-radius: var(--sh-calendar-radius, calc(min(var(--sh-radius-control), var(--sh-radius-media)) / 2));
+    corner-shape: var(--sh-calendar-corner, var(--sh-corner-control));
     font-size: var(--sh-font-size-xs);
   }
   .sh-calendar[data-sh-view='week'] .sh-calendar__slottime {

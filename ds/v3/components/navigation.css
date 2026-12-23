@@ -866,7 +866,7 @@
   .sh-tabs__panel:focus-visible {
     outline: none;
     box-shadow: var(--sh-focus-ring);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
   }
 
@@ -1054,7 +1054,7 @@
   .sh-accordion__trigger:focus-visible {
     outline: none;
     box-shadow: var(--sh-focus-ring);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
   }
 
@@ -1203,7 +1203,7 @@
     gap: var(--sh-space-3);
     min-block-size: var(--sh-touch-target);
     padding-inline: var(--sh-space-3);
-    border-radius: var(--sh-radius-control);
+    border-radius: min(var(--sh-radius-control), var(--sh-radius-media));
     corner-shape: var(--sh-corner-control);
     color: var(--sh-text-default);
     font-size: var(--sh-font-size-sm);

@@ -32,7 +32,15 @@
     padding: var(--sh-space-2) var(--sh-page-edge-now) calc(var(--sh-page-end, var(--sh-space-10)) + var(--sh-toast-room, 0px));
   }
   /* Na casca do celular a barra de baixo flutua por cima do conteúdo. */
-  .sh-app-shell .sh-page { padding: var(--sh-space-2) var(--sh-page-edge-now) calc(var(--sh-page-end, 7.5rem) + var(--sh-toast-room, 0px)); }
+  .sh-app-shell .sh-page {
+    --sh-page-foot: calc(var(--sh-page-end, 7.5rem) + var(--sh-toast-room, 0px));
+    padding: var(--sh-space-2) var(--sh-page-edge-now) var(--sh-page-foot);
+  }
+  /* A barra de salvar para logo acima da navegação de baixo. O respiro do fim da
+     página é do conteúdo: sem descontar, ela boiava no meio da tela. */
+  .sh-app-shell .sh-page .sh-form-actions--sticky:not(dialog *) {
+    inset-block-end: calc(var(--sh-shell-mobile-nav-reserve, 0px) - var(--sh-page-foot));
+  }
   /* A página que dá aviso passageiro rola um pouco mais: a última linha nunca fica presa
      atrás dele. Vale com ou sem aviso, para nada saltar quando ele some. */
   body:has(.sh-toast-region:not(.sh-toast-region--top)) { --sh-toast-room: var(--sh-space-8); }

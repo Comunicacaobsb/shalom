@@ -301,6 +301,17 @@ function medir(opcoes) {
   });
   if (oca) anota('Vão dentro da caixa', nome(oca), 'A caixa é bem mais alta que o conteúdo. Alguma classe está fora do lugar dela: confira na ficha onde ela mora.');
 
+  /* 7g. canto de botão numa caixa que cresceu: vira um oval */
+  const oval = [...raiz.querySelectorAll('*')].find((el) => {
+    if (!visivel(el) || el.closest('svg, code, .sh-btn, .sh-avatar, .sh-badge, .sh-chip') || el.matches('img, video, canvas, input, button.sh-tabs__tab')) return false;
+    const e = getComputedStyle(el), r = el.getBoundingClientRect();
+    const semCor = (c) => c === 'transparent' || /[,/] 0\)$/.test(c);
+    if (semCor(e.backgroundColor) && e.backgroundImage === 'none' && (e.borderTopWidth === '0px' || semCor(e.borderTopColor))) return false;
+    /* Quadrado pequeno é marca ou retrato, e círculo é de propósito. */
+    return !/^(round|superellipse\(1\))$/.test(e.cornerTopLeftShape) && parseFloat(e.borderTopLeftRadius) > 200 && r.height > 60 && r.width > r.height + 8;
+  });
+  if (oval) anota('Caixa em forma de oval', nome(oval), 'O raio de botão (--sh-radius-control ou --sh-radius-pill) está numa caixa alta. Use --sh-radius-surface ou --sh-radius-media, com o --sh-corner-* do mesmo nome.');
+
   /* 8. ícone que não desenhou */
   const vazios = [...raiz.querySelectorAll('[data-sh-icon]')].filter((i) => visivel(i.parentElement) && !i.querySelector('svg') && i.tagName !== 'svg');
   /* 9. três opções em duas e uma */
