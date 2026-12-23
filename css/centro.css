@@ -80,6 +80,8 @@
 .hora { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--sh-space-3); padding-block: var(--sh-space-1); font-size: var(--sh-font-size-sm); }
 /* Em tela muito estreita, meio bloco parte palavra: cada bloco ocupa a linha. */
 @media (max-width: 22.49rem) { [data-bloco] { grid-column: 1 / -1; } }
+/* Blocos vizinhos com o título na mesma altura, tenham uma linha ou quatro. */
+[data-bloco] > [data-sh-icon] { margin-block-end: 0; }
 .hora__nome { color: var(--sh-text-strong); }
 .hora__dia { color: var(--sh-text-muted); }
 .hora__valor { font-weight: var(--sh-weight-strong); color: var(--sh-text-strong); font-variant-numeric: lining-nums; }
@@ -113,7 +115,13 @@
    mora no começo de cada item, e não na faixa: a seta do carrossel conta a partir da beira. */
 .cartazes { --cartaz-altura: min(23rem, 100vw); --cartaz-beira: calc(50vw - 50%); --sh-reel-item: auto; gap: 0; margin-inline: calc(var(--sh-space-4) * -1) calc(var(--cartaz-beira) * -1); padding-inline: 0 var(--cartaz-beira); scroll-padding-inline: 0; }
 .cartazes > * { padding-inline-start: var(--sh-space-4); }
-@media (min-width: 64rem) { .cartazes { --cartaz-altura: 30rem; --cartaz-beira: calc(50vw - 50% - 1rem); } }
+@media (min-width: 64rem) {
+  .cartazes { --cartaz-altura: 30rem; }
+  /* Depois da seta, esconde o fio do cartaz que ficou para trás. */
+  .cartazes:not(.cartazes--poucos) { clip-path: inset(0 0 0 0.625rem); }
+}
+/* A faixa passa da largura do texto. Onde a barra de rolagem ocupa lugar, a página não rola de lado. */
+body { overflow-x: clip; }
 .cartaz { position: relative; block-size: 100%; display: flex; flex-direction: column; gap: var(--sh-space-3); }
 .cartaz__arte {
   display: block;
@@ -148,6 +156,7 @@
 @media (min-width: 48rem) { .mapa { aspect-ratio: auto; min-block-size: 20rem; } }
 .mapa iframe, .calendario iframe, .instagram iframe { border: 0; }
 .calendario, .instagram { aspect-ratio: auto; block-size: 32rem; }
+.calendario { margin-block-start: var(--sh-space-3); }
 .chegar { align-items: stretch; gap: var(--sh-space-3); }
 .endereco { font-style: normal; text-wrap: balance; }
 
@@ -173,6 +182,8 @@
 .palco__texto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sh-space-3); min-inline-size: 0; inline-size: 100%; }
 .palco__texto > * { margin: 0; }
 .palco__arte { display: block; inline-size: auto; max-inline-size: 100%; block-size: auto; max-block-size: 30rem; border-radius: var(--sh-radius-media); corner-shape: var(--sh-corner-media); }
+/* O cartaz guarda o lugar enquanto carrega: o texto embaixo não pula. */
+.palco__arte[data-carregando] { inline-size: min(100%, 24rem); aspect-ratio: 4 / 5; }
 .dados { display: grid; gap: var(--sh-space-2); padding: 0; list-style: none; }
 .dados > li { display: flex; align-items: flex-start; gap: var(--sh-space-2); }
 .dados i { flex: none; }

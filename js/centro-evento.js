@@ -37,7 +37,7 @@
 
   function cena(nome) {
     var c = "/ds/v3/assets/cenas/" + nome;
-    return '<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt=""></div>';
+    return '<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>';
   }
 
   function missing() {
@@ -101,7 +101,7 @@
     var classes = "sh-tile sh-tile--" + COR + " sh-tile--full ";
     // Sem arte (ou se ela não carregar), entra a cena que combina com o assunto.
     var semArte = '<section class="' + classes + 'sh-tile--hero" style="--sh-tile-hero-size: 27rem">' + cena(SHALOM.cenaDoEvento(ev)) + texto + "</section>";
-    var comArte = '<section class="' + classes + 'palco"><div class="palco__texto">' + texto + '</div><img class="palco__arte" src="' + esc(ev.imagem) + '" alt="Cartaz: ' + esc(ev.titulo) + '"></section>';
+    var comArte = '<section class="' + classes + 'palco"><div class="palco__texto">' + texto + '</div><img class="palco__arte" data-carregando src="' + esc(ev.imagem) + '" alt="Cartaz: ' + esc(ev.titulo) + '"></section>';
 
     root.innerHTML = (ev.imagem ? comArte : semArte) +
       // Sem descrição, os outros eventos ocupam a linha: meia página vazia pareceria erro.
@@ -114,6 +114,7 @@
       "</div>";
 
     var arte = root.querySelector(".palco__arte");
+    if (arte) arte.onload = function () { arte.removeAttribute("data-carregando"); };
     if (arte) arte.onerror = function () { root.firstElementChild.outerHTML = semArte; ligarCompartilhar(ev); };
     ligarCompartilhar(ev);
     if (descHTML) ligarTelefones(root.querySelector(".evento__texto"));

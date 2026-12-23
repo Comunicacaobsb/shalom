@@ -25,7 +25,7 @@ body { overflow-x: clip; }
 .parede__icone img { display: block; inline-size: 100%; block-size: auto; }
 
 .luz {
-  position: absolute; z-index: -1; inset-block-start: -15%; inset-inline-start: 0; inline-size: 100%; block-size: auto; overflow: visible; filter: blur(5px);
+  position: absolute; z-index: -1; inset-block-start: calc(-15% - var(--sh-space-4)); inset-inline-start: 0; box-sizing: border-box; inline-size: 100%; block-size: auto; padding-block-start: var(--sh-space-4); overflow: visible; filter: blur(5px);
   mask-image: linear-gradient(to bottom, black 45%, transparent 96%); /* ds-ok R05: preto de máscara */
   animation: luz-entra calc(var(--sh-motion-expressive) * 4) var(--sh-motion-ease-enter) both;
 }

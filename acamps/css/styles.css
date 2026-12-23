@@ -11,7 +11,7 @@ address { font-style: normal; }
 .a-mao--grande { font-size: var(--sh-font-size-display-sm); }
 
 /* No telefone estreito a marca encolhe para o botão caber. */
-@media (max-width: 22.5rem) { .logo-topo { --sh-logo-size: var(--sh-space-6); } .logo-topo svg { block-size: var(--sh-logo-size); } }
+@media (max-width: 23.99rem) { .logo-topo { --sh-logo-size: var(--sh-space-6); } .logo-topo svg { block-size: var(--sh-logo-size); } }
 
 /* Título de um lado, a frase do outro. */
 .cabeca { display: grid; gap: var(--sh-space-3) var(--sh-space-10); align-items: end; }

@@ -287,7 +287,7 @@
     var s = sit(), p = situacao();
     var h = '<p class="abertura__linha"><span class="sh-badge ' + (s.aberto ? "sh-badge--success" : "sh-badge--neutral") + '">' + (s.aberto ? '<span class="sh-badge__dot" aria-hidden="true"></span>' : "") + p[0] + "</span>" +
       (p[1] ? '<span class="abertura__quando">' + esc(cap(p[1])) + "</span>" : "") + "</p>" +
-      '<p class="sh-body">' + (s.aberto ? "Peça pelo celular. O pagamento e a confirmação são no balcão." : "Pedidos pelo celular abrem no horário. Você já pode olhar o cardápio.") + "</p>";
+      '<p class="sh-body">' + (podePedir() ? "Peça pelo celular. O pagamento e a confirmação são no balcão." : s.aberto ? "Veja o cardápio e peça direto no balcão." : "Pedidos pelo celular abrem no horário. Você já pode olhar o cardápio.") + "</p>";
     if (h !== S.sitVista) { S.sitVista = h; $("#heroSit").innerHTML = h; }
     $("#abertura").setAttribute("data-balcao", s.aberto ? "aceso" : "apagado");
   }
@@ -419,7 +419,7 @@
     // Próximos dias: a semana inteira à vista, um bloco por dia.
     if (prox.length) {
       var cores = ["warm", "blush", "cool"], n = 0;
-      h += '<section class="sh-page__section" aria-labelledby="hProx">' + tituloSecao("hProx", "Próximos dias") + '<ul class="sh-reel sh-rail semana" aria-labelledby="hProx" tabindex="0">' +
+      h += '<section class="sh-page__section" aria-labelledby="hProx">' + tituloSecao("hProx", "Próximos dias") + '<ul class="sh-reel sh-rail semana" data-k="semana" aria-labelledby="hProx" tabindex="0">' +
         prox.map(function (x) {
           var dd = dow(x.data), es = x.especiais || [], nt = notaDoDia(dd), cor = es.length || nt ? cores[n++ % 3] : "quiet";
           return '<li><article class="sh-tile sh-tile--' + cor + '"><h3 class="dia"><span class="sh-tile__meta">' + esc(cap(DIAS[dd])) + '</span><span class="sh-tile__value">' + esc(ddmm(x.data)) + "</span></h3>" +
@@ -427,7 +427,12 @@
         }).join("") + "</ul></section>";
     }
     if (evento) h += infos(true);
+    // O cardápio se redesenha a cada pedido: a faixa dos dias fica onde a pessoa a deixou.
+    var faixa = host.querySelector(".semana"), rolagem = faixa ? faixa.scrollLeft : 0;
     host.innerHTML = h;
+    if (rolagem && (faixa = host.querySelector(".semana"))) faixa.scrollLeft = rolagem;
+    var ir = $('a[href="#hProx"]');
+    if (ir) ir.hidden = !prox.length;
   }
   function quandoDia(data, prox) { return prox[0] && prox[0].data === data ? "Amanhã, " + ddmm(data) : cap(DIAS[dow(data)]) + ", " + ddmm(data); }
   function itensDoDia(es) { return es.map(function (it) { return '<div><p class="sh-tile__title">' + esc(it.nome) + '</p><p class="sh-tile__meta">' + precoTxt(it) + "</p></div>"; }).join(""); }

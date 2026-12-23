@@ -53,7 +53,8 @@
 
   function partes(linha) {
     var t = String(linha).replace(/\s+[—–]\s+/g, ": ").trim(), m = t.match(COM_HORA), nome = t, valor = "", temHora = false;
-    if (m && !/(^|\s)(d[aeo]s?|após|até|a)$/i.test(m[1])) { nome = m[1]; valor = m[2]; temHora = true; }
+    // Dois horários na mesma linha ("Domingo: 10h e 18h") ficam juntos, como foram escritos.
+    if (m && !new RegExp(HORA).test(m[1]) && !/(^|\s)(d[aeo]s?|após|até|a|e|ou)$/i.test(m[1])) { nome = m[1]; valor = m[2]; temHora = true; }
     var dois = nome.indexOf(": ");
     if (temHora) return { nome: dois > 0 ? nome.slice(0, dois) : nome, dia: dois > 0 ? nome.slice(dois + 2) : "", valor: valor, temHora: true };
     return dois > 0 ? { nome: nome.slice(0, dois), dia: "", valor: nome.slice(dois + 2), temHora: false } : { nome: nome, dia: "", valor: "", temHora: false };

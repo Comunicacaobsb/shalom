@@ -8,8 +8,8 @@
 .placar { display: grid; gap: var(--sh-space-4); margin-block-end: var(--sh-space-3); }
 .legenda { display: flex; flex-wrap: wrap; gap: var(--sh-space-2) var(--sh-space-5); margin: 0; padding: 0; list-style: none; color: var(--sh-text-muted); font-size: var(--sh-font-size-sm); }
 .legenda li { display: inline-flex; align-items: center; gap: var(--sh-space-2); }
-.amostra { inline-size: var(--sh-space-5); block-size: var(--sh-space-5); border-radius: var(--sh-radius-indicator); corner-shape: var(--sh-corner-indicator); background-color: color-mix(in srgb, var(--sh-vitral-3) 15%, var(--sh-surface-raised)); }
-.amostra--acesa { background-color: var(--sh-vitral-3); }
+.amostra { --l: 15%; inline-size: 3rem; block-size: var(--sh-space-5); border-radius: var(--sh-radius-indicator); corner-shape: var(--sh-corner-indicator); background: linear-gradient(90deg, color-mix(in srgb, var(--sh-vitral-3) var(--l), var(--sh-surface-raised)) 33%, color-mix(in srgb, var(--sh-vitral-7) var(--l), var(--sh-surface-raised)) 33% 67%, color-mix(in srgb, var(--sh-vitral-9) var(--l), var(--sh-surface-raised)) 67%); }
+.amostra--acesa { --l: 100%; }
 /* Guarda o lugar da frase para a janela não descer quando os horários chegam. */
 #intro { min-block-size: 3lh; }
 @media (min-width: 72rem) { #intro { min-block-size: 2lh; } .placar { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
@@ -63,6 +63,9 @@
 .trecho[data-luz="1"] .trecho__casa[data-escolhido] { --luz: 46%; }
 .trecho[data-luz="2"] .trecho__casa[data-escolhido] { --luz: 100%; }
 .trecho .janela__vidro path { stroke: var(--sh-surface-raised); }
+
+/* Sem botão embaixo (Missa e recolhido), a frase guarda o respiro da folha. */
+#hora-texto:has(+ [hidden]) { padding-block-end: var(--sh-space-3); }
 
 /* ---------- convites e lista ---------- */
 .proxima[hidden] + .palavra { grid-column: 1 / -1; }

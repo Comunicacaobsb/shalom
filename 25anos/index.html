@@ -33,7 +33,7 @@
         <li class="sh-nav__item"><a class="sh-nav__link" href="#adoracao"><span class="sh-nav__label">Adoração</span></a></li>
         <li class="sh-nav__item"><a class="sh-nav__link" href="#providencia"><span class="sh-nav__label">Providência</span></a></li>
         <li class="sh-nav__item"><a class="sh-nav__link" href="#reciclagem"><span class="sh-nav__label">Reciclagem</span></a></li>
-        <li class="sh-nav__item"><a class="sh-nav__link" href="#cevs"><span class="sh-nav__label">CEVs</span></a></li>
+        <li class="sh-nav__item"><a class="sh-nav__link" href="#cevs"><span class="sh-nav__label">Centros</span></a></li>
       </ul>
     </nav>
     <div class="sh-header__actions">
@@ -68,7 +68,7 @@
 <main class="sh-page sh-page--public jubileu" id="conteudo">
   <!-- Abertura: a marca do jubileu diante da Catedral e do ipê -->
   <section class="sh-tile sh-tile--warm sh-tile--full sh-tile--hero abertura" aria-labelledby="h-abertura">
-    <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/manha.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/manha-noite.webp" alt=""></div>
+    <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/manha.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/manha-noite.webp" alt="" loading="lazy"></div>
     <h1 class="marca" id="h-abertura">
       <svg viewBox="0 0 1609.99 670.01" role="img" aria-label="25 anos Shalom Brasília: Fecundos pelo Coração do Kyrios"><use href="images/jubileu-logo.svg#logo" /></svg>
     </h1>
@@ -120,7 +120,7 @@
         <span class="sh-fan__text">Terra de esperança, de onde jorrará leite e mel</span>
         <span class="sh-fan__name verbo__nome"><i data-sh-icon="ipe" data-sh-icon-size="24"></i>Enraizada em Brasília</span>
       </button>
-      <button type="button" class="sh-fan__leaf verbo sh-tile--quiet" aria-expanded="false">
+      <button type="button" class="sh-fan__leaf verbo verbo--gente sh-tile--quiet" aria-expanded="false">
         <span class="sh-fan__scene"><img class="sh-scene__day" src="/ds/v3/assets/cenas/missionarios.webp" alt="" loading="lazy"><img class="sh-scene__night" src="/ds/v3/assets/cenas/missionarios-noite.webp" alt="" loading="lazy"></span>
         <span class="sh-fan__text">Pela oferta esponsal nós vamos sendo curados</span>
         <span class="sh-fan__name verbo__nome"><i data-sh-icon="providencia" data-sh-icon-size="24"></i>Ofertada em esponsalidade</span>
@@ -141,8 +141,8 @@
       <h2 class="sh-heading-2" id="h-eventos">Eventos do jubileu</h2>
       <p class="sh-body" id="eventos-legenda">Acompanhe a programação dos 25 anos.</p>
       <p class="sh-body" id="eventos-carregando" role="status">Carregando os eventos</p>
-      <div class="ano__trilho" id="eventos-trilho" role="region" aria-labelledby="h-eventos" tabindex="0" hidden>
-        <div class="ano__fio" data-chegada>
+      <div class="ano__trilho" id="eventos-trilho" data-chegada role="region" aria-labelledby="h-eventos" tabindex="0" hidden>
+        <div class="ano__fio">
           <svg class="ano__ramo ipe" id="eventos-ramo" viewBox="0 0 1120 150" aria-hidden="true"></svg>
           <ol class="ano__lista" id="eventos-lista"></ol>
         </div>

@@ -32,7 +32,9 @@
 .obra__pe::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 0; inline-size: 100vw; block-size: 0.1875rem; background-color: var(--sh-icon-ink); }
 .obra__texto { display: flex; flex: 1; flex-direction: column; gap: var(--sh-space-1); padding-inline: var(--sh-space-2) var(--sh-space-1); }
 .obra__texto > * { margin: 0; }
-.obra__fim { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sh-space-1); margin-block-start: auto; padding-block-start: var(--sh-space-2); min-block-size: 3.25rem; }
+/* Preço em cima, botão embaixo: lado a lado, o botão encostava no preço do livro vizinho.
+   A altura guarda o lugar do seletor de quantidade, para a estante não crescer ao somar. */
+.obra__fim { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--sh-space-2); margin-block-start: auto; padding-block-start: var(--sh-space-2); min-block-size: 6.5rem; }
 .preco { margin: 0; font-weight: var(--sh-weight-stronger); font-variant-numeric: tabular-nums; color: var(--sh-text-strong); }
 .obra .preco { padding-block-end: var(--sh-space-1); }
 .obra__resta { align-self: flex-start; }
@@ -77,6 +79,8 @@
 .lombada--vao { margin-inline-end: var(--sh-space-8); }
 .lombada g { fill: var(--pano); }
 .lombada__traco { fill: none; }
+/* Sobre um pano claro o traço é sempre escuro, inclusive no tema escuro. */
+[class*="pano--"] > .lombada__traco, [class*="pano--"] > .pano--folha > rect { stroke: oklch(from var(--sh-surface-brand) 0.27 0.07 h); }
 .pano--tinta > .lombada__traco { stroke: oklch(from var(--sh-surface-brand) 0.99 0.005 h); }
 @media (prefers-reduced-motion: no-preference) {
   .fileira[data-estado="chegando"] .lombada { animation: livro-chega calc(var(--sh-motion-expressive) * 1.2) var(--sh-motion-ease-enter) both; animation-delay: calc(var(--n) * var(--sh-motion-stagger) * 1.4); }

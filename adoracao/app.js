@@ -135,10 +135,10 @@ function desenhar() {
   $('#lista').hidden = false;
 }
 function linhaHora(D, x) {
-  const selo = x.tipo !== 'normal' ? ['neutral', ESPECIAL[x.tipo]] : x.espera ? ['warning', 'Espera alguém'] : ['neutral', 'Com adorador'];
   const nome = `<span class="sh-visually-hidden">${D.nome}, das </span>${faixa(x.hora)}`;
-  return `<li class="sh-list__row"><div class="sh-list__main">${x.tipo === 'normal' ? `<a class="sh-list__title" href="${linkHora(D, x.hora)}" target="_blank" rel="noopener">${nome}</a>` : `<span class="sh-list__title">${nome}</span>`}</div>
-    <div class="sh-list__meta"><span class="sh-badge sh-badge--${selo[0]} sh-badge--sm">${selo[1]}</span></div></li>`;
+  const meta = x.tipo !== 'normal' ? ESPECIAL[x.tipo] : x.espera ? '<span class="sh-badge sh-badge--warning sh-badge--sm">Espera alguém</span>' : 'Com adorador';
+  return `<li class="sh-list__row"><div class="sh-list__main">${x.tipo === 'normal' ? `<button type="button" class="sh-list__title" data-ds="${x.ds}" data-hora="${x.hora}">${nome}</button>` : `<span class="sh-list__title">${nome}</span>`}</div>
+    <div class="sh-list__meta">${meta}</div></li>`;
 }
 const linkHora = (D, h) => whatsappURL(`${D.em} ${D.nome.toLowerCase()}`, faixa(h));
 
@@ -188,6 +188,10 @@ async function carregar(focar) {
 
 /* ---------- ações ---------- */
 $('#tentar').addEventListener('click', () => carregar(true));
+$('#dias').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-hora]');
+  if (b) abrirHora(Number(b.dataset.ds), Number(b.dataset.hora));
+});
 function ligarContatos() {
   $('#wa-geral').href = wa(contato.assumir, WHATSAPP_GERAL);
   $('#wa-ajuda').href = wa(contato.ajuda, WHATSAPP_AJUDA);

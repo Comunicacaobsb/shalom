@@ -84,6 +84,7 @@
 .balcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--sh-space-3); }
 .balcao { min-block-size: 24rem; --sh-tile-padding: var(--sh-space-6); --sh-scene-size: 70%; }
 .balcao--evento { --sh-tile-hero-size: 22rem; --sh-scene-size: 48%; }
+.balcao__nome { display: flex; align-items: center; gap: var(--sh-space-2); }
 .balcao__sit { display: flex; align-items: center; gap: var(--sh-space-2); }
 .balcao__luz { flex: none; inline-size: 1.75rem; block-size: 1.75rem; overflow: visible; fill: none; stroke: var(--sh-icon-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 

@@ -47,6 +47,13 @@
   .verbo[aria-expanded="false"] .verbo__nome { inset-inline: var(--sh-space-2); }
 }
 
+/* Fechada, a folha dos missionários mostra os três inteiros, menores, em vez de cortar rostos. */
+@media (min-width: 48rem) {
+  .verbo--gente img { transform-origin: 50% 100%; transition: scale var(--sh-motion-enter) var(--sh-motion-ease-enter); }
+  .verbo--gente[aria-expanded="false"] img { scale: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) { .verbo--gente img { transition: none; } }
+
 /* Em celular bem estreito, o nome e a cena da folha aberta cedem um pouco para entrarem inteiros. */
 @media (max-width: 23.99rem) {
   .verbo__nome { font-size: var(--sh-font-size-sm); }
@@ -103,12 +110,12 @@
 
 /* ---------- Providência ---------- */
 .partilha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sh-space-3); align-items: center; }
-.partilha__texto { grid-column: 1 / -1; order: -1; }
+.partilha__texto { grid-column: 1 / -1; order: -1; margin-block-end: var(--sh-space-3); }
 .partilha__cena, .partilha__foto { block-size: 13rem; }
 @media (min-width: 48rem) { .partilha__cena, .partilha__foto { block-size: 20rem; } }
 @media (min-width: 64rem) {
   .partilha { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sh-space-10); }
-  .partilha__texto { grid-column: auto; order: 0; }
+  .partilha__texto { grid-column: auto; order: 0; margin-block-end: 0; }
   .partilha__cena, .partilha__foto { block-size: 25rem; }
 }
 

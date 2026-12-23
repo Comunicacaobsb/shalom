@@ -603,5 +603,5 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { atualizarReservas(); carregar(true); } });
 
   if (!cliente()) { S.carga = "erro"; pintar(tudo); }
-  else Promise.all([carregar(), atualizarReservas()]).then(function () { pintar(function () { renderPub(); }); });
+  else Promise.all([carregar(), atualizarReservas()]).then(function () { if (S.tokens.length) pintar(renderPub); });
 })();
