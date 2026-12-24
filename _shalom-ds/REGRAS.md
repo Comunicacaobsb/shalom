@@ -149,7 +149,7 @@ Tela, aviso ou estado novo pede a sua própria cena, que mostra o que acontece a
 
 ### R40 · Toda pessoa tem rosto
 
-Pessoa desenhada tem olhos, sobrancelhas, nariz e boca, no traço da cena `missionarios`: poucas linhas, sem cor de pele, com a expressão do que acontece ali. Vale para toda cena, nova ou adaptada, de dia e de noite. Só fica sem rosto quem está de costas. A cena que vier do gerador sem rosto passa por `scripts/cenas/rosto.py`, do repositório do DS, depois das peças do movimento. O rosto acolhe. Sem ele, a pessoa vira boneco.
+Pessoa desenhada tem olhos, sobrancelhas, nariz e boca, no traço da cena `missionarios`: poucas linhas, sem cor de pele, com a expressão do que acontece ali. Vale para toda cena, nova ou adaptada, de dia e de noite. Só fica sem rosto quem está de costas. A cena que vier do gerador sem rosto passa por `scripts/cenas/rosto.py`, do repositório do DS, depois das peças do movimento, e termina em `acender.py` e `chegada.py`, nessa ordem. O rosto acolhe. Sem ele, a pessoa vira boneco.
 
 - Errado: `Uma célula reunida em que ninguém tem olhos nem boca.`
 - Certo: `Quem ouve olha para quem fala; quem reza está de olhos fechados.`

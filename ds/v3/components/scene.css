@@ -69,9 +69,9 @@
   [data-sh-chegada="abre"] [data-sh-entra="abrir"] {
     transition: opacity var(--sh-motion-state) var(--sh-motion-ease-enter) var(--_atraso), transform var(--sh-motion-expressive) var(--sh-motion-ease-spring) var(--_atraso);
   }
-  /* Porta e portão pesam: não quicam. */
+  /* Porta e portão pesam: não quicam. A porta já está lá, fechada; o que só surge ao abrir leva --quando: var(--_atraso). */
   [data-sh-chegada="abre"] [data-sh-entra="abrir"][data-sh-curva="firme"] {
-    transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter), transform calc(var(--sh-motion-expressive) * 1.6) var(--sh-motion-ease-move) var(--_atraso);
+    transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--quando, 0ms), transform calc(var(--sh-motion-expressive) * 1.6) var(--sh-motion-ease-move) var(--_atraso);
   }
   [data-sh-chegada="abre"] [data-sh-entra="acender"] {
     transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--_atraso), transform var(--sh-motion-expressive) var(--sh-motion-ease-enter) var(--_atraso);
