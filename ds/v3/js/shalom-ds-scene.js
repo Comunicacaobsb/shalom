@@ -201,7 +201,8 @@
     var limite = setTimeout(function () { if (img._pedido !== vez) return; comEntrada = false; img.removeAttribute('data-sh-parada'); }, PACIENCIA);
     buscar(url).then(function (p) { return p && montar(p, img.currentSrc || img.src); }).then(function (viva) {
       clearTimeout(limite);
-      if (img._pedido !== vez || img._url !== url || !cena.isConnected) return;
+      if (img._pedido !== vez || img._url !== url) return;
+      if (!cena.isConnected) { img._url = ''; img.removeAttribute('data-sh-parada'); return; } // a cena saiu da página: se voltar, pede de novo
       if (!viva) { img.removeAttribute('data-sh-parada'); return; }
       viva.classList.add(img.classList.contains('sh-scene__night') ? 'sh-viva--night' : img.classList.contains('sh-scene__day') && cena.querySelector(':scope > .sh-scene__night') ? 'sh-viva--day' : 'sh-viva--only');
       viva._img = img; img._viva = viva;
