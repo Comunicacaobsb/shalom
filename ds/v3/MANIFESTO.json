@@ -1,11 +1,11 @@
 {
   "sistema": "Shalom DS",
-  "versao": "3.1.4",
+  "versao": "3.1.5",
   "trilha": "v3",
   "publicado_em": "2026-12-24",
   "fonte": "ShalomProject/design-system (canônico). Não edite esta cópia.",
   "arquivos_total": 277,
-  "bytes_total": 6068530,
+  "bytes_total": 6031210,
   "arquivos": {
     "assets/brand/README.md": {
       "sha256": "b44346d584c4265365b9e7710a8048d882b4bcf280630980790f2d5879b2966c",
@@ -84,8 +84,8 @@
       "bytes": 47312
     },
     "assets/cenas/acolhida.webp": {
-      "sha256": "ee4565e5316e150672e0b51998ec00ded9bb9b2df338c03878da3d1dd63b1005",
-      "bytes": 107032
+      "sha256": "57ec1d3f0c9a2b9e8446b4b04527473452afc5d31f9a167f00820fc1e9edba30",
+      "bytes": 69712
     },
     "assets/cenas/adoracao-noite.webp": {
       "sha256": "ad116901072bb387de28297e08a65fdc94ba06d0bd630bea55afa6caca47728f",
@@ -1112,7 +1112,7 @@
       "bytes": 16214
     },
     "tokens/tokens.json": {
-      "sha256": "139670603f11da4376e98af740cac0f52fcd2c1c0569304ea3fb7b4a7c90411e",
+      "sha256": "395f39c637132628ddeb1c8f44a773d8942dfbfe69220428890b995d30daf50b",
       "bytes": 120765
     }
   }

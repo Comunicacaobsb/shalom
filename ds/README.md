@@ -5,7 +5,7 @@ próxima publicação, e `verificar-ds.sh` acusa antes disso.
 
 | | |
 |---|---|
-| Última publicação | Shalom DS `3.1.4`, em `v3` |
+| Última publicação | Shalom DS `3.1.5`, em `v3` |
 | Versões nesta pasta | `v3` |
 | Fonte | `Comunicacaobsb/shalom-design-system` |
 
