@@ -1,6 +1,6 @@
 {
  "sobre": "Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system.",
- "versao": "3.0.1",
+ "versao": "3.1.4",
  "classes": [
   "sh-accordion",
   "sh-accordion--boxed",
@@ -548,6 +548,40 @@
   "sh-morph__head",
   "sh-morph__in",
   "sh-morph__skin",
+  "sh-mosaic-calendar",
+  "sh-mosaic-calendar__bands",
+  "sh-mosaic-calendar__body",
+  "sh-mosaic-calendar__cell",
+  "sh-mosaic-calendar__count",
+  "sh-mosaic-calendar__day",
+  "sh-mosaic-calendar__dayblock",
+  "sh-mosaic-calendar__dayhead",
+  "sh-mosaic-calendar__days",
+  "sh-mosaic-calendar__empty",
+  "sh-mosaic-calendar__event",
+  "sh-mosaic-calendar__legend",
+  "sh-mosaic-calendar__legenditem",
+  "sh-mosaic-calendar__list",
+  "sh-mosaic-calendar__month",
+  "sh-mosaic-calendar__monthbutton",
+  "sh-mosaic-calendar__monthcard",
+  "sh-mosaic-calendar__monthlist",
+  "sh-mosaic-calendar__monthname",
+  "sh-mosaic-calendar__more",
+  "sh-mosaic-calendar__name",
+  "sh-mosaic-calendar__nav",
+  "sh-mosaic-calendar__num",
+  "sh-mosaic-calendar__panel",
+  "sh-mosaic-calendar__panelheading",
+  "sh-mosaic-calendar__screen",
+  "sh-mosaic-calendar__title",
+  "sh-mosaic-calendar__toolbar",
+  "sh-mosaic-calendar__views",
+  "sh-mosaic-calendar__week",
+  "sh-mosaic-calendar__weekday",
+  "sh-mosaic-calendar__weekdays",
+  "sh-mosaic-calendar__when",
+  "sh-mosaic-calendar__year",
   "sh-nav",
   "sh-nav--bottom",
   "sh-nav--floating",
@@ -1131,6 +1165,18 @@
   "data-sh-map": [
    "shalom-ds-integrations.js"
   ],
+  "data-sh-event": [
+   "shalom-ds-mosaic.js"
+  ],
+  "data-sh-month": [
+   "shalom-ds-mosaic.js"
+  ],
+  "data-sh-mosaic-calendar": [
+   "shalom-ds-mosaic.js"
+  ],
+  "data-sh-step": [
+   "shalom-ds-mosaic.js"
+  ],
   "data-sh-drawer-close": [
    "shalom-ds-navigation.js"
   ],
@@ -1170,9 +1216,11 @@
  },
  "atributos": [
   "data-sh-accept-error",
+  "data-sh-after",
   "data-sh-anchor",
   "data-sh-anchored",
   "data-sh-backdrop",
+  "data-sh-before",
   "data-sh-brand",
   "data-sh-carousel",
   "data-sh-carousel-dots",
@@ -1214,15 +1262,18 @@
   "data-sh-enhanced",
   "data-sh-error",
   "data-sh-error-format",
+  "data-sh-event",
   "data-sh-fan",
   "data-sh-file",
   "data-sh-file-remove",
+  "data-sh-floating",
   "data-sh-form",
   "data-sh-format",
   "data-sh-glow",
   "data-sh-glow-on",
   "data-sh-heat-level",
   "data-sh-heat-week-state",
+  "data-sh-highlight",
   "data-sh-hours",
   "data-sh-icon",
   "data-sh-icon-label",
@@ -1237,9 +1288,12 @@
   "data-sh-max-size",
   "data-sh-menu-toggle",
   "data-sh-min",
+  "data-sh-month",
   "data-sh-morph",
   "data-sh-morph-close",
+  "data-sh-mosaic-calendar",
   "data-sh-move",
+  "data-sh-multi",
   "data-sh-multiple",
   "data-sh-nudge",
   "data-sh-numeric",
@@ -1250,6 +1304,7 @@
   "data-sh-one",
   "data-sh-open",
   "data-sh-option",
+  "data-sh-past",
   "data-sh-persist",
   "data-sh-placeholder",
   "data-sh-play",
@@ -1288,6 +1343,7 @@
   "data-sh-theme-toggle",
   "data-sh-toast-duration",
   "data-sh-toggle",
+  "data-sh-tone",
   "data-sh-value",
   "data-sh-view",
   "data-sh-vitral",
@@ -1829,6 +1885,12 @@
    "--sh-menu-shadow",
    "--sh-modal-inset",
    "--sh-modal-width",
+   "--sh-mosaic-col",
+   "--sh-mosaic-columns",
+   "--sh-mosaic-gap",
+   "--sh-mosaic-row",
+   "--sh-mosaic-rows",
+   "--sh-mosaic-span",
    "--sh-motion-ease-drawer",
    "--sh-motion-ease-enter",
    "--sh-motion-ease-exit",
@@ -4460,6 +4522,163 @@
      ],
      "de": "sh-calendar",
      "obrigatoria": "sim"
+    }
+   ]
+  },
+  {
+   "slug": "mosaic-calendar",
+   "nome": "Calendário em mosaico",
+   "familia": "Dados",
+   "resumo": "Semana, mês e ano com o nome de cada evento à vista.",
+   "blocos": [
+    "sh-mosaic-calendar"
+   ],
+   "js": [
+    "shalom-ds-mosaic.js"
+   ],
+   "ficha": "ia/componentes/mosaic-calendar.md",
+   "classes": [
+    "sh-mosaic-calendar",
+    "sh-mosaic-calendar__bands",
+    "sh-mosaic-calendar__body",
+    "sh-mosaic-calendar__cell",
+    "sh-mosaic-calendar__count",
+    "sh-mosaic-calendar__day",
+    "sh-mosaic-calendar__dayblock",
+    "sh-mosaic-calendar__dayhead",
+    "sh-mosaic-calendar__days",
+    "sh-mosaic-calendar__empty",
+    "sh-mosaic-calendar__event",
+    "sh-mosaic-calendar__legend",
+    "sh-mosaic-calendar__legenditem",
+    "sh-mosaic-calendar__list",
+    "sh-mosaic-calendar__month",
+    "sh-mosaic-calendar__monthbutton",
+    "sh-mosaic-calendar__monthcard",
+    "sh-mosaic-calendar__monthlist",
+    "sh-mosaic-calendar__monthname",
+    "sh-mosaic-calendar__more",
+    "sh-mosaic-calendar__name",
+    "sh-mosaic-calendar__nav",
+    "sh-mosaic-calendar__num",
+    "sh-mosaic-calendar__panel",
+    "sh-mosaic-calendar__panelheading",
+    "sh-mosaic-calendar__screen",
+    "sh-mosaic-calendar__title",
+    "sh-mosaic-calendar__toolbar",
+    "sh-mosaic-calendar__views",
+    "sh-mosaic-calendar__week",
+    "sh-mosaic-calendar__weekday",
+    "sh-mosaic-calendar__weekdays",
+    "sh-mosaic-calendar__when",
+    "sh-mosaic-calendar__year"
+   ],
+   "partes": [
+    {
+     "classes": [
+      "sh-mosaic-calendar"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "sim"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__body",
+      "sh-mosaic-calendar__screen"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__nav",
+      "sh-mosaic-calendar__title",
+      "sh-mosaic-calendar__toolbar"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__views"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__cell",
+      "sh-mosaic-calendar__day",
+      "sh-mosaic-calendar__month",
+      "sh-mosaic-calendar__num",
+      "sh-mosaic-calendar__week",
+      "sh-mosaic-calendar__weekday",
+      "sh-mosaic-calendar__weekdays"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__event",
+      "sh-mosaic-calendar__name"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__when"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "nao"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__more"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__empty",
+      "sh-mosaic-calendar__list",
+      "sh-mosaic-calendar__panel",
+      "sh-mosaic-calendar__panelheading"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__bands",
+      "sh-mosaic-calendar__dayblock",
+      "sh-mosaic-calendar__dayhead",
+      "sh-mosaic-calendar__days"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__count",
+      "sh-mosaic-calendar__monthbutton",
+      "sh-mosaic-calendar__monthcard",
+      "sh-mosaic-calendar__monthlist",
+      "sh-mosaic-calendar__monthname",
+      "sh-mosaic-calendar__year"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
+    },
+    {
+     "classes": [
+      "sh-mosaic-calendar__legend",
+      "sh-mosaic-calendar__legenditem"
+     ],
+     "de": "sh-mosaic-calendar",
+     "obrigatoria": "se"
     }
    ]
   },

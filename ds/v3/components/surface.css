@@ -573,6 +573,14 @@
   }
   /* Sem nenhuma ação à vista, o rodapé não deixa uma faixa vazia. */
   :is(.sh-modal__foot, .sh-sheet__foot):not(:has(> :not([hidden]))) { display: none; }
+  /* Barra de formulário dentro do rodapé: ela mede a própria largura
+     (@container), então precisa da linha inteira. Sem isso encolhe a zero e
+     os botões saem pela borda. O respiro já é o do rodapé. */
+  :is(.sh-modal__foot, .sh-sheet__foot) > .sh-form-actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    padding-block: 0;
+  }
   /* Ação secundária empurrada para o começo: "Cancelar" nunca encosta em
      "Confirmar" por acidente do polegar. */
   .sh-modal__foot > .sh-modal__foot-start,

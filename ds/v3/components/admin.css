@@ -1343,6 +1343,8 @@
     background-color: var(--sh-surface-default);
     overflow: hidden;
   }
+  /* Com um painel aberto na barra (emoji, menu), a caixa não recorta: ele passa da borda. */
+  .sh-editor:has(:is(.sh-menu, .sh-popover, [data-sh-floating]):not([hidden])) { overflow: visible; }
   .sh-editor:focus-within {
     border-color: var(--sh-border-brand);
     box-shadow: var(--sh-focus-ring);

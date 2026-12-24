@@ -81,6 +81,8 @@ São 14, cada uma com a versão de noite (`-noite`).
 | `vazio` | Cadeira vazia ao lado da janela aberta | Lista vazia, nada por aqui ainda |  |
 | `vigilia` | Alguém com uma vela caminha até a capela, à noite | Vigília, madrugada | Só em fundo escuro, como `sh-tile--deep`: o traço é claro |
 
+Quem é da Comunidade leva o Tau no peito, sempre com a forma cheia, de madeira, e cordão marrom ou branco. Dois traços não servem. Quem chega de fora não leva.
+
 ```html
 <div class="sh-scene sh-scene--bottom" aria-hidden="true">
   <img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt="">

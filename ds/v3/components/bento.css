@@ -109,6 +109,11 @@
   }
 
   .sh-tile > * { position: relative; z-index: 1; margin: 0; }
+  /* Painel aberto dentro do bloco (seleção, calendário, menu, filtro): o bloco
+     deixa de recortar e de isolar, para o painel passar por cima dos vizinhos
+     e da navegação. Painel feito pela tela entra na regra com data-sh-floating. */
+  .sh-tile:has(:is(.sh-select__popover, .sh-menu, .sh-popover, [data-sh-floating]):not([hidden])) { isolation: auto; overflow: visible; }
+  .sh-tile > :has(:is(.sh-select__popover, .sh-menu, .sh-popover, [data-sh-floating]):not([hidden])) { z-index: auto; }
   /* O texto da lista alinha com o título do bloco, não o fundo da linha. */
   .sh-tile > .sh-list { margin-inline: calc(var(--sh-list-padding-inline, var(--sh-space-2)) * -1); --sh-list-padding-inline: var(--sh-space-2); }
 

@@ -1172,6 +1172,8 @@
       inset-block-start: anchor(bottom);
       inset-inline-start: anchor(start);
       inset-inline-end: auto;
+      /* Gatilho no pé da tela: o menu abre para cima. */
+      position-try-fallbacks: flip-block;
     }
     .sh-menu--end {
       inset-inline-start: auto;

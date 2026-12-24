@@ -349,7 +349,8 @@
     ShalomDSExtras: '[data-sh-countdown], [data-sh-carousel], [data-sh-share]',
     ShalomDSIntegrations: '[data-sh-cart-bar]',
     ShalomExpressive: '[data-sh-glow], [data-sh-swap], [data-sh-story]',
-    ShalomChapel: '[data-sh-vitral], [data-sh-vitral-art], [data-sh-olive]'
+    ShalomChapel: '[data-sh-vitral], [data-sh-vitral-art], [data-sh-olive]',
+    ShalomMosaic: '[data-sh-mosaic-calendar]'
   };
   if (window.MutationObserver) {
     new MutationObserver(function (mudancas) {

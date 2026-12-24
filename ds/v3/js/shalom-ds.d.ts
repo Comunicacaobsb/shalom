@@ -45,6 +45,47 @@ interface Window {
   ShalomExpressive?: { refresh(raiz?: ParentNode): void; setTheme(tema: 'light' | 'dark'): void; morph: { open: unknown; close: unknown } };
   /** shalom-ds-chapel.js: o vitral. */
   ShalomChapel?: { refresh(raiz?: ParentNode): void; update(vitral: Element): void; art: unknown };
+  /** shalom-ds-mosaic.js: o calendário em mosaico. */
+  ShalomMosaic?: {
+    version: string;
+    mount(elemento: Element, opcoes?: ShalomMosaicOptions): ShalomMosaicCalendar;
+    get(elemento: Element): ShalomMosaicCalendar | null;
+    refresh(raiz?: ParentNode): void;
+  };
   /** shalom-ds-icons.js */
   ShalomIcons?: { refresh(raiz?: ParentNode): void; base: string };
+}
+
+/** Um evento do calendário em mosaico. Datas em AAAA-MM-DD. */
+interface ShalomMosaicEvent {
+  id?: string;
+  title: string;
+  /** Nome curto para o bloco do mês. */
+  short?: string;
+  start: string;
+  end?: string;
+  time?: string;
+  place?: string;
+  type?: string;
+  tone?: 'cool' | 'warm' | 'blush' | 'quiet' | 'deep' | 'plain';
+  href?: string;
+  highlight?: boolean;
+}
+
+interface ShalomMosaicOptions {
+  events?: ShalomMosaicEvent[];
+  types?: Record<string, { label: string; tone?: ShalomMosaicEvent['tone'] }>;
+  view?: 'week' | 'month' | 'year';
+  views?: Array<'week' | 'month' | 'year'>;
+  date?: string;
+  today?: string;
+  weekStart?: 0 | 1;
+  columns?: 'busy' | 'equal';
+  count?: [string, string];
+}
+
+interface ShalomMosaicCalendar {
+  setEvents(eventos: ShalomMosaicEvent[]): void;
+  go(data?: string, visao?: 'week' | 'month' | 'year'): void;
+  readonly state: { view: 'week' | 'month' | 'year'; date: string };
 }

@@ -48,6 +48,7 @@ Comece pela tela mais próxima e copie o modelo. Depois, para cada necessidade, 
 | Quantidade pequena | [Quantidade](componentes/quantity.md) |  |
 | Um dia ou uma hora num formulário | [Data e hora](componentes/date.md) | Nascimento é campo de texto com data-sh-format |
 | Ver em que dias há horário livre | [Calendário](componentes/calendar.md) | Horas da capela é outro caso: veja Vitral |
+| Ver o que acontece na semana, no mês ou no ano, com o nome de cada evento | [Calendário em mosaico](componentes/mosaic-calendar.md) | Para escolher horário livre, o Calendário |
 
 ## Dizer o que aconteceu
 
