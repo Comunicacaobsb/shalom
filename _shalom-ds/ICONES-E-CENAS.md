@@ -83,6 +83,8 @@ São 14, cada uma com a versão de noite (`-noite`).
 
 Quem é da Comunidade leva o Tau no peito, sempre com a forma cheia, de madeira, e cordão marrom ou branco. Dois traços não servem. Quem chega de fora não leva.
 
+No escuro use sempre o arquivo `-noite`. Nele não há branco puro: o branco vira azul bem claro, a linha de dentro é escura e a clara só contorna o que é escuro. Não clareie nem inverta a cena por CSS.
+
 ```html
 <div class="sh-scene sh-scene--bottom" aria-hidden="true">
   <img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt="">

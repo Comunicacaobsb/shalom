@@ -1,11 +1,11 @@
 {
   "sistema": "Shalom DS",
-  "versao": "3.1.5",
+  "versao": "3.1.6",
   "trilha": "v3",
   "publicado_em": "2026-12-24",
   "fonte": "ShalomProject/design-system (canônico). Não edite esta cópia.",
   "arquivos_total": 277,
-  "bytes_total": 6031210,
+  "bytes_total": 5783654,
   "arquivos": {
     "assets/brand/README.md": {
       "sha256": "b44346d584c4265365b9e7710a8048d882b4bcf280630980790f2d5879b2966c",
@@ -80,68 +80,68 @@
       "bytes": 12666
     },
     "assets/cenas/acolhida-noite.webp": {
-      "sha256": "079d59a5076ecd7422751edb50a8c23500877fbdd46ad52333eb117bb29ce533",
-      "bytes": 47312
+      "sha256": "40c7ef3ff4586e04f870acfcd0104d62cabc40b8b2cd9dfdbf1da333a898e339",
+      "bytes": 40850
     },
     "assets/cenas/acolhida.webp": {
       "sha256": "57ec1d3f0c9a2b9e8446b4b04527473452afc5d31f9a167f00820fc1e9edba30",
       "bytes": 69712
     },
     "assets/cenas/adoracao-noite.webp": {
-      "sha256": "ad116901072bb387de28297e08a65fdc94ba06d0bd630bea55afa6caca47728f",
-      "bytes": 21850
+      "sha256": "4d5b3f7f3276f43155ccfd437ba322f104fce194f8b7c89f30f2551c74f43857",
+      "bytes": 18314
     },
     "assets/cenas/adoracao.webp": {
-      "sha256": "1d5f46aecb77d02559a9013568fbf62d32a4aab23d2a587d47d06970b39ad315",
-      "bytes": 51864
+      "sha256": "01880b71b7f154b8f11097799a8711941f1818fb2063161b26fb23599762b0e2",
+      "bytes": 36950
     },
     "assets/cenas/celula-noite.webp": {
       "sha256": "65b8744293be271f3f1f18ee42821e77acafc33a0a7b9c884ecea078800ef20c",
       "bytes": 121276
     },
     "assets/cenas/celula.webp": {
-      "sha256": "4fd9148635c3a3fa3c899b2bb68c3413da377fdf213cf36ba9392afd32c20837",
-      "bytes": 140546
+      "sha256": "29123ea7592bb757b4a155ea50881b99cdae07b78d5cad110d8ef1824178a9ec",
+      "bytes": 112388
     },
     "assets/cenas/evangelizacao-noite.webp": {
-      "sha256": "37cd04408373c24948b2fe7858bda23389780118abddb9d6ee444aa108b295d2",
-      "bytes": 50056
+      "sha256": "9952714795a2f2b4f20b38fbc617cf50ed5a1451e26390fbbe90b7d3dba55b79",
+      "bytes": 47644
     },
     "assets/cenas/evangelizacao.webp": {
-      "sha256": "b64403bac5d6b44372e90bbee213f3a53a8c1368196254660d442e9e279aebaa",
-      "bytes": 110356
+      "sha256": "90e5e5551664eb64c8cabdc4275aa42163511c9bd73ad9118d672df6c8bc272d",
+      "bytes": 77082
     },
     "assets/cenas/evento-noite.webp": {
-      "sha256": "a779d02c7845185c347df90c4df80aaecfc9eebb396eb8bd799655872583b5a0",
-      "bytes": 33716
+      "sha256": "76139012b08c083a0829db8c228bb76427c5350db0cafd954d47340ad6da43fb",
+      "bytes": 36154
     },
     "assets/cenas/evento.webp": {
-      "sha256": "2a5d15c879c9796908206fd1d569b054b21a20a0dadb2119becf1eaa6a82f534",
-      "bytes": 86086
+      "sha256": "371ed8d5226742878800ec69a8658bf793a27659e146cebdba5c2b0e1d5fe3d4",
+      "bytes": 64516
     },
     "assets/cenas/formacao-noite.webp": {
       "sha256": "fd4d6a37af346ab57a9b5cb0d16d12820c4cf12057237a5b379f3e10251c6aaa",
       "bytes": 130280
     },
     "assets/cenas/formacao.webp": {
-      "sha256": "6eabba61555c07218b429a027f6a5a7b61d1ece36104e2d86ab12f64854ce098",
-      "bytes": 171490
+      "sha256": "41f3e71e627888e04153a4f78d0cc661ac4fe8f3f07e70276a8ea71987a76821",
+      "bytes": 139254
     },
     "assets/cenas/lanchonete-noite.webp": {
-      "sha256": "117e838095a64e0d24ffd2434a7c78d0e87df8ae7bc1f81f528e1682b607abb7",
-      "bytes": 13430
+      "sha256": "6a48f53958548c3152aa868a7e28c9579df9b06b7ada7d0f7fb9ba2e16ff3d01",
+      "bytes": 15028
     },
     "assets/cenas/lanchonete.webp": {
-      "sha256": "e58db4af01d3e3740766043b1ad9ca48773764110ed687a1c80d746e02f496d9",
-      "bytes": 42392
+      "sha256": "bd9bc842e7e8c7b70ea4c8c2a4f7ab748baac5aee8e11f460664fd074d3b4322",
+      "bytes": 28378
     },
     "assets/cenas/livraria-noite.webp": {
-      "sha256": "7029d32e20ca58f7f5aab28388b658456fdf5fc2be256eff16e798dd3c5989d8",
-      "bytes": 19178
+      "sha256": "5d36fa155ab87f67d286d0e17f4239665fca63c3b68ac5f5068e873c220662ce",
+      "bytes": 19188
     },
     "assets/cenas/livraria.webp": {
-      "sha256": "478743d6583ae505a263ea5fc20fe2080a33c58d364af2192e2a4c5051671b5f",
-      "bytes": 55688
+      "sha256": "b1d1e8cf81d410196a2c1a3f55aa81a960bb22d43324171e2adbd2be75385f99",
+      "bytes": 31976
     },
     "assets/cenas/manha-noite.webp": {
       "sha256": "e5a27fd1e2b50f6e367e8f51a6a0a146c3159713e2e53c83af02edf215e0bedb",
@@ -152,36 +152,36 @@
       "bytes": 172288
     },
     "assets/cenas/missionarios-noite.webp": {
-      "sha256": "0f61f078441d40e86e31780b3f65c44b82f8186d40300333f79abadc29f6e724",
-      "bytes": 21704
+      "sha256": "43a3dc30f878efd6e9f7bcb06676462b32647153cce5c1b98b81113604ae8529",
+      "bytes": 33468
     },
     "assets/cenas/missionarios.webp": {
-      "sha256": "3ce8abc366387347b94ddd512fb2fc33a2a84b3e3f7476a7d18f333a080f8ea0",
-      "bytes": 73880
+      "sha256": "c595487b6bf358c030d2886edd7ea11b9494c6b1bf1801738d5fcfeb7b71f91a",
+      "bytes": 49188
     },
     "assets/cenas/oracao-noite.webp": {
-      "sha256": "7462a2463c88dd0fde1e014c61c5f09a765bd0b256f647e7ff0b1c0526801b29",
-      "bytes": 36352
+      "sha256": "dc3fb66a58916bde642acb71f2dda89a299dc8094bf257a5c5202e8f44b8ed03",
+      "bytes": 37650
     },
     "assets/cenas/oracao.webp": {
-      "sha256": "2071d3570066a41147da9dcefbf46cab4dcb01b0c297e9dd2dceb20bcf508e83",
-      "bytes": 92766
+      "sha256": "186c0b46b8a1c7ad63ab917d79d2cb9d05716df3d64a79cc1e2998d2d556c76d",
+      "bytes": 61512
     },
     "assets/cenas/providencia-noite.webp": {
       "sha256": "d22536fb2d1f21d9a8c22cd1bc555fc42523bc09035ba54873bbb3b9b87b0a9c",
       "bytes": 44268
     },
     "assets/cenas/providencia.webp": {
-      "sha256": "01e32badf38fbb702e57c6677d7225ed9ff273dd8a34580eb74722b912c20637",
-      "bytes": 69138
+      "sha256": "01d40c1625d65f38bdf36a0993270ba97ccf7575a494bb3f3edd03b94b02a93f",
+      "bytes": 50634
     },
     "assets/cenas/vazio-noite.webp": {
       "sha256": "594233ac08fd724893297aa30a27f6250f2a30595cf321d07a98e020fdaa3efd",
       "bytes": 46044
     },
     "assets/cenas/vazio.webp": {
-      "sha256": "adf3451fe9ba1dbfd4d7ed1910e89dd3ca9088b32dc8b2bdd1b8449758462116",
-      "bytes": 64858
+      "sha256": "214fdcc2373b4ae415d2d810f07292383eef0c3516473fe38e21aeba88930659",
+      "bytes": 54932
     },
     "assets/cenas/vigilia-noite.webp": {
       "sha256": "42e995279ba4be1b2e9ddd7640681cdf0bf8d0931a1e2a384864d1d8273d0533",
@@ -1112,7 +1112,7 @@
       "bytes": 16214
     },
     "tokens/tokens.json": {
-      "sha256": "395f39c637132628ddeb1c8f44a773d8942dfbfe69220428890b995d30daf50b",
+      "sha256": "f3fa563f87cd62a7d9918095bd57b59de492be734d08caf9c50e1d892d6e94dc",
       "bytes": 120765
     }
   }
