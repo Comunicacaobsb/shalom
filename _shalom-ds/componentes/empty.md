@@ -46,7 +46,7 @@ Família: Retorno e camadas. Script: nenhum. O exemplo vivo está no repositóri
 
 ```html
 <div class="sh-empty">
-  <div class="sh-scene sh-scene--whole sh-empty__illustration" aria-hidden="true" style="inline-size: 12rem; block-size: 9rem">
+  <div class="sh-scene sh-scene--whole sh-empty__illustration" data-sh-viva aria-hidden="true" style="inline-size: 12rem; block-size: 9rem">
     <img class="sh-scene__day" src="/ds/v3/assets/cenas/vazio.webp" alt="">
     <img class="sh-scene__night" src="/ds/v3/assets/cenas/vazio-noite.webp" alt="">
   </div>

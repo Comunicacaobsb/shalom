@@ -223,7 +223,7 @@
   .sh-tile:has(> .sh-scene--end):not(.sh-tile--hero) > :not(.sh-scene) { max-inline-size: 52%; }
   .sh-scene > .sh-scene__day   { display: var(--sh-scheme-day); }
   .sh-scene > .sh-scene__night { display: var(--sh-scheme-night); }
-  .sh-scene > .sh-scene__day:only-child { display: block; filter: var(--sh-scheme-dim); }
+  .sh-scene > .sh-scene__day:only-of-type { display: block; filter: var(--sh-scheme-dim); }
 
   /* Abertura. No bloco grande, o botão reserva o próprio lugar e a cena usa o que
      sobra: ela nunca passa por baixo dele. No celular o texto vem em cima, na

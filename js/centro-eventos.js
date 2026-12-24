@@ -59,7 +59,7 @@
   api.cartazDesenhado = function (ev, i, titulo, classe) {
     var cena = "/ds/v3/assets/cenas/" + api.cenaDoEvento(ev);
     return '<div class="sh-tile sh-tile--' + CORES[i % CORES.length] + " " + classe + '">' +
-      '<div class="sh-scene sh-scene--bottom" aria-hidden="true"><img class="sh-scene__day" src="' + cena + '.webp" alt=""><img class="sh-scene__night" src="' + cena + '-noite.webp" alt="" loading="lazy"></div>' +
+      '<div class="sh-scene sh-scene--bottom" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="' + cena + '.webp" alt=""><img class="sh-scene__night" src="' + cena + '-noite.webp" alt="" loading="lazy"></div>' +
       titulo + (ev.data ? '<p class="sh-tile__text">' + escapa(ev.data) + "</p>" : "") + "</div>";
   };
 

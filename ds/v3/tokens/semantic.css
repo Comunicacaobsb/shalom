@@ -90,6 +90,12 @@
     --sh-scheme-night:  none;
     --sh-scheme-dim:    none;
 
+    /* A claridade da vela, da janela e da lâmpada na cena viva (sh-viva). Forma
+       chapada, atrás do desenho. No escuro ela baixa: a mesma cor pesa mais. */
+    --sh-scene-light:        var(--sh-ember-200);
+    --sh-scene-spot:         var(--sh-ember-200);
+    --sh-scene-light-level:  1;
+
     /* Os nove vidros do vitral da Capela, do azul ao vermelho. Só no componente
        sh-vitral e em ilustração. Nunca em texto. */
     --sh-vitral-1:  #0f3fa6;
@@ -674,6 +680,8 @@
     --sh-scheme-day:                  block;
     --sh-scheme-night:                none;
     --sh-scheme-dim:                  none;
+    --sh-scene-spot:                  var(--sh-ember-200);
+    --sh-scene-light-level:           1;
     --sh-vitral-1:                    #0f3fa6;
     --sh-vitral-2:                    #1262d3;
     --sh-vitral-3:                    #1f93d8;

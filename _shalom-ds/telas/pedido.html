@@ -95,7 +95,7 @@
 
   <!-- Confirmação: entra no lugar do formulário inteiro, e o foco vai para o título. -->
   <section class="sh-tile sh-tile--cool sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 24rem" aria-labelledby="enviado-t" data-etapa="enviado" hidden>
-    <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/oracao.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/oracao-noite.webp" alt=""></div>
+    <div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/oracao.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/oracao-noite.webp" alt=""></div>
     <h1 class="sh-heading-1" id="enviado-t" tabindex="-1">Recebemos o seu pedido</h1>
     <p class="sh-body-lg" data-enviado-texto>A comunidade vai rezar com você.</p>
     <div class="sh-tile__actions">
@@ -116,6 +116,7 @@
 <script src="/ds/v3/js/shalom-ds-icons.js" defer></script>
 <script src="/ds/v3/js/shalom-ds-form.js" defer></script>
 <script src="/ds/v3/js/shalom-ds-expressive.js" defer></script>
+<script src="/ds/v3/js/shalom-ds-scene.js" defer></script>
 <script>
   /* O submit só chega aqui quando está tudo certo. No sistema, o envio vai para o servidor antes da confirmação. */
   document.addEventListener('DOMContentLoaded', function () {

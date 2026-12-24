@@ -323,7 +323,7 @@
     });
     var raiz = arvore(fonte), pagina = !op.trecho && /<html[\s>]/i.test(fonte);
     raiz.soltas.forEach(function (s) { anota('R21', 'erro', s.pos, 'Marcação quebrada: <' + s.tag + '> ' + s.tipo, 'Feche a etiqueta no lugar certo.'); });
-    var h1 = [], nivel = 0, primarios = new Map(), folhas = [], ids = {};
+    var h1 = [], nivel = 0, primarios = new Map(), folhas = [], ids = {}, cenasVistas = {};
     var exige = cat._exige || (cat._exige = montaExige(cat));
     var scriptProprio = false, scripts = '', citados = new Set();
     anda(raiz, function (no) {
@@ -406,6 +406,12 @@
         var cena = /assets\/cenas\/([\w-]+?)(-noite)?\.webp/.exec(a.src || '');
         if (cena) {
           if (!CENAS.has(cena[1])) anota('R18', 'erro', no.pos, 'A cena ' + cena[1] + ' não existe', 'Veja a lista em ICONES-E-CENAS.md.');
+          /* A cena certa explica o lugar; repetida na mesma página, vira enfeite. Stories e leque mostram de novo o que está nos blocos. */
+          var lugar = !cena[2] && sobe(no, function (x) { return tem(x, 'sh-tile') || tem(x, 'sh-card') || tem(x, 'sh-empty') || tem(x, 'sh-auth'); });
+          if (lugar && !sobe(no, function (x) { return tem(x, 'sh-tabs__panel') || x.tag === 'template'; })) {
+            if (cenasVistas[cena[1]]) anota('R39', 'aviso', no.pos, 'A cena ' + cena[1] + ' aparece de novo nesta página', 'Cada situação tem a sua ilustração. Troque por uma cena que mostre o que acontece aqui, ou deixe o bloco sem cena.');
+            cenasVistas[cena[1]] = 1;
+          }
           if (!sobe(no, function (x) { return tem(x, 'sh-scene') || tem(x, 'sh-fan__scene') || tem(x, 'sh-empty__art') || tem(x, 'sh-empty__media'); })) anota('R18', 'aviso', no.pos, 'Cena fora de sh-scene', 'Ponha dentro de sh-scene, com dia e noite.');
         }
       }

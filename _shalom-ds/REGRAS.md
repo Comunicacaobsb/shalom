@@ -2,7 +2,7 @@
 
 <!-- Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. -->
 
-São 38. Valem para pessoa e para IA, em qualquer página, sistema ou protótipo do Shalom. As marcadas com **automática** são cobradas por `node _shalom-ds/conferir.mjs`; as outras dependem do seu olho.
+São 39. Valem para pessoa e para IA, em qualquer página, sistema ou protótipo do Shalom. As marcadas com **automática** são cobradas por `node _shalom-ds/conferir.mjs`; as outras dependem do seu olho.
 
 ## Antes de tudo
 
@@ -135,10 +135,17 @@ Botão com verbo e objeto: "Confirmar presença", nunca "OK", "Enviar" ou "Cliqu
 
 ### R18 · Ilustração em dois tipos
 
-Cena do dia a dia: só cores da marca, sem cor de pele, com a versão de dia e a de noite, dentro de `sh-scene`. Pessoa conhecida (fundadores e santos): maior, pode ter cor, e só onde ela é o assunto. A cena entra inteira e nada passa por cima dela: não encolha nem corte para o texto caber, encurte o texto ou aumente o bloco. A cena acompanha o texto. A pessoa conhecida é o próprio conteúdo. **Automática.**
+Cena do dia a dia: só cores da marca, sem cor de pele, com a versão de dia e a de noite, dentro de `sh-scene`, com `data-sh-viva` para ela chegar e mexer de leve. Pessoa conhecida (fundadores e santos): maior, pode ter cor, e só onde ela é o assunto. A cena entra inteira e nada passa por cima dela: não encolha nem corte para o texto caber, encurte o texto ou aumente o bloco. A cena acompanha o texto. A pessoa conhecida é o próprio conteúdo. **Automática.**
 
 - Errado: `<img src="celula.webp">`
-- Certo: `<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt=""></div>`
+- Certo: `<div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt=""></div>`
+
+### R39 · Uma ilustração para cada situação
+
+Tela, aviso ou estado novo pede a sua própria cena, que mostra o que acontece ali. Procure primeiro em `ICONES-E-CENAS.md` e no acervo do produto. Se nenhuma conta aquela situação, crie ou adapte uma, com `scripts/cenas/`, e diga na entrega. Reutilize só quando a cena existente contar exatamente a mesma coisa. Na mesma página, nenhuma cena aparece duas vezes. Sem como desenhar agora, deixe o bloco sem cena e avise: é melhor que uma cena que fala de outra coisa. A cena repetida vira enfeite. A cena certa explica o lugar antes do texto. **Automática.**
+
+- Errado: `A cena da célula na tela de senha, porque já existia.`
+- Certo: `Em Recuperar a senha, a pessoa que acha a chave embaixo do vaso.`
 
 ### R19 · A pomba e o Kyrios não se mexem
 

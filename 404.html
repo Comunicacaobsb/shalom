@@ -60,7 +60,7 @@
 <main class="sh-page sh-page--public" id="conteudo">
   <div class="sh-bento" style="--sh-bento-cols-md: 3; --sh-bento-cols-lg: 3">
     <section class="sh-tile sh-tile--quiet sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 28rem">
-      <div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/vazio.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/vazio-noite.webp" alt="" loading="lazy"></div>
+      <div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="/ds/v3/assets/cenas/vazio.webp" alt=""><img class="sh-scene__night" src="/ds/v3/assets/cenas/vazio-noite.webp" alt="" loading="lazy"></div>
       <p class="sh-tile__meta">Erro 404</p>
       <h1 class="sh-display-md">Página não encontrada</h1>
       <p class="sh-body-lg">O endereço pode ter mudado ou estar incompleto.</p>
@@ -86,7 +86,7 @@
 </footer>
 
 <script>
-  if (!window.__SHALOM_EVENTO_404__) ["shalom-ds", "shalom-ds-icons", "shalom-ds-expressive"].forEach(function (n) {
+  if (!window.__SHALOM_EVENTO_404__) ["shalom-ds", "shalom-ds-icons", "shalom-ds-expressive", "shalom-ds-scene"].forEach(function (n) {
     document.write('<script src="/ds/v3/js/' + n + '.js" defer><\/script>');
   });
 </script>

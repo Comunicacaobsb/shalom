@@ -313,6 +313,16 @@ Só sobre foto. A classe da peça já traz tudo.
 | `--sh-glass-border-on-veil` | Versão para quando já há véu na foto. Entra sozinha |
 | `--sh-glass-keyline-on-veil` | Versão para quando já há véu na foto. Entra sozinha |
 
+## Luz da cena
+
+A claridade dentro da ilustração viva. Só o sistema usa, em sh-viva; a página não pinta nada com estas cores.
+
+| Token | Use para |
+|---|---|
+| `--sh-scene-light` | Luz da vela, da janela e da lâmpada na cena viva |
+| `--sh-scene-spot` | Claridade que acende atrás do desenho com o mouse |
+| `--sh-scene-light-level` | Quanto a luz da cena pesa: inteira no claro, pouco mais da metade no escuro |
+
 ## Vitral da Capela
 
 As nove cores do vitral de verdade. Só dentro de sh-vitral.

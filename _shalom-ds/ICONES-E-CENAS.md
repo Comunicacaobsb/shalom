@@ -81,12 +81,16 @@ São 14, cada uma com a versão de noite (`-noite`).
 | `vazio` | Cadeira vazia ao lado da janela aberta | Lista vazia, nada por aqui ainda |  |
 | `vigilia` | Alguém com uma vela caminha até a capela, à noite | Vigília, madrugada | Só em fundo escuro, como `sh-tile--deep`: o traço é claro |
 
+Cada situação tem a sua ilustração (R39): se nenhuma destas conta o que acontece na sua tela, crie ou adapte uma, em vez de repetir.
+
+Com `data-sh-viva` e o script `shalom-ds-scene.js`, a cena chega em peças e mexe de leve com o mouse. Cena própria do produto precisa dos pacotes em `viva/`, feitos por `scripts/cenas/viva.py`.
+
 Quem é da Comunidade leva o Tau no peito, sempre com a forma cheia, de madeira, e cordão marrom ou branco. Dois traços não servem. Quem chega de fora não leva.
 
 No escuro use sempre o arquivo `-noite`. Nele não há branco puro: o branco vira azul bem claro, a linha de dentro é escura e a clara só contorna o que é escuro. Não clareie nem inverta a cena por CSS.
 
 ```html
-<div class="sh-scene sh-scene--bottom" aria-hidden="true">
+<div class="sh-scene sh-scene--bottom" data-sh-viva aria-hidden="true">
   <img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt="">
   <img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt="">
 </div>

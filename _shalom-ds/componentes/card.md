@@ -22,7 +22,7 @@ Família: Conteúdo. Script: nenhum. O exemplo vivo está no repositório do sis
     </div>
   </article>
   <article class="sh-card sh-card--interactive">
-    <div class="sh-card__media sh-scene" aria-hidden="true">
+    <div class="sh-card__media sh-scene" data-sh-viva aria-hidden="true">
       <img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt="">
       <img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt="">
     </div>

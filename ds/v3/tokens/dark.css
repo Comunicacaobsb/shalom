@@ -60,6 +60,9 @@
       --sh-scheme-night:  block;
       --sh-scheme-dim:    brightness(0.88) saturate(0.95);
 
+      --sh-scene-spot:         var(--sh-navy-400);
+      --sh-scene-light-level:  0.55;
+
       --sh-vitral-1:  #1b4fc4;
       --sh-vitral-2:  #1f74e6;
       --sh-vitral-3:  #34a7e8;
@@ -274,6 +277,9 @@
     --sh-scheme-day:    none;
     --sh-scheme-night:  block;
     --sh-scheme-dim:    brightness(0.88) saturate(0.95);
+
+    --sh-scene-spot:         var(--sh-navy-400);
+    --sh-scene-light-level:  0.55;
 
     --sh-vitral-1:  #1b4fc4;
     --sh-vitral-2:  #1f74e6;

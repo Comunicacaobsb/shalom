@@ -37,7 +37,7 @@
 
   function cena(nome) {
     var c = "/ds/v3/assets/cenas/" + nome;
-    return '<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>';
+    return '<div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>';
   }
 
   function missing() {

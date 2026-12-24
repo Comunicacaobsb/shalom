@@ -66,6 +66,7 @@
 @import url("./components/expressive.css") layer(sh.components);  /* Lote J — 3.0 */
 @import url("./components/chapel.css")     layer(sh.components);  /* Lote K — 3.0 */
 @import url("./components/mosaic-calendar.css") layer(sh.components);  /* Lote L — 3.1 */
+@import url("./components/scene.css")      layer(sh.components);  /* Lote M — 3.2 */
 
 /* Comportamento opcional (dismiss de alerta, chip de filtro, contador de
    caractere). Progressivo: o CSS acima não depende dele.

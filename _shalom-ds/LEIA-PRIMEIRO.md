@@ -126,6 +126,7 @@ Cada script liga os seus atributos. Sem ele, o atributo não faz nada e nenhum e
 | `shalom-ds-feedback.js` | Tempo do aviso passageiro |
 | `shalom-ds-data.js` | Calendário |
 | `shalom-ds-expressive.js` | Botão de tema (`data-sh-theme-toggle`), luz, onda, leque, stories |
+| `shalom-ds-scene.js` | A cena viva: `data-sh-viva` em `sh-scene`. Chega em peças, mexe de leve com o mouse e, parada, é o desenho inteiro |
 | `shalom-ds-chapel.js` | Vitral e ramo de oliveira |
 | `shalom-ds-extras.js` | Contagem para uma data, carrossel, compartilhar |
 | `shalom-ds-integrations.js` | Mapa, conteúdo externo, barra do carrinho |

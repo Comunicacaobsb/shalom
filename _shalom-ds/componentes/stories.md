@@ -48,7 +48,7 @@ Família: Bento e expressão. Script: `/ds/v3/js/shalom-ds-expressive.js`. O exe
 <dialog class="sh-story" id="vigilia-07-01" aria-label="Vigília de quinta">
   <div class="sh-story__track">
     <article class="sh-story__slide sh-tile--deep">
-      <div class="sh-scene" aria-hidden="true">
+      <div class="sh-scene" data-sh-viva aria-hidden="true">
         <img class="sh-scene__day" src="/ds/v3/assets/cenas/vigilia.webp" alt="">
         <img class="sh-scene__night" src="/ds/v3/assets/cenas/vigilia-noite.webp" alt="">
       </div>
@@ -56,7 +56,7 @@ Família: Bento e expressão. Script: `/ds/v3/js/shalom-ds-expressive.js`. O exe
       <p class="sh-story__text">Das 22h às 5h, na capela. Falta alguém às 3h.</p>
     </article>
     <article class="sh-story__slide sh-tile--warm">
-      <div class="sh-scene" aria-hidden="true">
+      <div class="sh-scene" data-sh-viva aria-hidden="true">
         <img class="sh-scene__day" src="/ds/v3/assets/cenas/lanchonete.webp" alt="">
         <img class="sh-scene__night" src="/ds/v3/assets/cenas/lanchonete-noite.webp" alt="">
       </div>
@@ -70,7 +70,7 @@ Família: Bento e expressão. Script: `/ds/v3/js/shalom-ds-expressive.js`. O exe
 <dialog class="sh-story" id="retiro-07-01" aria-label="Retiro de Carnaval">
   <div class="sh-story__track">
     <article class="sh-story__slide sh-tile--warm">
-      <div class="sh-scene" aria-hidden="true">
+      <div class="sh-scene" data-sh-viva aria-hidden="true">
         <img class="sh-scene__day" src="/ds/v3/assets/cenas/evento.webp" alt="">
         <img class="sh-scene__night" src="/ds/v3/assets/cenas/evento-noite.webp" alt="">
       </div>
@@ -83,7 +83,7 @@ Família: Bento e expressão. Script: `/ds/v3/js/shalom-ds-expressive.js`. O exe
 <dialog class="sh-story" id="celulas-07-01" aria-label="Células">
   <div class="sh-story__track">
     <article class="sh-story__slide sh-tile--cool">
-      <div class="sh-scene" aria-hidden="true">
+      <div class="sh-scene" data-sh-viva aria-hidden="true">
         <img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt="">
         <img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt="">
       </div>

@@ -11,7 +11,7 @@ Família: Bento e expressão. Script: nenhum. O exemplo vivo está no repositór
 ```html
 <div class="sh-bento" style="--sh-bento-cols-lg: 4">
   <article class="sh-tile sh-tile--cool sh-tile--large">
-    <div class="sh-scene sh-scene--bottom" aria-hidden="true">
+    <div class="sh-scene sh-scene--bottom" data-sh-viva aria-hidden="true">
       <img class="sh-scene__day" src="/ds/v3/assets/cenas/celula.webp" alt="">
       <img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt="">
     </div>
@@ -178,7 +178,7 @@ Entra no lugar do formulário, sozinha, sem a grade. Depois da troca, leve o foc
 
 ```html
 <section class="sh-tile sh-tile--cool sh-tile--hero sh-tile--full" aria-labelledby="recebido">
-  <div class="sh-scene" aria-hidden="true">
+  <div class="sh-scene" data-sh-viva aria-hidden="true">
     <img class="sh-scene__day" src="/ds/v3/assets/cenas/oracao.webp" alt="">
     <img class="sh-scene__night" src="/ds/v3/assets/cenas/oracao-noite.webp" alt="">
   </div>

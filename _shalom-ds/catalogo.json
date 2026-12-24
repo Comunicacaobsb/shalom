@@ -1,6 +1,6 @@
 {
  "sobre": "Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system.",
- "versao": "3.1.6",
+ "versao": "3.2.0",
  "classes": [
   "sh-accordion",
   "sh-accordion--boxed",
@@ -1008,7 +1008,18 @@
   "sh-vitral",
   "sh-vitral__glass",
   "sh-vitral__hour",
-  "sh-vitral__lead"
+  "sh-vitral__lead",
+  "sh-viva",
+  "sh-viva--day",
+  "sh-viva--night",
+  "sh-viva--only",
+  "sh-viva__group",
+  "sh-viva__light",
+  "sh-viva__light--halo",
+  "sh-viva__move",
+  "sh-viva__piece",
+  "sh-viva__piece--light",
+  "sh-viva__rest"
  ],
  "comportamento": {
   "data-sh-shell-collapse": [
@@ -1186,6 +1197,9 @@
   "data-sh-menu-toggle": [
    "shalom-ds-navigation.js"
   ],
+  "data-sh-viva": [
+   "shalom-ds-scene.js"
+  ],
   "data-sh-close": [
    "shalom-ds-surface.js"
   ],
@@ -1236,6 +1250,7 @@
   "data-sh-cart-bar-close",
   "data-sh-cart-bar-close-all",
   "data-sh-cart-bar-open",
+  "data-sh-chegada",
   "data-sh-close",
   "data-sh-copy",
   "data-sh-copy-button",
@@ -1246,6 +1261,7 @@
   "data-sh-countdown-target",
   "data-sh-countdown-unit",
   "data-sh-counter",
+  "data-sh-curva",
   "data-sh-date",
   "data-sh-dawn",
   "data-sh-day",
@@ -1260,6 +1276,7 @@
   "data-sh-embed",
   "data-sh-empty",
   "data-sh-enhanced",
+  "data-sh-entra",
   "data-sh-error",
   "data-sh-error-format",
   "data-sh-event",
@@ -1304,6 +1321,7 @@
   "data-sh-one",
   "data-sh-open",
   "data-sh-option",
+  "data-sh-parada",
   "data-sh-past",
   "data-sh-persist",
   "data-sh-placeholder",
@@ -1351,6 +1369,8 @@
   "data-sh-vitral-hour",
   "data-sh-vitral-mine",
   "data-sh-vitral-state",
+  "data-sh-viva",
+  "data-sh-vive",
   "data-sh-vt",
   "data-sh-when",
   "data-sh-who"
@@ -2046,10 +2066,13 @@
    "--sh-scanner-width",
    "--sh-scene-fit",
    "--sh-scene-focus",
+   "--sh-scene-light",
+   "--sh-scene-light-level",
    "--sh-scene-min",
    "--sh-scene-size",
    "--sh-scene-size-md",
    "--sh-scene-size-sm",
+   "--sh-scene-spot",
    "--sh-scheme-day",
    "--sh-scheme-dim",
    "--sh-scheme-night",
@@ -2453,6 +2476,9 @@
    "--sh-scheme-day",
    "--sh-scheme-night",
    "--sh-scheme-dim",
+   "--sh-scene-light",
+   "--sh-scene-spot",
+   "--sh-scene-light-level",
    "--sh-vitral-1",
    "--sh-vitral-2",
    "--sh-vitral-3",

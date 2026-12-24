@@ -31,7 +31,7 @@
   function luz(aberto) {
     return '<svg class="balcao__luz" viewBox="0 0 64 64" aria-hidden="true" data-balcao="' + (aberto ? "aceso" : "apagado") + '"><path d="M32 2 V14"/><path class="luzes__cupula" d="M8 40 Q10 14 32 14 Q54 14 56 40 Z"/><path class="luzes__bulbo" d="M23 41 A9 9 0 0 0 41 41 Z"/><path class="luzes__raio" d="M32 57 V62 M15 52 L11 57 M49 52 L53 57"/></svg>';
   }
-  function cena(nome) { var c = "/ds/v3/assets/cenas/" + nome; return '<div class="sh-scene" aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>'; }
+  function cena(nome) { var c = "/ds/v3/assets/cenas/" + nome; return '<div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>'; }
   function cartao(u, i) {
     var aberto = !!(u.situacao && u.situacao.aberto), texto = situacao(u.situacao), evento = u.tipo === "evento";
     var jeito = evento ? ["warm", "oracao"] : CENTROS[u.id] || [CORES[i % 3], "acolhida"];

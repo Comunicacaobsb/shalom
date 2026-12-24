@@ -43,6 +43,8 @@ interface Window {
   ShalomDSFeedback?: { version: string; wire: unknown; refresh(raiz?: ParentNode): void };
   /** shalom-ds-expressive.js: claro e escuro, luz, onda, stories. */
   ShalomExpressive?: { refresh(raiz?: ParentNode): void; setTheme(tema: 'light' | 'dark'): void; morph: { open: unknown; close: unknown } };
+  /** shalom-ds-scene.js: a cena viva (data-sh-viva em sh-scene). play mexe; replay refaz a entrada. */
+  ShalomScene?: { refresh(raiz?: ParentNode): void; play(cena: Element): void; replay(cena: Element): void };
   /** shalom-ds-chapel.js: o vitral. */
   ShalomChapel?: { refresh(raiz?: ParentNode): void; update(vitral: Element): void; art: unknown };
   /** shalom-ds-mosaic.js: o calendário em mosaico. */

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Shalom DS — Lote M: a cena viva
+   data-sh-viva em sh-scene · sh-viva (montada pelo script)
+
+   A ilustração chega em peças e assenta; depois, com o mouse, uma ou duas
+   coisas mexem de leve: a chama, a fita do livro, a folhagem, o Tau.
+
+     <div class="sh-scene sh-scene--bottom" data-sh-viva aria-hidden="true">
+       <img class="sh-scene__day"   src="/ds/v3/assets/cenas/celula.webp" alt="">
+       <img class="sh-scene__night" src="/ds/v3/assets/cenas/celula-noite.webp" alt="">
+     </div>
+
+   Precisa de js/shalom-ds-scene.js. Sem ele, ou com menos movimento, fica a
+   imagem parada: nada some e nada pula. O miolo (sh-viva) é escrito pelo
+   script; a página nunca escreve.
+
+   Cinco verbos, e só eles:
+     surgir    entrada         a peça aparece assentando
+     crescer   entrada         a peça se desenha a partir de um lado
+     abrir     entrada e vida  porta, flor, portão, cartão
+     acender   entrada e vida  chama, janela, claridade
+     balancar  vida            o que pende, acena ou tem folha
+
+   Só transform, opacity e clip-path. Peça sem verbo nunca se mexe.
+   ========================================================================== */
+
+@layer sh.components {
+
+  :where([data-sh-viva]) { position: relative; }
+
+  /* A imagem parada guarda o lugar. "espera": o pacote está a caminho. */
+  [data-sh-parada] { visibility: hidden; }
+
+  .sh-viva { position: absolute; container-type: inline-size; pointer-events: none; }
+  .sh-viva--day { display: var(--sh-scheme-day); }
+  .sh-viva--night { display: var(--sh-scheme-night); }
+  /* Cena de uma imagem só (bloco sempre noturno) fica nos dois temas, e escurece com a imagem. */
+  .sh-scene > .sh-scene__day ~ .sh-viva--only { filter: var(--sh-scheme-dim); }
+
+  /* Parada, a cena é o desenho inteiro: nenhuma emenda de peça fica na tela. */
+  .sh-viva__rest { position: absolute; z-index: 1; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; visibility: hidden; }
+  .sh-viva.is-still > .sh-viva__rest { visibility: visible; }
+  .sh-viva.is-still .sh-viva__piece:not(.sh-viva__piece--light) { visibility: hidden; }
+
+  .sh-viva__group { position: absolute; inset: 0; }
+  .sh-viva__piece { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--pw) * 1%); height: calc(var(--ph) * 1%); }
+  .sh-viva__move { position: absolute; inset: 0; transform-origin: var(--vx, 50%) var(--vy, 50%); }
+  .sh-viva__move > :is(img, svg) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; overflow: visible; }
+
+  /* Luz: forma chapada, sem degradê e sem sombra. */
+  .sh-viva__light { position: absolute; inset: 0; background: var(--sh-scene-light); opacity: calc(var(--forca, 0.4) * var(--sh-scene-light-level)); }
+  .sh-viva__light--halo { border-radius: 50%; }
+  /* Cena em que nada pende: a claridade só acende com o mouse. */
+  .is-hover-only > .sh-viva__move > .sh-viva__light { background: var(--sh-scene-spot); }
+
+  /* 1. A entrada, uma vez. Cada "vez" da fila vale quatro intervalos do sistema. */
+  .sh-viva [data-sh-entra] { transform-origin: var(--ox, 50%) var(--oy, 50%); --_atraso: calc(var(--vez, 0) * var(--sh-motion-stagger) * 4); }
+  [data-sh-chegada="espera"] [data-sh-entra="surgir"]  { opacity: 0; transform: translate(var(--dx, 0cqw), var(--dy, var(--sh-motion-rise))); }
+  [data-sh-chegada="espera"] [data-sh-entra="crescer"] { opacity: 0; clip-path: var(--de, inset(-20% 100% -20% -20%)); }
+  [data-sh-chegada="espera"] [data-sh-entra="abrir"]   { opacity: var(--o0, 0); transform: scale(var(--sx0, 0.6), var(--sy0, 1)); }
+  [data-sh-chegada="espera"] [data-sh-entra="acender"] { opacity: 0; transform: scale(0.82); }
+  [data-sh-chegada="abre"] [data-sh-entra="crescer"]   { clip-path: var(--ate, inset(-20% -20% -20% -20%)); }
+  [data-sh-chegada="abre"] [data-sh-entra="surgir"] {
+    transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--_atraso), transform var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--_atraso);
+  }
+  [data-sh-chegada="abre"] [data-sh-entra="crescer"] {
+    transition: opacity var(--sh-motion-press) linear var(--_atraso), clip-path calc(var(--sh-motion-expressive) * 2) var(--sh-motion-ease-move) var(--_atraso);
+  }
+  [data-sh-chegada="abre"] [data-sh-entra="abrir"] {
+    transition: opacity var(--sh-motion-state) var(--sh-motion-ease-enter) var(--_atraso), transform var(--sh-motion-expressive) var(--sh-motion-ease-spring) var(--_atraso);
+  }
+  /* Porta e portão pesam: não quicam. */
+  [data-sh-chegada="abre"] [data-sh-entra="abrir"][data-sh-curva="firme"] {
+    transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter), transform calc(var(--sh-motion-expressive) * 1.6) var(--sh-motion-ease-move) var(--_atraso);
+  }
+  [data-sh-chegada="abre"] [data-sh-entra="acender"] {
+    transition: opacity var(--sh-motion-enter) var(--sh-motion-ease-enter) var(--_atraso), transform var(--sh-motion-expressive) var(--sh-motion-ease-enter) var(--_atraso);
+  }
+
+  /* 2. A vida leve. Abrir e acender ficam enquanto o mouse está em cima;
+        balançar toca uma vez e assenta. */
+  .sh-viva [data-sh-vive="abrir"] { transition: transform var(--sh-motion-state) var(--sh-motion-ease-enter); }
+  .sh-viva.is-open [data-sh-vive="abrir"] { transform: translate(var(--ax, 0cqw), var(--ay, 0cqw)) scale(var(--as, 1), var(--as-y, 1)); }
+  .sh-viva [data-sh-vive="acender"] { opacity: 0.78; transition: opacity var(--sh-motion-state) var(--sh-motion-ease-enter), transform var(--sh-motion-state) var(--sh-motion-ease-enter); }
+  .sh-viva.is-open [data-sh-vive="acender"] { opacity: 1; transform: scale(1.14); }
+  .sh-viva .is-hover-only > [data-sh-vive="acender"] { opacity: 0; transform: scale(0.86); }
+  .sh-viva.is-open .is-hover-only > [data-sh-vive="acender"] { opacity: 1; transform: none; }
+  .sh-viva.is-moving [data-sh-vive="balancar"] { animation: sh-viva-sway calc(var(--sh-motion-expressive) * 2) var(--sh-motion-ease-move) var(--vd, 0ms) var(--rep, 1); }
+  @keyframes sh-viva-sway {
+    0%, 100% { transform: translate(0cqw, 0cqw) rotate(0deg) skewX(0deg) scaleY(1); }
+    22% { transform: translate(calc(var(--tx, 0) * 1cqw), calc(var(--ty, 0) * 1cqw)) rotate(var(--giro, 0deg)) skewX(var(--skew, 0deg)) scaleY(calc(1 + var(--ky, 0))); }
+    48% { transform: translate(calc(var(--tx, 0) * -0.6cqw), calc(var(--ty, 0) * 0.5cqw)) rotate(calc(var(--giro, 0deg) * -0.65)) skewX(calc(var(--skew, 0deg) * -0.6)) scaleY(calc(1 - var(--ky, 0) * 0.6)); }
+    74% { transform: translate(calc(var(--tx, 0) * 0.3cqw), calc(var(--ty, 0) * 0.2cqw)) rotate(calc(var(--giro, 0deg) * 0.3)) skewX(calc(var(--skew, 0deg) * 0.3)) scaleY(calc(1 + var(--ky, 0) * 0.3)); }
+  }
+
+  /* 3. Menos movimento: a cena nasce inteira e fica parada. */
+  @media (prefers-reduced-motion: reduce) {
+    .sh-viva :is([data-sh-entra], [data-sh-vive]) { transition: none; animation: none; }
+    .sh-viva [data-sh-vive] { transform: none; }
+  }
+}
