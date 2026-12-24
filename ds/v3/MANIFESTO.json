@@ -5,7 +5,7 @@
   "publicado_em": "2026-12-24",
   "fonte": "ShalomProject/design-system (canônico). Não edite esta cópia.",
   "arquivos_total": 307,
-  "bytes_total": 8647247,
+  "bytes_total": 8644003,
   "arquivos": {
     "assets/brand/README.md": {
       "sha256": "b44346d584c4265365b9e7710a8048d882b4bcf280630980790f2d5879b2966c",
@@ -200,28 +200,28 @@
       "bytes": 110170
     },
     "assets/cenas/viva/adoracao-noite.json": {
-      "sha256": "3f932e86decc079c1beae96028bf998024a4aa005350d919dfe8f6a2c7f3dbd4",
-      "bytes": 28530
+      "sha256": "49e3441e47df1ce88f4b8907207a8268be6ec211c5a62f19f0505f3ac6815cac",
+      "bytes": 28086
     },
     "assets/cenas/viva/adoracao.json": {
-      "sha256": "6fdfda0ab0f0874a68d39da5e0e6222ce82c1e83ed8937989d9e745028a83f3e",
-      "bytes": 57076
+      "sha256": "a7ceb861b31a4e039812942afd74d8bf19803d0ac9b6f0ecf4cfb550a24144cf",
+      "bytes": 56596
     },
     "assets/cenas/viva/celula-noite.json": {
-      "sha256": "39dda7109c9d7e3957fed754faee7dd9f3e02ed9e9b9f42e461e4a3da46294e8",
-      "bytes": 173094
+      "sha256": "d733289c38890e3867c9db06a229a5a8283a502133b4bf6c0061d4f74819976b",
+      "bytes": 173096
     },
     "assets/cenas/viva/celula.json": {
-      "sha256": "b27fdd13dd853975dee62a926b11b053b45865ed785ca880aaec9a9ac3b89455",
-      "bytes": 174791
+      "sha256": "bc7a05840ec3a231bd61f0a7d9656d227e59e33992710367bc464632b408e130",
+      "bytes": 174793
     },
     "assets/cenas/viva/evangelizacao-noite.json": {
-      "sha256": "97d4a0e805d9c82dd0a4cb5ac6e5c9dcb26f08cbdd59fcdd01c7c5f0272e4241",
-      "bytes": 79601
+      "sha256": "ecb55996303e52180d8c7d45af3810ca9c3f71afca162d153bf4faddf48c6d17",
+      "bytes": 79663
     },
     "assets/cenas/viva/evangelizacao.json": {
-      "sha256": "bbcb9e4fcf01dad1b55c5e1582fabf801941987f3e471d8e5052b219a179efbd",
-      "bytes": 125956
+      "sha256": "85903d52f91c97887140994528783a88753f9e6d5c3c893e52c0ca48f15249ec",
+      "bytes": 126018
     },
     "assets/cenas/viva/evento-noite.json": {
       "sha256": "bebb257c8b09eddd20ec07e03a047474f7fc9c986f44f7fd961f678b84f9a259",
@@ -232,44 +232,44 @@
       "bytes": 100715
     },
     "assets/cenas/viva/formacao-noite.json": {
-      "sha256": "4ba3b37ebf4589e3024be9858ce91eaf4591def6c58adad1b5e54f8b0e9c9e20",
-      "bytes": 219311
+      "sha256": "1248476e2c44db58c3277ea4ac77fce249863467a22c21684714febd7b739fff",
+      "bytes": 215175
     },
     "assets/cenas/viva/formacao.json": {
-      "sha256": "90d728354a265849fc60c91730aceb7ff555805132454808540d5c467447506b",
-      "bytes": 238106
+      "sha256": "4719bc011db3bcc0ede7493ccfa438b4ba2cb273df5ae1f382dc16314c45a84d",
+      "bytes": 244018
     },
     "assets/cenas/viva/lanchonete-noite.json": {
-      "sha256": "a0c531c10b0e33e1cce411ec5d62db5b13e026793b5588956e69d83237c1b811",
-      "bytes": 29233
+      "sha256": "2db04578e82881c1083d03bdaa3fd6bc7192450f10baabbf5f858b7bf314368c",
+      "bytes": 28489
     },
     "assets/cenas/viva/lanchonete.json": {
-      "sha256": "e82e5a423023d85e620b0b90ec13a0ebb08e0445539e1d2ce0fed12327512044",
-      "bytes": 49445
+      "sha256": "5e388f16f2643a43d537182e1a40f358c1706db0208bae3326400e7fc1c692e1",
+      "bytes": 49157
     },
     "assets/cenas/viva/livraria-noite.json": {
-      "sha256": "250f589b255c9c9ac24c808c5a0cd1a4a550892aaed9c4c996ede672a97daac3",
-      "bytes": 35041
+      "sha256": "a10bef0942799427cda54d4d39073b269fcc136a879e8631ebede5ee0dd3ad47",
+      "bytes": 34485
     },
     "assets/cenas/viva/livraria.json": {
-      "sha256": "668254352f04ae62004eb52d00ce891027544b22d8e839f3efef61dfb2b86e76",
-      "bytes": 64386
+      "sha256": "36082e16df6714100726916f53b33a3180bc2277454a5fac5149101eda7ee478",
+      "bytes": 64458
     },
     "assets/cenas/viva/manha-noite.json": {
-      "sha256": "836e180e0e66d45068bc479d0b3b0595e3140708533e79ba7d224493b106fa5d",
-      "bytes": 223103
+      "sha256": "3e1993ddaf1cceb89d52c3e2cff205aaebea7135845ed3cab5a41a186cec13ad",
+      "bytes": 221966
     },
     "assets/cenas/viva/manha.json": {
-      "sha256": "0512ac8152f69f661019417066e935ae42ea6a4576b4300d75c8cd6593f6b91a",
-      "bytes": 224247
+      "sha256": "081be7951dc33bed7c7ab62de3e176fe8a618a0c69e432ad53ad98557c37b7c4",
+      "bytes": 222726
     },
     "assets/cenas/viva/missionarios-noite.json": {
-      "sha256": "43c2ab6c11246a771e819318017ff6a0b46402f993f8ccaa4d9a9d04fdc06f2a",
-      "bytes": 53446
+      "sha256": "55c714166451f343c0af502ddde4284913545e71e5b3ec1154896f017b4ae92c",
+      "bytes": 53257
     },
     "assets/cenas/viva/missionarios.json": {
-      "sha256": "9e0392f31d00b37acece65eea1a5a14cdb05a74d27534db609f03f77a9d6739d",
-      "bytes": 87302
+      "sha256": "5b273cdd4c73bf2df1150fba818a26ea8b1876c3ceb0c0b39cb1762bb7c23523",
+      "bytes": 87229
     },
     "assets/cenas/viva/oracao-noite.json": {
       "sha256": "12333c5e1939df2e6c4545f9421828b7416bcc75e95c22002b7731d9b3d19919",
@@ -280,28 +280,28 @@
       "bytes": 101592
     },
     "assets/cenas/viva/providencia-noite.json": {
-      "sha256": "4fb1f22393827a37ecf8c1b1ae2c729845f6155ab652bf732addad2f1160284e",
-      "bytes": 69824
+      "sha256": "857b4bdf76b57996cfbb2ca3d990afb1af18c12d8a7e2f61459389491553209b",
+      "bytes": 69250
     },
     "assets/cenas/viva/providencia.json": {
-      "sha256": "b8a5ab0c221773f3c02819444a3ab198c6164eda4a17ba31f5e57fc85c317ef5",
-      "bytes": 80836
+      "sha256": "1c27ea5252ea659e2addc80cef844065b1bc87524bcb8af1f22e001ceed38128",
+      "bytes": 80302
     },
     "assets/cenas/viva/vazio-noite.json": {
-      "sha256": "fa108ab597ca77e5366be3060721758d267af0e84f5929984b320340bbbdc5cf",
-      "bytes": 73986
+      "sha256": "847d4e71667f0768ad0213be06d0ba786b1a9685740f25ffcdda8adcd4746831",
+      "bytes": 73928
     },
     "assets/cenas/viva/vazio.json": {
-      "sha256": "fe22a7b05f67998e57fe4d649ada4457a85b3506a3ea0c90886413cae418934b",
-      "bytes": 84809
+      "sha256": "ac5cdf1324009dec4f33ee9e2be67df955ae4c145e531793d39d6b0216dc3791",
+      "bytes": 84519
     },
     "assets/cenas/viva/vigilia-noite.json": {
-      "sha256": "343deebc5a7d5120b91964d89ecf8458d0f66ec40155adc46d200bdfba1d3c6f",
-      "bytes": 51583
+      "sha256": "2c96c8b05fdb62ace19b11ffb49eb85a673eb5db013347b8ec6118dfea8d09e6",
+      "bytes": 52507
     },
     "assets/cenas/viva/vigilia.json": {
-      "sha256": "d0c8dfdc0a3e44c730273b413d053276347e6ba53d37fe331d539e5dad6131c5",
-      "bytes": 52521
+      "sha256": "da6686965e956e608a3aedd3fcc4419be01d3f52a5c1e8328179d4b8604d86d4",
+      "bytes": 53265
     },
     "assets/fonts/archivo-italic-latin-ext.woff2": {
       "sha256": "11b6dd9960cbffe23dd7192d2ca1995ad81a857001afff29a8b84d4b1a38f3b5",
