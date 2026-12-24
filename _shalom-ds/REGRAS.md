@@ -142,7 +142,7 @@ Cena do dia a dia: só cores da marca, sem cor de pele, com a versão de dia e a
 
 ### R39 · Uma ilustração para cada situação
 
-Tela, aviso ou estado novo pede a sua própria cena, que mostra o que acontece ali. Procure primeiro em `ICONES-E-CENAS.md` e no acervo do produto. Se nenhuma conta aquela situação, crie ou adapte uma, com `scripts/cenas/`, e diga na entrega. Reutilize só quando a cena existente contar exatamente a mesma coisa. Na mesma página, nenhuma cena aparece duas vezes. Sem como desenhar agora, deixe o bloco sem cena e avise: é melhor que uma cena que fala de outra coisa. A cena repetida vira enfeite. A cena certa explica o lugar antes do texto. **Automática.**
+Tela, aviso ou estado novo pede a sua própria cena, que mostra o que acontece ali. Crie a cena, ou adapte uma existente ao assunto, com `scripts/cenas/` do repositório do DS, e diga na entrega. Reutilize igual só quando uma cena de `ICONES-E-CENAS.md` ou do acervo do produto contar exatamente a mesma coisa. Na mesma página, nenhuma cena aparece duas vezes. Sem como desenhar agora, deixe o bloco sem cena e avise: é melhor que uma cena que fala de outra coisa. A cena repetida vira enfeite. A cena certa explica o lugar antes do texto. **Automática.**
 
 - Errado: `A cena da célula na tela de senha, porque já existia.`
 - Certo: `Em Recuperar a senha, a pessoa que acha a chave embaixo do vaso.`

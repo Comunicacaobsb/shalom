@@ -1,6 +1,6 @@
 # Shalom DS: leia primeiro
 
-Você vai criar ou mudar uma tela do Shalom. Este sistema já tem as peças, as cores, as letras, os ícones e as ilustrações. O seu trabalho é **montar com o que existe**, não desenhar de novo.
+Você vai criar ou mudar uma tela do Shalom. Este sistema já tem as peças, as cores, as letras, os ícones e as ilustrações. O seu trabalho é **montar com o que existe**, não desenhar de novo. A exceção é a ilustração: cada situação nova pede a sua cena, criada ou adaptada (regra R39).
 
 ## O caminho
 

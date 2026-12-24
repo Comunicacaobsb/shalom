@@ -5,7 +5,7 @@ description: Cria e muda telas do Shalom Brasília (Portal, Inscrições, site) 
 
 # Shalom DS
 
-O sistema já tem as peças, as cores, as letras, os ícones e as cenas. Você monta com eles. Não desenha de novo.
+O sistema já tem as peças, as cores, as letras, os ícones e as cenas. Você monta com eles. Não desenha de novo. A exceção é a ilustração: cada situação nova pede a sua cena, criada ou adaptada (regra R39).
 
 ## Antes de escrever
 
