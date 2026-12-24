@@ -5,7 +5,8 @@ Compara a branch `claude/ds-3-site` com o site que está no ar hoje (`main`). O 
 
 ## O que não muda
 
-- Endereços, redirecionamentos, `sitemap.xml` e imagens de compartilhamento.
+- Endereços, redirecionamentos, `sitemap.xml` e imagens de compartilhamento. Nos títulos de aba e textos de busca, só mudam o
+  travessão, os acentos que faltavam em `/25anos/` e no 404, e a descrição do Acamp's.
 - Horários, eventos, capas, cardápio e catálogo: continuam vindo do painel e do banco.
 - O pedido da lanchonete, a reserva da livraria e a mensagem de WhatsApp da adoração.
 - Chaves Pix, contas, valores, telefones e formulários.
@@ -18,7 +19,7 @@ Compara a branch `claude/ds-3-site` com o site que está no ar hoje (`main`). O 
 | Todas | Letra, cores, ícones e desenhos do Shalom Design System 3. Abre no claro; o escuro é um botão, e a escolha fica lembrada no aparelho. | Trocar claro e escuro e abrir outra página. |
 | `/25anos/` | Abertura com a Catedral e o ipê; os eventos do ano num galho florido. **"Encontrar um centro" é o botão principal.** A Reciclagem mostra as turmas de janeiro (lista de espera) e março de 2027 (inscrições abertas). | O botão principal e a lista de turmas. |
 | `/asasul/`, `/taguatinga/`, `/santamaria/` | Uma porta que se abre para a foto do centro; a semana em blocos de cor, com a etiqueta "hoje"; cartazes grandes dos eventos. O botão "Comunhão de bens" do topo passa a se chamar "Contribuir". | Horários, um evento, copiar a chave Pix. |
-| Os três centros, no celular e no tablet | **O WhatsApp sai de cima do texto e vai para a barra do topo**, sempre à mão. No celular, o claro/escuro passa para dentro do menu. No computador, o botão verde continua no canto. | Rolar a página inteira no celular. |
+| Os três centros, no celular e no tablet | **O WhatsApp sai de cima do texto e vai para a barra do topo**, sempre à mão. No celular, o claro/escuro passa para dentro do menu. Em telas largas (a partir de 1296 px), o botão verde continua no canto. | Rolar a página inteira no celular. |
 | `/santamaria/` | **Uma cena desenhada no lugar da foto que não existe.** Quando alguém puser uma foto pelo painel, ela aparece na porta. | A abertura. |
 | Páginas de evento (`/asasul/e/…` e as outras) | Cartaz inteiro ao lado das informações. **Passam a contar visitas no Google Analytics.** | Abrir e compartilhar um evento. |
 | `/acamps/` | Varal de luzes, barracas e a frase "o Acamp's 2026.2 já aconteceu, até a próxima!". **Sem inscrição, sem Pix, sem grupos e sem preços**, até a próxima edição. O botão principal leva ao Instagram da Juventude. **Passa a contar visitas.** | Conferir que não há como se inscrever. |
@@ -33,6 +34,7 @@ Compara a branch `claude/ds-3-site` com o site que está no ar hoje (`main`). O 
 
 - **Reciclagem:** as datas moram num arquivo só, `js/reciclagens.js`. Mudou lá, muda em `/reciclagem/` e em `/25anos/`. A turma
   que termina sai das duas páginas sozinha. Os textos de busca e de compartilhamento de `reciclagem/index.html` são à parte.
+  **Depois de 17/01/2027**, tirar à mão o que fala da lista de espera de janeiro: passo 1, dúvidas e aviso para quem está sem JavaScript.
 - **Acamp's:** a inscrição está guardada no próprio `acamps/index.html`, escondida. Para reabrir: trocar preços, links e textos
   ali e as duas datas em `acamps/js/main.js`. Com data no futuro, o convite e a contagem voltam sozinhos.
 
