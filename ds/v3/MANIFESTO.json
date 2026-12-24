@@ -5,7 +5,7 @@
   "publicado_em": "2026-12-24",
   "fonte": "ShalomProject/design-system (canônico). Não edite esta cópia.",
   "arquivos_total": 307,
-  "bytes_total": 8285745,
+  "bytes_total": 8585034,
   "arquivos": {
     "assets/brand/README.md": {
       "sha256": "b44346d584c4265365b9e7710a8048d882b4bcf280630980790f2d5879b2966c",
@@ -80,12 +80,12 @@
       "bytes": 12666
     },
     "assets/cenas/acolhida-noite.webp": {
-      "sha256": "12b22496a7b03739b99fd0c3af9d6622384a2d388d1db90d1f17aa4f2b913d62",
-      "bytes": 41264
+      "sha256": "bb482e01e126336cc0edd015931f98ffb8690368423a1ac192325c3591fe74e6",
+      "bytes": 48010
     },
     "assets/cenas/acolhida.webp": {
-      "sha256": "57ec1d3f0c9a2b9e8446b4b04527473452afc5d31f9a167f00820fc1e9edba30",
-      "bytes": 69712
+      "sha256": "8e89d9bc5a0efd202b01d0b711212d25ea18f0c02e8728044ef8741fb8f58742",
+      "bytes": 80130
     },
     "assets/cenas/adoracao-noite.webp": {
       "sha256": "1a99a31bc524edea1fd89f173571433b78801425b864c72788f5db2a4f88b40d",
@@ -96,36 +96,36 @@
       "bytes": 36950
     },
     "assets/cenas/celula-noite.webp": {
-      "sha256": "65b8744293be271f3f1f18ee42821e77acafc33a0a7b9c884ecea078800ef20c",
-      "bytes": 121276
+      "sha256": "e0ec5f702243c33e064bc319e82ca3220528940df06dfff2215e26018e0e8e53",
+      "bytes": 125202
     },
     "assets/cenas/celula.webp": {
-      "sha256": "29123ea7592bb757b4a155ea50881b99cdae07b78d5cad110d8ef1824178a9ec",
-      "bytes": 112388
+      "sha256": "a40d6cbc2c3009f257dd6251b7fec7df9d3d3ece08a503f77678227c171298df",
+      "bytes": 125460
     },
     "assets/cenas/evangelizacao-noite.webp": {
-      "sha256": "1f28fdea987ae534f4c6077c2831866e1040c725fcabdb7438a572fb0bf6f5cd",
-      "bytes": 48280
+      "sha256": "1438c5cb679d8665ca8fe2dedaf590ba707f1c3659b46fe6edcba924216042bf",
+      "bytes": 54522
     },
     "assets/cenas/evangelizacao.webp": {
-      "sha256": "90e5e5551664eb64c8cabdc4275aa42163511c9bd73ad9118d672df6c8bc272d",
-      "bytes": 77082
+      "sha256": "0cad2f80df762c05b230842bce02cdb8fd38079aadfc0a84c52f0d9f3144f912",
+      "bytes": 88562
     },
     "assets/cenas/evento-noite.webp": {
-      "sha256": "76139012b08c083a0829db8c228bb76427c5350db0cafd954d47340ad6da43fb",
-      "bytes": 36154
+      "sha256": "cab9c407642bdc00c40c561e2428eb2304d3ffb99599746ef60c12017c293e75",
+      "bytes": 40224
     },
     "assets/cenas/evento.webp": {
-      "sha256": "371ed8d5226742878800ec69a8658bf793a27659e146cebdba5c2b0e1d5fe3d4",
-      "bytes": 64516
+      "sha256": "7328459d853baae3db388013141859b7293a8f23365b8cb07fd08d29c7b19195",
+      "bytes": 71574
     },
     "assets/cenas/formacao-noite.webp": {
-      "sha256": "fd4d6a37af346ab57a9b5cb0d16d12820c4cf12057237a5b379f3e10251c6aaa",
-      "bytes": 130280
+      "sha256": "82ca3250f01a5d969b62b6e9e6ce18991234f8ff363aae0283b7c43eb285ac7c",
+      "bytes": 132396
     },
     "assets/cenas/formacao.webp": {
-      "sha256": "41f3e71e627888e04153a4f78d0cc661ac4fe8f3f07e70276a8ea71987a76821",
-      "bytes": 139254
+      "sha256": "7f618d5387b3505820d03ff74d5dd0ecdf1429a278c52336247fe76a1b2e9917",
+      "bytes": 153170
     },
     "assets/cenas/lanchonete-noite.webp": {
       "sha256": "f374c09430e6c53bd0c9a0f931cb23a765add9894e65aa4040cc2511c1665549",
@@ -160,12 +160,12 @@
       "bytes": 49188
     },
     "assets/cenas/oracao-noite.webp": {
-      "sha256": "96891552e25425ce7fc9e720bbaf81baa1300c2d0ed5cc81d238e86fee6a361d",
-      "bytes": 37672
+      "sha256": "37899e5d9affa1784ddcb35537c6cd43635c3d978a0223cfd3d16678e04bb122",
+      "bytes": 43400
     },
     "assets/cenas/oracao.webp": {
-      "sha256": "186c0b46b8a1c7ad63ab917d79d2cb9d05716df3d64a79cc1e2998d2d556c76d",
-      "bytes": 61512
+      "sha256": "306a1401d7baff4466aea472f4d1d91f2b3610a555b8700f3bd2edd4ae2236a2",
+      "bytes": 71636
     },
     "assets/cenas/providencia-noite.webp": {
       "sha256": "d22536fb2d1f21d9a8c22cd1bc555fc42523bc09035ba54873bbb3b9b87b0a9c",
@@ -192,116 +192,116 @@
       "bytes": 32656
     },
     "assets/cenas/viva/acolhida-noite.json": {
-      "sha256": "1d226862e8ed290998cd60f64718b80df80b306ee0e7f913cea6d5d12847e7f0",
-      "bytes": 57913
+      "sha256": "700a48700d520a98ce96b2f6a68a0985507517351753266aea6a60d21e760080",
+      "bytes": 65070
     },
     "assets/cenas/viva/acolhida.json": {
-      "sha256": "cfc0ddc0bf809bce19e27653f9cb548e47768aacc8401ef4075574f9cfa5ed16",
-      "bytes": 96969
+      "sha256": "a130fd5b545aebbf410acfc03ee71548a35812ff16a1453ea30e8a264654b0d6",
+      "bytes": 110450
     },
     "assets/cenas/viva/adoracao-noite.json": {
-      "sha256": "f0382e73bebe6e59972ac659dd5dab1213414ef30fc8508aa1625e04bfe5670a",
-      "bytes": 25978
+      "sha256": "a3b8aa5c63d6a48eaa094cdd7b2b041efd04be3b975346b23a93f2f865acdd51",
+      "bytes": 27822
     },
     "assets/cenas/viva/adoracao.json": {
-      "sha256": "eef8ddb7ed831b026d56b6deb96069496d26fc2458c408576622e3ac8c2e5a8d",
-      "bytes": 48772
+      "sha256": "8db5a301085187bc24d27101c003546fbf431574fd0ae22e0a388515a30d70d7",
+      "bytes": 54684
     },
     "assets/cenas/viva/celula-noite.json": {
-      "sha256": "c6b1a40d6db799cbd19a9377a2ce0eded32fb4032e049f448c8663e8b506a085",
-      "bytes": 156654
+      "sha256": "a0415e948ec012daf289a7c77fc8bee0251cf63cb3bba038147c0068ac568ed8",
+      "bytes": 173270
     },
     "assets/cenas/viva/celula.json": {
-      "sha256": "8d5d8df1e23c0942b3fdd6faf55f67408c8c2213cc90ee16e2297fbb5d66ea20",
-      "bytes": 160125
+      "sha256": "6e5ef9b246dc1cad2e2ac38d3ddaebd17180494abcb34bf1b281440d3e25fed2",
+      "bytes": 175711
     },
     "assets/cenas/viva/evangelizacao-noite.json": {
-      "sha256": "127d2d5386b831a84df81f53effea52ce4b36cd150a791ab39641b8f6aa223a9",
-      "bytes": 72338
+      "sha256": "5faf7cbd1d9b5a030226fe02a8a5f6c7abc8bcccf16617b0fe856539f23e9c6d",
+      "bytes": 79437
     },
     "assets/cenas/viva/evangelizacao.json": {
-      "sha256": "f7259f9509df9ecc1a71cefb9e68663b90db5c919665416dcf736e63600ab345",
-      "bytes": 113121
+      "sha256": "633a8d17f3cc55056cd7d868ad9fbefd92a57e7cdda9567f5a40ae891a1625e5",
+      "bytes": 125944
     },
     "assets/cenas/viva/evento-noite.json": {
-      "sha256": "d0cb79c78e7280714ef9953d0faa05bfd858910cbfe495f0e7ecd95fc4fdc02c",
-      "bytes": 53395
+      "sha256": "2382833386f6016ed2bf768d76bcf913913dcdeb271bee8bfb9803a4e46fa32a",
+      "bytes": 54468
     },
     "assets/cenas/viva/evento.json": {
-      "sha256": "124281a31cb533cf0127aa5bfbf92084adaf6f6563349692028951b7845c90b3",
-      "bytes": 94946
+      "sha256": "591964880f545f9e4246eff3e1aa2f9d7178325ee78c26e9c391fd3b654769fa",
+      "bytes": 97811
     },
     "assets/cenas/viva/formacao-noite.json": {
-      "sha256": "fcbd05eda17ba148386f3bf799479ef9153f3eff3476080ad683cc40f64e8e82",
-      "bytes": 191617
+      "sha256": "fcac588951a07cb0ec4f194b2958949dfb32709f9c94cef3309946664a57f949",
+      "bytes": 214911
     },
     "assets/cenas/viva/formacao.json": {
-      "sha256": "9b6845a98d84857d4dd36e047db26a7a6f9450cff970166ed44ec3c0dd7ed67c",
-      "bytes": 218212
+      "sha256": "9c7cc4cac9191c51bdb7c5046a37523988fcfbfd911d7202e15d540a9f2d9db5",
+      "bytes": 234702
     },
     "assets/cenas/viva/lanchonete-noite.json": {
-      "sha256": "6c7cd969c9ad99e2b5a0166a690f0f34d3ea8c99c51691fff1fbcaff1ad90dd6",
-      "bytes": 27008
+      "sha256": "bbcfdbbd5c19ba3e25033d4f48615c81ec2a63683bdc07b34b6f4fb006129115",
+      "bytes": 28545
     },
     "assets/cenas/viva/lanchonete.json": {
-      "sha256": "b62b03c0dad7338ba5e200de1709226c5174656c6458de5986ec4076ac37fd97",
-      "bytes": 43524
+      "sha256": "36e638a29c186fe0cd2e6f90a7c4246d9a05c267ce03cbaa79604f99d34851cf",
+      "bytes": 48209
     },
     "assets/cenas/viva/livraria-noite.json": {
-      "sha256": "28b6aa508908d8a427386c2327f46e029a9b586e92ac78ee6a77ed2ea4f15985",
-      "bytes": 30482
+      "sha256": "07a2d47f19a212da189194fcc652ceba86e13d9d14c40d7fafa283f243db9989",
+      "bytes": 33989
     },
     "assets/cenas/viva/livraria.json": {
-      "sha256": "531ff5709c4a33d5b0b3304c04d933de56c8a6f3b1f0d7217852294a464f3a21",
-      "bytes": 51706
+      "sha256": "8da8158b183205392c6feb7f39b12511d24121dfc1395944641e4d94b816c3b6",
+      "bytes": 58146
     },
     "assets/cenas/viva/manha-noite.json": {
-      "sha256": "f221605ce52345b421d4ee97e393e3b9b1741989362fd33987918c909e42c480",
-      "bytes": 205067
+      "sha256": "862d4fc576fee5f73b3641055aeadf9262304f1b67f44c0b3bd1d40cebfdc6a4",
+      "bytes": 214255
     },
     "assets/cenas/viva/manha.json": {
-      "sha256": "cc9e7e5a89488914f70c2258184318e919c930a7de4fc796b331149442580f9a",
-      "bytes": 205476
+      "sha256": "91b20d322d1bf709585d4c4f9268d9da66dc674229d1d038dbb5583dfe9a10a3",
+      "bytes": 214403
     },
     "assets/cenas/viva/missionarios-noite.json": {
-      "sha256": "19bc120efd208dc5342292e9c863c2561f427e73056cdc8d0a75bc0709a66603",
-      "bytes": 48282
+      "sha256": "05af89197e367c7670aa82a6defb80cd8deaa921ad29d7808690ab73da9ce241",
+      "bytes": 50154
     },
     "assets/cenas/viva/missionarios.json": {
-      "sha256": "b067efe85e04e9b3b3d79f106bacbf69381e1d6faafff1f5b02b48658a45a8c2",
-      "bytes": 74522
+      "sha256": "707d49f534976e7f686ad0ff9581645a0a35ec5f3fa3424ed174360ee98a3e37",
+      "bytes": 77482
     },
     "assets/cenas/viva/oracao-noite.json": {
-      "sha256": "04896c701c9058703421ba12508b3992919c4d3dee784a2145c0cac4aa507a58",
-      "bytes": 52432
+      "sha256": "ba766b4df9502537895b37deca7feb2fb84ace8b7e711656dd215a3bcfdbac6d",
+      "bytes": 58584
     },
     "assets/cenas/viva/oracao.json": {
-      "sha256": "21321f5c130d0ac06c2b4d90083382cfab66b7ffdd92f9a8ea82f991cc4ca08c",
-      "bytes": 88746
+      "sha256": "52e2250b10fcaa6c117cd5fbac4ebcae26c609528803d4e25ae8dac64f28e641",
+      "bytes": 101304
     },
     "assets/cenas/viva/providencia-noite.json": {
-      "sha256": "c923b0d4451ad72b23b492903cd40b1c4874d39b8a36997e4a31828db911fcd3",
-      "bytes": 66020
+      "sha256": "c6e9e859bcb79588f3610e9f9f16534aa43e48a9a053a26fc3fa87eafed528d3",
+      "bytes": 68972
     },
     "assets/cenas/viva/providencia.json": {
-      "sha256": "c752ff3b82a0d1b9c2fc1a4e94b18d8400efed6b71042aa61bf13f4618ac03ec",
-      "bytes": 76468
+      "sha256": "942d85b7a12233edf445250446e982bc4c5da1be73eacc366358266224be13de",
+      "bytes": 79728
     },
     "assets/cenas/viva/vazio-noite.json": {
-      "sha256": "650e5a9657a074a0a04c0995ac994c23cb5ec43ba50c327e87bfe8589b0ecdc5",
-      "bytes": 68217
+      "sha256": "f56c54e6f32d66d59427e2095a3be825334ee92e4fa230b1f2822c6a9c925c96",
+      "bytes": 71846
     },
     "assets/cenas/viva/vazio.json": {
-      "sha256": "16b16ab46320307c24f481766166a7fb12e56001b811430cbaf1370702931820",
-      "bytes": 78414
+      "sha256": "03a84983b1639a234987bbeadbb9ec8f187ff9ce2e715fad3211afbdd95088a6",
+      "bytes": 81553
     },
     "assets/cenas/viva/vigilia-noite.json": {
-      "sha256": "8893a2fc6dacc5910ca78e16ab192957cc8bd0c0e2bab1030e0612a60faf9330",
-      "bytes": 47007
+      "sha256": "343deebc5a7d5120b91964d89ecf8458d0f66ec40155adc46d200bdfba1d3c6f",
+      "bytes": 51583
     },
     "assets/cenas/viva/vigilia.json": {
-      "sha256": "91da3f96ef62a2e6a2ef49928c3507c4d0cfe031f9a30e36ff9aa8d71fa0f23b",
-      "bytes": 48035
+      "sha256": "d0c8dfdc0a3e44c730273b413d053276347e6ba53d37fe331d539e5dad6131c5",
+      "bytes": 52521
     },
     "assets/fonts/archivo-italic-latin-ext.woff2": {
       "sha256": "11b6dd9960cbffe23dd7192d2ca1995ad81a857001afff29a8b84d4b1a38f3b5",
@@ -1184,8 +1184,8 @@
       "bytes": 24737
     },
     "js/shalom-ds-scene.js": {
-      "sha256": "9a1a2d721e03e7536213ca0074c050c89be562bec2fd01aada78220ee913ee27",
-      "bytes": 14373
+      "sha256": "9bb84bc9d651fa844488be7bbbc78429f731084b17e0cb99d49da4143701e0c2",
+      "bytes": 14658
     },
     "js/shalom-ds-surface.js": {
       "sha256": "bad4db0a7e7b653982fc17003d5c2c15422e6e58f806ecb323111e818b8023da",

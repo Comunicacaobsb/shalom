@@ -2,7 +2,7 @@
 
 <!-- Arquivo gerado. Não edite: a fonte fica no repositório Comunicacaobsb/shalom-design-system. -->
 
-São 39. Valem para pessoa e para IA, em qualquer página, sistema ou protótipo do Shalom. As marcadas com **automática** são cobradas por `node _shalom-ds/conferir.mjs`; as outras dependem do seu olho.
+São 40. Valem para pessoa e para IA, em qualquer página, sistema ou protótipo do Shalom. As marcadas com **automática** são cobradas por `node _shalom-ds/conferir.mjs`; as outras dependem do seu olho.
 
 ## Antes de tudo
 
@@ -146,6 +146,13 @@ Tela, aviso ou estado novo pede a sua própria cena, que mostra o que acontece a
 
 - Errado: `A cena da célula na tela de senha, porque já existia.`
 - Certo: `Em Recuperar a senha, a pessoa que acha a chave embaixo do vaso.`
+
+### R40 · Toda pessoa tem rosto
+
+Pessoa desenhada tem olhos, sobrancelhas, nariz e boca, no traço da cena `missionarios`: poucas linhas, sem cor de pele, com a expressão do que acontece ali. Vale para toda cena, nova ou adaptada, de dia e de noite. Só fica sem rosto quem está de costas. A cena que vier do gerador sem rosto passa por `scripts/cenas/rosto.py`, do repositório do DS, depois das peças do movimento. O rosto acolhe. Sem ele, a pessoa vira boneco.
+
+- Errado: `Uma célula reunida em que ninguém tem olhos nem boca.`
+- Certo: `Quem ouve olha para quem fala; quem reza está de olhos fechados.`
 
 ### R19 · A pomba e o Kyrios não se mexem
 

@@ -196,11 +196,12 @@
     if (!img || parado() || img._url === url) return;
     largar(img);
     img._url = url;
+    var vez = img._pedido = (img._pedido || 0) + 1; // resposta de um pedido antigo não vale mais
     if (comEntrada) img.setAttribute('data-sh-parada', 'espera');
-    var limite = setTimeout(function () { comEntrada = false; img.removeAttribute('data-sh-parada'); }, PACIENCIA);
+    var limite = setTimeout(function () { if (img._pedido !== vez) return; comEntrada = false; img.removeAttribute('data-sh-parada'); }, PACIENCIA);
     buscar(url).then(function (p) { return p && montar(p, img.currentSrc || img.src); }).then(function (viva) {
       clearTimeout(limite);
-      if (img._url !== url || !cena.isConnected) return;
+      if (img._pedido !== vez || img._url !== url || !cena.isConnected) return;
       if (!viva) { img.removeAttribute('data-sh-parada'); return; }
       viva.classList.add(img.classList.contains('sh-scene__night') ? 'sh-viva--night' : img.classList.contains('sh-scene__day') && cena.querySelector(':scope > .sh-scene__night') ? 'sh-viva--day' : 'sh-viva--only');
       viva._img = img; img._viva = viva;
@@ -250,15 +251,16 @@
       if (m.type === 'attributes') {
         if (m.target === document.documentElement) tema = true;
         else if (m.attributeName === 'data-sh-viva') refresh(m.target);
-        else if (m.attributeName === 'src' && m.target._viva) { largar(m.target); trazer(m.target.parentNode, true); }
+        else if (m.attributeName === 'src' && m.target._url) { // também com as peças ainda a caminho: senão chegariam as da cena de antes
+          largar(m.target); trazer(m.target.parentNode, true); }
         return;
       }
       m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.namespaceURI === 'http://www.w3.org/1999/xhtml') refresh(n); });
     });
-    if (tema) cadaUma(function (cena) { if (cena.querySelector('.sh-viva')) { trazer(cena, false); var v = daVez(cena); if (v) { assentar(v); encaixar(v); } } });
+    if (tema) cadaUma(function (cena) { if (Array.prototype.some.call(cena.children, function (i) { return i._url; })) { trazer(cena, false); var v = daVez(cena); if (v) { assentar(v); encaixar(v); } } });
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sh-viva', 'src', 'data-theme'] });
   // quem liga "menos movimento" com a página aberta vê a imagem parada na hora
-  reduz.addEventListener('change', function () { cadaUma(function (cena) { if (reduz.matches) Array.prototype.forEach.call(cena.children, function (i) { if (i._viva) largar(i); }); else trazer(cena, false); }); });
+  reduz.addEventListener('change', function () { cadaUma(function (cena) { if (reduz.matches) Array.prototype.forEach.call(cena.children, function (i) { if (i._url) largar(i); }); else trazer(cena, false); }); });
 
   window.ShalomScene = {
     refresh: refresh,
