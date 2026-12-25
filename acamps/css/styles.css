@@ -65,7 +65,7 @@ address { font-style: normal; }
 .de-dia { --sh-scene-size: 51%; }
 .momento { max-inline-size: 45%; font-size: var(--sh-font-size-sm); line-height: var(--sh-leading-normal); }
 .roda { display: grid; gap: var(--sh-space-3) var(--sh-space-10); align-items: center; margin-block-start: var(--sh-space-10); }
-.roda__cena { aspect-ratio: 2 / 1; }
+.roda__cena { aspect-ratio: 960 / 659; }
 .roda__texto { display: grid; gap: var(--sh-space-3); }
 .roda__texto > * { margin: 0; }
 @media (min-width: 48rem) { .roda { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }

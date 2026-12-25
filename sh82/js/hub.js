@@ -26,15 +26,15 @@
     return cfg;
   }
   // Cada centro tem a cor e a cena que já tem na página dele; a lanchonete de evento usa a cor do evento.
-  var CENTROS = { asasul: ["cool", "acolhida"], taguatinga: ["warm", "evangelizacao"], santamaria: ["blush", "celula"] }, CORES = ["cool", "blush", "warm"];
+  var CENTROS = { asasul: ["cool", "/cenas/asa-sul"], taguatinga: ["warm", "/cenas/taguatinga"], santamaria: ["blush", "/cenas/santa-maria"] }, CORES = ["cool", "blush", "warm"];
   // A luminária do balcão, em ícone: acesa quando está aberto. A palavra vem escrita ao lado.
   function luz(aberto) {
     return '<svg class="balcao__luz" viewBox="0 0 64 64" aria-hidden="true" data-balcao="' + (aberto ? "aceso" : "apagado") + '"><path d="M32 2 V14"/><path class="luzes__cupula" d="M8 40 Q10 14 32 14 Q54 14 56 40 Z"/><path class="luzes__bulbo" d="M23 41 A9 9 0 0 0 41 41 Z"/><path class="luzes__raio" d="M32 57 V62 M15 52 L11 57 M49 52 L53 57"/></svg>';
   }
-  function cena(nome) { var c = "/ds/v3/assets/cenas/" + nome; return '<div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>'; }
+  function cena(c) { return '<div class="sh-scene" data-sh-viva aria-hidden="true"><img class="sh-scene__day" src="' + c + '.webp" alt=""><img class="sh-scene__night" src="' + c + '-noite.webp" alt="" loading="lazy"></div>'; }
   function cartao(u, i) {
     var aberto = !!(u.situacao && u.situacao.aberto), texto = situacao(u.situacao), evento = u.tipo === "evento";
-    var jeito = evento ? ["warm", "oracao"] : CENTROS[u.id] || [CORES[i % 3], "acolhida"];
+    var jeito = evento ? ["warm", "/cenas/lanchonete-do-evento"] : CENTROS[u.id] || [CORES[i % 3], "/ds/v3/assets/cenas/lanchonete"];
     var tema = evento ? (window.sh82Tema && window.sh82Tema(u.id, u.cor, u.cor_fundo)) || "sh82" : "";
     return '<article class="sh-tile sh-tile--' + jeito[0] + " " + (evento ? "sh-tile--hero sh-tile--full balcao--evento" : "balcao") + '"' + (tema ? ' data-sh-theme="' + esc(tema) + '"' : "") + ">" + cena(jeito[1]).replace('class="sh-scene"', evento ? 'class="sh-scene"' : 'class="sh-scene sh-scene--bottom"') +
       '<p class="sh-tile__meta">' + esc(evento ? ddmm(u.inicio) + " a " + ddmm(u.fim) + (u.local ? "\u00a0· " + u.local : "") : u.marca) + "</p>" +
