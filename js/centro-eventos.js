@@ -49,7 +49,7 @@
 
   /* Evento sem arte: a casa desenha o cartaz, com um campo de cor e a cena que combina com
      o assunto. Usado no carrossel e na página do evento. `titulo` já vem pronto em HTML. */
-  var CENAS = [[/casa(l|is)/i, "/cenas/encontro-de-casais"], [/jove(m|ns)/i, "/cenas/louvor"], [/missa/i, "/cenas/altar"], [/adult/i, "/ds/v3/assets/cenas/celula"], [/adora/i, "/ds/v3/assets/cenas/adoracao"], [/ora[cç][aã]o/i, "/ds/v3/assets/cenas/oracao"]];
+  var CENAS = [[/casa(l|is)/i, "/cenas/encontro-de-casais"], [/missa/i, "/cenas/altar"], [/jove(m|ns)/i, "/cenas/louvor"], [/adult/i, "/ds/v3/assets/cenas/celula"], [/adora/i, "/ds/v3/assets/cenas/adoracao"], [/ora[cç][aã]o/i, "/ds/v3/assets/cenas/oracao"]];
   var CORES = ["warm", "cool", "blush"];
   function escapa(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   api.cenaDoEvento = function (ev) {
