@@ -42,7 +42,7 @@
   function missing() {
     document.title = "Evento não encontrado · " + NOME;
     root.innerHTML =
-      '<section class="sh-tile sh-tile--' + COR + ' sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 26rem">' + cena("/cenas/evento-nao-encontrado") +
+      '<section class="sh-tile sh-tile--' + COR + ' sh-tile--full sh-tile--hero" style="--sh-tile-hero-size: 26rem; --sh-scene-fit: contain">' + cena("/cenas/evento-nao-encontrado") +
         '<h1 class="sh-display-sm">Evento não encontrado</h1>' +
         '<p class="sh-body-lg">Este evento pode ter sido removido ou o link está incorreto.</p>' +
         '<div class="sh-tile__actions"><a class="sh-btn sh-btn--primary" href="index.html#eventos"><span class="sh-btn__label">Ver todos os eventos</span></a></div>' +
